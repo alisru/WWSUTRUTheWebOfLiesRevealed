@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tesla China Vector &amp; Structural Risk Hub — WWSUTRU Forensic Audit</title>
+  <meta name="description" content="Forensic collation of the Tesla Trap: regulatory credit arbitrage, P/E valuation distortion, insider liquidation patterns, RMB 20B Chinese state debt covenants, 40% battery supply-chain chokepoints, OBBBA subsidy expiration, and pension fund contagion." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-surface: #0e1525;
+      --bg-elevated: #141e33;
+      --bg-card: #101829;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --cyan: #22d3ee;
+      --cyan-dim: rgba(34, 211, 238, 0.14);
+      --crimson: #fb7185;
+      --crimson-strong: #e11d48;
+      --crimson-dim: rgba(244, 63, 94, 0.14);
+      --amber: #fbbf24;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --emerald: #34d399;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --violet: #a78bfa;
+      --violet-dim: rgba(139, 92, 246, 0.14);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 12px 30px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(1200px 600px at 14% -10%, rgba(34, 211, 238, 0.08), transparent 60%),
+        radial-gradient(1000px 550px at 88% -5%, rgba(244, 63, 94, 0.09), transparent 55%),
+        var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Reading Progress Bar */
+    #progress-bar-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(15, 23, 42, 0.85);
+      z-index: 100;
+    }
+    #progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--amber), var(--crimson));
+      transition: width 0.08s linear;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.9);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.24);
+      color: var(--cyan);
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .back-link:hover {
+      background: rgba(34, 211, 238, 0.16);
+      border-color: var(--cyan);
+      text-decoration: none;
+    }
+
+    .topbar-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--crimson-dim);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .status-pill.cyan {
+      background: var(--cyan-dim);
+      border-color: rgba(34, 211, 238, 0.35);
+      color: #a5f3fc;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px 72px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 28px 0 22px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 4.2vw, 3.05rem);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .hero-sub {
+      margin: 0 0 22px;
+      max-width: 880px;
+      font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+      color: var(--text-secondary);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+
+    .kpi-card {
+      background: linear-gradient(180deg, rgba(20, 30, 51, 0.92), rgba(14, 21, 37, 0.95));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: clamp(1.12rem, 2.2vw, 1.42rem);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+    .kpi-val.crimson { color: var(--crimson); }
+    .kpi-val.amber { color: var(--amber); }
+    .kpi-val.cyan { color: var(--cyan); }
+    .kpi-val.emerald { color: var(--emerald); }
+
+    .kpi-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    /* Tab Bar */
+    .tab-nav-wrap {
+      position: sticky;
+      top: 64px;
+      z-index: 60;
+      margin: 18px 0 24px;
+      padding: 8px;
+      background: rgba(14, 21, 37, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+    }
+
+    .tab-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    @media (min-width: 640px) {
+      .tab-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .tab-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      min-height: 46px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(244, 63, 94, 0.1));
+      border-color: rgba(34, 211, 238, 0.4);
+      color: #ffffff;
+      box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.18);
+    }
+
+    .tab-idx {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-secondary);
+    }
+    .tab-btn[aria-selected="true"] .tab-idx {
+      background: var(--cyan);
+      color: #04111a;
+    }
+
+    /* Tab Panels */
+    .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Cards & Layout */
+    .section-block {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px 16px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-card);
+    }
+    @media (min-width: 768px) {
+      .section-block { padding: 26px 26px; }
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.32rem, 2.5vw, 1.78rem);
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 900px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 768px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .card.highlight-crimson { border-color: rgba(244, 63, 94, 0.35); background: linear-gradient(180deg, rgba(244, 63, 94, 0.06), var(--bg-card)); }
+    .card.highlight-amber { border-color: rgba(245, 158, 11, 0.35); background: linear-gradient(180deg, rgba(245, 158, 11, 0.06), var(--bg-card)); }
+    .card.highlight-cyan { border-color: rgba(34, 211, 238, 0.35); background: linear-gradient(180deg, rgba(34, 211, 238, 0.06), var(--bg-card)); }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.03rem;
+      color: #ffffff;
+    }
+    .card p {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+    .card p:last-child { margin-bottom: 0; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .badge-crimson { background: var(--crimson-dim); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+    .badge-amber { background: var(--amber-dim); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-cyan { background: var(--cyan-dim); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.35); }
+    .badge-emerald { background: var(--emerald-dim); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-violet { background: var(--violet-dim); color: #ddd6fe; border: 1px solid rgba(139, 92, 246, 0.35); }
+
+    /* Callouts & Math */
+    .callout {
+      border-left: 3px solid var(--amber);
+      background: rgba(245, 158, 11, 0.07);
+      padding: 13px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 14px 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+    .callout.crimson { border-left-color: var(--crimson); background: rgba(244, 63, 94, 0.08); }
+    .callout.cyan { border-left-color: var(--cyan); background: rgba(34, 211, 238, 0.08); }
+
+    .math-box {
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 14px 0;
+      overflow-x: auto;
+    }
+    .math-caption {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    /* Tables + Mobile Card Fallbacks */
+    .desktop-table-wrap {
+      display: none;
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+    }
+    @media (min-width: 768px) {
+      .desktop-table-wrap { display: block; }
+      .mobile-cards-wrap { display: none; }
+    }
+
+    table.forensic-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    table.forensic-table th {
+      text-align: left;
+      padding: 11px 13px;
+      background: rgba(20, 30, 51, 0.9);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    table.forensic-table td {
+      padding: 11px 13px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.09);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+    table.forensic-table tr:last-child td { border-bottom: none; }
+    table.forensic-table tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .mono { font-family: var(--font-mono); }
+
+    .mobile-cards-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .m-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+    .m-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .m-card-title {
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 0.94rem;
+    }
+    .m-card-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+      border-top: 1px dashed rgba(148, 163, 184, 0.14);
+      font-size: 0.83rem;
+    }
+    .m-card-row span:first-child { color: var(--text-muted); }
+    .m-card-row span:last-child { color: var(--text-primary); text-align: right; font-weight: 500; }
+
+    /* Interactive Controls */
+    .filter-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-base);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.18);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      appearance: none;
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--text-secondary);
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-pill:hover { border-color: var(--cyan); color: #ffffff; }
+    .filter-pill.active {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .filter-pill.active-crimson {
+      background: var(--crimson-dim);
+      border-color: var(--crimson);
+      color: #fda4af;
+    }
+
+    /* SVG Panels */
+    .svg-panel {
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-top: 14px;
+    }
+    .svg-panel svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Scenario Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .sim-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .lever-btn {
+      width: 100%;
+      min-height: 64px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.18s ease;
+    }
+    .lever-btn:hover { border-color: rgba(244, 63, 94, 0.45); }
+    .lever-btn.engaged {
+      border-color: var(--crimson);
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.16), rgba(20, 30, 51, 0.95));
+      box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.25);
+    }
+    .lever-state {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .lever-btn.engaged .lever-state {
+      background: var(--crimson-strong);
+      color: #ffffff;
+    }
+
+    .sim-readout {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, rgba(20, 30, 51, 0.95), rgba(7, 11, 20, 0.95));
+      border: 1px solid var(--border-subtle);
+    }
+    .meter-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.15);
+      overflow: hidden;
+      margin: 10px 0 14px;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 25%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--amber), var(--crimson));
+      transition: width 0.28s ease;
+    }
+
+    /* Timeline Scrubber */
+    .timeline-item {
+      position: relative;
+      padding-left: 22px;
+      padding-bottom: 16px;
+      border-left: 2px solid rgba(34, 211, 238, 0.28);
+    }
+    .timeline-item:last-child { border-left-color: transparent; padding-bottom: 0; }
+    .timeline-dot {
+      position: absolute;
+      left: -7px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid var(--bg-base);
+    }
+    .timeline-item.trigger .timeline-dot { background: var(--crimson); }
+    .timeline-item.insider .timeline-dot { background: var(--amber); }
+
+    /* Collapsible Deep-Dives */
+    details.deep-dive {
+      margin-top: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    details.deep-dive summary {
+      min-height: 48px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    details.deep-dive summary::-webkit-details-marker { display: none; }
+    details.deep-dive .dd-body {
+      padding: 0 16px 16px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Sources List */
+    .source-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.16s ease;
+    }
+    .source-card:hover { border-color: rgba(34, 211, 238, 0.42); }
+    .source-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .source-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--amber);
+    }
+    .source-title {
+      font-weight: 600;
+      font-size: 0.93rem;
+      color: #ffffff;
+    }
+    .source-url {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      word-break: break-all;
+      color: var(--cyan);
+      min-height: 28px;
+      display: inline-block;
+    }
+
+    .footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar-wrap" aria-hidden="true"><div id="progress-bar"></div></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="../index.html">&larr; Back to Economic Warfare</a>
+      <div class="topbar-meta">
+        <span class="status-pill">TSLA P/E 94.41 &bull; 50% Credit Reliance</span>
+        <span class="status-pill cyan">RMB 20B PRC Facility</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">WWSUTRU // Economic Warfare Forensic Hub</div>
+      <h1>The Tesla China Vector &amp; Structural Risk Hub</h1>
+      <p class="hero-sub">
+        Collated forensic audit examining how regulatory credit arbitrage, valuation decoupling, synchronized insider liquidations, Chinese state bank debt covenants, a 40% PRC battery material bottleneck, the OBBBA subsidy cliff, and passive pension index entrapment converge into a bilateral geopolitical trap.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Credits / Net Income</div>
+          <div class="kpi-val amber">50.0%</div>
+          <div class="kpi-note">Q2 2025 ($595M of $1,190M), up from 47.2% in H1 2024</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">TSLA P/E Ratio</div>
+          <div class="kpi-val crimson">94.41&times;</div>
+          <div class="kpi-note">~13.6&times; Toyota's 6.93 P/E; Q3 '25 op margin down to 5.8%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">PRC Working Capital</div>
+          <div class="kpi-val crimson">RMB 20B</div>
+          <div class="kpi-note">~$2.7B unsecured revolving facility; April 2025 maturity</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">PRC Battery Suppliers</div>
+          <div class="kpi-val amber">40%</div>
+          <div class="kpi-note">Ganfeng Lithium (6.8/10 chokepoint) &amp; Novoray exposure</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">2025 Insider Sales</div>
+          <div class="kpi-val cyan">~$458.8M</div>
+          <div class="kpi-note">Denholm (~$230M), Ehrenpreis ($162.1M), Musk/Murdoch/CFO</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">OBBBA Cliff</div>
+          <div class="kpi-val crimson">Sep 30, 2025</div>
+          <div class="kpi-note">Repeals $7,500 Sec. 30D, $4,000 Sec. 25E &amp; Sec. 45W</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tab-nav-wrap">
+      <div class="tab-list" role="tablist" aria-label="Tesla Risk Hub Navigation">
+        <button class="tab-btn" role="tab" id="tab-btn-overview" aria-selected="true" aria-controls="panel-overview" data-tab="overview">
+          <span class="tab-idx">01</span>
+          <span>The Tesla Trap &amp; Leverage Overview</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-btn-matrix" aria-selected="false" aria-controls="panel-matrix" data-tab="matrix">
+          <span class="tab-idx">02</span>
+          <span>Structural Risk Matrix &amp; Supply Chain Exposure</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-btn-scenarios" aria-selected="false" aria-controls="panel-scenarios" data-tab="scenarios">
+          <span class="tab-idx">03</span>
+          <span>Geopolitical Scenarios &amp; Contagion</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-btn-sources" aria-selected="false" aria-controls="panel-sources" data-tab="sources">
+          <span class="tab-idx">04</span>
+          <span>Verified Sources (28 Citations / 56 URLs)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: THE TESLA TRAP & LEVERAGE OVERVIEW                             -->
+    <!-- ===================================================================== -->
+    <section id="panel-overview" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-overview">
+
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">Architecture // Controlled Demolition</div>
+            <h2>The "Pump, Dump, and Trigger" Mechanism</h2>
+          </div>
+          <span class="badge badge-crimson">3-Phase Wealth Extraction Model</span>
+        </div>
+
+        <p style="margin-top:0;color:var(--text-secondary);">
+          Forensic cross-referencing of SEC filings, Q3 2025 corporate updates, Chinese state bank loan covenants, and Public Law 119-21 (the "One Big Beautiful Bill Act") indicates that Tesla's market capitalization relies on an operational cycle divorced from automotive unit economics. Rather than scaling as a software monopoly, the company operates as a capital-intensive manufacturer propped up by government transfer payments, opaque deferred-revenue recognition, and discretionary Beijing privileges.
+        </p>
+
+        <div class="grid-3">
+          <div class="card highlight-cyan">
+            <span class="badge badge-cyan" style="margin-bottom:8px;">Phase 1 &bull; The Pump</span>
+            <h3>Valuation Decoupling</h3>
+            <p>
+              Market cap is inflated to a <strong>94.41&times; P/E</strong> via the "Jargon Economy" (<em>Full Self-Driving, Robotaxi, Optimus, Dojo</em>), 100%-margin regulatory credit arbitrage, and algorithmic sentiment multipliers (e.g., a $1B CEO buy in September 2025 adding ~$70B in market value—a <strong>70&times;</strong> capital multiplier).
+            </p>
+          </div>
+          <div class="card highlight-amber">
+            <span class="badge badge-amber" style="margin-bottom:8px;">Phase 2 &bull; The Dump</span>
+            <h3>Insider &amp; Smart Money Exit</h3>
+            <p>
+              Board directors and executive officers liquidated <strong>~$458.8M</strong> across documented 2025 tranches—including Chair Robyn Denholm (~$230M) and pre-delay sales by Ira Ehrenpreis ($162.1M) and Kimbal Musk ($31.1M)—while Gamma Investing dumped <strong>99.5%</strong> ($3.1B) into passive index liquidity.
+            </p>
+          </div>
+          <div class="card highlight-crimson">
+            <span class="badge badge-crimson" style="margin-bottom:8px;">Phase 3 &bull; The Trigger</span>
+            <h3>Geopolitical &amp; Legislative Snap</h3>
+            <p>
+              Convergence of three kill switches: maturity of the callable <strong>RMB 20B (~$2.7B)</strong> Chinese state bank facility (April 2025), Beijing's <strong>40%</strong> battery material chokepoint, repeal of US EV tax credits on <strong>September 30, 2025</strong>, and CalPERS' September 15, 2025 fiduciary risk review.
+            </p>
+          </div>
+        </div>
+
+        <div class="svg-panel">
+          <div class="math-caption">Bilateral Leverage &amp; Controlled Demolition Circuit (Interactive Diagram)</div>
+          <svg viewBox="0 0 920 270" role="img" aria-label="Bilateral Leverage Circuit Diagram">
+            <defs>
+              <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
+              </marker>
+              <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+              </marker>
+              <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+              </marker>
+            </defs>
+            <!-- PRC Node -->
+            <rect x="16" y="24" width="245" height="222" rx="12" fill="#141e33" stroke="#fb7185" stroke-width="1.5"/>
+            <text x="32" y="50" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">BEIJING LEVERAGE NEXUS</text>
+            <text x="32" y="76" fill="#f1f5f9" font-family="Inter, sans-serif" font-size="13" font-weight="700">Shanghai Gigafactory Hostage</text>
+            <text x="32" y="102" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">&bull; RMB 20B (~$2.7B) Unsecured Loan</text>
+            <text x="32" y="122" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">&bull; CCB, AgBank, ICBC (Apr 2025)</text>
+            <text x="32" y="146" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">&bull; 15% Tax Privilege (vs 25% std)</text>
+            <text x="32" y="170" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">&bull; 40% Battery Material Suppliers</text>
+            <text x="32" y="190" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">&bull; Ganfeng (6.8/10) &amp; Novoray</text>
+            <text x="32" y="218" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="10.5">Collateral = Political Obedience</text>
+
+            <!-- Center TSLA Node -->
+            <rect x="336" y="42" width="248" height="186" rx="12" fill="#101829" stroke="#22d3ee" stroke-width="1.8"/>
+            <text x="354" y="68" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">TSLA FINANCIAL CORE</text>
+            <text x="354" y="94" fill="#ffffff" font-family="Inter, sans-serif" font-size="14" font-weight="700">94.41&times; P/E vs 5.8% Op Margin</text>
+            <text x="354" y="120" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">&bull; 50.0% Net Income from Credits</text>
+            <text x="354" y="140" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">&bull; Q3 '25 Op Income -40% YoY ($1.6B)</text>
+            <text x="354" y="160" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">&bull; FSD: Lumpy One-Time Unlocks</text>
+            <text x="354" y="180" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">&bull; Algo 70&times; Multiplier on $1B Buy</text>
+            <text x="354" y="206" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="10.5">Trapped Cash &amp; Margin Compression</text>
+
+            <!-- US / Market Node -->
+            <rect x="658" y="24" width="246" height="222" rx="12" fill="#141e33" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="674" y="50" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">US POLICY &amp; EXIT LIQUIDITY</text>
+            <text x="674" y="76" fill="#f1f5f9" font-family="Inter, sans-serif" font-size="13" font-weight="700">Subsidy Cliff &amp; Bagholders</text>
+            <text x="674" y="102" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">&bull; OBBBA Repeal (Sept 30, 2025)</text>
+            <text x="674" y="122" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">&bull; $7,500 New / $4,000 Used Gone</text>
+            <text x="674" y="146" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">&bull; Insiders Sold ~$458.8M (2025)</text>
+            <text x="674" y="170" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">&bull; Gamma Investing Exit (-99.5%)</text>
+            <text x="674" y="190" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">&bull; S&amp;P 500 2.30% Index Bid</text>
+            <text x="674" y="218" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="10.5">CalPERS Risk Review (Sept 15, '25)</text>
+
+            <!-- Arrows -->
+            <line x1="261" y1="108" x2="332" y2="108" stroke="#fb7185" stroke-width="2" marker-end="url(#arrow-crimson)"/>
+            <text x="296" y="99" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="9.5">Debt/Tax</text>
+
+            <line x1="261" y1="164" x2="332" y2="164" stroke="#fb7185" stroke-width="2" marker-end="url(#arrow-crimson)"/>
+            <text x="296" y="155" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="9.5">Materials</text>
+
+            <line x1="584" y1="108" x2="654" y2="108" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow-amber)"/>
+            <text x="619" y="99" text-anchor="middle" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="9.5">Supply</text>
+
+            <line x1="654" y1="164" x2="588" y2="164" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+            <text x="621" y="155" text-anchor="middle" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="9.5">Index Bid</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- SHANGHAI HOSTAGE & DEBT COVENANTS -->
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">Bilateral Leverage // The Shanghai Hostage</div>
+            <h2>State Bank Debt Covenants &amp; Discretionary Tax Capture</h2>
+          </div>
+          <span class="badge badge-crimson">Non-Commercial Sovereign Risk</span>
+        </div>
+
+        <p style="margin-top:0;color:var(--text-secondary);">
+          While marketed as an American industrial pioneer, Tesla's most productive manufacturing asset and primary export hub—the Shanghai Gigafactory—is financed and operated inside a sovereign dependency architecture controlled by Beijing. In <strong>April 2024</strong>, a Tesla subsidiary executed a <strong>China Working Capital Facility</strong> of up to <strong>RMB 20.00 billion (~$2.7 billion)</strong> with China's largest state-owned lenders: <strong>China Construction Bank (CCB)</strong>, <strong>Agricultural Bank of China (ABC)</strong>, and the <strong>Industrial and Commercial Bank of China (ICBC)</strong>.
+        </p>
+
+        <div class="callout crimson">
+          <strong>Why "Unsecured" Means Political Collateral:</strong> Unlike commercial debt governed by neutral courts, an <em>unsecured revolving facility</em> issued by PRC state banks can be refused renewal or called at lender discretion based on non-financial compliance, industrial policy shifts, or tariff retaliation. Repaying billions on short notice collides with cross-border capital controls and tax liabilities on repatriating offshore cash.
+        </div>
+
+        <div class="desktop-table-wrap">
+          <table class="forensic-table">
+            <thead>
+              <tr>
+                <th>Chinese Debt / Privilege Instrument</th>
+                <th>Amount / Rate</th>
+                <th>Maturity / Horizon</th>
+                <th>Counterparty / Authority</th>
+                <th>Forensic Leverage Mechanism</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>China Working Capital Facility</strong></td>
+                <td class="mono">RMB 20.00B (~$2.7B)</td>
+                <td class="mono"><strong>April 2025</strong> (Signed Apr 2024)</td>
+                <td>CCB, Agricultural Bank of China, ICBC</td>
+                <td>Unsecured revolving line; renewable solely at state lender discretion. Creates acute solvency chokepoint if non-renewed.</td>
+              </tr>
+              <tr>
+                <td><strong>Fixed Asset Term Loans</strong></td>
+                <td class="mono">~$1.4B (Orig.)</td>
+                <td class="mono">2026 / 2027</td>
+                <td>Chinese State Bank Syndicate</td>
+                <td>Tied directly to Shanghai Gigafactory 3 physical plant and expansion assets; locks production footprint inside PRC jurisdiction.</td>
+              </tr>
+              <tr>
+                <td><strong>Preferential Corporate Tax Rate</strong></td>
+                <td class="mono"><strong>15%</strong> (vs. 25% standard)</td>
+                <td class="mono">Discretionary</td>
+                <td>Granted by Li Qiang (ex-Shanghai Party Sec., PRC Premier)</td>
+                <td>10-percentage-point tax subsidy. Revocation immediately compresses global blended margins overnight.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mobile-cards-wrap">
+          <div class="m-card">
+            <div class="m-card-head">
+              <div class="m-card-title">China Working Capital Facility</div>
+              <span class="badge badge-crimson">Apr 2025</span>
+            </div>
+            <div class="m-card-row"><span>Amount</span><span class="mono">RMB 20B (~$2.7B)</span></div>
+            <div class="m-card-row"><span>Lenders</span><span>CCB, AgBank, ICBC</span></div>
+            <div class="m-card-row"><span>Terms</span><span>Unsecured; lender discretion</span></div>
+          </div>
+          <div class="m-card">
+            <div class="m-card-head">
+              <div class="m-card-title">Fixed Asset Term Loans</div>
+              <span class="badge badge-amber">2026/2027</span>
+            </div>
+            <div class="m-card-row"><span>Amount</span><span class="mono">~$1.4B (Orig.)</span></div>
+            <div class="m-card-row"><span>Collateral</span><span>Shanghai factory assets</span></div>
+            <div class="m-card-row"><span>Exposure</span><span>Plant footprint lock-in</span></div>
+          </div>
+          <div class="m-card">
+            <div class="m-card-head">
+              <div class="m-card-title">Preferential PRC Tax Rate</div>
+              <span class="badge badge-crimson">Discretionary</span>
+            </div>
+            <div class="m-card-row"><span>Rate</span><span class="mono">15% vs 25% standard</span></div>
+            <div class="m-card-row"><span>Sponsor</span><span>Li Qiang (PRC Premier)</span></div>
+            <div class="m-card-row"><span>Risk</span><span>Immediate margin hit if revoked</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REGULATORY CREDIT ARBITRAGE -->
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">Earnings Quality // Profitability by Fiat</div>
+            <h2>Regulatory Credit Arbitrage &amp; Margin Erosion</h2>
+          </div>
+          <span class="badge badge-amber">~100% Margin Life Support</span>
+        </div>
+
+        <p style="margin-top:0;color:var(--text-secondary);">
+          Headline Net Income obscures deteriorating manufacturing economics. Legacy automakers (Ford, GM, Stellantis) failing emission mandates purchase regulatory "indulgences" from Tesla—revenue carrying virtually a <strong>100% profit margin</strong> with zero COGS, raw materials, or labor. Contradicting management guidance that credit reliance would fade, dependency <em>increased</em> from <strong>47.2%</strong> in H1 2024 to <strong>50.0%</strong> in Q2 2025 as vehicle price cuts compressed core automotive margins.
+        </p>
+
+        <div class="math-box">
+          <div class="math-caption">Core Automotive Net Income Ex-Credits</div>
+          $$\text{Core Auto Net Income} = \text{Total Net Income} - \text{Regulatory Credit Revenue}$$
+          <p style="margin:6px 0 0;font-size:0.86rem;color:var(--text-secondary);">
+            H1 2024: \(\$2{,}821\text{M} - \$1{,}332\text{M} = \$1{,}489\text{M}\) (\(47.2\%\) credits) &nbsp;|&nbsp;
+            Q2 2025: \(\$1{,}190\text{M} - \$595\text{M} = \$595\text{M}\) (\(50.0\%\) credits)
+          </p>
+        </div>
+
+        <div class="desktop-table-wrap">
+          <table class="forensic-table">
+            <thead>
+              <tr>
+                <th>Financial Metric</th>
+                <th>H1 2024 (USD Millions)</th>
+                <th>Q2 2025 (USD Millions)</th>
+                <th>Forensic Implication</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Total Net Income</strong></td>
+                <td class="mono">$2,821</td>
+                <td class="mono">$1,190</td>
+                <td>Profitability shrinking structurally despite growth narratives.</td>
+              </tr>
+              <tr>
+                <td><strong>Regulatory Credit Revenue</strong></td>
+                <td class="mono">$1,332</td>
+                <td class="mono">$595</td>
+                <td>Primary driver of bottom line; acts as a 100%-margin life-support mechanism.</td>
+              </tr>
+              <tr>
+                <td><strong>Credits as % of Net Income</strong></td>
+                <td class="mono"><strong>47.2%</strong></td>
+                <td class="mono"><strong style="color:var(--crimson);">50.0%</strong></td>
+                <td>Dependency is intensifying, not decreasing—exposing firm to policy repeal risk.</td>
+              </tr>
+              <tr>
+                <td><strong>Automotive Sales Revenue</strong></td>
+                <td class="mono">$34,990</td>
+                <td class="mono">$12,925</td>
+                <td>Core business revenue faces severe compression from aggressive price cuts.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mobile-cards-wrap">
+          <div class="m-card">
+            <div class="m-card-head"><div class="m-card-title">H1 2024 Earnings Split</div><span class="badge badge-amber">47.2% Credits</span></div>
+            <div class="m-card-row"><span>Total Net Income</span><span class="mono">$2,821M</span></div>
+            <div class="m-card-row"><span>Regulatory Credits</span><span class="mono">$1,332M</span></div>
+            <div class="m-card-row"><span>Auto Sales Revenue</span><span class="mono">$34,990M</span></div>
+          </div>
+          <div class="m-card">
+            <div class="m-card-head"><div class="m-card-title">Q2 2025 Earnings Split</div><span class="badge badge-crimson">50.0% Credits</span></div>
+            <div class="m-card-row"><span>Total Net Income</span><span class="mono">$1,190M</span></div>
+            <div class="m-card-row"><span>Regulatory Credits</span><span class="mono">$595M</span></div>
+            <div class="m-card-row"><span>Auto Sales Revenue</span><span class="mono">$12,925M</span></div>
+          </div>
+        </div>
+
+        <div class="svg-panel">
+          <div class="math-caption">Net Income Composition: Core Automotive vs. Regulatory Credits ($M)</div>
+          <svg viewBox="0 0 760 210" role="img" aria-label="Net Income vs Regulatory Credit Chart">
+            <!-- Grid lines -->
+            <line x1="120" y1="30" x2="710" y2="30" stroke="rgba(148,163,184,0.12)" />
+            <line x1="120" y1="75" x2="710" y2="75" stroke="rgba(148,163,184,0.12)" />
+            <line x1="120" y1="120" x2="710" y2="120" stroke="rgba(148,163,184,0.12)" />
+            <line x1="120" y1="165" x2="710" y2="165" stroke="rgba(148,163,184,0.28)" />
+
+            <!-- H1 2024 Bars (Total 2821 => width scale 560/3000 = 0.1866) -->
+            <text x="20" y="65" fill="#f1f5f9" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">H1 2024</text>
+            <text x="20" y="82" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">$2,821M Total</text>
+            <rect x="120" y="45" width="278" height="36" rx="4" fill="#22d3ee" opacity="0.85"/>
+            <rect x="398" y="45" width="249" height="36" rx="4" fill="#fb7185" opacity="0.92"/>
+            <text x="255" y="67" text-anchor="middle" fill="#04111a" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">Core Ex-Credit: $1,489M (52.8%)</text>
+            <text x="522" y="67" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">Credits: $1,332M (47.2%)</text>
+
+            <!-- Q2 2025 Bars -->
+            <text x="20" y="130" fill="#f1f5f9" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">Q2 2025</text>
+            <text x="20" y="147" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">$1,190M Total</text>
+            <rect x="120" y="110" width="111" height="36" rx="4" fill="#22d3ee" opacity="0.85"/>
+            <rect x="231" y="110" width="111" height="36" rx="4" fill="#fb7185" opacity="0.92"/>
+            <text x="355" y="132" fill="#f1f5f9" font-family="JetBrains Mono, monospace" font-size="11">Core: $595M (50.0%) | Credits: $595M (50.0%)</text>
+
+            <!-- Legend -->
+            <rect x="120" y="180" width="12" height="12" rx="2" fill="#22d3ee"/>
+            <text x="138" y="190" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">Core Automotive Earnings (Ex-Credits)</text>
+            <rect x="380" y="180" width="12" height="12" rx="2" fill="#fb7185"/>
+            <text x="398" y="190" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">Regulatory Credit Revenue (~100% Margin Fiat Subsidy)</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- VALUATION MULTIPLIER & JARGON ECONOMY -->
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">Market Distortion // P/E &amp; Jargon Economy</div>
+            <h2>Valuation Disconnect vs. Legacy OEMs &amp; Algorithmic 70&times; Multiplier</h2>
+          </div>
+          <span class="badge badge-crimson">94.41&times; P/E vs 5.8% Margin</span>
+        </div>
+
+        <p style="margin-top:0;color:var(--text-secondary);">
+          As of late 2025, Tesla traded at a <strong>94.41&times; P/E ratio</strong> and <strong>15.39&times; Price/Sales</strong>—nearly <strong>14 times</strong> the earnings multiple of Toyota, the world's largest automaker by volume. Yet in <strong>Q3 2025</strong>, Tesla's operating income fell <strong>40% year-over-year to $1.6 billion</strong>, compressing its operating margin to <strong>5.8%</strong> (below Toyota's ~10% and Volkswagen's ~7%).
+        </p>
+
+        <div class="math-box">
+          <div class="math-caption">Valuation &amp; Sentiment Equations</div>
+          $$\frac{\text{P/E}_{\text{TSLA}}}{\text{P/E}_{\text{TM}}} = \frac{94.41}{6.93} \approx 13.62\times \qquad M_{\text{sentiment}} = \frac{\Delta \text{Market Cap}}{\Delta \text{CEO Buy}} = \frac{\$70\text{B}}{\$1\text{B}} = 70\times$$
+        </div>
+
+        <div class="desktop-table-wrap">
+          <table class="forensic-table">
+            <thead>
+              <tr>
+                <th>Automaker</th>
+                <th>P/E Ratio</th>
+                <th>Price / Sales Ratio</th>
+                <th>Operating Margin Trend</th>
+                <th>Multiple Implication</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tesla (TSLA)</strong></td>
+                <td class="mono"><strong style="color:var(--crimson);">94.41</strong></td>
+                <td class="mono"><strong>15.39</strong></td>
+                <td><strong style="color:var(--crimson);">Declining (5.8% in Q3 '25; -40% YoY op. inc.)</strong></td>
+                <td>Priced as software monopoly; performs like margin-compressed OEM.</td>
+              </tr>
+              <tr>
+                <td>Toyota (TM)</td>
+                <td class="mono">6.93</td>
+                <td class="mono">0.85</td>
+                <td>Stable (~10%)</td>
+                <td>World's largest automaker by volume; nearly 2&times; TSLA Q3 operating margin.</td>
+              </tr>
+              <tr>
+                <td>Volkswagen (VOW)</td>
+                <td class="mono">2.78</td>
+                <td class="mono">0.36</td>
+                <td>Stable (~7%)</td>
+                <td>Higher operating margin than TSLA Q3 '25 at 1/34th the P/E multiple.</td>
+              </tr>
+              <tr>
+                <td>Ford (F)</td>
+                <td class="mono">5.50</td>
+                <td class="mono">0.38</td>
+                <td>Cyclical (~5%)</td>
+                <td>Comparable operating margin (~5% vs 5.8%) at ~1/17th TSLA's P/E.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mobile-cards-wrap">
+          <div class="m-card">
+            <div class="m-card-head"><div class="m-card-title">Tesla (TSLA)</div><span class="badge badge-crimson">94.41&times; P/E</span></div>
+            <div class="m-card-row"><span>Price / Sales</span><span class="mono">15.39</span></div>
+            <div class="m-card-row"><span>Op Margin</span><span>Declining (5.8% Q3 '25)</span></div>
+          </div>
+          <div class="m-card">
+            <div class="m-card-head"><div class="m-card-title">Toyota (TM)</div><span class="badge badge-emerald">6.93&times; P/E</span></div>
+            <div class="m-card-row"><span>Price / Sales</span><span class="mono">0.85</span></div>
+            <div class="m-card-row"><span>Op Margin</span><span>Stable (~10%)</span></div>
+          </div>
+          <div class="m-card">
+            <div class="m-card-head"><div class="m-card-title">Volkswagen (VOW)</div><span class="badge badge-cyan">2.78&times; P/E</span></div>
+            <div class="m-card-row"><span>Price / Sales</span><span class="mono">0.36</span></div>
+            <div class="m-card-row"><span>Op Margin</span><span>Stable (~7%)</span></div>
+          </div>
+          <div class="m-card">
+            <div class="m-card-head"><div class="m-card-title">Ford (F)</div><span class="badge badge-cyan">5.50&times; P/E</span></div>
+            <div class="m-card-row"><span>Price / Sales</span><span class="mono">0.38</span></div>
+            <div class="m-card-row"><span>Op Margin</span><span>Cyclical (~5%)</span></div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="card">
+            <h3>The Jargon Economy &amp; Robotaxi Delay</h3>
+            <p>
+              Proprietary buzzwords (<em>FSD, Robotaxi, Optimus, Dojo</em>) sustain the tech multiple. Yet Q3 2025 filings explicitly blamed <strong>"lower one-time FSD revenue recognition"</strong> for declining revenue—proving FSD is lumpy deferred-revenue unlocking tied to software releases rather than recurring SaaS growth.
+            </p>
+            <p>
+              Meanwhile, the flagship Robotaxi reveal promised for <strong>August 8, 2025</strong> was delayed in July to <strong>October 2025</strong>, then widely panned for lacking technical substance or a regulatory path—triggering an <strong>8%</strong> post-event drop after insiders had already sold into the run-up.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Algorithmic Complicity (70&times; Multiplier)</h3>
+            <p>
+              Sentiment-scraping trading algorithms scan social feeds and news wires for CEO keywords. When Elon Musk executed an approximately <strong>$1 billion</strong> "confidence buy" in <strong>September 2025</strong>, algorithmic buying added nearly <strong>$70 billion</strong> to Tesla's market cap—a <strong>70&times;</strong> amplification of capital deployed.
+            </p>
+            <p>
+              Retail momentum chasing ("green candles") supplies the exact exit liquidity required by board insiders and active funds rotating out.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: STRUCTURAL RISK MATRIX & SUPPLY CHAIN EXPOSURE                 -->
+    <!-- ===================================================================== -->
+    <section id="panel-matrix" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-matrix">
+
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">Interactive Forensic Registry // Filterable Matrix</div>
+            <h2>Structural Risk Matrix &amp; Exposure Ledger</h2>
+          </div>
+          <span class="badge badge-cyan" id="matrix-count-badge">10 Risk Vectors Loaded</span>
+        </div>
+
+        <div class="filter-toolbar">
+          <input type="search" id="risk-search" class="search-input" placeholder="Search risk vectors, suppliers, SEC filings, IRS sections (e.g., Ganfeng, 30D, Denholm, RMB 20B)..." aria-label="Search risk matrix" />
+          <div class="pill-row" id="risk-cat-pills" role="group" aria-label="Filter by risk category">
+            <button class="filter-pill active" data-cat="All">All Categories</button>
+            <button class="filter-pill" data-cat="Supply Chain &amp; Battery">Supply Chain &amp; Battery</button>
+            <button class="filter-pill" data-cat="Geopolitical &amp; Debt">Geopolitical &amp; Debt</button>
+            <button class="filter-pill" data-cat="Policy &amp; Subsidies">Policy &amp; Subsidies</button>
+            <button class="filter-pill" data-cat="Governance &amp; Insiders">Governance &amp; Insiders</button>
+            <button class="filter-pill" data-cat="Financial &amp; Valuation">Financial &amp; Valuation</button>
+          </div>
+          <div class="pill-row" id="risk-sev-pills" role="group" aria-label="Filter by severity">
+            <button class="filter-pill active-crimson" data-sev="All">All Severities</button>
+            <button class="filter-pill" data-sev="Critical">Critical</button>
+            <button class="filter-pill" data-sev="High">High</button>
+            <button class="filter-pill" data-sev="Elevated">Elevated</button>
+          </div>
+        </div>
+
+        <div class="desktop-table-wrap">
+          <table class="forensic-table" id="risk-matrix-table">
+            <thead>
+              <tr>
+                <th>Risk Vector</th>
+                <th>Category</th>
+                <th>Severity</th>
+                <th>Empirical Metric / Threshold</th>
+                <th>Operational Bottleneck &amp; Impact</th>
+              </tr>
+            </thead>
+            <tbody id="risk-matrix-tbody"></tbody>
+          </table>
+        </div>
+        <div class="mobile-cards-wrap" id="risk-matrix-cards"></div>
+      </div>
+
+      <!-- SUPPLY CHAIN & FSD BOTTLENECKS -->
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">Physical &amp; Software Chokepoints // The Lithium Noose</div>
+            <h2>Battery, Lithium, Inorganic Compounds &amp; FSD Data Bottlenecks</h2>
+          </div>
+          <span class="badge badge-crimson">Non-Substitutable Hardware Kill Switch</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card highlight-crimson">
+            <h3>40% PRC Battery Material Dependency</h3>
+            <p>
+              Supply-chain mapping shows <strong>40%</strong> of Tesla's battery material suppliers are Chinese enterprises. Key single-point vulnerabilities include <strong>Ganfeng Lithium</strong>—carrying a critical mineral chokepoint score of <strong>6.8 / 10</strong>—and <strong>Novoray</strong>, supplying essential inorganic compounds for battery chemistry.
+            </p>
+            <p>
+              Without Chinese-processed <strong>lithium hydroxide</strong> and <strong>cobalt</strong>, Gigafactories in <strong>Texas</strong> and <strong>Berlin</strong> cannot manufacture battery cells. Unlike a software restriction, physical chemical processing cannot be "coded around."
+            </p>
+            <div class="svg-panel" style="margin-top:12px;">
+              <div class="math-caption">Critical Chokepoint Indicators</div>
+              <svg viewBox="0 0 420 118" role="img" aria-label="Supply chain chokepoint gauges">
+                <text x="8" y="22" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Chinese Share of Battery Material Suppliers</text>
+                <rect x="8" y="30" width="320" height="14" rx="7" fill="rgba(148,163,184,0.16)"/>
+                <rect x="8" y="30" width="128" height="14" rx="7" fill="#fbbf24"/>
+                <text x="338" y="41" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">40.0%</text>
+
+                <text x="8" y="72" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Ganfeng Lithium Chokepoint Score (out of 10)</text>
+                <rect x="8" y="80" width="320" height="14" rx="7" fill="rgba(148,163,184,0.16)"/>
+                <rect x="8" y="80" width="218" height="14" rx="7" fill="#fb7185"/>
+                <text x="338" y="91" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">6.8 / 10</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="card highlight-amber">
+            <h3>FSD Revenue Recognition &amp; Autonomy Bottleneck</h3>
+            <p>
+              Tesla's software-valuation thesis hinges on Full Self-Driving (FSD) and Robotaxi scaling. Yet Q3 2025 disclosures explicitly attributed revenue declines to <strong>"lower one-time FSD revenue recognition"</strong>—confirming that FSD cash flows remain tied to lumpy accounting unlocks of deferred revenue upon discrete software releases rather than durable recurring SaaS subscriptions.
+            </p>
+            <p>
+              The October 2025 Robotaxi showcase—delayed from August 8—failed to demonstrate a viable regulatory approval path or technical deployment roadmap, prompting an immediate <strong>8% stock sell-off</strong>.
+            </p>
+            <div class="callout" style="margin-bottom:0;">
+              <strong>Strategic Consequence:</strong> With autonomy unable to bridge cash flow and Chinese chemical inputs gating Texas/Berlin cell lines, Tesla remains locked inside a manufacturing and regulatory squeeze.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INSIDER LIQUIDATION LOG -->
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">SEC Form 4 Forensics // The Boardroom Exodus</div>
+            <h2>2025 Insider Liquidation Log &amp; Rule 10b5-1 Timing</h2>
+          </div>
+          <span class="badge badge-amber">~$458.8M Documented Executive Exits</span>
+        </div>
+
+        <p style="margin-top:0;color:var(--text-secondary);">
+          While retail investors were urged to hold, board members and key executives executed synchronized equity sales throughout 2025. Although executed under Rule 10b5-1 pre-scheduled plans, the timing of plan adoption and June 2025 sales—weeks before the July announcement delaying Robotaxi from August to October—locked in peak valuations prior to the Q3 40% operating income drop. CFO Vaibhav Taneja's consistent reductions (including a $1.7M tranche and $10.2M cumulative 2025 sales) represent pure balance-sheet risk management by the guardian of Tesla's books.
+        </p>
+
+        <div class="desktop-table-wrap">
+          <table class="forensic-table">
+            <thead>
+              <tr>
+                <th>Insider</th>
+                <th>Role</th>
+                <th>Date of Sale</th>
+                <th>Shares Sold</th>
+                <th>Estimated Value</th>
+                <th>Forensic Context</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Robyn Denholm</strong></td>
+                <td>Chair of the Board</td>
+                <td class="mono">Oct 2025</td>
+                <td class="mono">Multiple Tranches</td>
+                <td class="mono"><strong style="color:var(--crimson);">~$230.0M</strong></td>
+                <td>Sold nearly a quarter-billion dollars amidst Q3 operating income plunging 40% YoY.</td>
+              </tr>
+              <tr>
+                <td><strong>Ira Ehrenpreis</strong></td>
+                <td>Director</td>
+                <td class="mono">June 2025</td>
+                <td class="mono">477,572</td>
+                <td class="mono"><strong>~$162.1M</strong></td>
+                <td>Executed weeks prior to Robotaxi delay announcement (July) and Oct event.</td>
+              </tr>
+              <tr>
+                <td><strong>Kimbal Musk</strong></td>
+                <td>Director / Brother of CEO</td>
+                <td class="mono">June 2025</td>
+                <td class="mono">91,588</td>
+                <td class="mono"><strong>~$31.1M</strong></td>
+                <td>Synchronized June exit alongside Ehrenpreis (~$193.2M combined pre-delay dump).</td>
+              </tr>
+              <tr>
+                <td><strong>James Murdoch</strong></td>
+                <td>Director</td>
+                <td class="mono">Sept 2025</td>
+                <td class="mono">60,000</td>
+                <td class="mono"><strong>~$25.4M</strong></td>
+                <td>Liquidated ahead of Q3 2025 earnings compression report.</td>
+              </tr>
+              <tr>
+                <td><strong>Vaibhav Taneja</strong></td>
+                <td>Chief Financial Officer</td>
+                <td class="mono">Sept 2025 (cum.)</td>
+                <td class="mono">33,169 (cum.)</td>
+                <td class="mono"><strong>~$10.2M</strong></td>
+                <td>Systematic multi-tranche reduction (incl. $1.7M tranche); acute CFO distress signal.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mobile-cards-wrap">
+          <div class="m-card">
+            <div class="m-card-head"><div class="m-card-title">Robyn Denholm (Chair)</div><span class="badge badge-crimson">~$230.0M</span></div>
+            <div class="m-card-row"><span>Date</span><span class="mono">Oct 2025 (Multi-tranche)</span></div>
+            <div class="m-card-row"><span>Context</span><span>Amidst -40% YoY op. income</span></div>
+          </div>
+          <div class="m-card">
+            <div class="m-card-head"><div class="m-card-title">Ira Ehrenpreis (Director)</div><span class="badge badge-amber">~$162.1M</span></div>
+            <div class="m-card-row"><span>Date / Shares</span><span class="mono">June 2025 &bull; 477,572</span></div>
+            <div class="m-card-row"><span>Context</span><span>Prior to Robotaxi delay</span></div>
+          </div>
+          <div class="m-card">
+            <div class="m-card-head"><div class="m-card-title">Kimbal Musk (Director)</div><span class="badge badge-amber">~$31.1M</span></div>
+            <div class="m-card-row"><span>Date / Shares</span><span class="mono">June 2025 &bull; 91,588</span></div>
+            <div class="m-card-row"><span>Context</span><span>Prior to Robotaxi delay</span></div>
+          </div>
+          <div class="m-card">
+            <div class="m-card-head"><div class="m-card-title">James Murdoch (Director)</div><span class="badge badge-cyan">~$25.4M</span></div>
+            <div class="m-card-row"><span>Date / Shares</span><span class="mono">Sept 2025 &bull; 60,000</span></div>
+            <div class="m-card-row"><span>Context</span><span>Sold before Q3 earnings</span></div>
+          </div>
+          <div class="m-card">
+            <div class="m-card-head"><div class="m-card-title">Vaibhav Taneja (CFO)</div><span class="badge badge-crimson">~$10.2M</span></div>
+            <div class="m-card-row"><span>Date / Shares</span><span class="mono">Sept 2025 &bull; 33,169 cum.</span></div>
+            <div class="m-card-row"><span>Context</span><span>Systematic CFO risk reduction</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OBBBA SUBSIDY CLIFF -->
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">US Legislative Trigger // Public Law 119-21 (July 4, 2025)</div>
+            <h2>The OBBBA EV Subsidy Expiration Schedule</h2>
+          </div>
+          <span class="badge badge-crimson">Lease Loophole Closed</span>
+        </div>
+
+        <p style="margin-top:0;color:var(--text-secondary);">
+          Enacted on <strong>July 4, 2025</strong>, the "One Big Beautiful Bill Act" (OBBBA, Public Law 119-21, 139 Stat. 72) repeals core federal EV incentives and eliminates the commercial <strong>"lease loophole"</strong> that allowed fleet sales to bypass battery-sourcing rules. Removing the $7,500 Section 30D credit imposes an immediate effective consumer price hike entering Q4 2025, forcing a binary choice: slash prices further into operating losses or absorb a severe volume contraction.
+        </p>
+
+        <div class="desktop-table-wrap">
+          <table class="forensic-table">
+            <thead>
+              <tr>
+                <th>Tax Credit Type</th>
+                <th>IRS Section</th>
+                <th>Subsidy Value</th>
+                <th>Expiration Date</th>
+                <th>Demand &amp; Margin Effect</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>New Clean Vehicle Credit</strong></td>
+                <td class="mono">30D</td>
+                <td class="mono">Up to $7,500</td>
+                <td class="mono"><strong style="color:var(--crimson);">Sept 30, 2025</strong></td>
+                <td>Immediate +$7,500 effective price jump for retail US buyers in Q4 2025+.</td>
+              </tr>
+              <tr>
+                <td><strong>Used Clean Vehicle Credit</strong></td>
+                <td class="mono">25E</td>
+                <td class="mono">Up to $4,000</td>
+                <td class="mono"><strong style="color:var(--crimson);">Sept 30, 2025</strong></td>
+                <td>Compresses secondary resale values and trade-in upgrade velocity.</td>
+              </tr>
+              <tr>
+                <td><strong>Commercial Clean Vehicle Credit</strong></td>
+                <td class="mono">45W</td>
+                <td class="mono">Up to $7,500+</td>
+                <td class="mono"><strong style="color:var(--crimson);">Sept 30, 2025</strong></td>
+                <td>Closes commercial "lease loophole" bypassing mineral sourcing mandates.</td>
+              </tr>
+              <tr>
+                <td><strong>Alternative Fuel Vehicle Refueling Property</strong></td>
+                <td class="mono">30C</td>
+                <td class="mono">30% of cost</td>
+                <td class="mono">June 30, 2026</td>
+                <td>Phases out federal charging infrastructure deployment support.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mobile-cards-wrap">
+          <div class="m-card">
+            <div class="m-card-head"><div class="m-card-title">New Clean Vehicle (Sec. 30D)</div><span class="badge badge-crimson">Sept 30, 2025</span></div>
+            <div class="m-card-row"><span>Value</span><span class="mono">Up to $7,500</span></div>
+            <div class="m-card-row"><span>Impact</span><span>Immediate retail price hike</span></div>
+          </div>
+          <div class="m-card">
+            <div class="m-card-head"><div class="m-card-title">Used Clean Vehicle (Sec. 25E)</div><span class="badge badge-crimson">Sept 30, 2025</span></div>
+            <div class="m-card-row"><span>Value</span><span class="mono">Up to $4,000</span></div>
+            <div class="m-card-row"><span>Impact</span><span>Residual value pressure</span></div>
+          </div>
+          <div class="m-card">
+            <div class="m-card-head"><div class="m-card-title">Commercial Clean Vehicle (Sec. 45W)</div><span class="badge badge-crimson">Sept 30, 2025</span></div>
+            <div class="m-card-row"><span>Value</span><span class="mono">Up to $7,500+</span></div>
+            <div class="m-card-row"><span>Impact</span><span>Closes lease loophole</span></div>
+          </div>
+          <div class="m-card">
+            <div class="m-card-head"><div class="m-card-title">Charging Property (Sec. 30C)</div><span class="badge badge-amber">June 30, 2026</span></div>
+            <div class="m-card-row"><span>Value</span><span class="mono">30% of cost</span></div>
+            <div class="m-card-row"><span>Impact</span><span>Infrastructure subsidy cliff</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: GEOPOLITICAL SCENARIOS & CONTAGION                             -->
+    <!-- ===================================================================== -->
+    <section id="panel-scenarios" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-scenarios">
+
+      <!-- INTERACTIVE CONTAGION SIMULATOR -->
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">Interactive Stress Model // Multi-Trigger Convergence</div>
+            <h2>Liquidity Crisis &amp; Geopolitical Contagion Simulator</h2>
+          </div>
+          <span class="badge badge-crimson">Toggle Levers to Model Stress</span>
+        </div>
+
+        <p style="margin-top:0;color:var(--text-secondary);">
+          Select any combination of the four documented structural triggers below to evaluate how cross-border PRC coercion, US subsidy repeal, and pension fiduciary exits compound into a liquidity trap.
+        </p>
+
+        <div class="sim-grid" id="sim-levers">
+          <button type="button" class="lever-btn engaged" data-lever="debt" aria-pressed="true">
+            <div>
+              <div style="font-weight:700;font-size:0.94rem;">1. PRC State Debt Non-Renewal (RMB 20B)</div>
+              <div style="font-size:0.81rem;color:var(--text-muted);margin-top:4px;">CCB/ABC/ICBC decline revolving renewal &amp; Beijing revokes 15% tax rate (back to 25%).</div>
+            </div>
+            <span class="lever-state">ENGAGED</span>
+          </button>
+
+          <button type="button" class="lever-btn engaged" data-lever="supply" aria-pressed="true">
+            <div>
+              <div style="font-weight:700;font-size:0.94rem;">2. Lithium &amp; Battery Export Freeze (40% PRC)</div>
+              <div style="font-size:0.81rem;color:var(--text-muted);margin-top:4px;">Taiwan Strait / tariff retaliation restricts Ganfeng (6.8/10) &amp; Novoray shipments to Texas &amp; Berlin.</div>
+            </div>
+            <span class="lever-state">ENGAGED</span>
+          </button>
+
+          <button type="button" class="lever-btn" data-lever="obbba" aria-pressed="false">
+            <div>
+              <div style="font-weight:700;font-size:0.94rem;">3. OBBBA Subsidy Cliff &amp; EV Price War</div>
+              <div style="font-size:0.81rem;color:var(--text-muted);margin-top:4px;">Post-Sept 30, 2025 loss of $7,500 Sec. 30D + BYD/legacy price war pushes core auto into losses.</div>
+            </div>
+            <span class="lever-state">STANDBY</span>
+          </button>
+
+          <button type="button" class="lever-btn" data-lever="pension" aria-pressed="false">
+            <div>
+              <div style="font-weight:700;font-size:0.94rem;">4. CalPERS "Prudent Man" Pension Cascade</div>
+              <div style="font-size:0.81rem;color:var(--text-muted);margin-top:4px;">CalPERS ($500B+ AUM) shifts from Sept '25 risk audit to divestment, forcing peer pension exits.</div>
+            </div>
+            <span class="lever-state">STANDBY</span>
+          </button>
+        </div>
+
+        <div class="sim-readout" aria-live="polite">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="mono" style="font-size:0.84rem;color:var(--text-muted);">COMPOSITE LIQUIDITY &amp; COERCION STRESS</span>
+            <span class="mono" id="sim-score-label" style="font-size:1.15rem;font-weight:700;color:var(--crimson);">58 / 100 &mdash; ELEVATED BILATERAL CAPTURE</span>
+          </div>
+          <div class="meter-track"><div class="meter-fill" id="sim-meter-fill" style="width:58%;"></div></div>
+          <div class="grid-3" id="sim-outcomes"></div>
+        </div>
+      </div>
+
+      <!-- COERCION & EV PRICE WAR -->
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">Geopolitical Scenarios // Cross-Border Coercion &amp; BYD</div>
+            <h2>Technology Transfer Exhaustion, Price War &amp; Kill-Switch Scenarios</h2>
+          </div>
+          <span class="badge badge-amber">Sovereign Asymmetry</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="badge badge-crimson" style="margin-bottom:8px;">Scenario A &bull; PRC Utility Expiry</span>
+            <h3>BYD Absorption &amp; Strategic Discard</h3>
+            <p>
+              Beijing used Shanghai Gigafactory to localize EV supply-chain ecosystems and transfer industrial velocity to domestic champions such as <strong>BYD</strong>. Once domestic dominance is secured, Tesla's strategic utility declines—allowing the CCP to condition debt renewal or the 15% tax privilege on geopolitical concessions.
+            </p>
+          </div>
+          <div class="card">
+            <span class="badge badge-amber" style="margin-bottom:8px;">Scenario B &bull; Trade &amp; Taiwan Escalation</span>
+            <h3>The Export "Kill Switch"</h3>
+            <p>
+              In a US-China tariff spiral or Taiwan Strait crisis, export curbs on processed <strong>lithium hydroxide</strong>, <strong>cobalt</strong>, and inorganic battery additives from suppliers like Ganfeng and Novoray immediately throttle cell output in <strong>Texas</strong> and <strong>Berlin</strong>—collapsing global delivery guidance overnight.
+            </p>
+          </div>
+          <div class="card">
+            <span class="badge badge-cyan" style="margin-bottom:8px;">Scenario C &bull; Post-Subsidy Price War</span>
+            <h3>Margins vs. Volume Trap</h3>
+            <p>
+              Already operating at a <strong>5.8%</strong> Q3 2025 margin after repeated price cuts, losing the $7,500 Sec. 30D consumer shield while battling BYD internationally forces a zero-win choice: cut prices further into negative automotive earnings or surrender market share and destroy the growth narrative.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PENSION FUND CONTAGION -->
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">Institutional Contagion // The Passive Bagholders</div>
+            <h2>Index Entrapment &amp; The "Prudent Man" Fiduciary Revolt</h2>
+          </div>
+          <span class="badge badge-crimson">2.30% S&amp;P 500 Weight</span>
+        </div>
+
+        <p style="margin-top:0;color:var(--text-secondary);">
+          Because Tesla holds roughly a <strong>2.30% weighting in the S&amp;P 500</strong> and heavyweight status in the Nasdaq 100, giant passive vehicles (Vanguard, BlackRock) and public pensions are structurally mandated to maintain price-insensitive bids. While active capital such as <strong>Gamma Investing LLC</strong> already liquidated <strong>99.5%</strong> (9.7M+ shares, ~$3.1B) in Q2 2025, public pensions remain exposed—until fiduciary oversight triggers a coordinated exit under <em>"prudent man"</em> negligence rules.
+        </p>
+
+        <div class="desktop-table-wrap">
+          <table class="forensic-table">
+            <thead>
+              <tr>
+                <th>Institution / Holder</th>
+                <th>Scale / Exposure</th>
+                <th>Documented 2025 Action</th>
+                <th>Contagion Significance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CalPERS</strong></td>
+                <td class="mono">$500B+ AUM</td>
+                <td><strong>Risk Assessment Ordered (Sept 15, 2025)</strong></td>
+                <td>Investment Committee formally directed staff to assess TSLA ownership risk—precursor to breaking index weight.</td>
+              </tr>
+              <tr>
+                <td><strong>NYSTRS</strong></td>
+                <td class="mono">~$51M Holding</td>
+                <td><strong>Under Political Pressure</strong></td>
+                <td>New York State Teachers' Retirement System facing escalating governance divestment demands.</td>
+              </tr>
+              <tr>
+                <td><strong>Pennsylvania Pension Fund</strong></td>
+                <td class="mono">State Plan</td>
+                <td><strong>Sought Divestment</strong></td>
+                <td>Active state-level effort to exit Tesla equity exposure.</td>
+              </tr>
+              <tr>
+                <td><strong>American Federation of Teachers (AFT)</strong></td>
+                <td class="mono">Labor Coalition</td>
+                <td><strong>Formal Warning Letters</strong></td>
+                <td>Urged top asset managers to review TSLA holdings, citing severe risk to workers' retirement savings.</td>
+              </tr>
+              <tr>
+                <td><strong>Gamma Investing LLC</strong></td>
+                <td class="mono">9.7M+ Shares (~$3.1B)</td>
+                <td><strong>Liquidated 99.5% (Q2 2025)</strong></td>
+                <td>Complete active-manager capitulation; smart money exited before Q3 margin compression.</td>
+              </tr>
+              <tr>
+                <td><strong>Danish Pension Funds (AkademikerPension)</strong></td>
+                <td class="mono">European Institutional</td>
+                <td><strong>Divested</strong></td>
+                <td>European pension sector leading governance and ESG-driven institutional exit.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mobile-cards-wrap">
+          <div class="m-card">
+            <div class="m-card-head"><div class="m-card-title">CalPERS ($500B+ AUM)</div><span class="badge badge-crimson">Sept 15, 2025</span></div>
+            <div class="m-card-row"><span>Action</span><span>Ordered formal TSLA risk assessment</span></div>
+            <div class="m-card-row"><span>Impact</span><span>Bellwether for "prudent man" cascade</span></div>
+          </div>
+          <div class="m-card">
+            <div class="m-card-head"><div class="m-card-title">Gamma Investing LLC</div><span class="badge badge-crimson">-99.5% Exit</span></div>
+            <div class="m-card-row"><span>Volume</span><span class="mono">9.7M+ shares (~$3.1B)</span></div>
+            <div class="m-card-row"><span>Timing</span><span>Q2 2025 active capitulation</span></div>
+          </div>
+          <div class="m-card">
+            <div class="m-card-head"><div class="m-card-title">NYSTRS &amp; PA Pension</div><span class="badge badge-amber">Divestment Push</span></div>
+            <div class="m-card-row"><span>NYSTRS</span><span class="mono">~$51M under political pressure</span></div>
+            <div class="m-card-row"><span>PA / AFT</span><span>PA sought exit; AFT warned managers</span></div>
+          </div>
+          <div class="m-card">
+            <div class="m-card-head"><div class="m-card-title">AkademikerPension (Denmark)</div><span class="badge badge-cyan">Divested</span></div>
+            <div class="m-card-row"><span>Signal</span><span>European funds leading exit</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORENSIC CHRONOLOGY -->
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">Chronology // 2024–2027 Convergence</div>
+            <h2>Forensic Timeline of Debt, Sales &amp; Legislative Triggers</h2>
+          </div>
+          <span class="badge badge-cyan">Documented Milestones</span>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="mono" style="font-size:0.78rem;color:var(--cyan);">APRIL 2024</div>
+          <strong>RMB 20.00B (~$2.7B) China Working Capital Facility Signed</strong>
+          <p style="margin:4px 0 0;font-size:0.88rem;color:var(--text-secondary);">Unsecured revolving agreement executed with CCB, Agricultural Bank of China, and ICBC on a 12-month renewal cycle.</p>
+        </div>
+
+        <div class="timeline-item trigger">
+          <div class="timeline-dot"></div>
+          <div class="mono" style="font-size:0.78rem;color:var(--crimson);">APRIL 2025</div>
+          <strong>China Working Capital Facility Maturity Chokepoint</strong>
+          <p style="margin:4px 0 0;font-size:0.88rem;color:var(--text-secondary);">Renewable solely at Chinese state lender discretion; exposes cross-border cash traps if non-renewed.</p>
+        </div>
+
+        <div class="timeline-item insider">
+          <div class="timeline-dot"></div>
+          <div class="mono" style="font-size:0.78rem;color:var(--amber);">Q2 2025 &amp; JUNE 2025</div>
+          <strong>50% Credit Dependency &amp; Pre-Delay Insider/Fund Exits</strong>
+          <p style="margin:4px 0 0;font-size:0.88rem;color:var(--text-secondary);">Credits hit 50.0% of Q2 net income ($595M/$1,190M). Gamma Investing liquidates 99.5% (~$3.1B). Ira Ehrenpreis ($162.1M) and Kimbal Musk ($31.1M) sell weeks before July Robotaxi delay.</p>
+        </div>
+
+        <div class="timeline-item trigger">
+          <div class="timeline-dot"></div>
+          <div class="mono" style="font-size:0.78rem;color:var(--crimson);">JULY 4, 2025</div>
+          <strong>OBBBA Enacted (Public Law 119-21) &amp; Robotaxi Delayed</strong>
+          <p style="margin:4px 0 0;font-size:0.88rem;color:var(--text-secondary);">Federal EV credit repeal signed into law; Aug 8 Robotaxi reveal pushed to October.</p>
+        </div>
+
+        <div class="timeline-item insider">
+          <div class="timeline-dot"></div>
+          <div class="mono" style="font-size:0.78rem;color:var(--amber);">SEPTEMBER 2025</div>
+          <strong>$1B Buy (70&times; Algo Spike), CalPERS Review &amp; OBBBA Cliff</strong>
+          <p style="margin:4px 0 0;font-size:0.88rem;color:var(--text-secondary);">CEO $1B buy triggers $70B cap jump; Murdoch ($25.4M) &amp; CFO Taneja ($10.2M cum.) sell; CalPERS orders risk review (Sept 15); Sec. 30D/25E/45W EV credits expire (Sept 30).</p>
+        </div>
+
+        <div class="timeline-item trigger">
+          <div class="timeline-dot"></div>
+          <div class="mono" style="font-size:0.78rem;color:var(--crimson);">OCTOBER 2025</div>
+          <strong>Robotaxi -8% Drop, Denholm ~$230M Sale &amp; Q3 -40% Op Income</strong>
+          <p style="margin:4px 0 0;font-size:0.88rem;color:var(--text-secondary);">Robotaxi panned (-8%); Board Chair Denholm sells ~$230M; Q3 operating income drops 40% YoY to $1.6B (5.8% margin) amid lower one-time FSD recognition.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="mono" style="font-size:0.78rem;color:var(--cyan);">JUNE 30, 2026 &ndash; 2027</div>
+          <strong>Sec. 30C Charging Credit Expiry &amp; PRC Fixed-Asset Maturities</strong>
+          <p style="margin:4px 0 0;font-size:0.88rem;color:var(--text-secondary);">30% charging property credit expires June 30, 2026; ~$1.4B fixed-asset Chinese term loans mature across 2026/2027.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: VERIFIED SOURCES                                               -->
+    <!-- ===================================================================== -->
+    <section id="panel-sources" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-sources">
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">Primary Evidence Ledger // 28 Citations (56 Raw URL Occurrences)</div>
+            <h2>Verified Works Cited &amp; Primary Filings</h2>
+          </div>
+          <span class="badge badge-emerald" id="sources-count-badge">28 / 28 Verified Links</span>
+        </div>
+
+        <p style="margin-top:0;color:var(--text-secondary);">
+          Every external citation from the forensic research dossier (accessed November 25, 2025) is indexed below. In the raw Markdown source, each of the 28 numbered references embeds its URL twice (display text + hyperlink target, totaling 56 URL strings). All 28 unique primary and investigative URLs are deduplicated and clickable below.
+        </p>
+
+        <div class="filter-toolbar">
+          <input type="search" id="source-search" class="search-input" placeholder="Filter sources by keyword, domain, filing ID, or topic (e.g., sec.gov, CalPERS, IRS, Ganfeng, Denholm)..." aria-label="Search verified sources" />
+          <div class="pill-row" id="source-cat-pills" role="group" aria-label="Filter sources by category">
+            <button class="filter-pill active" data-scat="All">All (28)</button>
+            <button class="filter-pill" data-scat="SEC &amp; Tesla IR">SEC &amp; Tesla IR</button>
+            <button class="filter-pill" data-scat="Valuation &amp; Narrative">Valuation &amp; Narrative</button>
+            <button class="filter-pill" data-scat="Insider &amp; Institutional">Insider &amp; Institutional</button>
+            <button class="filter-pill" data-scat="China Debt &amp; Supply Chain">China Debt &amp; Supply Chain</button>
+            <button class="filter-pill" data-scat="OBBBA Legislation">OBBBA Legislation</button>
+            <button class="filter-pill" data-scat="Pension Divestment">Pension Divestment</button>
+          </div>
+        </div>
+
+        <div class="grid-2" id="sources-grid"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>WWSUTRU Investigative Archive &bull; Economic Warfare Section</span>
+      <span>Collated Forensic Dossier &bull; <a href="../index.html">&larr; Return to Economic Warfare Index</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- 1. Reading Progress Bar ---
+      const progressBar = document.getElementById('progress-bar');
+      function updateProgress() {
+        const doc = document.documentElement;
+        const maxScroll = doc.scrollHeight - window.innerHeight;
+        const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // --- 2. Tab Navigation ---
+      const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+      const tabPanels = Array.from(document.querySelectorAll('.tab-panel'));
+
+      function activateTab(tabKey, pushHash) {
+        tabButtons.forEach((btn) => {
+          const isMatch = btn.dataset.tab === tabKey;
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        tabPanels.forEach((panel) => {
+          const isMatch = panel.id === 'panel-' + tabKey;
+          panel.classList.toggle('active', isMatch);
+        });
+        if (pushHash) {
+          history.replaceState(null, '', '#' + tabKey);
+        }
+        updateProgress();
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.tab, true));
+      });
+
+      const initialHash = window.location.hash.replace('#', '');
+      if (['overview', 'matrix', 'scenarios', 'sources'].includes(initialHash)) {
+        activateTab(initialHash, false);
+      }
+
+      // --- 3. Structural Risk Matrix Data & Filter ---
+      const riskVectors = [
+        {
+          id: 'R-01',
+          name: 'China Working Capital Facility Call Risk',
+          category: 'Geopolitical & Debt',
+          severity: 'Critical',
+          metric: 'RMB 20.00B (~$2.7B) | Due Apr 2025',
+          detail: 'Unsecured revolving line with CCB, Agricultural Bank of China, and ICBC renewable solely at state lender discretion; repatriation faces capital controls.'
+        },
+        {
+          id: 'R-02',
+          name: 'Chinese Battery Material Chokepoint',
+          category: 'Supply Chain & Battery',
+          severity: 'Critical',
+          metric: '40% PRC Suppliers | Ganfeng 6.8/10',
+          detail: 'Dependency on Ganfeng Lithium (lithium hydroxide, cobalt) and Novoray (inorganic chemistry compounds) gates cell output in Texas and Berlin.'
+        },
+        {
+          id: 'R-03',
+          name: 'OBBBA Federal EV Tax Credit Cliff',
+          category: 'Policy & Subsidies',
+          severity: 'Critical',
+          metric: '$7,500 (30D) / $4,000 (25E) | Sept 30, 2025',
+          detail: 'Public Law 119-21 repeals 30D, 25E, and 45W credits and closes the commercial lease loophole, imposing an immediate US consumer price hike.'
+        },
+        {
+          id: 'R-04',
+          name: 'Regulatory Credit Profit Dependency',
+          category: 'Financial & Valuation',
+          severity: 'Critical',
+          metric: '50.0% of Q2 2025 Net Income ($595M)',
+          detail: 'Up from 47.2% ($1,332M/$2,821M) in H1 2024; core automotive revenue compressed to $12,925M in Q2 2025 while 100%-margin credits mask margin erosion.'
+        },
+        {
+          id: 'R-05',
+          name: 'Shanghai Discretionary Tax Privilege',
+          category: 'Geopolitical & Debt',
+          severity: 'High',
+          metric: '15% Rate vs. 25% Standard PRC Rate',
+          detail: 'Discretionary tax break granted by Li Qiang; revocation immediately reduces Tesla global blended profit margins.'
+        },
+        {
+          id: 'R-06',
+          name: 'Shanghai Fixed Asset Term Debt',
+          category: 'Geopolitical & Debt',
+          severity: 'Elevated',
+          metric: '~$1.4B (Orig.) | 2026 / 2027 Maturity',
+          detail: 'Tied directly to Shanghai Gigafactory 3 physical plant assets, reinforcing operational lock-in inside PRC jurisdiction.'
+        },
+        {
+          id: 'R-07',
+          name: 'Boardroom & CFO Equity Liquidation',
+          category: 'Governance & Insiders',
+          severity: 'High',
+          metric: '~$458.8M Sold Across 5 Insiders (2025)',
+          detail: 'Denholm (~$230M), Ehrenpreis ($162.1M), Kimbal Musk ($31.1M), Murdoch ($25.4M), CFO Taneja ($10.2M cum.) sold prior to delays and earnings drops.'
+        },
+        {
+          id: 'R-08',
+          name: 'Active Institutional Exit vs. Pension Bid',
+          category: 'Governance & Insiders',
+          severity: 'Critical',
+          metric: 'Gamma -99.5% (~$3.1B) | CalPERS Audit',
+          detail: 'Gamma exited 9.7M+ shares in Q2 2025; CalPERS ($500B+ AUM) ordered Sept 15 risk audit, threatening a "prudent man" fiduciary divestment cascade.'
+        },
+        {
+          id: 'R-09',
+          name: 'P/E Valuation & Operating Margin Collapse',
+          category: 'Financial & Valuation',
+          severity: 'Critical',
+          metric: '94.41x P/E | 5.8% Op Margin (-40% YoY)',
+          detail: 'Trades at ~13.6x Toyota multiple (6.93x) and 15.39x P/S while Q3 2025 operating income fell 40% YoY to $1.6B.'
+        },
+        {
+          id: 'R-10',
+          name: 'FSD Deferred Revenue & Robotaxi Bottleneck',
+          category: 'Supply Chain & Battery',
+          severity: 'High',
+          metric: '-8% Post-Oct Event | Lumpy FSD Unlocks',
+          detail: 'Q3 2025 cited lower one-time FSD recognition; Robotaxi delayed Aug 8 to Oct and lacked technical/regulatory path; Algo $1B->$70B (70x) distortion.'
+        }
+      ];
+
+      let activeCat = 'All';
+      let activeSev = 'All';
+      let riskQuery = '';
+
+      const riskTbody = document.getElementById('risk-matrix-tbody');
+      const riskCards = document.getElementById('risk-matrix-cards');
+      const matrixBadge = document.getElementById('matrix-count-badge');
+
+      function sevBadgeClass(sev) {
+        if (sev === 'Critical') return 'badge-crimson';
+        if (sev === 'High') return 'badge-amber';
+        return 'badge-cyan';
+      }
+
+      function renderRiskMatrix() {
+        const q = riskQuery.trim().toLowerCase();
+        const filtered = riskVectors.filter((r) => {
+          const catOk = activeCat === 'All' || r.category === activeCat;
+          const sevOk = activeSev === 'All' || r.severity === activeSev;
+          const textOk = !q || (r.name + ' ' + r.category + ' ' + r.metric + ' ' + r.detail).toLowerCase().includes(q);
+          return catOk && sevOk && textOk;
+        });
+
+        matrixBadge.textContent = filtered.length + ' / ' + riskVectors.length + ' Risk Vectors';
+
+        if (filtered.length === 0) {
+          riskTbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px;">No risk vectors match the current filter.</td></tr>';
+          riskCards.innerHTML = '<div class="m-card" style="text-align:center;color:var(--text-muted);">No risk vectors match the current filter.</div>';
+          return;
+        }
+
+        riskTbody.innerHTML = filtered.map((r) => `
+          <tr>
+            <td><strong>${r.name}</strong><div class="mono" style="font-size:0.72rem;color:var(--text-muted);margin-top:2px;">${r.id}</div></td>
+            <td><span class="badge badge-violet">${r.category}</span></td>
+            <td><span class="badge ${sevBadgeClass(r.severity)}">${r.severity}</span></td>
+            <td class="mono" style="color:#ffffff;font-size:0.82rem;">${r.metric}</td>
+            <td>${r.detail}</td>
+          </tr>
+        `).join('');
+
+        riskCards.innerHTML = filtered.map((r) => `
+          <div class="m-card">
+            <div class="m-card-head">
+              <div class="m-card-title">${r.id}: ${r.name}</div>
+              <span class="badge ${sevBadgeClass(r.severity)}">${r.severity}</span>
+            </div>
+            <div class="m-card-row"><span>Category</span><span>${r.category}</span></div>
+            <div class="m-card-row"><span>Metric</span><span class="mono">${r.metric}</span></div>
+            <p style="margin:8px 0 0;font-size:0.83rem;color:var(--text-secondary);">${r.detail}</p>
+          </div>
+        `).join('');
+      }
+
+      document.querySelectorAll('#risk-cat-pills .filter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#risk-cat-pills .filter-pill').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCat = btn.dataset.cat;
+          renderRiskMatrix();
+        });
+      });
+
+      document.querySelectorAll('#risk-sev-pills .filter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#risk-sev-pills .filter-pill').forEach((b) => b.classList.remove('active-crimson'));
+          btn.classList.add('active-crimson');
+          activeSev = btn.dataset.sev;
+          renderRiskMatrix();
+        });
+      });
+
+      const riskSearchEl = document.getElementById('risk-search');
+      if (riskSearchEl) {
+        riskSearchEl.addEventListener('input', (e) => {
+          riskQuery = e.target.value;
+          renderRiskMatrix();
+        });
+      }
+      renderRiskMatrix();
+
+      // --- 4. Contagion Simulator ---
+      const leverEffects = {
+        debt: { stress: 30, liquidity: '~$2.7B Immediate Call + 25% Tax Jump', production: 'Shanghai Cash Trap & Margin Shock', equity: 'Sovereign Solvency Re-Rating' },
+        supply: { stress: 28, liquidity: 'Delivery Guidance Collapse', production: 'Texas & Berlin Cell Lines Halted', equity: 'Hardware Growth Narrative Broken' },
+        obbba: { stress: 20, liquidity: '-$7,500 Retail Price Shock (Q4 \'25)', production: 'Volume Drop vs. Negative Auto Margins', equity: 'Core Ex-Credit Losses Exposed' },
+        pension: { stress: 22, liquidity: 'Multi-Billion Index Bid Withdrawal', production: 'Cost of Capital Spike', equity: 'Prudent-Man Forced Liquidation Spiral' }
+      };
+
+      const leverBtns = Array.from(document.querySelectorAll('#sim-levers .lever-btn'));
+      const simScoreLabel = document.getElementById('sim-score-label');
+      const simMeterFill = document.getElementById('sim-meter-fill');
+      const simOutcomes = document.getElementById('sim-outcomes');
+
+      function updateSimulator() {
+        const engaged = leverBtns.filter((b) => b.classList.contains('engaged')).map((b) => b.dataset.lever);
+        const totalStress = engaged.reduce((sum, key) => sum + leverEffects[key].stress, 0);
+
+        let statusText = 'BASELINE STRUCTURAL FRAGILITY';
+        if (totalStress >= 85) statusText = 'SYSTEMIC LIQUIDITY CRISIS (PERFECT STORM)';
+        else if (totalStress >= 55) statusText = 'ELEVATED BILATERAL CAPTURE';
+        else if (totalStress >= 25) statusText = 'SINGLE-VECTOR SHOCK';
+
+        simScoreLabel.textContent = totalStress + ' / 100 — ' + statusText;
+        simMeterFill.style.width = Math.max(6, totalStress) + '%';
+
+        if (engaged.length === 0) {
+          simOutcomes.innerHTML = '<div class="card" style="grid-column:1/-1;"><p>No crisis levers engaged. Toggle any structural trigger above to inspect cross-border and market contagion effects.</p></div>';
+          return;
+        }
+
+        const liqList = engaged.map((k) => leverEffects[k].liquidity).join(' + ');
+        const prodList = engaged.map((k) => leverEffects[k].production).join(' + ');
+        const eqList = engaged.map((k) => leverEffects[k].equity).join(' + ');
+
+        simOutcomes.innerHTML = `
+          <div class="card">
+            <div class="kpi-label">Capital &amp; Cash Impact</div>
+            <p style="font-size:0.84rem;">${liqList}</p>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Industrial &amp; Margin Impact</div>
+            <p style="font-size:0.84rem;">${prodList}</p>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Equity &amp; Fiduciary Impact</div>
+            <p style="font-size:0.84rem;">${eqList}</p>
+          </div>
+        `;
+      }
+
+      leverBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const on = btn.classList.toggle('engaged');
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          btn.querySelector('.lever-state').textContent = on ? 'ENGAGED' : 'STANDBY';
+          updateSimulator();
+        });
+      });
+      updateSimulator();
+
+      // --- 5. Verified Sources Registry (All 28 Citations / 56 Raw URL Occurrences) ---
+      const verifiedSources = [
+        { num: 1, cat: 'SEC & Tesla IR', title: 'tsla-20250630 — Form 10-Q (Q2 2025 Financial & Credit Data)', url: 'https://www.sec.gov/Archives/edgar/data/1318605/000162828025035806/tsla-20250630.htm' },
+        { num: 2, cat: 'SEC & Tesla IR', title: 'tsla-20250331 — Form 10-Q (Q1 2025 Financial Data)', url: 'https://www.sec.gov/Archives/edgar/data/1318605/000162828025018911/tsla-20250331.htm' },
+        { num: 3, cat: 'Valuation & Narrative', title: 'Tesla | TSLA — PE Price to Earnings — Trading Economics', url: 'https://tradingeconomics.com/tsla:us:pe' },
+        { num: 4, cat: 'Valuation & Narrative', title: 'Tesla (TSLA) Stock Price Quote, Value & News | Morningstar', url: 'https://www.morningstar.com/stocks/xnas/tsla/quote' },
+        { num: 5, cat: 'SEC & Tesla IR', title: 'Q3 2025 Update | Tesla Investor Relations (Operating Margin & FSD Recognition)', url: 'https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2025-Update.pdf' },
+        { num: 6, cat: 'Valuation & Narrative', title: 'Tesla Robotaxis aren\'t coming in August, it seems | Mashable', url: 'https://mashable.com/article/tesla-robotaxi-event-delayed' },
+        { num: 7, cat: 'Valuation & Narrative', title: 'RoboFlop: Tesla\'s Cybercab Event Torched By Analysts And Investors — InsideEVs', url: 'https://insideevs.com/news/737149/tesla-robotaxi-flop-event/' },
+        { num: 8, cat: 'Valuation & Narrative', title: 'Tesla shares gain after Elon Musk reveals $1 billion stock buy — The Economic Times', url: 'https://m.economictimes.com/news/international/global-trends/us-news-tesla-shares-gain-after-elon-musk-reveals-1-billion-stock-buy-is-this-the-largest-insider-acquisition-ever/articleshow/123901306.cms' },
+        { num: 9, cat: 'Valuation & Narrative', title: 'How a Billion Dollar Buy of Tesla Stock Set up a Trillion Dollar Vote — CLS Blue Sky Blog', url: 'https://clsbluesky.law.columbia.edu/2025/09/25/how-a-billion-dollar-buy-of-tesla-stock-set-up-a-trillion-dollar-vote/' },
+        { num: 10, cat: 'Insider & Institutional', title: 'The chair of Tesla sold stock worth $230 million while profits plunged | AP News', url: 'https://apnews.com/article/tesla-musk-options-director-chair-denholm-pay-compensation-stock-4878bee27cf3967082d0112cef0ae001' },
+        { num: 11, cat: 'Insider & Institutional', title: 'Tesla board members dump nearly $200 million in shares before Robotaxi launch — Economic Times', url: 'https://m.economictimes.com/news/international/us/tesla-board-members-dump-nearly-200-million-in-shares-just-before-robotaxi-launch-should-investors-worry-tesla-news/articleshow/121575342.cms' },
+        { num: 12, cat: 'Insider & Institutional', title: 'Insider Sale: Director at $TSLA Sells 60,000 Shares & Gamma Liquidation — Quiver Quantitative', url: 'https://www.quiverquant.com/news/Insider+Sale%3A+Director+at+%24TSLA+Sells+60%2C000+Shares' },
+        { num: 13, cat: 'Insider & Institutional', title: 'Tesla CFO sells $1.7M more in stock — CFO Dive', url: 'https://www.cfodive.com/news/tesla-cfo-sells-stock-electricvehicles-trump-elonmusk-tariffs/741821/' },
+        { num: 14, cat: 'Insider & Institutional', title: 'Tesla Shareholders: Who Owns the Most TSLA Stock? — Capital.com', url: 'https://capital.com/en-int/analysis/tesla-shareholder-who-owns-the-most-tsla-stock' },
+        { num: 15, cat: 'Insider & Institutional', title: 'S&P 500 Companies by Weight — Slickcharts', url: 'https://www.slickcharts.com/sp500' },
+        { num: 16, cat: 'China Debt & Supply Chain', title: 'tsla-20240630-gen.pdf — Tesla, Inc. SEC Filing (RMB 20B China Working Capital Facility)', url: 'https://ir.tesla.com/_flysystem/s3/sec/000162828024032662/tsla-20240630-gen.pdf' },
+        { num: 17, cat: 'China Debt & Supply Chain', title: 'Tesla Paid Off $1.4B China Gigafactory Loan Early, Confirms Musk — InsideEVs', url: 'https://insideevs.com/news/539191/tesla-paid-shanghai-gigafactory-loan/' },
+        { num: 18, cat: 'China Debt & Supply Chain', title: 'Tesla gets new $1.4B loan from Chinese banks for Gigafactory 3 expansion — Teslarati', url: 'https://www.teslarati.com/tesla-china-gigafactory-3-new-loan-model-3-production-ramp-report/' },
+        { num: 19, cat: 'China Debt & Supply Chain', title: 'Tesla\'s path in China clears as Musk courts both Trump and Xi (15% Tax Privilege) — The Guardian', url: 'https://www.theguardian.com/technology/2024/nov/22/elon-musk-tesla-china-us-relationship-trump-xi-jinping' },
+        { num: 20, cat: 'China Debt & Supply Chain', title: 'Chinese Companies Make Up Almost 40% of Tesla\'s Battery Material Suppliers — SupplyChainBrain', url: 'https://www.supplychainbrain.com/articles/37902-chinese-companies-make-up-almost-40-of-teslas-battery-material-suppliers' },
+        { num: 21, cat: 'OBBBA Legislation', title: 'Understanding 2025 EV Tax Credit Changes | Honda North', url: 'https://www.hondanorth.com/ev-tax-credit-changes.htm' },
+        { num: 22, cat: 'OBBBA Legislation', title: 'How the One Big Beautiful Bill Changes Green Energy Tax Credits — Tax Foundation', url: 'https://taxfoundation.org/blog/big-beautiful-bill-green-energy-tax-credit-changes/' },
+        { num: 23, cat: 'OBBBA Legislation', title: 'FAQs for Modification of Sec. 25C, 25D, 25E, 30C, 30D, 45L, 45W & 179D (Public Law 119-21) | IRS', url: 'https://www.irs.gov/newsroom/faqs-for-modification-of-sections-25c-25d-25e-30c-30d-45l-45w-and-179d-under-public-law-119-21-139-stat-72-july-4-2025-commonly-known-as-the-one-big-beautiful-bill-obbb' },
+        { num: 24, cat: 'Pension Divestment', title: 'September 15, 2025 Investment Committee Meeting Summary — CalPERS', url: 'https://www.calpers.ca.gov/documents/202509-full-agenda-investment-summary/download?inline' },
+        { num: 25, cat: 'Pension Divestment', title: 'Pennsylvania Pension Fund Seeks Divestment of Tesla Shares | Chief Investment Officer', url: 'https://www.ai-cio.com/news/pennsylvania-pension-fund-seeks-divestment-of-tesla-shares/' },
+        { num: 26, cat: 'Pension Divestment', title: 'Major Teachers Union Urges Top Asset Managers to Review Investments in Tesla — AFT', url: 'https://www.aft.org/press-release/major-teachers-union-urges-top-asset-managers-review-investments-tesla' },
+        { num: 27, cat: 'Pension Divestment', title: 'New York State Teachers Retirement System Portfolio Holdings — Fintel', url: 'https://fintel.io/i/new-york-state-teachers-retirement-system' },
+        { num: 28, cat: 'Pension Divestment', title: 'A Danish Pension Fund Dropped Tesla. But U.S. Plans Stay Put for Now — Institutional Investor', url: 'https://www.institutionalinvestor.com/article/2ek1uxxw3u1cp6j8y9k3k/portfolio/a-danish-pension-fund-dropped-tesla-but-u-s-plans-stay-put-for-now' }
+      ];
+
+      let activeSourceCat = 'All';
+      let sourceQuery = '';
+      const sourcesGrid = document.getElementById('sources-grid');
+      const sourcesBadge = document.getElementById('sources-count-badge');
+
+      function renderSources() {
+        const q = sourceQuery.trim().toLowerCase();
+        const filtered = verifiedSources.filter((s) => {
+          const catOk = activeSourceCat === 'All' || s.cat === activeSourceCat;
+          const textOk = !q || (s.title + ' ' + s.url + ' ' + s.cat + ' [' + s.num + ']').toLowerCase().includes(q);
+          return catOk && textOk;
+        });
+
+        sourcesBadge.textContent = filtered.length + ' / 28 Verified Links';
+        if (filtered.length === 0) {
+          sourcesGrid.innerHTML = '<div class="source-card" style="grid-column:1/-1;color:var(--text-muted);">No sources match your filter.</div>';
+          return;
+        }
+
+        sourcesGrid.innerHTML = filtered.map((s) => {
+          let domain = '';
+          try { domain = new URL(s.url).hostname.replace(/^www\./, ''); } catch (e) { domain = 'source'; }
+          return `
+            <div class="source-card">
+              <div class="source-top">
+                <span class="source-num">[#${String(s.num).padStart(2, '0')}] &bull; ${domain}</span>
+                <span class="badge badge-cyan">${s.cat}</span>
+              </div>
+              <div class="source-title">${s.title}</div>
+              <a class="source-url" href="${s.url}" target="_blank" rel="noopener noreferrer">${s.url}</a>
+              <div style="font-size:0.75rem;color:var(--text-muted);">Accessed Nov 25, 2025 &bull; Primary Citation</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.querySelectorAll('#source-cat-pills .filter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#source-cat-pills .filter-pill').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeSourceCat = btn.dataset.scat;
+          renderSources();
+        });
+      });
+
+      const sourceSearchEl = document.getElementById('source-search');
+      if (sourceSearchEl) {
+        sourceSearchEl.addEventListener('input', (e) => {
+          sourceQuery = e.target.value;
+          renderSources();
+        });
+      }
+      renderSources();
+
+      // --- 6. KaTeX Initialization (strictly $$...$$ and \(...\) only) ---
+      document.addEventListener('DOMContentLoaded', function () {
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\(', right: '\\)', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

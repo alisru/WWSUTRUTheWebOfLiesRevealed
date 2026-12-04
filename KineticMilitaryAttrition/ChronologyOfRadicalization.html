@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hegemonic Analysis: The Chronology of Radicalization | WWSUTRU</title>
+  <meta name="description" content="Subject: The Evolution of the &quot;Final Solution&quot; (Plan vs. Escalation)">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('wwsutru_broadsheet_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root,
+    html[data-theme="dark"] {
+      --bg-paper: #111215;
+      --bg-surface: #181a1f;
+      --bg-elevated: #20232b;
+      --bg-topbar: rgba(17, 18, 21, 0.90);
+      --text-primary: #ede9df;
+      --text-secondary: #b4b8c2;
+      --text-muted: #828794;
+      --border-hairline: rgba(237, 233, 223, 0.13);
+      --border-strong: rgba(237, 233, 223, 0.30);
+      --accent-crimson: #e04f47;
+      --accent-amber: #e2a43b;
+      --accent-quote-bg: rgba(224, 79, 71, 0.08);
+      --table-stripe: rgba(237, 233, 223, 0.03);
+      --shadow-scroll-rgb: 17, 18, 21;
+      --sheet-backdrop: rgba(8, 9, 12, 0.72);
+      --pill-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    html[data-theme="light"] {
+      --bg-paper: #f4f1ea;
+      --bg-surface: #eae5da;
+      --bg-elevated: #fbf9f4;
+      --bg-topbar: rgba(244, 241, 234, 0.92);
+      --text-primary: #17181b;
+      --text-secondary: #40444e;
+      --text-muted: #646975;
+      --border-hairline: rgba(23, 24, 27, 0.14);
+      --border-strong: rgba(23, 24, 27, 0.34);
+      --accent-crimson: #a8241e;
+      --accent-amber: #9e6208;
+      --accent-quote-bg: rgba(168, 36, 30, 0.06);
+      --table-stripe: rgba(23, 24, 27, 0.035);
+      --shadow-scroll-rgb: 244, 241, 234;
+      --sheet-backdrop: rgba(23, 24, 27, 0.48);
+      --pill-shadow: 0 10px 28px rgba(23, 24, 27, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-editorial { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; }
+    .font-mono-meta { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--accent-crimson) 0%, var(--accent-amber) 100%);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    .broadsheet-topbar {
+      background-color: var(--bg-topbar);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .masthead-double-rule {
+      border-top: 3px solid var(--text-primary);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .masthead-bottom-rule {
+      border-bottom: 2px solid var(--text-primary);
+    }
+
+    .broadsheet-prose {
+      max-width: 68ch;
+      width: 100%;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(1.0625rem, 0.3vw + 0.98rem, 1.125rem);
+      line-height: 1.72;
+      color: var(--text-primary);
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .broadsheet-prose > :first-child { margin-top: 0; }
+
+    .broadsheet-prose p {
+      margin-top: 0;
+      margin-bottom: 1.35rem;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose strong { font-weight: 700; color: var(--text-primary); }
+    .broadsheet-prose em { font-style: italic; }
+
+    .broadsheet-prose a {
+      color: var(--accent-crimson);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      word-break: break-word;
+      transition: color 0.15s ease;
+    }
+    .broadsheet-prose a:hover { color: var(--accent-amber); }
+
+    .broadsheet-prose h1,
+    .broadsheet-prose h2,
+    .broadsheet-prose h3,
+    .broadsheet-prose h4 {
+      font-family: 'Newsreader', Georgia, serif;
+      color: var(--text-primary);
+      scroll-margin-top: 5.25rem;
+      letter-spacing: -0.015em;
+    }
+
+    .broadsheet-prose h2 {
+      font-size: clamp(1.45rem, 1.8vw + 1.0rem, 1.92rem);
+      font-weight: 600;
+      line-height: 1.22;
+      margin-top: 2.75rem;
+      margin-bottom: 1.05rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-strong);
+      position: relative;
+    }
+
+    .broadsheet-prose h2::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 3.25rem;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-crimson), var(--accent-amber));
+    }
+
+    .broadsheet-prose h3 {
+      font-size: clamp(1.2rem, 1vw + 0.92rem, 1.44rem);
+      font-weight: 600;
+      line-height: 1.28;
+      margin-top: 2.0rem;
+      margin-bottom: 0.72rem;
+    }
+
+    .broadsheet-prose h4 {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.35;
+      margin-top: 1.55rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent-amber);
+    }
+
+    #article-content > p:first-of-type::first-letter,
+    #article-content > h2:first-of-type + p::first-letter {
+      font-family: 'Newsreader', Georgia, serif;
+      float: left;
+      font-size: 3.75rem;
+      line-height: 0.82;
+      font-weight: 700;
+      padding-top: 0.25rem;
+      padding-right: 0.65rem;
+      padding-bottom: 0.1rem;
+      color: var(--accent-crimson);
+    }
+
+    .broadsheet-prose ul,
+    .broadsheet-prose ol {
+      margin-top: 0.25rem;
+      margin-bottom: 1.4rem;
+      padding-left: 1.45rem;
+    }
+
+    .broadsheet-prose ul { list-style: none; }
+
+    .broadsheet-prose ul > li {
+      position: relative;
+      margin-bottom: 0.68rem;
+      padding-left: 0.25rem;
+    }
+
+    .broadsheet-prose ul > li::before {
+      content: "";
+      position: absolute;
+      left: -1.15rem;
+      top: 0.68em;
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-crimson);
+      transform: rotate(45deg);
+    }
+
+    .broadsheet-prose ul ul { margin-top: 0.5rem; margin-bottom: 0.45rem; }
+    .broadsheet-prose ul ul > li::before {
+      background-color: transparent;
+      border: 1.5px solid var(--accent-amber);
+      width: 6px;
+      height: 6px;
+      transform: none;
+      border-radius: 9999px;
+    }
+
+    .broadsheet-prose ol { list-style-type: decimal; }
+    .broadsheet-prose ol > li { margin-bottom: 0.68rem; padding-left: 0.25rem; }
+    .broadsheet-prose ol > li::marker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose hr {
+      border: 0;
+      height: 1px;
+      background: var(--border-hairline);
+      margin: 2.3rem 0;
+      position: relative;
+      overflow: visible;
+    }
+
+    .broadsheet-prose hr::after {
+      content: "◆";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 0 0.75rem;
+      background-color: var(--bg-paper);
+      color: var(--accent-amber);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      transition: background-color 0.25s ease;
+    }
+
+    .broadsheet-prose blockquote {
+      margin: 1.9rem 0;
+      padding: 1.1rem 1.35rem;
+      background-color: var(--accent-quote-bg);
+      border-left: 4px solid var(--accent-crimson);
+      border-top: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.08rem, 0.6vw + 0.96rem, 1.25rem);
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose blockquote p:last-child { margin-bottom: 0; }
+
+    .broadsheet-prose code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.87em;
+      padding: 0.14em 0.38em;
+      border-radius: 3px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose pre {
+      margin: 1.65rem 0;
+      padding: 1rem 1.15rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-amber);
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-prose pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table-shell {
+      margin: 1.8rem 0;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .broadsheet-table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+    }
+
+    .table-scroll-container { position: relative; width: 100%; }
+    .table-scroll-viewport { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    .table-scroll-container::before,
+    .table-scroll-container::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 2;
+    }
+    .table-scroll-container::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container.can-scroll-left::before { opacity: 1; }
+    .table-scroll-container.can-scroll-right::after { opacity: 1; }
+
+    .broadsheet-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-table thead th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-amber);
+      background-color: var(--bg-elevated);
+      padding: 0.75rem 0.9rem;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .broadsheet-table tbody td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table tbody tr:nth-child(even) { background-color: var(--table-stripe); }
+    .broadsheet-table tbody tr:last-child td { border-bottom: none; }
+
+    @media (max-width: 639px) {
+      .broadsheet-table-shell.is-stacked .table-scroll-container::before,
+      .broadsheet-table-shell.is-stacked .table-scroll-container::after { display: none; }
+      .broadsheet-table-shell.is-stacked .table-scroll-viewport { overflow-x: visible; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table { min-width: 0; display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table thead { display: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody { display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody tr {
+        display: block;
+        padding: 0.75rem 0.9rem;
+        border-bottom: 1px solid var(--border-strong);
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td {
+        display: grid;
+        grid-template-columns: 7.5rem 1fr;
+        gap: 0.65rem;
+        padding: 0.35rem 0;
+        border-bottom: 1px dashed var(--border-hairline);
+        font-size: 0.9rem;
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td:last-child { border-bottom: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td::before {
+        content: attr(data-label);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--accent-amber);
+        padding-top: 0.15rem;
+      }
+    }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.5rem 0.25rem;
+      margin: 1rem 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 0.36rem 0 0.36rem 0.75rem;
+      border-left: 2px solid var(--border-hairline);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      line-height: 1.38;
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .toc-link:hover { color: var(--text-primary); border-left-color: var(--border-strong); }
+    .toc-link.is-sub { padding-left: 1.3rem; font-size: 0.79rem; }
+    .toc-link.is-active { color: var(--text-primary); font-weight: 600; border-left-color: var(--accent-crimson); }
+
+    .mobile-toc-pill {
+      position: fixed;
+      right: 1rem;
+      bottom: max(1.15rem, env(safe-area-inset-bottom));
+      z-index: 45;
+      min-height: 44px;
+      padding: 0.55rem 0.95rem;
+      border-radius: 9999px;
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--pill-shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    @media (min-width: 1024px) { .mobile-toc-pill { display: none; } }
+
+    .bottom-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: var(--sheet-backdrop);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .bottom-sheet-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+    .bottom-sheet-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 55;
+      max-height: 76vh;
+      background-color: var(--bg-elevated);
+      border-top: 2px solid var(--accent-crimson);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.45);
+      transform: translateY(105%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    .bottom-sheet-panel.is-open { transform: translateY(0); }
+
+    .utility-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+    .utility-btn:hover { border-color: var(--accent-amber); }
+
+    @media print {
+      .broadsheet-topbar, #reading-progress, .mobile-toc-pill, .bottom-sheet-backdrop, .bottom-sheet-panel, aside#desktop-toc-rail { display: none !important; }
+      html, body { background: #ffffff !important; color: #000000 !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <header class="broadsheet-topbar sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html"
+           class="font-mono-meta text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border transition-colors shrink-0"
+           style="border-color: var(--border-hairline); color: var(--text-primary); background-color: var(--bg-surface);">
+          <span aria-hidden="true">←</span>
+          <span>Kinetic Attrition</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle"
+                type="button"
+                class="utility-btn"
+                aria-label="Toggle daylight print or dark charcoal reading mode"
+                aria-pressed="false">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span id="theme-label">Daylight</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-24">
+    <section aria-label="Article Masthead" class="mb-10 sm:mb-12">
+      <div class="masthead-double-rule py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono-meta text-[11px] sm:text-xs uppercase tracking-[0.12em]">
+        <span style="color: var(--accent-crimson); font-weight: 600;">Kinetic Attrition</span>
+        <span class="flex items-center gap-2" style="color: var(--text-secondary);">
+          
+          <span id="meta-reading-time">— min read</span>
+          <span aria-hidden="true">·</span>
+          <span id="meta-word-count">— words</span>
+        </span>
+      </div>
+
+      <div class="py-6 sm:py-8 masthead-bottom-rule">
+        <h1 class="font-editorial font-bold tracking-tight"
+            style="font-size: clamp(1.9rem, 4vw + 0.75rem, 3.05rem); line-height: 1.12; color: var(--text-primary);">
+          Hegemonic Analysis: The Chronology of Radicalization
+        </h1>
+        <p class="font-editorial italic mt-4 max-w-[62ch]" style="font-size: clamp(1.08rem, 1.0vw + 0.85rem, 1.3rem); line-height: 1.48; color: var(--text-secondary);">Subject: The Evolution of the &quot;Final Solution&quot; (Plan vs. Escalation)</p>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-10 xl:gap-14 items-start">
+      <aside id="desktop-toc-rail"
+             aria-label="Table of Contents"
+             class="hidden lg:block sticky top-20 self-start max-h-[calc(100vh-6rem)] overflow-y-auto pr-2">
+        <div class="font-mono-meta text-[11px] uppercase tracking-[0.14em] mb-3 pb-2 border-b"
+             style="color: var(--accent-amber); border-color: var(--border-hairline);">
+          Contents
+        </div>
+        <nav id="desktop-toc" class="space-y-0.5"></nav>
+      </aside>
+
+      <main class="min-w-0">
+        <article id="article-content" class="broadsheet-prose">
+          <h3><strong>Methodology: Helixis Tensor Physics (Vector Field Theory)</strong></h3>
+<h3><strong>Date: December 31, 2025</strong></h3>
+<h2><strong>Phase 0: The Construction of the Target (Pre-1933)</strong></h2>
+<p>Before the first law was passed or the first camp built, the vector of the Holocaust was established through the specific &quot;Target Selection&quot; of the Jewish people. This was not random; it was a structural necessity for the Nazi worldview. To unify a fractured Germany, the movement required a &quot;Universal Saboteur&quot;—an enemy capable of absorbing the blame for every contradictory failure of the nation.</p>
+<p>The Jewish people were targeted because they were uniquely constructed to represent the <strong>&quot;Anti-Vector.&quot;</strong> In the Nazi imagination, the &quot;Jew&quot; was a paradox: simultaneously the <strong>&quot;Greedy Plutocrat&quot;</strong> (controlling international finance and crushing the German worker) and the <strong>&quot;Subversive Bolshevik&quot;</strong> (leading the Communist revolution to destroy German property). This duality allowed the regime to mobilize the entire political spectrum against a single point; the right-wing industrialist could hate the Jew for being a Communist, while the left-wing worker could hate the Jew for being a Capitalist.</p>
+<p>Furthermore, the &quot;Dolchstoßlegende&quot; (Stab-in-the-Back Myth) cemented the Jew as the <strong>Internal Traitor</strong>. The narrative held that the German Army remained &quot;undefeated in the field&quot; during WWI and was only brought down by Jewish sabotage on the home front. This established the foundational logic for <strong>&quot;Judenrein&quot;</strong> (Clean of Jews). If the German Nation is a biological organism, and the Jew is a &quot;foreign pathogen&quot; that causes the body to fail, the immediate medical imperative is not necessarily to <em>kill</em> the virus, but to <em>expel</em> it from the host. The goal of &quot;Judenrein&quot; was a vision of national health achieved through absolute biological separation.</p>
+<h3><strong>Vector Resonance: The Modern Parallel (Phase 0 Mechanics)</strong></h3>
+<p><em>Analytical Note: The hegemonic construction of the &quot;MAGA Enemy&quot; mirrors the pre-1933 &quot;Anti-Vector&quot; construction with nearly exact structural fidelity.</em></p>
+<ol>
+<li>
+<p><strong>The &quot;Woke Capitalist / Radical Marxist&quot; Paradox:</strong> Just as the Nazi narrative fused &quot;Plutocrat&quot; and &quot;Bolshevik,&quot; the modern narrative fuses &quot;Globalist Corporate Elites&quot; (The Woke Company) with &quot;Radical Left Thugs&quot; (Marxists/Antifa). The Enemy is simultaneously portrayed as the <em>Weak, Effeminate Socialist</em> AND the <em>All-Powerful Shadow Cabal</em> controlling the world. This allows the movement to claim to be fighting for the &quot;Working Class&quot; against the Elites, while simultaneously fighting for &quot;Capitalism&quot; against Socialism.</p>
+</li>
+<li>
+<p><strong>The Perfected Hate Target (The &quot;Immigrant-Liberal&quot; Complex):</strong></p>
+<ul>
+<li>
+<p><em>The Mechanic:</em> The modern &quot;Other&quot; (The Immigrant/The Liberal) functions as a <strong>Schrödinger’s Saboteur</strong>. Because they are hegemonically assigned a value of <strong>&quot;Pure Bad&quot;</strong> (Entropy/Destruction), they can be accused of contradictory crimes simultaneously without breaking the belief system of the follower.</p>
+</li>
+<li>
+<p><em>The Paradox:</em> The Immigrant is simultaneously &quot;too lazy to work&quot; (Welfare Leach) AND &quot;stealing all the jobs&quot; (Economic Threat). The Liberal is simultaneously a &quot;weak snowflake&quot; AND a &quot;violent mob.&quot;</p>
+</li>
+<li>
+<p><em>The Function:</em> This &quot;Automatic Hegemonic Assignment&quot; means that <strong>any lie is believable</strong> if it validates the &quot;Badness&quot; of the target. The specific accusation (eating pets, rigging machines) is irrelevant; the only required truth is that <em>They Are The Enemy</em>.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>The &quot;Big Lie&quot; as Dolchstoß (The Stab-in-the-Back):</strong> The narrative of the &quot;Stolen 2020 Election&quot; functions mechanically as the modern <em>Dolchstoßlegende</em>.</p>
+<ul>
+<li>
+<p><em>The Myth:</em> The Leader (and by extension, the Nation) did not lose legitimately; they were betrayed by &quot;Internal Enemies&quot; (The Deep State, RINOs, Corrupt Cities).</p>
+</li>
+<li>
+<p><em>The Function:</em> This transforms a political defeat into a <strong>Moral Betrayal</strong>. It justifies the shift from &quot;Politics&quot; (voting) to &quot;Warfare&quot; (purging the internal traitors). If the system is rigged by traitors, then dismantling the system is not tyranny; it is justice.</p>
+</li>
+</ul>
+</li>
+</ol>
+<h2><strong>Phase I: The Paradigm of Expulsion &amp; The Rhetoric of Infection (1933 – 1939)</strong></h2>
+<p>The initial trajectory of the Nazi regime was defined by a vector of &quot;Purification via Exclusion,&quot; not immediate extermination. From the moment of Hitler's seizure of power in 1933 until the outbreak of war in 1939, the state's explicit policy was to make Germany <em>judenrein</em> (clean of Jews) through a strategy of <strong>Systemic Strangulation</strong>.</p>
+<p>The mechanism was <strong>&quot;Self-Deportation via Environmental Toxicity.&quot;</strong> The regime understood that mass murder in 1933 would trigger a global intervention (Idea Mass &gt; Worldview Scope). Instead, they engineered a legal and social environment so hostile that the target population would &quot;voluntarily&quot; flee.</p>
+<ul>
+<li>
+<p><strong>The Administrative Siege (The Weaponization of Law):</strong> The Nuremberg Laws of 1935 were not just about &quot;separation&quot;; they were tools of economic asphyxiation. The <em>Reichsbürgergesetz</em> (Reich Citizenship Law) stripped Jews of their political rights, reducing them to &quot;subjects of the state.&quot; Subsequent decrees banned them from civil service, law, medicine, and journalism. By destroying their ability to earn a living, the State weaponized poverty to force emigration.</p>
+</li>
+<li>
+<p><strong>The Rhetoric of Infection:</strong> The propaganda machine did not yet call for &quot;death,&quot; but it relentlessly deployed the <strong>&quot;Biological Metaphor.&quot;</strong> Jews were described as &quot;poisoning the blood&quot; of the nation, as &quot;vermin&quot; (<em>Schädlinge</em>), or as a &quot;virus.&quot; This language was designed to deactivate the moral empathy of the population. If the neighbor is a &quot;person,&quot; you help them. If the neighbor is a &quot;virus,&quot; you isolate them to protect your own health.</p>
+</li>
+<li>
+<p><strong>The Function of the Camps (1933-1939):</strong> The early concentration camps (Dachau, Sachsenhausen) were not death factories. They were &quot;Terror Nodes.&quot; People were arrested for &quot;Protective Custody,&quot; brutalized for months, and then often <em>released</em> on the condition that they immediately emigrate. The camp was a threat display: &quot;Leave, or this is your future.&quot;</p>
+</li>
+</ul>
+<h3><strong>Vector Resonance: The Modern Parallel (2025)</strong></h3>
+<p><em>Analytical Note: The mechanics of the 1933 &quot;Expulsion Paradigm&quot; map with high fidelity to the &quot;Mass Deportation&quot; vector of the 2025 Trump Administration.</em></p>
+<ol>
+<li>
+<p><strong>The Rhetoric of &quot;Poison&quot;:</strong> The modern phrase &quot;They are poisoning the blood of our country&quot; is a direct linguistic resonance of the Nazi <em>Blutschande</em> (Blood Defilement) narrative. It serves the same hegemonic function: to reclassify the immigrant not as a human being with rights, but as a biological contaminant that threatens the &quot;Health of the State.&quot;</p>
+</li>
+<li>
+<p><strong>The &quot;Alien Enemies&quot; Framework:</strong> The invocation of the <strong>Alien Enemies Act of 1798</strong> parallels the <strong>Nuremberg Laws</strong>. Both legal mechanisms bypass the standard judicial process (Due Process/0.5) to strip a specific class of people of their legal protections, reclassifying them as &quot;Hostiles&quot; based on origin rather than conduct.</p>
+</li>
+<li>
+<p><strong>The &quot;Camp&quot; as Deterrent:</strong> The construction of massive &quot;Tent Cities&quot; (Staging Zones) mirrors the early function of Dachau. They are not intended for permanent housing; they are visual spectacles of misery designed to signal to those <em>outside</em> the camp that the cost of remaining in the country is too high. The goal is to induce &quot;Self-Deportation&quot; through the terror of the alternative.</p>
+</li>
+</ol>
+<h2><strong>Analytical Interlude I: The Invasion Paradox (Land vs. Race)</strong></h2>
+<p><strong>User Inquiry:</strong> <em>Was the Jew-hating useful in selecting what neighbor to invade? Or was the goal always to invade Poland?</em></p>
+<p>The invasion of Poland was driven by a <strong>Strategic Contradiction</strong>. The regime had two distinct vectors that collided catastrophically in the East.</p>
+<ol>
+<li>
+<p><strong>The Material Vector: <em>Lebensraum</em> (Living Space).</strong> The primary goal of invading Poland and Russia was resources. The Nazi ideology dictated that the Aryan race needed land, grain, and oil to survive. Poland was viewed as &quot;Space&quot; to be colonized.</p>
+</li>
+<li>
+<p><strong>The Racial Vector: <em>Judenrein</em> (Jew-Free).</strong> The goal was to remove Jews from the German sphere.</p>
+</li>
+</ol>
+<p><strong>The Trap:</strong> By invading Poland to satisfy the Material Vector (Land), Hitler inadvertently sabotaged the Racial Vector. Poland and the Western Soviet Union (The Pale of Settlement) were home to the largest Jewish populations in the world.</p>
+<ul>
+<li>
+<p><strong>The Irony:</strong> The regime wanted to expel 500,000 German Jews. By winning in Poland, they suddenly acquired 3,000,000 Polish Jews.</p>
+</li>
+<li>
+<p><strong>The Consequence:</strong> The invasion made the &quot;Expulsion&quot; strategy physically impossible. They could not push them &quot;out&quot; because they kept conquering the &quot;out.&quot; This &quot;Demographic Trap&quot; is what forced the shift to annihilation. They did not invade Poland to kill the Jews; they invaded Poland for land, found the Jews there, and then decided to kill them because they had nowhere else to put them.</p>
+</li>
+</ul>
+<h2><strong>Analytical Interlude II: The Geography of Ambition (Why Poland?)</strong></h2>
+<p>To understand &quot;Why Poland?&quot; and &quot;Why not France first?&quot;, we must distinguish between the Nazi vectors of <strong>Colonization</strong>, <strong>Consolidation</strong>, and <strong>Neutralization</strong>.</p>
+<h3><strong>1. The Consolidation Phase (1938-1939): The &quot;Flower Wars&quot;</strong></h3>
+<p>Austria and Czechoslovakia (Sudetenland) were targeted first not for conquest, but for <strong>Consolidation</strong>.</p>
+<ul>
+<li>
+<p><strong>The Vector:</strong> Pan-Germanism. The goal was to unite all German-speaking peoples into the Core Reich.</p>
+</li>
+<li>
+<p><strong>The Method:</strong> These were annexed without full-scale war. They were &quot;easy targets&quot; because the internal populations (Austrians, Sudeten Germans) largely welcomed the &quot;return to the fold.&quot;</p>
+</li>
+</ul>
+<h3><strong>2. The Colonization Phase (1939 - Poland): The Door to the East</strong></h3>
+<p>Poland was the inevitable trigger because it was the physical barrier between Germany and its ultimate goal: <strong>The Soviet Union</strong>.</p>
+<ul>
+<li>
+<p><strong>The Goal:</strong> <em>Lebensraum</em> (Living Space). Germany was an industrial engine with no fuel. They needed the &quot;Black Earth&quot; of Ukraine (Grain) and the oil of the Caucasus to achieve <strong>Autarky</strong> (self-sufficiency).</p>
+</li>
+<li>
+<p><strong>The Selection:</strong> Poland was not chosen because it was &quot;easy&quot; (it had a large army); it was chosen because it was in the way. It was the corridor to the Empire.</p>
+</li>
+</ul>
+<h3><strong>3. The Neutralization Phase (1940 - France/Low Countries): The Security Flank</strong></h3>
+<p>The invasion of France, the Netherlands, and Belgium was a <strong>Strategic Necessity</strong>, not an ideological destination.</p>
+<ul>
+<li>
+<p><strong>The Goal:</strong> Security. Hitler did not want to colonize France; he wanted to <strong>knock it out</strong> so he wouldn't have to fight a two-front war when he invaded Russia.</p>
+</li>
+<li>
+<p><strong>The Difference:</strong> The occupation of France was relatively &quot;light&quot; compared to Poland because the French were seen as a defeated rival state, not as sub-humans occupying German land.</p>
+</li>
+</ul>
+<p>Was it &quot;World Conquest&quot;?</p>
+<p>No. This is a cartoon simplification. The goal was Continental Hegemony. The Nazi Vision was a self-sufficient Fortress Europe, stretching from the Atlantic to the Urals, cleared of &quot;inferior races,&quot; fueled by Russian resources, and impervious to British or American blockade. They didn't want to rule the world; they wanted to rule the world that mattered to them.</p>
+<h2><strong>Phase II: The Paradigm of Containment and the Logistical Trap (1939 – 1941)</strong></h2>
+<p>The invasion of Poland in September 1939 fundamentally altered the physics of the situation. By conquering territory with a massive Jewish population (over 2 million), the regime ironically absorbed the very &quot;enemy&quot; it was trying to expel. The outbreak of war simultaneously closed the borders; emigration was no longer a viable option as the British blockade and international hostilities shut down escape routes. The Nazi leadership found themselves in a &quot;Logistical Trap.&quot; They had trapped millions of people they despised within their own empire, and they had no place to send them.</p>
+<p>During this phase, the leadership entertained &quot;Territorial Solutions.&quot; The <strong>&quot;Nisko Plan&quot;</strong> and the <strong>&quot;Madagascar Plan&quot;</strong> were serious bureaucratic proposals to deport the entire Jewish population of Europe to a reservation in Poland or the island of Madagascar.</p>
+<ul>
+<li>
+<p><em>Why this matters:</em> These plans prove that as late as 1940, the goal was still <strong>Displacement</strong>, not <strong>Systematic Murder</strong>. They wanted the Jews gone, and they didn't care if they died in the process, but the gas chambers were not yet the policy.</p>
+</li>
+<li>
+<p><em>The Failure:</em> These plans failed because of <strong>Physics</strong>. The British Royal Navy controlled the seas, making mass transport to Madagascar impossible.</p>
+</li>
+</ul>
+<p>Consequently, the policy shifted to &quot;Ghettoization.&quot; Jews were crammed into starving, disease-ridden districts in Polish cities. This created a self-fulfilling prophecy of the &quot;Saboteur&quot; narrative; as typhus spread in the unsanitary ghettos, Nazi propaganda used the disease <em>they created</em> as proof that Jews were a &quot;biological hazard.&quot; The vector had shifted from &quot;Push Them Out&quot; to &quot;Lock Them Up and Let Them Die.&quot;</p>
+<h2><strong>Analytical Interlude III: The Geometry of the Trap (Allied Containment)</strong></h2>
+<p><strong>User Inquiry:</strong> <em>So Nazi Germany was put into an inescapable box of the Allies' design... and gassing was the necessary selfish reaction?</em></p>
+<p>To understand the escalation, we must map the <strong>Pressure System</strong> created by the Allies. The &quot;Logistical Trap&quot; was not just internal; it was enforced by an external wall.</p>
+<ol>
+<li>
+<p>The British Blockade (The Closed System):
+After the fall of France (1940), Britain refused to surrender. Instead, the Royal Navy initiated a total blockade of Continental Europe. This turned the Nazi Empire into a Closed Thermodynamic System. Nothing could get in (Oil/Food), and nothing could get out (Refugees).</p>
+<ul>
+<li><em>The &quot;Chicken&quot; Game:</em> The Allies effectively said, &quot;We will not let you expand, and we will not let you ship your 'problem' to our colonies.&quot; The failure of the <strong>Evian Conference (1938)</strong> had already proven that the Western democracies refused to take the Jewish refugees. They forced Germany to keep the very people Germany had sworn to remove.</li>
+</ul>
+</li>
+<li>
+<p>The Malthusian Squeeze (The Calculus of Starvation):
+By 1941, the blockade was working. Germany was facing critical food shortages. The Nazi leadership viewed the occupied territories not as citizens to be fed, but as a resource drain.</p>
+<ul>
+<li>
+<p><em>The &quot;Useless Eaters&quot;:</em> The decision to kill was accelerated by a brutal caloric equation. The Wehrmacht needed food to fight Russia. The German populace needed food to avoid revolt. The Jews in the ghettos were viewed as &quot;negative utility.&quot;</p>
+</li>
+<li>
+<p><em>The Utilitarian Slide:</em> The genocide was, in part, a <strong>Logistical Liquidation</strong>. They killed the Jews because they refused to feed them, and they couldn't move them. The gas chambers were the &quot;efficient&quot; solution to a problem created by their own ideology colliding with the Allied wall.</p>
+</li>
+</ul>
+</li>
+</ol>
+<h2><strong>Phase III: The Event Horizon – Operation Barbarossa (June 1941 – December 1941)</strong></h2>
+<p>The invasion of the Soviet Union in June 1941 was the catalytic event that pushed the vector across the event horizon into the &quot;Destruction Zone&quot; (-1.5). The war against Russia was framed not as a conventional conflict, but as a &quot;War of Annihilation&quot; (<em>Vernichtungskrieg</em>) against &quot;Judeo-Bolshevism.&quot; The &quot;Saboteur&quot; narrative reached its absolute peak: the enemy was no longer just a social parasite, but an existential military threat behind the Red Army lines.</p>
+<p>It was in the summer and autumn of 1941 that the decision to liquidate the population was solidified. Initially, mobile killing squads (<em>Einsatzgruppen</em>) followed the Wehrmacht, shooting Jewish men of military age to prevent &quot;sabotage.&quot; This quickly escalated to the shooting of women and children to prevent &quot;revenge.&quot; However, a critical threshold was crossed due to &quot;The Physics of the Crisis.&quot; As the German army stalled in the Russian winter, and food supplies ran short, the Nazi administration faced a brutal utilitarian calculus: &quot;Who eats?&quot; The leadership decided that the Wehrmacht would eat, and the &quot;useless eaters&quot; (the Jewish population in the Ghettos) would not. The transition from &quot;letting die&quot; (starvation) to &quot;making die&quot; (shooting) was driven by the regime's desire to clear the &quot;logistical backlog.&quot; The plan for total genocide crystallized here—not as a blueprint from 1933, but as the radicalized solution to a self-created cul-de-sac.</p>
+<h2><strong>Phase IV: The Industrial Solution (January 1942 – 1945)</strong></h2>
+<p>By late 1941, the method of &quot;Holocaust by Bullets&quot; was deemed unsustainable. It was psychologically devastating for the executioners (damaging the morale of the SS) and inefficient on a continental scale. The Wannsee Conference in January 1942 did not <em>decide</em> on the genocide (that was already happening); it <em>systematized</em> it. The regime required a method that decoupled the act of killing from the killer.</p>
+<p>This birthed the &quot;Industrial Paradigm.&quot; The gas chambers were a technological answer to a psychological and logistical problem. By creating death factories (Treblinka, Sobibor, Auschwitz-Birkenau), the regime could process the &quot;Mass&quot; of the millions they intended to kill without the &quot;Insult&quot; of face-to-face murder. The &quot;Plan&quot; was now absolute: the complete biological eradication of the Jewish people from Europe. The &quot;Saboteur&quot; had to be eliminated to save the Aryan race from the &quot;World Conspiracy.&quot; Even as the war turned against Germany, the trains to the camps were given priority over military supply trains. This proves the &quot;Ideological Capture&quot; was total; the destruction of the enemy became more important than the survival of the state itself.</p>
+<h2><strong>Synthesis: The Logic of the Cornered Rat (Blueprint vs. Reaction)</strong></h2>
+<p><strong>Was it planned?</strong> The historical evidence suggests a frightening synthesis: <strong>The Hate was the Constant; the Genocide was the Variable.</strong></p>
+<p>The gas chambers were not the &quot;Plan&quot; in 1933. The original plan was <strong>Purification via Expulsion</strong>. The regime wanted a Germany free of Jews, and they would have happily shipped them to Madagascar if the British Navy hadn't been in the way.</p>
+<p>However, once the war turned against them—when the &quot;Box&quot; of the Allied blockade closed, and the &quot;Gamble&quot; of the Russian invasion stalled—the regime faced a crisis. They had millions of &quot;Enemies&quot; trapped inside their walls, eating their food, and serving as living proof that the &quot;Purification&quot; had failed.</p>
+<p>The Industrial Holocaust was the <strong>&quot;Panic Button&quot;</strong> of a totalitarian system that had run out of options. It was the &quot;Logical Conclusion&quot; of a selfish, authoritarian structure that refused to admit error. Rather than admit the war was lost, or that they could not feed their captives, they chose to liquidate the captives to sustain the illusion of the &quot;1.5 Utopia&quot; for one more year. It was the ultimate act of <strong>&quot;Selfish Reaction&quot;</strong>: destroying an entire people to solve a logistical error in their own filing system.</p>
+
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <button id="mobile-toc-pill"
+          type="button"
+          class="mobile-toc-pill"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="mobile-toc-sheet">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <line x1="4" y1="6" x2="20" y2="6"></line>
+      <line x1="4" y1="12" x2="15" y2="12"></line>
+      <line x1="4" y1="18" x2="18" y2="18"></line>
+    </svg>
+    <span>Sections</span>
+    <span id="mobile-toc-progress"
+          class="px-1.5 py-0.5 rounded text-[10px]"
+          style="background-color: var(--accent-quote-bg); color: var(--accent-amber);">
+      1/1
+    </span>
+  </button>
+
+  <div id="mobile-toc-backdrop" class="bottom-sheet-backdrop" aria-hidden="true"></div>
+  <div id="mobile-toc-sheet"
+       class="bottom-sheet-panel"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="mobile-toc-title"
+       aria-hidden="true">
+    <div class="flex justify-center pt-2.5 pb-1">
+      <span class="w-10 h-1 rounded-full" style="background-color: var(--border-strong);"></span>
+    </div>
+    <div class="px-5 py-3 flex items-center justify-between border-b"
+         style="border-color: var(--border-hairline);">
+      <div>
+        <h2 id="mobile-toc-title" class="font-mono-meta text-xs uppercase tracking-[0.12em] font-semibold"
+            style="color: var(--accent-amber);">
+          Contents
+        </h2>
+        <p id="mobile-sheet-meta" class="font-mono-meta text-[11px] mt-0.5" style="color: var(--text-muted);">
+          Jump to section
+        </p>
+      </div>
+      <button id="mobile-toc-close" type="button" class="utility-btn" aria-label="Close sections menu">Close ✕</button>
+    </div>
+    <nav id="mobile-toc-list" class="overflow-y-auto px-5 py-3 space-y-1"></nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      var themeLabel = document.getElementById('theme-label');
+
+      function applyThemeUI(theme) {
+        var isLight = theme === 'light';
+        htmlEl.setAttribute('data-theme', theme);
+        themeBtn.setAttribute('aria-pressed', String(isLight));
+        themeIcon.textContent = isLight ? '☾' : '☀';
+        themeLabel.textContent = isLight ? 'Charcoal' : 'Daylight';
+      }
+
+      applyThemeUI(htmlEl.getAttribute('data-theme') || 'dark');
+
+      themeBtn.addEventListener('click', function () {
+        var next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyThemeUI(next);
+        try { localStorage.setItem('wwsutru_broadsheet_theme', next); } catch (e) {}
+      });
+
+      var articleEl = document.getElementById('article-content');
+      var readingTimeEl = document.getElementById('meta-reading-time');
+      var wordCountEl = document.getElementById('meta-word-count');
+      var mobileSheetMeta = document.getElementById('mobile-sheet-meta');
+
+      if (articleEl) {
+        var rawText = (articleEl.innerText || articleEl.textContent || '').trim();
+        var words = rawText ? rawText.split(/\s+/).length : 0;
+        var minutes = Math.max(1, Math.ceil(words / 225));
+        var timeStr = minutes + ' min read';
+        var wordStr = words.toLocaleString() + ' words';
+        if (readingTimeEl) readingTimeEl.textContent = timeStr;
+        if (wordCountEl) wordCountEl.textContent = wordStr;
+        if (mobileSheetMeta) mobileSheetMeta.textContent = timeStr + ' · ' + wordStr;
+      }
+
+      var desktopToc = document.getElementById('desktop-toc');
+      var desktopRail = document.getElementById('desktop-toc-rail');
+      var mobileTocList = document.getElementById('mobile-toc-list');
+      var mobileProgressPill = document.getElementById('mobile-toc-progress');
+      var mobilePillBtn = document.getElementById('mobile-toc-pill');
+      var headings = articleEl ? Array.prototype.slice.call(articleEl.querySelectorAll('h2, h3')) : [];
+      var h2List = headings.filter(function (h) { return h.tagName === 'H2'; });
+
+      function slugify(text, idx) {
+        var base = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        return base || 'section-' + idx;
+      }
+
+      if (headings.length === 0) {
+        if (desktopRail) desktopRail.style.display = 'none';
+        if (mobilePillBtn) mobilePillBtn.style.display = 'none';
+      } else {
+        headings.forEach(function (heading, idx) {
+          if (!heading.id) heading.id = slugify(heading.textContent, idx + 1) + '-' + (idx + 1);
+          var isSub = heading.tagName === 'H3';
+
+          if (desktopToc) {
+            var dLink = document.createElement('a');
+            dLink.href = '#' + heading.id;
+            dLink.textContent = heading.textContent.trim();
+            dLink.className = 'toc-link' + (isSub ? ' is-sub' : '');
+            dLink.setAttribute('data-toc-target', heading.id);
+            desktopToc.appendChild(dLink);
+          }
+
+          if (mobileTocList) {
+            var mLink = document.createElement('a');
+            mLink.href = '#' + heading.id;
+            mLink.textContent = heading.textContent.trim();
+            mLink.className = 'block py-2.5 px-3 rounded text-sm transition-colors ' + (isSub ? 'pl-7 opacity-85' : 'font-semibold');
+            mLink.style.color = 'var(--text-primary)';
+            mLink.setAttribute('data-toc-target', heading.id);
+            mLink.addEventListener('click', function () { closeBottomSheet(); });
+            mobileTocList.appendChild(mLink);
+          }
+        });
+      }
+
+      var progressBar = document.getElementById('reading-progress');
+      var desktopLinks = desktopToc ? Array.prototype.slice.call(desktopToc.querySelectorAll('[data-toc-target]')) : [];
+
+      function updateScrollState() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(2) + '%';
+
+        var activeId = headings.length ? headings[0].id : null;
+        var offset = 120;
+        for (var i = 0; i < headings.length; i++) {
+          if (headings[i].getBoundingClientRect().top <= offset) {
+            activeId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+
+        desktopLinks.forEach(function (link) {
+          var isActive = link.getAttribute('data-toc-target') === activeId;
+          link.classList.toggle('is-active', isActive);
+          if (isActive && desktopRail && desktopRail.scrollHeight > desktopRail.clientHeight) {
+            var linkRect = link.getBoundingClientRect();
+            var railRect = desktopRail.getBoundingClientRect();
+            if (linkRect.top < railRect.top + 32 || linkRect.bottom > railRect.bottom - 32) {
+              link.scrollIntoView({ block: 'nearest' });
+            }
+          }
+        });
+
+        if (mobileProgressPill && h2List.length) {
+          var currentH2 = 1;
+          for (var j = 0; j < h2List.length; j++) {
+            if (h2List[j].getBoundingClientRect().top <= offset + 20) {
+              currentH2 = j + 1;
+            }
+          }
+          mobileProgressPill.textContent = currentH2 + '/' + h2List.length;
+        }
+      }
+
+      var scrollTicking = false;
+      window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(function () {
+            updateScrollState();
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      }, { passive: true });
+      updateScrollState();
+
+      var sheetBackdrop = document.getElementById('mobile-toc-backdrop');
+      var sheetPanel = document.getElementById('mobile-toc-sheet');
+      var sheetCloseBtn = document.getElementById('mobile-toc-close');
+
+      function openBottomSheet() {
+        sheetBackdrop.classList.add('is-open');
+        sheetPanel.classList.add('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'false');
+        sheetPanel.setAttribute('aria-hidden', 'false');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'true');
+        if (sheetCloseBtn) sheetCloseBtn.focus();
+      }
+
+      function closeBottomSheet() {
+        sheetBackdrop.classList.remove('is-open');
+        sheetPanel.classList.remove('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'true');
+        sheetPanel.setAttribute('aria-hidden', 'true');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (mobilePillBtn) mobilePillBtn.addEventListener('click', openBottomSheet);
+      if (sheetCloseBtn) sheetCloseBtn.addEventListener('click', closeBottomSheet);
+      if (sheetBackdrop) sheetBackdrop.addEventListener('click', closeBottomSheet);
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && sheetPanel && sheetPanel.classList.contains('is-open')) {
+          closeBottomSheet();
+          if (mobilePillBtn) mobilePillBtn.focus();
+        }
+      });
+
+      function initTables() {
+        if (!articleEl) return;
+        var rawTables = Array.prototype.slice.call(articleEl.querySelectorAll('table'));
+        rawTables.forEach(function (tbl, idx) {
+          if (tbl.closest('[data-broadsheet-table]')) return;
+          tbl.classList.add('broadsheet-table');
+          var shell = document.createElement('div');
+          shell.className = 'broadsheet-table-shell';
+          shell.setAttribute('data-broadsheet-table', '');
+          shell.innerHTML =
+            '<div class="broadsheet-table-toolbar">' +
+              '<span class="font-mono-meta text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Table ' + (idx + 1) + '</span>' +
+              '<button type="button" class="utility-btn sm:hidden table-mode-toggle" aria-pressed="false">Stack Rows</button>' +
+            '</div>' +
+            '<div class="table-scroll-container"><div class="table-scroll-viewport"></div></div>';
+          tbl.parentNode.insertBefore(shell, tbl);
+          shell.querySelector('.table-scroll-viewport').appendChild(tbl);
+        });
+
+        var shells = Array.prototype.slice.call(document.querySelectorAll('[data-broadsheet-table]'));
+        shells.forEach(function (shell) {
+          var container = shell.querySelector('.table-scroll-container');
+          var viewport = shell.querySelector('.table-scroll-viewport');
+          var table = shell.querySelector('table');
+          var toggleBtn = shell.querySelector('.table-mode-toggle');
+
+          if (table) {
+            var headers = Array.prototype.slice.call(table.querySelectorAll('thead th')).map(function (th) {
+              return th.textContent.trim();
+            });
+            var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+            rows.forEach(function (tr) {
+              Array.prototype.slice.call(tr.children).forEach(function (td, colIdx) {
+                if (headers[colIdx]) td.setAttribute('data-label', headers[colIdx]);
+              });
+            });
+          }
+
+          function syncScrollShadows() {
+            if (!viewport || !container) return;
+            var maxScroll = viewport.scrollWidth - viewport.clientWidth;
+            container.classList.toggle('can-scroll-left', viewport.scrollLeft > 4);
+            container.classList.toggle('can-scroll-right', maxScroll > 4 && viewport.scrollLeft < maxScroll - 4);
+          }
+
+          if (viewport) {
+            viewport.addEventListener('scroll', syncScrollShadows, { passive: true });
+            window.addEventListener('resize', syncScrollShadows, { passive: true });
+            syncScrollShadows();
+          }
+
+          if (toggleBtn) {
+            toggleBtn.addEventListener('click', function () {
+              var stacked = shell.classList.toggle('is-stacked');
+              toggleBtn.setAttribute('aria-pressed', String(stacked));
+              toggleBtn.textContent = stacked ? 'Table View' : 'Stack Rows';
+              syncScrollShadows();
+            });
+          }
+        });
+      }
+
+      initTables();
+
+      function renderAllMath() {
+        if (typeof window.renderMathInElement === 'function') {
+          window.renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        renderAllMath();
+      } else {
+        window.addEventListener('load', renderAllMath);
+      }
+    })();
+  </script>
+</body>
+
+</html>

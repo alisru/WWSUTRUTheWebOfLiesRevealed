@@ -1,0 +1,2644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 7×7×7 Collapse Matrix — The Geometry of Ruin (343 Vectors)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --bg-deep: #030712;
+            --bg-surface: #0b1120;
+            --bg-card: rgba(15, 23, 42, 0.86);
+            --bg-card-solid: #0f172a;
+            --bg-elevated: rgba(30, 41, 59, 0.72);
+            --text-main: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-dim: #94a3b8;
+            --border: rgba(148, 163, 184, 0.18);
+            --border-strong: rgba(148, 163, 184, 0.34);
+
+            /* 7 Foundation Plane Accents (Root -> Crown) */
+            --p1: #ef4444;
+            --p2: #f97316;
+            --p3: #eab308;
+            --p4: #10b981;
+            --p5: #38bdf8;
+            --p6: #818cf8;
+            --p7: #c084fc;
+
+            --active-color: #ef4444;
+            --active-glow: rgba(239, 68, 68, 0.2);
+
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: clip;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            overflow-x: clip;
+            background-image:
+                linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+                radial-gradient(circle at 14% 8%, rgba(239, 68, 68, 0.09) 0%, transparent 42%),
+                radial-gradient(circle at 86% 26%, rgba(192, 132, 252, 0.08) 0%, transparent 45%);
+            background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
+        }
+
+        /* Progress Bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--p1), var(--p2), var(--p3), var(--p4), var(--p5), var(--p6), var(--p7));
+            z-index: 9999;
+            transition: width 0.08s linear;
+        }
+
+        /* Sticky Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(3, 7, 18, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar-inner {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0.65rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            min-height: 44px;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.34);
+            color: #fca5a5;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .back-link:hover {
+            background: rgba(239, 68, 68, 0.22);
+            border-color: rgba(239, 68, 68, 0.65);
+            color: #fff;
+            transform: translateX(-2px);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        .nav-badge {
+            padding: 0.22rem 0.65rem;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid var(--border-strong);
+            color: var(--active-color);
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-pill {
+            display: inline-flex;
+            align-items: center;
+            min-height: 40px;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 500;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .nav-pill:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--border);
+        }
+
+        @media (max-width: 767px) {
+            .nav-brand {
+                display: none;
+            }
+            .nav-links {
+                width: 100%;
+                justify-content: space-between;
+                gap: 0.25rem;
+            }
+            .nav-pill {
+                font-size: 0.74rem;
+                padding: 0.3rem 0.45rem;
+                min-height: 44px;
+            }
+        }
+
+        /* Main Container */
+        .page-wrap {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 2rem 1rem 5rem;
+        }
+
+        @media (min-width: 768px) {
+            .page-wrap {
+                padding: 2.75rem 1.75rem 6rem;
+            }
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            max-width: 980px;
+            margin: 0 auto 3rem;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.36rem 0.95rem;
+            border-radius: 999px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.73rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #fca5a5;
+            background: rgba(239, 68, 68, 0.11);
+            border: 1px solid rgba(239, 68, 68, 0.28);
+            margin-bottom: 1.1rem;
+        }
+
+        .hero h1 {
+            margin: 0 0 1rem;
+            font-size: clamp(1.95rem, 5vw, 3.35rem);
+            font-weight: 800;
+            line-height: 1.14;
+            letter-spacing: -0.025em;
+            background: linear-gradient(135deg, #f8fafc 10%, #fca5a5 48%, #fbbf24 75%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-lead {
+            font-size: clamp(0.98rem, 2vw, 1.13rem);
+            color: var(--text-secondary);
+            margin: 0 auto 1.5rem;
+            max-width: 840px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        .stat-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: 999px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .stat-chip strong {
+            font-family: 'JetBrains Mono', monospace;
+            color: #fff;
+        }
+
+        /* Section Titles */
+        .section-block {
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.35rem;
+        }
+
+        .section-title {
+            margin: 0;
+            font-size: clamp(1.3rem, 2.8vw, 1.82rem);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            color: #f8fafc;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 5px;
+            height: 26px;
+            border-radius: 4px;
+            background: var(--active-color);
+            box-shadow: 0 0 12px var(--active-color);
+            flex-shrink: 0;
+        }
+
+        .section-sub {
+            margin: 0.28rem 0 0;
+            color: var(--text-dim);
+            font-size: 0.93rem;
+        }
+
+        /* 3 Axis Cards */
+        .axes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.15rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 980px) {
+            .axes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .axis-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            backdrop-filter: blur(12px);
+        }
+
+        .axis-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--active-color);
+        }
+
+        .axis-card h3 {
+            margin: 0;
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .axis-card p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .axis-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: auto;
+            padding-top: 0.45rem;
+        }
+
+        .mini-jump-pill {
+            min-height: 36px;
+            padding: 0.25rem 0.62rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.88);
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.73rem;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .mini-jump-pill:hover {
+            border-color: var(--pill-color, var(--active-color));
+            color: #fff;
+            background: rgba(30, 41, 59, 0.95);
+        }
+
+        /* Ruin Stack & Inversion Cards */
+        .stack-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            gap: 1.25rem;
+            align-items: start;
+        }
+
+        @media (max-width: 1080px) {
+            .stack-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.2rem;
+            backdrop-filter: blur(12px);
+        }
+
+        .svg-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .mode-btn {
+            min-height: 44px;
+            padding: 0.4rem 0.8rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.82);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .mode-btn:hover {
+            border-color: var(--border-strong);
+            color: #fff;
+        }
+
+        .mode-btn.active {
+            background: color-mix(in srgb, var(--active-color) 20%, #0f172a);
+            border-color: var(--active-color);
+            color: #fff;
+        }
+
+        .svg-wrap {
+            width: 100%;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: #020617;
+            overflow: hidden;
+        }
+
+        #stack-svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .inversion-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.62rem;
+        }
+
+        .inv-card {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            padding: 0.78rem 0.95rem;
+            border-radius: var(--radius-md);
+            background: rgba(15, 23, 42, 0.84);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--card-accent, var(--active-color));
+            cursor: pointer;
+            text-align: left;
+            color: inherit;
+            font-family: inherit;
+            transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+        }
+
+        .inv-card:hover {
+            transform: translateX(3px);
+            background: rgba(30, 41, 59, 0.82);
+            border-color: var(--card-accent, var(--active-color));
+        }
+
+        .inv-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .inv-plane-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--card-accent, var(--active-color));
+        }
+
+        .inv-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .inv-flow {
+            font-size: 0.79rem;
+            color: var(--text-secondary);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            align-items: center;
+        }
+
+        .inv-arrow {
+            color: #f87171;
+            font-weight: 700;
+        }
+
+        .inv-ruin {
+            color: #fda4af;
+            font-weight: 700;
+        }
+
+        /* Explorer Shell */
+        .explorer-shell {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.15rem;
+            backdrop-filter: blur(12px);
+        }
+
+        /* Plane Selector Tabs (Plane 1 - Plane 7) */
+        .p-tabs {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 0.45rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 1120px) {
+            .p-tabs {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .p-tabs {
+                display: flex;
+                overflow-x: auto;
+                padding-bottom: 0.35rem;
+                scroll-snap-type: x proximity;
+            }
+            .p-tab {
+                flex: 0 0 auto;
+                min-width: 158px;
+                scroll-snap-align: start;
+            }
+        }
+
+        .p-tab {
+            min-height: 62px;
+            padding: 0.55rem 0.65rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.85);
+            color: var(--text-secondary);
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.16rem;
+            transition: all 0.18s ease;
+        }
+
+        .p-tab:hover {
+            border-color: var(--tab-color);
+            color: #fff;
+        }
+
+        .p-tab.active {
+            background: color-mix(in srgb, var(--tab-color) 18%, #0f172a);
+            border-color: var(--tab-color);
+            box-shadow: 0 0 18px color-mix(in srgb, var(--tab-color) 25%, transparent);
+            color: #fff;
+        }
+
+        .p-tab-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.35rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--tab-color);
+        }
+
+        .p-tab-name {
+            font-size: 0.78rem;
+            font-weight: 700;
+            line-height: 1.25;
+            color: #f8fafc;
+        }
+
+        /* Active Plane Banner */
+        .plane-banner {
+            border-radius: var(--radius-md);
+            border: 1px solid color-mix(in srgb, var(--active-color) 35%, var(--border));
+            background: linear-gradient(135deg, color-mix(in srgb, var(--active-color) 11%, #090f1e), rgba(15, 23, 42, 0.92));
+            padding: 1rem 1.15rem;
+            margin-bottom: 1rem;
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+            gap: 1rem;
+            align-items: center;
+        }
+
+        @media (max-width: 860px) {
+            .plane-banner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .plane-banner-kicker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.73rem;
+            color: var(--active-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 0.2rem;
+        }
+
+        .plane-banner h3 {
+            margin: 0 0 0.35rem;
+            font-size: clamp(1.08rem, 2.2vw, 1.38rem);
+            color: #fff;
+        }
+
+        .plane-banner-note {
+            margin: 0;
+            font-size: 0.82rem;
+            color: var(--text-dim);
+        }
+
+        .force-pair {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.65rem;
+        }
+
+        @media (max-width: 520px) {
+            .force-pair {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .force-box {
+            padding: 0.65rem 0.8rem;
+            border-radius: 10px;
+            background: rgba(2, 6, 23, 0.68);
+            border: 1px solid var(--border);
+        }
+
+        .force-box.healthy {
+            border-color: rgba(52, 211, 153, 0.35);
+        }
+
+        .force-box.collapse {
+            border-color: rgba(248, 113, 113, 0.4);
+        }
+
+        .force-box small {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.66rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-dim);
+            margin-bottom: 0.15rem;
+        }
+
+        .force-box.healthy strong {
+            color: #6ee7b7;
+            font-size: 0.88rem;
+        }
+
+        .force-box.collapse strong {
+            color: #fda4af;
+            font-size: 0.88rem;
+        }
+
+        /* Controls & Search */
+        .controls-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            padding: 0.9rem;
+            border-radius: var(--radius-md);
+            background: rgba(2, 6, 23, 0.65);
+            border: 1px solid var(--border);
+            margin-bottom: 1rem;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-input-wrap {
+            position: relative;
+            flex: 1 1 280px;
+            min-width: 0;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-dim);
+            pointer-events: none;
+            font-size: 0.95rem;
+        }
+
+        #search-input {
+            width: 100%;
+            min-height: 44px;
+            padding: 0.55rem 2.5rem 0.55rem 2.35rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background: rgba(15, 23, 42, 0.94);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        #search-input:focus {
+            border-color: var(--active-color);
+            box-shadow: 0 0 0 3px var(--active-glow);
+        }
+
+        #search-clear {
+            position: absolute;
+            right: 0.35rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-dim);
+            font-size: 1.15rem;
+            cursor: pointer;
+            display: none;
+        }
+
+        #search-clear:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+
+        .search-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+
+        .toggle-btn {
+            min-height: 44px;
+            padding: 0.45rem 0.85rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.85);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+
+        .toggle-btn:hover {
+            border-color: var(--border-strong);
+            color: #fff;
+        }
+
+        .toggle-btn.active {
+            background: color-mix(in srgb, var(--active-color) 20%, #0f172a);
+            border-color: var(--active-color);
+            color: #fff;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.71rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-dim);
+            margin-right: 0.25rem;
+            min-width: 82px;
+        }
+
+        .filter-pill {
+            min-height: 36px;
+            padding: 0.28rem 0.68rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.75);
+            color: var(--text-dim);
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        @media (max-width: 767px) {
+            .filter-pill,
+            .mini-jump-pill,
+            .chain-btn {
+                min-height: 44px;
+                padding: 0.35rem 0.75rem;
+            }
+        }
+
+        .filter-pill:hover {
+            color: #fff;
+            border-color: var(--border-strong);
+        }
+
+        .filter-pill.active {
+            background: var(--active-color);
+            border-color: var(--active-color);
+            color: #020617;
+            font-weight: 700;
+        }
+
+        .status-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            padding-top: 0.45rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.12);
+            font-size: 0.82rem;
+            color: var(--text-dim);
+        }
+
+        .status-count strong {
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .view-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+
+        /* Desktop 7x7 Matrix Grid */
+        .matrix-scroll-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: rgba(2, 6, 23, 0.6);
+        }
+
+        .matrix-grid {
+            display: grid;
+            min-width: 1060px;
+            gap: 1px;
+            background: rgba(148, 163, 184, 0.14);
+        }
+
+        .matrix-corner {
+            background: #070d1b;
+            padding: 0.75rem 0.65rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.2rem;
+        }
+
+        .matrix-col-head {
+            background: #091224;
+            padding: 0.7rem 0.65rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .matrix-col-code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--active-color);
+        }
+
+        .matrix-col-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .matrix-row-head {
+            background: #091224;
+            padding: 0.75rem 0.72rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 0.22rem;
+        }
+
+        .matrix-row-code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--active-color);
+        }
+
+        .matrix-row-word {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .matrix-row-domain {
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            line-height: 1.3;
+        }
+
+        .matrix-cell {
+            background: rgba(15, 23, 42, 0.94);
+            padding: 0.7rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            cursor: pointer;
+            transition: background 0.18s ease, box-shadow 0.18s ease;
+            text-align: left;
+            border: none;
+            color: inherit;
+            font-family: inherit;
+            position: relative;
+        }
+
+        .matrix-cell:hover {
+            background: color-mix(in srgb, var(--active-color) 14%, #0f172a);
+            box-shadow: inset 0 0 0 1px var(--active-color);
+            z-index: 2;
+        }
+
+        .cell-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.3rem;
+            flex-wrap: wrap;
+        }
+
+        .cell-coord {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--active-color);
+        }
+
+        .cell-interrog {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.66rem;
+            padding: 0.1rem 0.36rem;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-dim);
+        }
+
+        .cell-vector-name {
+            font-size: 0.87rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.25;
+        }
+
+        .cell-spec {
+            font-size: 0.76rem;
+            line-height: 1.44;
+            color: var(--text-secondary);
+        }
+
+        .matrix-grid.compact .cell-spec {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .cell-anchor {
+            margin-top: auto;
+            padding-top: 0.3rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.66rem;
+            color: #cbd5e1;
+            background: rgba(2, 6, 23, 0.55);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 5px;
+            padding: 0.18rem 0.4rem;
+            line-height: 1.3;
+        }
+
+        /* Accordion / Card Deck View */
+        .deck-toolbar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .accordion-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .acc-item {
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.82);
+            overflow: hidden;
+        }
+
+        .acc-header {
+            width: 100%;
+            min-height: 54px;
+            padding: 0.85rem 1rem;
+            background: rgba(15, 23, 42, 0.96);
+            border: none;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            transition: background 0.18s ease;
+        }
+
+        .acc-header:hover {
+            background: rgba(30, 41, 59, 0.88);
+        }
+
+        .acc-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .acc-q-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.22rem 0.55rem;
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--active-color) 16%, #020617);
+            border: 1px solid color-mix(in srgb, var(--active-color) 45%, transparent);
+            color: var(--active-color);
+        }
+
+        .acc-title {
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: #fff;
+        }
+
+        .acc-domain {
+            font-size: 0.82rem;
+            color: var(--text-dim);
+        }
+
+        .acc-right {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-shrink: 0;
+        }
+
+        .acc-count {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-dim);
+        }
+
+        .acc-chevron {
+            transition: transform 0.2s ease;
+            color: var(--text-dim);
+        }
+
+        .acc-item.open .acc-chevron {
+            transform: rotate(180deg);
+            color: var(--active-color);
+        }
+
+        .acc-body {
+            display: none;
+            padding: 0.9rem;
+            border-top: 1px solid var(--border);
+            background: rgba(2, 6, 23, 0.45);
+        }
+
+        .acc-item.open .acc-body {
+            display: block;
+        }
+
+        .v-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+            gap: 0.75rem;
+        }
+
+        @media (max-width: 640px) {
+            .v-cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .v-card {
+            background: rgba(15, 23, 42, 0.94);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.48rem;
+            cursor: pointer;
+            text-align: left;
+            color: inherit;
+            font-family: inherit;
+            min-height: 44px;
+            transition: border-color 0.18s ease, transform 0.18s ease;
+        }
+
+        .v-card:hover {
+            border-color: var(--active-color);
+            transform: translateY(-2px);
+        }
+
+        .v-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .v-card-title {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .v-card-spec {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+
+        .v-card-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: auto;
+            padding-top: 0.38rem;
+            font-size: 0.75rem;
+            color: var(--active-color);
+            font-weight: 600;
+        }
+
+        /* Global Search Results Mode */
+        .global-results {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .search-group {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: rgba(2, 6, 23, 0.55);
+            overflow: hidden;
+        }
+
+        .search-group-head {
+            padding: 0.75rem 1rem;
+            background: rgba(15, 23, 42, 0.92);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .search-group-title {
+            font-weight: 700;
+            font-size: 0.94rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .search-group-cards {
+            padding: 0.85rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 0.75rem;
+        }
+
+        @media (max-width: 640px) {
+            .search-group-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        mark.hl {
+            background: rgba(250, 204, 21, 0.3);
+            color: #fef08a;
+            padding: 0 2px;
+            border-radius: 3px;
+        }
+
+        /* Cross-Plane Tracer */
+        .tracer-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+            margin-bottom: 1.1rem;
+        }
+
+        .tracer-select {
+            min-height: 44px;
+            padding: 0.45rem 0.85rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background: rgba(15, 23, 42, 0.95);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.87rem;
+            cursor: pointer;
+        }
+
+        .tracer-spine {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 0.7rem;
+        }
+
+        @media (max-width: 1220px) {
+            .tracer-spine {
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            }
+        }
+
+        .spine-card {
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--plane-color);
+            border-radius: var(--radius-md);
+            padding: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            cursor: pointer;
+            text-align: left;
+            color: inherit;
+            font-family: inherit;
+            transition: transform 0.18s ease, border-color 0.18s ease;
+        }
+
+        .spine-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--plane-color);
+        }
+
+        .spine-layer {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.73rem;
+            font-weight: 700;
+            color: var(--plane-color);
+        }
+
+        .spine-sub {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+        }
+
+        .spine-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .spine-spec {
+            font-size: 0.79rem;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        /* Modal / Bottom Drawer */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        @media (max-width: 767px) {
+            .modal-backdrop {
+                align-items: flex-end;
+                padding: 0;
+            }
+        }
+
+        .modal-panel {
+            width: 100%;
+            max-width: 840px;
+            max-height: 90vh;
+            background: #0b1120;
+            border: 1px solid var(--border-strong);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.72);
+            animation: modalIn 0.2s ease-out;
+        }
+
+        @media (max-width: 767px) {
+            .modal-panel {
+                max-height: 92vh;
+                border-radius: 20px 20px 0 0;
+            }
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-head {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.96);
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .modal-close {
+            min-width: 44px;
+            min-height: 44px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-main);
+            font-size: 1.25rem;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .modal-body {
+            padding: 1.25rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.05rem;
+        }
+
+        .modal-axes {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.6rem;
+        }
+
+        @media (max-width: 640px) {
+            .modal-axes {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .modal-axis-box {
+            background: rgba(15, 23, 42, 0.84);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.65rem 0.8rem;
+        }
+
+        .modal-axis-box small {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.67rem;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 0.2rem;
+        }
+
+        .modal-axis-box strong {
+            font-size: 0.88rem;
+            color: #fff;
+        }
+
+        .modal-spec-box {
+            background: rgba(2, 6, 23, 0.68);
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            padding: 1rem 1.1rem;
+        }
+
+        .modal-anchor-box {
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(248, 113, 113, 0.35);
+            border-radius: 12px;
+            padding: 0.9rem 1.1rem;
+        }
+
+        .modal-spec-box h4,
+        .modal-anchor-box h4,
+        .modal-subhead {
+            margin: 0 0 0.4rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--text-dim);
+        }
+
+        .modal-spec-text {
+            margin: 0;
+            font-size: 1.02rem;
+            line-height: 1.65;
+            color: #f8fafc;
+        }
+
+        .modal-anchor-text {
+            margin: 0;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #fecaca;
+        }
+
+        .chain-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .chain-btn {
+            min-height: 40px;
+            padding: 0.32rem 0.65rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.88);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.76rem;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .chain-btn:hover {
+            border-color: var(--border-strong);
+            color: #fff;
+        }
+
+        .chain-btn.current {
+            background: var(--active-color);
+            border-color: var(--active-color);
+            color: #020617;
+            font-weight: 700;
+        }
+
+        .modal-foot {
+            padding: 0.85rem 1.25rem;
+            border-top: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.96);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            border: 1px dashed var(--border-strong);
+            border-radius: var(--radius-md);
+            color: var(--text-dim);
+        }
+
+        .katex {
+            font-size: 1em;
+        }
+
+        footer {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem 3rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="scroll-progress"></div>
+
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="./index.html" class="back-link">← Back to Core Tools</a>
+            <div class="nav-brand">
+                <span class="nav-badge">7×7×7 COLLAPSE MATRIX</span>
+                <span>343 Vectors of Ruin</span>
+            </div>
+            <div class="nav-links">
+                <a href="#foundations" class="nav-pill">Foundations</a>
+                <a href="#stack" class="nav-pill">Ruin Stack</a>
+                <a href="#explorer" class="nav-pill">343 Explorer</a>
+                <a href="#tracer" class="nav-pill">Cross-Plane Trace</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-wrap">
+        <!-- HERO -->
+        <header class="hero">
+            <div class="hero-eyebrow">State Failure Taxonomy · Level 3 Resolution · 343 Collapse Vectors</div>
+            <h1>The $7 \times 7 \times 7$ Collapse Matrix</h1>
+            <p class="hero-lead">
+                <strong>The Geometry of Ruin:</strong> A fractal decomposition of state failure across 7 Foundation Planes, 49 Collapse Syndromes, and 7 Interrogative Depth Levels ($7 \times 7 \times 7 = 343$ discrete collapse vectors), each paired with its mechanism of ruin and historical anchor.
+            </p>
+            <div class="hero-stats">
+                <span class="stat-chip"><strong>7</strong> Foundation Planes</span>
+                <span class="stat-chip"><strong>49</strong> Collapse Syndromes</span>
+                <span class="stat-chip"><strong>7</strong> Depth Levels (Root → Crown)</span>
+                <span class="stat-chip"><strong>343</strong> Collapse Vectors</span>
+            </div>
+        </header>
+
+        <!-- SECTION 1: THREE ORTHOGONAL AXES -->
+        <section id="foundations" class="section-block">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">1. Fractal Decomposition of Collapse</h2>
+                    <p class="section-sub">Click any axis pill below to filter or jump straight to that coordinate slice in the 343-vector explorer.</p>
+                </div>
+            </div>
+
+            <div class="axes-grid">
+                <article class="axis-card">
+                    <span class="axis-label">Axis 1 · Civic Foundation (Plane 1–7)</span>
+                    <h3>The 7 Foundations</h3>
+                    <p>Maps which structural pillar of civilization is failing—from bio-physical cohesion and territorial resources to legal truth, ethics, governance, historical memory, and global standing.</p>
+                    <div class="axis-pills" id="axis1-pills"></div>
+                </article>
+
+                <article class="axis-card">
+                    <span class="axis-label">Axis 2 · Syndrome Matrix (X.1–X.7)</span>
+                    <h3>49 Sub-Plane Syndromes</h3>
+                    <p>Intersects the 7 interrogatives across each foundation (<em>Who of Who</em> through <em>Effect of Effect</em>), exposing pathologies like <em>Tribalism</em>, <em>Post-Truth</em>, <em>Kakistocracy</em>, and <em>Submission</em>.</p>
+                    <div class="axis-pills" id="axis2-pills"></div>
+                </article>
+
+                <article class="axis-card">
+                    <span class="axis-label">Axis 3 · Escalation Depth (Root → Crown)</span>
+                    <h3>7 Fractal Levels (.1–.7)</h3>
+                    <p>Traces how each syndrome penetrates a society from physical body (<em>Root · Who?</em>) and space (<em>Sacral · Where?</em>) to meaning, speech, time, and final civilizational judgment (<em>Crown · Did?</em>).</p>
+                    <div class="axis-pills" id="axis3-pills"></div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECTION 2: INTERACTIVE RUIN STACK & COLLAPSE INVERSIONS -->
+        <section id="stack" class="section-block">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">2. Core Forces vs. Collapse Inversions</h2>
+                    <p class="section-sub">Inspect how each healthy civic foundation inverts into systemic ruin. Click any tier or inversion card to explore its 49 vectors.</p>
+                </div>
+            </div>
+
+            <div class="stack-layout">
+                <div class="panel-card">
+                    <div class="svg-toolbar" role="group" aria-label="Ruin stack focus filter">
+                        <button type="button" class="mode-btn active" data-mode="all">All 7 Foundations</button>
+                        <button type="button" class="mode-btn" data-mode="material">Material &amp; Epistemic (1–3)</button>
+                        <button type="button" class="mode-btn" data-mode="institutional">Moral &amp; Executive (4–5)</button>
+                        <button type="button" class="mode-btn" data-mode="endgame">Memory &amp; Global Ruin (6–7)</button>
+                    </div>
+                    <div class="svg-wrap">
+                        <svg id="stack-svg" viewBox="0 0 680 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="7-Plane State Failure and Collapse Inversion Stack">
+                            <rect x="0" y="0" width="680" height="440" fill="#020617" rx="10" />
+                            <g id="svg-tiers-layer"></g>
+                        </svg>
+                    </div>
+                    <p id="svg-caption" class="section-sub" style="margin-top:0.75rem; font-size:0.84rem;">
+                        Click any Plane bar in the stack diagram to open its 49 collapse vectors in the Explorer below.
+                    </p>
+                </div>
+
+                <div class="inversion-list" id="inversion-list"></div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: INTERACTIVE 7x7x7 EXPLORER -->
+        <section id="explorer" class="section-block">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">3. Interactive 343-Vector Explorer</h2>
+                    <p class="section-sub">Switch Foundation Planes (Plane 1–Plane 7), filter by Sub-Plane or Depth Level, or search across all 343 collapse mechanisms and historical anchors.</p>
+                </div>
+            </div>
+
+            <div class="explorer-shell">
+                <!-- Plane 1-7 Tabs -->
+                <div class="p-tabs" id="p-tabs" role="tablist" aria-label="Foundation Planes 1 through 7"></div>
+
+                <!-- Active Plane Banner -->
+                <div class="plane-banner" id="plane-banner"></div>
+
+                <!-- Search & Filters -->
+                <div class="controls-bar">
+                    <div class="search-row">
+                        <div class="search-input-wrap">
+                            <span class="search-icon" aria-hidden="true">⌕</span>
+                            <input type="search" id="search-input" autocomplete="off"
+                                placeholder="Search all 343 vectors (e.g. 5.1.2, Kakistocracy, Weimar, Holodomor, Who is there?, Propaganda)..."
+                                aria-label="Search all 343 collapse vectors">
+                            <button type="button" id="search-clear" aria-label="Clear search">×</button>
+                        </div>
+                        <div class="search-actions">
+                            <button type="button" id="search-scope-toggle" class="toggle-btn active" title="Search across all 7 Foundation Planes simultaneously">
+                                Scope: All 343 Vectors
+                            </button>
+                            <button type="button" id="reset-filters-btn" class="toggle-btn">Reset Filters</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-group" id="subplane-filters">
+                        <span class="filter-label">Sub-Plane</span>
+                    </div>
+
+                    <div class="filter-group" id="level-filters">
+                        <span class="filter-label">Depth Level</span>
+                    </div>
+
+                    <div class="status-row">
+                        <div class="status-count" id="status-count">Showing <strong>49</strong> of <strong>343</strong> vectors</div>
+                        <div class="view-controls">
+                            <button type="button" id="view-matrix-btn" class="toggle-btn">7×7 Matrix Grid</button>
+                            <button type="button" id="view-deck-btn" class="toggle-btn">Accordion Deck</button>
+                            <button type="button" id="density-btn" class="toggle-btn">Density: Full Text</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Explorer Render Surface -->
+                <div id="explorer-surface"></div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: CROSS-PLANE DIAGNOSTIC TRACER -->
+        <section id="tracer" class="section-block">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">4. Cross-Plane Diagnostic Trace (Plane 1 → Plane 7)</h2>
+                    <p class="section-sub">Compare the same Syndrome Slot (1–7) and Fractal Level (Root → Crown) simultaneously across all seven foundations of collapse.</p>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="tracer-controls">
+                    <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.86rem;color:var(--text-secondary);">
+                        <span>Syndrome Slot (S):</span>
+                        <select id="tracer-sub" class="tracer-select" aria-label="Select Syndrome Slot for cross-plane trace"></select>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.86rem;color:var(--text-secondary);">
+                        <span>Depth Level (L):</span>
+                        <select id="tracer-lvl" class="tracer-select" aria-label="Select Depth Level for cross-plane trace"></select>
+                    </label>
+                    <button type="button" class="filter-pill" data-preset="7,7">Crown Endgames (x.7.7)</button>
+                    <button type="button" class="filter-pill" data-preset="1,1">Root Breakdowns (x.1.1)</button>
+                    <button type="button" class="filter-pill" data-preset="3,3">Solar / Truth Fractures (x.3.3)</button>
+                    <button type="button" class="filter-pill" data-preset="5,5">Throat / Execution Decay (x.5.5)</button>
+                </div>
+                <div id="tracer-spine" class="tracer-spine"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>The $7 \times 7 \times 7$ Collapse Matrix · 343 Vectors of State Failure</span>
+        <a href="./index.html" class="back-link">← Back to Core Tools</a>
+    </footer>
+
+    <!-- DETAIL MODAL / BOTTOM SHEET -->
+    <div id="vector-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-panel">
+            <div class="modal-head">
+                <div>
+                    <div id="modal-badges" style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.35rem;"></div>
+                    <h3 id="modal-title" style="margin:0;font-size:1.18rem;color:#fff;"></h3>
+                </div>
+                <button type="button" id="modal-close" class="modal-close" aria-label="Close vector inspector">×</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-foot">
+                <div style="display:flex;gap:0.45rem;">
+                    <button type="button" id="modal-prev" class="toggle-btn">← Prev Vector</button>
+                    <button type="button" id="modal-next" class="toggle-btn">Next Vector →</button>
+                </div>
+                <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                    <button type="button" id="modal-jump-matrix" class="toggle-btn">View in Plane Grid</button>
+                    <button type="button" id="modal-copy" class="toggle-btn">Copy Vector</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script id="collapse-data" type="application/json">[{"planeNum":1,"codePrefix":"1","sourcePlaneLabel":"Plane 1","title":"The Bio-Physical Foundation (WHO?)","shortTitle":"Bio-Physical","interrogative":"WHO?","alignmentNote":"","coreForce":"Identity & Population Cohesion.","collapseInversion":"Societal Liquefaction.","subplanes":[{"code":"1.1","title":"Tribalism (Who of Who)","vectors":[{"code":"1.1.1","level":"Root","interrogative":"Who?","vector":"Blood Essentialism","definition":"The reduction of identity to immutable biological characteristics. The belief that \"Who you are\" is determined solely by blood, creating a zero-sum war for genetic survival.","anchor":"Nuremberg Laws (Germany, 1935)"},{"code":"1.1.2","level":"Sacral","interrogative":"Where?","vector":"Segregation","definition":"The physical separation of the \"pure\" and \"impure\" into distinct territories. The creation of \"No Go Zones\" or ghettos where the Other is contained.","anchor":"Jim Crow Laws (USA, 1877-1964)"},{"code":"1.1.3","level":"Solar","interrogative":"What?","vector":"Divergent Reality","definition":"The tribe defines \"What is true\" differently. Facts become tribal markers; acknowledgement of shared reality is seen as betrayal of the group.","anchor":"Dreyfus Affair (France, 1894)"},{"code":"1.1.4","level":"Heart","interrogative":"Why?","vector":"Dehumanization","definition":"The removal of moral worth from the Other. They are not human \"Whos\" but \"vermin\" or \"cancer,\" justifying elimination without guilt.","anchor":"Rwandan Radio (1994)"},{"code":"1.1.5","level":"Throat","interrogative":"How?","vector":"Apartheid Legalism","definition":"The state codifies ensuring systems work differently for each group. \"How\" you are treated depends on \"Who\" you are.","anchor":"Bantustans (South Africa, 1948)"},{"code":"1.1.6","level":"Eye","interrogative":"When?","vector":"Vendetta Time","definition":"History is collapsed into a single grievance. The tribe lives in the trauma of the past, unable to conceive of a future with the Other.","anchor":"Battle of Kosovo (Serbian Myth, 1389/1990s)"},{"code":"1.1.7","level":"Crown","interrogative":"Did?","vector":"Manichean War","definition":"The final judgment. Politics is not policy, but a spiritual war between Good (Us) and Evil (Them). Coexistence is theological capitulation.","anchor":"Spanish Civil War (1936)"}]},{"code":"1.2","title":"Displacement (Where of Who)","vectors":[{"code":"1.2.1","level":"Root","interrogative":"Who?","vector":"The Vagrant","definition":"The transformation of citizens into \"excess humanity.\" The physical body exists but has no legal or social standing.","anchor":"Hoovervilles (USA, 1930)"},{"code":"1.2.2","level":"Sacral","interrogative":"Where?","vector":"De-Territorialization","definition":"The loss of sovereign control over specific regions. The state map exists, but the \"Where\" is effectively ruled by chaos or non-state actors.","anchor":"Warring States Period (China, 475 BC)"},{"code":"1.2.3","level":"Solar","interrogative":"What?","vector":"Status Hunger","definition":"The loss of functional definition. The working class loses \"What\" they are (producers/providers) and becomes \"The Left Behind.\"","anchor":"Rust Belt Decline (USA, 1980s)"},{"code":"1.2.4","level":"Heart","interrogative":"Why?","vector":"Alienation","definition":"The emotional disconnect from the nation. One feels like a foreigner in their birth country; the \"Why\" of citizenship evaporates.","anchor":"Post-WWI Germany (1920)"},{"code":"1.2.5","level":"Throat","interrogative":"How?","vector":"Criminalized Existence","definition":"The mechanism of living becomes illegal. Sleeping, sitting, or standing in public is banned, forcing the displaced into invisibility.","anchor":"English Poor Laws (1834)"},{"code":"1.2.6","level":"Eye","interrogative":"When?","vector":"Rootlessness","definition":"The severing of generational time. No connection to ancestors (past) and no stake in the land's future. The \"Who\" becomes a drift-vector.","anchor":"Highland Clearances (Scotland, 1750)"},{"code":"1.2.7","level":"Crown","interrogative":"Did?","vector":"Exile","definition":"The spiritual expulsion. Even if physically present, the soul has left the nation. The population views themselves as captives in Babylon.","anchor":"Babylonian Captivity (597 BC)"}]},{"code":"1.3","title":"Delusion (What of Who)","vectors":[{"code":"1.3.1","level":"Root","interrogative":"Who?","vector":"The Addict","definition":"The physical rejection of the self. Using chemicals (Opium/Fentanyl) to annihilate the \"Who\" and escape the pain of existence.","anchor":"Opium Wars (China, 1839)"},{"code":"1.3.2","level":"Sacral","interrogative":"Where?","vector":"The Hoard","definition":"Reality is reduced to the physical pile. \"Where\" is safety? Only in the bunker. The retraction of trust into the smallest possible space.","anchor":"Soviet Collapse Scarcity (1991)"},{"code":"1.3.3","level":"Solar","interrogative":"What?","vector":"Doublethink","definition":"The ability to hold two contradictory definitions of \"What is true\" simultaneously. A deliberate fracture of the logic centers to survive tyranny.","anchor":"Stalinist Purges (1937)"},{"code":"1.3.4","level":"Heart","interrogative":"Why?","vector":"Paranoia","definition":"The emotional belief that the universe is hostile. \"Why\" are things happening? Because *They* are plotting against you.","anchor":"McCarthyism / Red Scare (USA, 1950)"},{"code":"1.3.5","level":"Throat","interrogative":"How?","vector":"Babble","definition":"The breakdown of syntax and meaning. Language becomes noise; communication is impossible. \"How\" we speak no longer transfers truth.","anchor":"Tower of Babel (Archetype)"},{"code":"1.3.6","level":"Eye","interrogative":"When?","vector":"Hallucination","definition":"Seeing patterns in time that don't exist. Connecting random events into a grand, terrifying narrative (Apophenia).","anchor":"QAnon (2017)"},{"code":"1.3.7","level":"Crown","interrogative":"Did?","vector":"Solipsism","definition":"The retreat into the Self as the only God. \"Did\" it happen? Only if I believe it. The complete death of objective empathy.","anchor":"The \"Me\" Decade (1970s)"}]},{"code":"1.4","title":"Despair (Why of Who)","vectors":[{"code":"1.4.1","level":"Root","interrogative":"Who?","vector":"Suicidality","definition":"The active destruction of the \"Who.\" The biological organism overrides the survival instinct because the psychic pain exceeds the fear of death.","anchor":"Deaths of Despair (USA, 2010s)"},{"code":"1.4.2","level":"Sacral","interrogative":"Where?","vector":"Libido Loss","definition":"The refusal to create new life \"Where\" we are. A collapse in birth rates because the future is viewed as uninhabitable.","anchor":"Japan's Lost Decades (1990-Present)"},{"code":"1.4.3","level":"Solar","interrogative":"What?","vector":"Learned Helplessness","definition":"The belief that \"What\" you do doesn't matter. The agency feedback loop is broken; effort yields no result.","anchor":"Great Depression Psychology (1929)"},{"code":"1.4.4","level":"Heart","interrogative":"Why?","vector":"Acedia","definition":"Spiritual sloth. A profound indifference to being. \"Why\" bother? The refusal to care, feel, or love.","anchor":"Late Roman Malaise (400 AD)"},{"code":"1.4.5","level":"Throat","interrogative":"How?","vector":"Silence","definition":"The cessation of cultural output. \"How\" we express ourselves—art, music, debate—simply stops. The culture goes quiet.","anchor":"Cultural Revolution (China, 1966)"},{"code":"1.4.6","level":"Eye","interrogative":"When?","vector":"Fatalism","definition":"The belief that the end is already written. \"When\" is the crash? Soon. There is no point in planting trees.","anchor":"Aztec Conquest (1519)"},{"code":"1.4.7","level":"Crown","interrogative":"Did?","vector":"Nihilism","definition":"The final negation. \"Did\" any of it matter? No. The total rejection of meaning, value, and purpose.","anchor":"Russian Nihilist Movement (1860s)"}]},{"code":"1.5","title":"Criminality (How of Who)","vectors":[{"code":"1.5.1","level":"Root","interrogative":"Who?","vector":"The Brute","definition":"Identity is defined by physical dominance. \"Who\" rules? The strongest. Violence becomes the primary language of the self.","anchor":"\"Wild West\" (1870s)"},{"code":"1.5.2","level":"Sacral","interrogative":"Where?","vector":"Theft (Seizure)","definition":"Ownership is determined by force. \"Where\" is your property? It belongs to whoever can take it.","anchor":"Viking Raids (800 AD)"},{"code":"1.5.3","level":"Solar","interrogative":"What?","vector":"Fraud","definition":"Definition is a trick. \"What\" is this contract? A lie. Deception becomes the standard operating procedure of commerce.","anchor":"Enron / Madoff (2001/2008)"},{"code":"1.5.4","level":"Heart","interrogative":"Why?","vector":"Cruelty","definition":"\"Why\" do it? Because I enjoy it. The derivation of pleasure from the suffering of others (Sadism) becomes a status marker.","anchor":"Spanish Inquisition (1478)"},{"code":"1.5.5","level":"Throat","interrogative":"How?","vector":"Gang Rule","definition":"\"How\" society works is via the code of the street (Omerta). State law is replaced by the decree of local warlords.","anchor":"Al Capone's Chicago (1920s)"},{"code":"1.5.6","level":"Eye","interrogative":"When?","vector":"The Recruit","definition":"The corruption of the future. \"When\" do they start? Young. The systematic indoctrination of children into violence.","anchor":"Sierra Leone Child Soldiers (1990s)"},{"code":"1.5.7","level":"Crown","interrogative":"Did?","vector":"Warlordism","definition":"The fragmentation of sovereignty. \"Did\" the state exist? No, only the Warlord's domain. Rival crowns in one land.","anchor":"Somalia (1991)"}]},{"code":"1.6","title":"Reactionism (Cause of Who)","vectors":[{"code":"1.6.1","level":"Root","interrogative":"Who?","vector":"Nativism","definition":"\"Who\" belongs? Only the original stock. Violent rejection of foreign bodies/genes as a contamination threat.","anchor":"Know-Nothing Party (USA, 1850s)"},{"code":"1.6.2","level":"Sacral","interrogative":"Where?","vector":"Wall-Building","definition":"Obsession with the perimeter. \"Where\" does it end? Here. The belief that physical barriers can stop metaphysical change.","anchor":"Berlin Wall (1961)"},{"code":"1.6.3","level":"Solar","interrogative":"What?","vector":"Anti-Intellectualism","definition":"\"What\" is truth? Whatever feels right. Rejection of expert definitions, science, and complexity in favor of \"gut\" feelings.","anchor":"Pol Pot's Year Zero (1975)"},{"code":"1.6.4","level":"Heart","interrogative":"Why?","vector":"Resentment","definition":"\"Why\" are they succeeding? Because they cheated me. Politics driven by envy and the desire to punish the beneficiaries of change.","anchor":"Post-Reconstruction South (1877)"},{"code":"1.6.5","level":"Throat","interrogative":"How?","vector":"Censorship","definition":"\"How\" do we speak? Quietly. The suppression of new ideas, words, or art that challenge the static order.","anchor":"Hays Code (USA, 1930)"},{"code":"1.6.6","level":"Eye","interrogative":"When?","vector":"Revanchism","definition":"\"When\" was it good? Before *They* took it. The political desire to violently retake lost territory or status.","anchor":"Putin's Ukraine War (2014)"},{"code":"1.6.7","level":"Crown","interrogative":"Did?","vector":"Fundamentalism","definition":"\"Did\" God say this? Yes. The retreat into rigid, archaic dogma as a shield against the chaos of the present.","anchor":"Iranian Revolution (1979)"}]},{"code":"1.7","title":"Atomization (Effect of Who)","vectors":[{"code":"1.7.1","level":"Root","interrogative":"Who?","vector":"The Hermit","definition":"\"Who\" is there? No one. The physical isolation of the individual from family, neighbors, and kin.","anchor":"COVID Lockdowns (2020)"},{"code":"1.7.2","level":"Sacral","interrogative":"Where?","vector":"Transactionalism","definition":"\"Where\" is the relationship? In the wallet. Viewing all human interaction as a marketplace exchange.","anchor":"Neoliberalism (1980s)"},{"code":"1.7.3","level":"Solar","interrogative":"What?","vector":"The Echo Chamber","definition":"\"What\" did you hear? Only what I liked. The segregation of information into self-reinforcing loops (Silos).","anchor":"Facebook Algorithm (2010s)"},{"code":"1.7.4","level":"Heart","interrogative":"Why?","vector":"Loneliness","definition":"\"Why\" does it hurt? Because we are social animals. Epidemic levels of social pain and lack of connection.","anchor":"Bowling Alone (2000)"},{"code":"1.7.5","level":"Throat","interrogative":"How?","vector":"Distrust","definition":"\"How\" do we work together? We don't. The refusal to collaborate or form coalitions due to suspicion.","anchor":"Watergate Era (USA, 1974)"},{"code":"1.7.6","level":"Eye","interrogative":"When?","vector":"Presentism","definition":"\"When\" matters? Now. The loss of connection to ancestors (past glory) and descendants (future duty).","anchor":"Consumer Culture (1950s)"},{"code":"1.7.7","level":"Crown","interrogative":"Did?","vector":"Anomie","definition":"\"Did\" rules exist? No. The state of normlessness, where society provides no moral guidance to the individual.","anchor":"Weimar Cabaret Culture (1920s)"}]}]},{"planeNum":2,"codePrefix":"2","sourcePlaneLabel":"Plane 3","title":"The Territorial/Economic Foundation (WHERE?)","shortTitle":"Territorial/Economic","interrogative":"WHERE?","alignmentNote":"Note: Numbered 2.1–2.7 along the Sacral (Where?) progression; retains the verbatim source section header (Plane 3 · Q3 Where).","coreForce":"Resources, Context, & Material Wealth.","collapseInversion":"Resource Exhaustion & Capture.","subplanes":[{"code":"2.1","title":"Supply Break (Who of Where)","vectors":[{"code":"2.1.1","level":"Root","interrogative":"Who?","vector":"Starvation","definition":"\"Who\" eats? No one. The physical lack of calories/energy required to sustain the biological population.","anchor":"Holodomor (Ukraine, 1932)"},{"code":"2.1.2","level":"Sacral","interrogative":"Where?","vector":"The Bottleneck","definition":"\"Where\" is it stuck? The Chokepoint. The failure of distribution networks (Suez, Ports) halts the flow of goods.","anchor":"Suez Crisis (1956)"},{"code":"2.1.3","level":"Solar","interrogative":"What?","vector":"Price Blindness","definition":"\"What\" does it cost? Unknown. The failure of the price mechanism to signal scarcity, leading to allocation chaos.","anchor":"Venezuelan Hyperinflation (2016)"},{"code":"2.1.4","level":"Heart","interrogative":"Why?","vector":"Panic","definition":"\"Why\" buy? Fear. The emotional stampede to acquire goods, creating artificial scarcity via the feedback loop.","anchor":"Toilet Paper Panic (2020)"},{"code":"2.1.5","level":"Throat","interrogative":"How?","vector":"The Black Market","definition":"\"How\" do we get it? Illegally. Formal distribution collapses; criminal networks become the only suppliers.","anchor":"Prohibition (USA, 1920)"},{"code":"2.1.6","level":"Eye","interrogative":"When?","vector":"Hoarding","definition":"\"When\" do we need it? Later. Strategic pre-positioning of stocks by elites, draining the active market.","anchor":"Cold War Bunkers (1960s)"},{"code":"2.1.7","level":"Crown","interrogative":"Did?","vector":"Autarky","definition":"\"Did\" we trade? No. The forced retreat into inefficient self-sufficiency, severing global ties.","anchor":"North Korea (Juche)"}]},{"code":"2.2","title":"Invasion (Where of Where)","vectors":[{"code":"2.2.1","level":"Root","interrogative":"Who?","vector":"Infiltration","definition":"\"Who\" is inside? The Enemy. The physical entry of hostile actors disguised as benign elements.","anchor":"Trojan Horse (Mythic)"},{"code":"2.2.2","level":"Sacral","interrogative":"Where?","vector":"Occupation","definition":"\"Where\" are they? Everywhere. Hostile military control of sovereign territory.","anchor":"Vichy France (1940)"},{"code":"2.2.3","level":"Solar","interrogative":"What?","vector":"Jurisdiction Clash","definition":"\"What\" law applies? Theirs. The conflict between the sovereign's law and the occupier's will.","anchor":"Fugitive Slave Act (USA, 1850)"},{"code":"2.2.4","level":"Heart","interrogative":"Why?","vector":"Violation","definition":"\"Why\" does it hurt? It is rape. The profound psychological trauma of having ones borders/home penetrated by force.","anchor":"9/11 Attacks (2001)"},{"code":"2.2.5","level":"Throat","interrogative":"How?","vector":"Language Death","definition":"\"How\" do we speak? In their tongue. The displacement of the native language by the conqueror's code.","anchor":"Welsh Not (1800s)"},{"code":"2.2.6","level":"Eye","interrogative":"When?","vector":"Colonization","definition":"\"When\" is this? Their Era. The replacement of native history and culture with the imperial narrative.","anchor":"British Raj (India, 1858)"},{"code":"2.2.7","level":"Crown","interrogative":"Did?","vector":"Annexation","definition":"\"Did\" it exist? Only on old maps. The formal, legal erasure of sovereignty and absorption into the Other.","anchor":"Crimean Annexation (2014)"}]},{"code":"2.3","title":"Inflation (What of Where)","vectors":[{"code":"2.3.1","level":"Root","interrogative":"Who?","vector":"Subsistence","definition":"\"Who\" thrives? No one. The economy is reduced to bare biological survival; all surplus is erased.","anchor":"Irish Famine (1845)"},{"code":"2.3.2","level":"Sacral","interrogative":"Where?","vector":"Barter","definition":"\"Where\" is the money? Worthless. The return to physical trade (cigarettes, gold) as currency collapses.","anchor":"Post-WWII Germany (Cigarettes)"},{"code":"2.3.3","level":"Solar","interrogative":"What?","vector":"Speculation","definition":"\"What\" is value? A gamble. The economy shifts from production to betting on price fluctuations.","anchor":"Tulip Mania (1637)"},{"code":"2.3.4","level":"Heart","interrogative":"Why?","vector":"Anxiety","definition":"\"Why\" save? It rots. The constant, gnawing fear of destitution as savings evaporate in real-time.","anchor":"Stagflation (USA, 1970s)"},{"code":"2.3.5","level":"Throat","interrogative":"How?","vector":"Counterfeiting","definition":"\"How\" is it made? Fake. The proliferation of false value and fraudulent currency destroying trust.","anchor":"Operation Bernhard (Nazi Plot, 1942)"},{"code":"2.3.6","level":"Eye","interrogative":"When?","vector":"Short-Termism","definition":"\"When\" is the return? Now. The inability to plan for the future because the unit of account is unstable.","anchor":"Dotcom Bubble (2000)"},{"code":"2.3.7","level":"Crown","interrogative":"Did?","vector":"Debasement","definition":"\"Did\" it hold value? No. The ruler dilutes the metal, stealing wealth from every holder of the coin.","anchor":"Roman Denarius (3rd Century)"}]},{"code":"2.4","title":"Debt Trap (Why of Where)","vectors":[{"code":"2.4.1","level":"Root","interrogative":"Who?","vector":"Peonage","definition":"\"Who\" works? The Debtor. Citizens reduced to working solely to pay interest, not to build their own future.","anchor":"Sharecropping (USA, 1870s)"},{"code":"2.4.2","level":"Sacral","interrogative":"Where?","vector":"Foreclosure","definition":"\"Where\" do you live? Nowhere. The seizure of homes and national assets by creditors.","anchor":"2008 Housing Crisis"},{"code":"2.4.3","level":"Solar","interrogative":"What?","vector":"Austerity","definition":"\"What\" is left? Nothing. The cutting of essential services (food, health) to service the debt.","anchor":"Greek Crisis (2010)"},{"code":"2.4.4","level":"Heart","interrogative":"Why?","vector":"Shame","definition":"\"Why\" are we weak? Bad credit. The national humiliation of insolvency and begging for loans.","anchor":"Versailles Reparations (1919)"},{"code":"2.4.5","level":"Throat","interrogative":"How?","vector":"Tribute","definition":"\"How\" do we pay? With sovereignty. Paying \"protection money\" to stronger powers to avoid destruction.","anchor":"Danegeld (991 AD)"},{"code":"2.4.6","level":"Eye","interrogative":"When?","vector":"Usury","definition":"\"When\" does it end? Never. Predatory lending practices that ensure the principal can never be repaid.","anchor":"Payday Lenders (2000s)"},{"code":"2.4.7","level":"Crown","interrogative":"Did?","vector":"Default","definition":"\"Did\" we pay? No. The total collapse of creditworthiness; expulsion from the financial system.","anchor":"Argentina Default (2001)"}]},{"code":"2.5","title":"Decay (How of Where)","vectors":[{"code":"2.5.1","level":"Root","interrogative":"Who?","vector":"The Rot","definition":"\"Who\" tends it? Nature. The physical degradation of materials (rust, crumbling concrete) reclaiming the built world.","anchor":"Rust Belt (USA, 1980s)"},{"code":"2.5.2","level":"Sacral","interrogative":"Where?","vector":"Grid Failure","definition":"\"Where\" is the power? Gone. The collapse of the energy/water networks that sustain advanced life.","anchor":"Texas Power Crisis (2021)"},{"code":"2.5.3","level":"Solar","interrogative":"What?","vector":"Obsolescence","definition":"\"What\" is this? Junk. Technology becomes outdated, unfixable, and useless.","anchor":"Soviet Computing (1980s)"},{"code":"2.5.4","level":"Heart","interrogative":"Why?","vector":"Squalor","definition":"\"Why\" fix it? No point. The psychological acceptance of filth, disorder, and ugliness.","anchor":"Victorian Slums (1850s)"},{"code":"2.5.5","level":"Throat","interrogative":"How?","vector":"Neglect","definition":"\"How\" did it break? ignored. The systematic failure to perform maintenance due to corruption or apathy.","anchor":"Flint Water Crisis (2014)"},{"code":"2.5.6","level":"Eye","interrogative":"When?","vector":"Ruins","definition":"\"When\" was this built? Long ago. Living amidst the wreckage of a superior past civilization.","anchor":"Fall of Rome (476 AD)"},{"code":"2.5.7","level":"Crown","interrogative":"Did?","vector":"Entropic Doom","definition":"\"Did\" it last? No. The system is consumed by the inevitable slide into chaos (Thermodynamics).","anchor":"Heat Death (Physics)"}]},{"code":"2.6","title":"Asset Strip (Cause of Where)","vectors":[{"code":"2.6.1","level":"Root","interrogative":"Who?","vector":"Enclosure","definition":"\"Who\" enters? Owners only. The fencing off of the public commons, denying access to the people.","anchor":"Enclosure Acts (UK, 1700s)"},{"code":"2.6.2","level":"Sacral","interrogative":"Where?","vector":"Extraction","definition":"\"Where\" does wealth go? Out. Removing value from the land without reinvesting in the community.","anchor":"Belgian Congo (1885)"},{"code":"2.6.3","level":"Solar","interrogative":"What?","vector":"Rent-Seeking","definition":"\"What\" do you make? Nothing. Profiting from ownership rights rather than creating new value.","anchor":"Feudal Landlordism"},{"code":"2.6.4","level":"Heart","interrogative":"Why?","vector":"Greed","definition":"\"Why\" take it all? I want it. The elevation of private profit over the public good.","anchor":"Gordon Gekko (1987)"},{"code":"2.6.5","level":"Throat","interrogative":"How?","vector":"Corruption","definition":"\"How\" did you get it? Bribes. Selling state assets to cronies for pennies on the dollar.","anchor":"Post-Soviet Oligarchs (1990s)"},{"code":"2.6.6","level":"Eye","interrogative":"When?","vector":"Looting","definition":"\"When\" do we take? Now. The theft of cultural heritage and national wealth during chaos.","anchor":"Nazi Art Theft (1940s)"},{"code":"2.6.7","level":"Crown","interrogative":"Did?","vector":"Feudalism","definition":"\"Did\" we own it? No. The return to a society of Lords (Owners) and Serfs (Renters).","anchor":"Gig Economy (2010s)"}]},{"code":"2.7","title":"Sanctions (Effect of Where)","vectors":[{"code":"2.7.1","level":"Root","interrogative":"Who?","vector":"Scarcity","definition":"\"Who\" suffers? The Poor. The lack of imported goods lowers the biological standard of living.","anchor":"Cuba Special Period (1990s)"},{"code":"2.7.2","level":"Sacral","interrogative":"Where?","vector":"Blockade","definition":"\"Where\" can we go? Nowhere. The physical prevention of trade and movement.","anchor":"Berlin Blockade (1948)"},{"code":"2.7.3","level":"Solar","interrogative":"What?","vector":"Smuggling","definition":"\"What\" is this? Contraband. Trade becomes criminalized; the economy goes underground.","anchor":"Prohibition Rum-running (1920s)"},{"code":"2.7.4","level":"Heart","interrogative":"Why?","vector":"Victimhood","definition":"\"Why\" are we poor? *They* did it. Blaming external powers for all internal failures.","anchor":"Post-WWI Germany"},{"code":"2.7.5","level":"Throat","interrogative":"How?","vector":"Censorship","definition":"\"How\" do we talk? We don't. Cutting off communication with the outside world.","anchor":"Great Firewall of China"},{"code":"2.7.6","level":"Eye","interrogative":"When?","vector":"Pariah Status","definition":"\"When\" are we welcomed? Never. Being shunned by the global community as a moral leper.","anchor":"Apartheid South Africa (1980s)"},{"code":"2.7.7","level":"Crown","interrogative":"Did?","vector":"Autarky","definition":"\"Did\" we survive? Barely. Forced self-reliance leading to poverty and stagnation.","anchor":"Juche (North Korea)"}]}]},{"planeNum":3,"codePrefix":"3","sourcePlaneLabel":"Plane 2","title":"The Definitional & Legal Foundation (WHAT?)","shortTitle":"Definitional & Legal","interrogative":"WHAT?","alignmentNote":"Note: Numbered 3.1–3.7 along the Solar (What?) progression; retains the verbatim source section header (Plane 2 · Q2 What).","coreForce":"Constitution, Law, & Shared Truth.","collapseInversion":"Epistemic Nihilism.","subplanes":[{"code":"3.1","title":"Two Realities (Who of What)","vectors":[{"code":"3.1.1","level":"Root","interrogative":"Who?","vector":"Physical Segregation","definition":"\"Who\" is your neighbor? Only those who think like you. The physical sorting of the population into distinct reality-tunnels.","anchor":"Mason-Dixon Line (1860s)"},{"code":"3.1.2","level":"Sacral","interrogative":"Where?","vector":"The Filter Bubble","definition":"\"Where\" do you get news? The Feed. Algorithmic sorting creates invisible borders; one never encounters a contradictory fact.","anchor":"Facebook Feed (2016)"},{"code":"3.1.3","level":"Solar","interrogative":"What?","vector":"Incommensurability","definition":"\"What\" does it mean? We can't agree. The inability to translate concepts between groups; language breaks down.","anchor":"Reformation Wars (1500s)"},{"code":"3.1.4","level":"Heart","interrogative":"Why?","vector":"Demonization","definition":"\"Why\" do they think that? They are Evil. Political disagreement is reframed as a battle against Satanic forces.","anchor":"McCarthyism (USA, 1950s)"},{"code":"3.1.5","level":"Throat","interrogative":"How?","vector":"Propaganda","definition":"\"How\" is truth made? By the Party. Information is not for enlightening, but for weaponizing against the enemy.","anchor":"Goebbels' Ministry (1933)"},{"code":"3.1.6","level":"Eye","interrogative":"When?","vector":"The Conspiracy","definition":"\"When\" did it start? Centuries ago. Elaborate, multi-generational fictions used to explain the content of the Schism.","anchor":"Protocols of Zion (1903)"},{"code":"3.1.7","level":"Crown","interrogative":"Did?","vector":"Cold Civil War","definition":"\"Did\" war begin? Yes, in the mind. A state of total hostility exists before a single shot is fired.","anchor":"\"Bleeding Kansas\" (1850s)"}]},{"code":"3.2","title":"Fracture (Where of What)","vectors":[{"code":"3.2.1","level":"Root","interrogative":"Who?","vector":"The Militia","definition":"\"Who\" polices? Our boys. Local armed groups replace the state monopoly on violence.","anchor":"Freikorps (Weimar, 1919)"},{"code":"3.2.2","level":"Sacral","interrogative":"Where?","vector":"Secession","definition":"\"Where\" is the border? Here. Regions formally attempt to leave the union and create new sovereignty.","anchor":"The Confederacy (1861)"},{"code":"3.2.3","level":"Solar","interrogative":"What?","vector":"Nullification","definition":"\"What\" is the law? Whatever we say. Sub-state units refuse to enforce federal laws they dislike.","anchor":"Nullification Crisis (1832)"},{"code":"3.2.4","level":"Heart","interrogative":"Why?","vector":"Disloyalty","definition":"\"Why\" obey? He is not my King. The transfer of emotional allegiance from the Center to the Local Chief.","anchor":"Warlord Era China (1916)"},{"code":"3.2.5","level":"Throat","interrogative":"How?","vector":"Decree vs Decree","definition":"\"How\" do we rule? By conflict. Competing legal orders issue contradictory commands to the same population.","anchor":"The Great Schism (1378)"},{"code":"3.2.6","level":"Eye","interrogative":"When?","vector":"Balkanization","definition":"\"When\" did we split? Irreversibly. The fragmentation of the map into smaller, hostile ethnic/political units.","anchor":"Yugoslavia (1991)"},{"code":"3.2.7","level":"Crown","interrogative":"Did?","vector":"Anarchy","definition":"\"Did\" the state survive? No. The absence of any recognized central authority; the map is blank.","anchor":"Somalia (1991)"}]},{"code":"3.3","title":"Post-Truth (What of What)","vectors":[{"code":"3.3.1","level":"Root","interrogative":"Who?","vector":"Denial","definition":"\"Who\" says? I reject it. The rejection of physical evidence (climate, virus) because it hurts the Identity.","anchor":"Lysenkoism (USSR, 1930s)"},{"code":"3.3.2","level":"Sacral","interrogative":"Where?","vector":"Relativism","definition":"\"Where\" is truth? Nowhere. The belief that \"My Truth\" is just as valid as \"The Truth.\"","anchor":"Postmodernism (1970s)"},{"code":"3.3.3","level":"Solar","interrogative":"What?","vector":"Agnotology","definition":"\"What\" do we know? Nothing. The deliberate manufacture of doubt to stall action.","anchor":"Tobacco Lobby (1960s)"},{"code":"3.3.4","level":"Heart","interrogative":"Why?","vector":"Cynicism","definition":"\"Why\" listen? It's all lies. The belief that *everyone* is lying, so one might as well believe what feels good.","anchor":"Soviet \"Pravda\" Era"},{"code":"3.3.5","level":"Throat","interrogative":"How?","vector":"The Power Lie","definition":"\"How\" do I lie? Boldly. Lying not to deceive, but to demonstrate power over reality itself.","anchor":"Trump's \"Sharpiegate\" (2019)"},{"code":"3.3.6","level":"Eye","interrogative":"When?","vector":"Gaslighting","definition":"\"When\" did that happen? It didn't. Manipulation causing the target to question their own memory/sanity.","anchor":"Stalin's Show Trials (1937)"},{"code":"3.3.7","level":"Crown","interrogative":"Did?","vector":"Nihilism","definition":"\"Did\" truth exist? Never. The philosophical rejection of the concept of objective reality.","anchor":"Putin's \"Firehose of Falsehood\""}]},{"code":"3.4","title":"Cynicism (Why of What)","vectors":[{"code":"3.4.1","level":"Root","interrogative":"Who?","vector":"Survivalism","definition":"\"Who\" do you trust? Me. The retraction of the trust circle to the biological self/family.","anchor":"Prepper Movement"},{"code":"3.4.2","level":"Sacral","interrogative":"Where?","vector":"Hedging","definition":"\"Where\" is your money? Offshore. Betting on the collapse of the system (Gold/Crypto) as a strategy.","anchor":"2008 Financial Crisis"},{"code":"3.4.3","level":"Solar","interrogative":"What?","vector":"Skepticism","definition":"\"What\" is the fact? I doubt it. An unhealthy refusal to believe valid information due to fear of being duped.","anchor":"Anti-Vax Movement"},{"code":"3.4.4","level":"Heart","interrogative":"Why?","vector":"Misanthropy","definition":"\"Why\" help? Humans are trash. The hatred of humanity/society as a justification for withdrawal.","anchor":"Unabomber Manifesto (1995)"},{"code":"3.4.5","level":"Throat","interrogative":"How?","vector":"Sarcasm","definition":"\"How\" do we talk? With a sneer. Interactions reduced to mockery/irony; sincerity is \"cringe.\"","anchor":"Irony Culture (2010s)"},{"code":"3.4.6","level":"Eye","interrogative":"When?","vector":"Pessimism","definition":"\"When\" does it get better? Never. The belief that decline is the only vector.","anchor":"Schopenhauer's Philosophy"},{"code":"3.4.7","level":"Crown","interrogative":"Did?","vector":"Fatalism","definition":"\"Did\" we try? No use. Resignation to the inevitable end; the refusal to struggle.","anchor":"Late Ottoman Empire"}]},{"code":"3.5","title":"Lawfare (How of What)","vectors":[{"code":"3.5.1","level":"Root","interrogative":"Who?","vector":"Persecution","definition":"\"Who\" is jailed? The Enemy. The physical imprisonment of political opponents to neutralize them.","anchor":"Alien & Sedition Acts (1798)"},{"code":"3.5.2","level":"Sacral","interrogative":"Where?","vector":"Seizure","definition":"\"Where\" is his land? Mine. The confiscation of assets using the color of law.","anchor":"Dissolution of Monasteries (1536)"},{"code":"3.5.3","level":"Solar","interrogative":"What?","vector":"Selective Justice","definition":"\"What\" crime? Whatever we find. \"Show me the man, I'll show you the crime.\" Total discretionary enforcement.","anchor":"Lavrentiy Beria (USSR)"},{"code":"3.5.4","level":"Heart","interrogative":"Why?","vector":"Vengeance","definition":"\"Why\" sue? To hurt him. Using the court system for revenge, not for justice.","anchor":"Sulla's Proscriptions (82 BC)"},{"code":"3.5.5","level":"Throat","interrogative":"How?","vector":"Indictment","definition":"\"How\" do we stop him? Charge him. Using legal fillings to disrupt the opponent's political activity.","anchor":"Lula da Silva (Brazil 2018)"},{"code":"3.5.6","level":"Eye","interrogative":"When?","vector":"Norm Breaking","definition":"\"When\" did we do this? Never before. Violating historical norms/precedents to secure a momentary win.","anchor":"Court Packing Schemes (1937)"},{"code":"3.5.7","level":"Crown","interrogative":"Did?","vector":"Tyranny","definition":"\"Did\" the law matter? No. The Law is simply the will of the Strong.","anchor":"Absolute Monarchy (France)"}]},{"code":"3.6","title":"Crisis (Cause of What)","vectors":[{"code":"3.6.1","level":"Root","interrogative":"Who?","vector":"The Mob","definition":"\"Who\" decides? The Crowd. Physical contestation of power in the streets; rule by riot.","anchor":"1968 DNC Riots"},{"code":"3.6.2","level":"Sacral","interrogative":"Where?","vector":"Dual Power","definition":"\"Where\" is the seat? Occupied. Two claimants to the same office; two capitals.","anchor":"The Great Western Schism (1300s)"},{"code":"3.6.3","level":"Solar","interrogative":"What?","vector":"Deadlock","definition":"\"What\" is the result? Unknown. The inability of the system to legally resolve a dispute.","anchor":"Election of 1876"},{"code":"3.6.4","level":"Heart","interrogative":"Why?","vector":"Panic","definition":"\"Why\" run? Chaos. The public fear that the center cannot hold.","anchor":"The Terror (France, 1793)"},{"code":"3.6.5","level":"Throat","interrogative":"How?","vector":"Martial Law","definition":"\"How\" do we profit? By force. The suspension of civil rights to maintain order.","anchor":"Poland (1981)"},{"code":"3.6.6","level":"Eye","interrogative":"When?","vector":"The Coup","definition":"\"When\" did he take power? Last night. Extra-legal seizure of the state apparatus.","anchor":"Pinochet (Chile, 1973)"},{"code":"3.6.7","level":"Crown","interrogative":"Did?","vector":"Dictatorship","definition":"\"Did\" democracy fail? Yes. The permanent suspension of the constitution.","anchor":"Caesar (49 BC)"}]},{"code":"3.7","title":"Illegitimacy (Effect of What)","vectors":[{"code":"3.7.1","level":"Root","interrogative":"Who?","vector":"Resistance","definition":"\"Who\" obeys? No one. The passive or active refusal to comply with state orders.","anchor":"Gandhi's Salt March (1930)"},{"code":"3.7.2","level":"Sacral","interrogative":"Where?","vector":"Tax Strike","definition":"\"Where\" is the revenue? Kept. The refusal to fund the state, starving the beast.","anchor":"French Revolution (1789)"},{"code":"3.7.3","level":"Solar","interrogative":"What?","vector":"Delegitimization","definition":"\"What\" is he? Fake. Creating narratives that prove the ruler is invalid (Birtherism).","anchor":"Birtherism (2011)"},{"code":"3.7.4","level":"Heart","interrogative":"Why?","vector":"Contempt","definition":"\"Why\" bow? He is a joke. The loss of awe/respect for authority figures.","anchor":"Ceausescu's Final Speech (1989)"},{"code":"3.7.5","level":"Throat","interrogative":"How?","vector":"Protest","definition":"\"How\" do we speak? Scream. Mass vocal opposition filling the squares.","anchor":"Arab Spring (2011)"},{"code":"3.7.6","level":"Eye","interrogative":"When?","vector":"Usurpation","definition":"\"When\" did he steal it? Election Night. The claim that the ruler stole power.","anchor":"War of the Roses (1455)"},{"code":"3.7.7","level":"Crown","interrogative":"Did?","vector":"Revolution","definition":"\"Did\" he fall? Yes. The violent overthrow of the illegitimate order.","anchor":"Russian Revolution (1917)"}]}]},{"planeNum":4,"codePrefix":"4","sourcePlaneLabel":"Plane 4","title":"The Moral/Purposeful Foundation (WHY?)","shortTitle":"Moral/Purposeful","interrogative":"WHY?","alignmentNote":"","coreForce":"Values, Ethics, & The \"Soul\".","collapseInversion":"The Moral Inversion.","subplanes":[{"code":"4.1","title":"Cruelty (Who of Why)","vectors":[{"code":"4.1.1","level":"Root","interrogative":"Who?","vector":"Torture","definition":"\"Who\" screams? The Victim. The physical infliction of pain on the body.","anchor":"Abu Ghraib (2004)"},{"code":"4.1.2","level":"Sacral","interrogative":"Where?","vector":"Deprivation","definition":"\"Where\" is the food? Withheld. Starving a population as a tool of control.","anchor":"Holodomor (USSR, 1932)"},{"code":"4.1.3","level":"Solar","interrogative":"What?","vector":"Justification","definition":"\"What\" is the reason? Science. Using logic to explain why cruelty is actually \"Good.\"","anchor":"Social Darwinism (1800s)"},{"code":"4.1.4","level":"Heart","interrogative":"Why?","vector":"Sadism","definition":"\"Why\" do it? It feels good. The derivation of pleasure from the suffering of others.","anchor":"Caligula (40 AD)"},{"code":"4.1.5","level":"Throat","interrogative":"How?","vector":"Hate Speech","definition":"\"How\" do we speak of them? Cockroaches. Official dehumanization via media.","anchor":"Rwandan Radio (1994)"},{"code":"4.1.6","level":"Eye","interrogative":"When?","vector":"Cycle of Abuse","definition":"\"When\" does it stop? Never. Trauma repeating itself generationally.","anchor":"Versailles Treaty (1919)"},{"code":"4.1.7","level":"Crown","interrogative":"Did?","vector":"Evil","definition":"\"Did\" God see? We killed Him. Alignment with pure destruction/anti-life.","anchor":"The Holocaust (1941)"}]},{"code":"4.2","title":"Exclusion (Where of Why)","vectors":[{"code":"4.2.1","level":"Root","interrogative":"Who?","vector":"Ghettoization","definition":"\"Who\" lives there? The Unclean. Physical separation into low-resource zones.","anchor":"Warsaw Ghetto (1940)"},{"code":"4.2.2","level":"Sacral","interrogative":"Where?","vector":"Disenfranchisement","definition":"\"Where\" is the vote? Denied. Stripping the Other of political agency.","anchor":"Jim Crow Laws"},{"code":"4.2.3","level":"Solar","interrogative":"What?","vector":"Othering","definition":"\"What\" are they? Aliens. Defining \"Real Americans\" vs \"Them.\"","anchor":"Chinese Exclusion Act (1882)"},{"code":"4.2.4","level":"Heart","interrogative":"Why?","vector":"Bigotry","definition":"\"Why\" hate? Disgust. Emotional repulsion towards the Other.","anchor":"KKK (1865)"},{"code":"4.2.5","level":"Throat","interrogative":"How?","vector":"The Slur","definition":"\"How\" do we name them? Epithets. Normalization of derogatory language.","anchor":"Nazi Propaganda"},{"code":"4.2.6","level":"Eye","interrogative":"When?","vector":"Scapegoating","definition":"\"When\" are we safe? Once they are gone. Blaming the Other for all ills.","anchor":"Pogroms"},{"code":"4.2.7","level":"Crown","interrogative":"Did?","vector":"Ethnostate","definition":"\"Did\" we purify? Yes. The goal of a racially pure state.","anchor":"White Nationalism"}]},{"code":"4.3","title":"Hypocrisy (What of Why)","vectors":[{"code":"4.3.1","level":"Root","interrogative":"Who?","vector":"Luxury","definition":"\"Who\" feasts? The King. Elites living well while the people starve.","anchor":"French Court (1780s)"},{"code":"4.3.2","level":"Sacral","interrogative":"Where?","vector":"Immunity","definition":"\"Where\" is the law? Not here. Rules apply to thee, not to me.","anchor":"Partygate (UK, 2021)"},{"code":"4.3.3","level":"Solar","interrogative":"What?","vector":"Double Standard","definition":"\"What\" is allowed? Whatever I do. Two distinct rule sets for rulers and ruled.","anchor":"Soviet Nomenklatura"},{"code":"4.3.4","level":"Heart","interrogative":"Why?","vector":"Betrayal","definition":"\"Why\" lie? I can. Leaders acting against their stated moral values.","anchor":"Televangelist Scandals"},{"code":"4.3.5","level":"Throat","interrogative":"How?","vector":"Gaslighting","definition":"\"How\" dare you ask? Denying the obvious privilege to the faces of the poor.","anchor":"\"Let them eat cake\""},{"code":"4.3.6","level":"Eye","interrogative":"When?","vector":"Corruption","definition":"\"When\" was he honest? Never. A history of self-dealing.","anchor":"Teapot Dome (1923)"},{"code":"4.3.7","level":"Crown","interrogative":"Did?","vector":"Decadence","definition":"\"Did\" it last? No. Moral rot at the top collapses the structure.","anchor":"Fall of Rome"}]},{"code":"4.4","title":"Greed (Why of Why)","vectors":[{"code":"4.4.1","level":"Root","interrogative":"Who?","vector":"Hoarding","definition":"\"Who\" keeps it? Me. Keeping resources from the needy to stack points.","anchor":"Gilded Age Monopolies"},{"code":"4.4.2","level":"Sacral","interrogative":"Where?","vector":"Predation","definition":"\"Where\" is the profit? The Weak. Feeding on the vulnerable (Foreclosure).","anchor":"Subprime Mortgages (2008)"},{"code":"4.4.3","level":"Solar","interrogative":"What?","vector":"Marketism","definition":"\"What\" is value? Price. The belief that everything has a price tag.","anchor":"Neoliberalism"},{"code":"4.4.4","level":"Heart","interrogative":"Why?","vector":"Avarice","definition":"\"Why\" want more? Hunger. Insatiable desire for accumulation.","anchor":"Wall Street (1980s)"},{"code":"4.4.5","level":"Throat","interrogative":"How?","vector":"Bribery","definition":"\"How\" do you win? Pay. Buying influence and outcomes.","anchor":"Citizens United (2010)"},{"code":"4.4.6","level":"Eye","interrogative":"When?","vector":"Exploitation","definition":"\"When\" do they rest? Never. Using humans as fuel for the machine.","anchor":"Child Labor (Industrial Rev)"},{"code":"4.4.7","level":"Crown","interrogative":"Did?","vector":"Mammon","definition":"\"Did\" you serve God? No, Money. The worship of currency over life.","anchor":"Biblical Golden Calf"}]},{"code":"4.5","title":"Betrayal (How of Why)","vectors":[{"code":"4.5.1","level":"Root","interrogative":"Who?","vector":"Abandonment","definition":"\"Who\" was left? The Soldier. Leaving loyal citizens/soldiers behind.","anchor":"Vietnam Withdrawal (1975)"},{"code":"4.5.2","level":"Sacral","interrogative":"Where?","vector":"Selling Out","definition":"\"Where\" is sovereignty? Sold. Trading national control for profit.","anchor":"NAFTA (Critique)"},{"code":"4.5.3","level":"Solar","interrogative":"What?","vector":"Treason","definition":"\"What\" did he do? Aided enemy. Giving aid and comfort to the adversary.","anchor":"Benedict Arnold (1780)"},{"code":"4.5.4","level":"Heart","interrogative":"Why?","vector":"Perfidy","definition":"\"Why\" break it? Advantage. Breaking faith/promises for short-term gain.","anchor":"Native American Treaties"},{"code":"4.5.5","level":"Throat","interrogative":"How?","vector":"Denunciation","definition":"\"How\" do we live? In fear. Reporting family/friends to the state.","anchor":"Stasi (GDR)"},{"code":"4.5.6","level":"Eye","interrogative":"When?","vector":"Backstabbing","definition":"\"When\" did he strike? At the peak. Political betrayal of allies.","anchor":"Caesar's Assassination"},{"code":"4.5.7","level":"Crown","interrogative":"Did?","vector":"Apostasy","definition":"\"Did\" he believe? No. Abandoning the nation's creed/religion.","anchor":"The Confederacy"}]},{"code":"4.6","title":"Regression (Cause of Why)","vectors":[{"code":"4.6.1","level":"Root","interrogative":"Who?","vector":"Primitivism","definition":"\"Who\" survives? The Savage. Return to brutal survival mode; rejection of civ.","anchor":"Khmer Rouge \"Year Zero\""},{"code":"4.6.2","level":"Sacral","interrogative":"Where?","vector":"Feudalism","definition":"\"Where\" is freedom? Gone. Return to serfdom/corporate towns.","anchor":"Corporate Towns (1890s)"},{"code":"4.6.3","level":"Solar","interrogative":"What?","vector":"Anti-Reason","definition":"\"What\" is logic? A trick. Rejecting the Enlightenment standards of truth.","anchor":"The Dark Ages"},{"code":"4.6.4","level":"Heart","interrogative":"Why?","vector":"Nostalgia","definition":"\"Why\" look back? It was better. Longing for a mythical past.","anchor":"MAGA"},{"code":"4.6.5","level":"Throat","interrogative":"How?","vector":"Reaction","definition":"\"How\" do we vote? No. Speaking against progress and for authority.","anchor":"Counter-Reformation"},{"code":"4.6.6","level":"Eye","interrogative":"When?","vector":"Revivalism","definition":"\"When\" is this? Rome. Trying to resurrect dead empires.","anchor":"Mussolini's Rome"},{"code":"4.6.7","level":"Crown","interrogative":"Did?","vector":"Atavism","definition":"\"Did\" we evolve? Backward. Return to ancestral violence/tribalism.","anchor":"Balkan Wars"}]},{"code":"4.7","title":"Apathy (Effect of Why)","vectors":[{"code":"4.7.1","level":"Root","interrogative":"Who?","vector":"Inaction","definition":"\"Who\" helped? No one. Watching tragedy without moving.","anchor":"Kitty Genovese (1964)"},{"code":"4.7.2","level":"Sacral","interrogative":"Where?","vector":"The Bystander","definition":"\"Where\" were you? Watching. Assuming others will help, so no one does.","anchor":"Holocaust Complicity"},{"code":"4.7.3","level":"Solar","interrogative":"What?","vector":"Neutrality","definition":"\"What\" is worse? Equal. Assessing Good and Evil as morally equivalent.","anchor":"\"Very fine people\" (2017)"},{"code":"4.7.4","level":"Heart","interrogative":"Why?","vector":"Numbness","definition":"\"Why\" cry? It happens. Inability to feel shock at horror.","anchor":"School Shooting Fatigue"},{"code":"4.7.5","level":"Throat","interrogative":"How?","vector":"Silence","definition":"\"How\" did we stop it? We didn't. Refusal to speak up against injustice.","anchor":"\"First they came...\""},{"code":"4.7.6","level":"Eye","interrogative":"When?","vector":"The Drift","definition":"\"When\" did it end? Slowly. Passive acceptance of inevitable decline.","anchor":"Late British Empire"},{"code":"4.7.7","level":"Crown","interrogative":"Did?","vector":"The Void","definition":"\"Did\" you care? No. Absence of any moral center.","anchor":"Nihilism"}]}]},{"planeNum":5,"codePrefix":"5","sourcePlaneLabel":"Plane 5","title":"The Methodological/Executive Foundation (HOW?)","shortTitle":"Methodological/Executive","interrogative":"HOW?","alignmentNote":"","coreForce":"Governance, Competence, & Execution.","collapseInversion":"Institutional Paralysis.","subplanes":[{"code":"5.1","title":"Kakistocracy (Who of How)","vectors":[{"code":"5.1.1","level":"Root","interrogative":"Who?","vector":"Incompetence","definition":"\"Who\" rules? The Idiots. Leaders who literally lack the skill to govern.","anchor":"Idi Amin (Uganda)"},{"code":"5.1.2","level":"Sacral","interrogative":"Where?","vector":"Kleptocracy","definition":"\"Where\" is the budget? Stolen. Leaders use the state as a piggy bank.","anchor":"Mobutu Sese Seko"},{"code":"5.1.3","level":"Solar","interrogative":"What?","vector":"Anti-Expertise","definition":"\"What\" do they know? Nothing. Purging those who know \"how\" to replace with loyalists.","anchor":"Stalinist Purges"},{"code":"5.1.4","level":"Heart","interrogative":"Why?","vector":"Malice","definition":"\"Why\" hurt us? Hate. Leaders who actively hate the population they rule.","anchor":"Pol Pot"},{"code":"5.1.5","level":"Throat","interrogative":"How?","vector":"Cronyism","definition":"\"How\" did he get the job? Friends. Promoting friends over qualified staff.","anchor":"FEMA (Katrina 2005)"},{"code":"5.1.6","level":"Eye","interrogative":"When?","vector":"Nepotism","definition":"\"When\" is he qualified? DNA. Promoting family members to high office.","anchor":"Trump Admin / North Korea"},{"code":"5.1.7","level":"Crown","interrogative":"Did?","vector":"Madness","definition":"\"Did\" he make sense? No. Leaders who are clinically insane.","anchor":"King George III"}]},{"code":"5.2","title":"Gridlock (Where of How)","vectors":[{"code":"5.2.1","level":"Root","interrogative":"Who?","vector":"Stoppage","definition":"\"Who\" is working? No one. Government shutdown; functional paralysis.","anchor":"US Budget Crises"},{"code":"5.2.2","level":"Sacral","interrogative":"Where?","vector":"The Filibuster","definition":"\"Where\" is the bill? Stuck. Minority rule blocking the will of the majority.","anchor":"US Senate"},{"code":"5.2.3","level":"Solar","interrogative":"What?","vector":"The Veto","definition":"\"What\" passed? Nothing. Executive blocking legislature systematically.","anchor":"Polish-Lithuanian Veto"},{"code":"5.2.4","level":"Heart","interrogative":"Why?","vector":"Obstruction","definition":"\"Why\" block it? Spite. Blocking for the sake of denying the other side a win.","anchor":"Mitch McConnell (2009)"},{"code":"5.2.5","level":"Throat","interrogative":"How?","vector":"Bureaucracy","definition":"\"How\" do we do it? Forms. Process overwhelming the ability to act.","anchor":"Soviet Red Tape"},{"code":"5.2.6","level":"Eye","interrogative":"When?","vector":"Delay","definition":"\"When\" is justice? Later. Justice delayed is justice denied.","anchor":"Trump Legal Strategy"},{"code":"5.2.7","level":"Crown","interrogative":"Did?","vector":"Paralysis","definition":"\"Did\" it move? No. Total freeze of the decision-loop.","anchor":"Late Roman Senate"}]},{"code":"5.3","title":"Opacity (What of How)","vectors":[{"code":"5.3.1","level":"Root","interrogative":"Who?","vector":"Black Sites","definition":"\"Who\" is there? Ghosts. Secret prisons where law does not exist.","anchor":"CIA Black Sites (2002)"},{"code":"5.3.2","level":"Sacral","interrogative":"Where?","vector":"Dark Money","definition":"\"Where\" did it come from? Unknown. Secret funding of politics.","anchor":"Super PACs"},{"code":"5.3.3","level":"Solar","interrogative":"What?","vector":"Classification","definition":"\"What\" does it say? Redacted. Over-classifying documents to hide incompetence.","anchor":"Pentagon Papers (1971)"},{"code":"5.3.4","level":"Heart","interrogative":"Why?","vector":"Distrust","definition":"\"Why\" hide it? Fear. The government fearing its own people.","anchor":"Nixon's Enemies List"},{"code":"5.3.5","level":"Throat","interrogative":"How?","vector":"Obfuscation","definition":"\"How\" did he say it? Confusingly. Speaking to hide meaning, not reveal it.","anchor":"Orwell's Newspeak"},{"code":"5.3.6","level":"Eye","interrogative":"When?","vector":"The Cover-Up","definition":"\"When\" did we know? Long ago. Hiding crimes to protect power.","anchor":"Watergate"},{"code":"5.3.7","level":"Crown","interrogative":"Did?","vector":"Shadow State","definition":"\"Did\" they vote? No. Real power lies with unelected officials.","anchor":"Deep State Theory"}]},{"code":"5.4","title":"Transactionalism (Why of How)","vectors":[{"code":"5.4.1","level":"Root","interrogative":"Who?","vector":"Pay-to-Play","definition":"\"Who\" gets in? The Donor. Access to power requires cash.","anchor":"Blagojevich (2008)"},{"code":"5.4.2","level":"Sacral","interrogative":"Where?","vector":"Lobbying","definition":"\"Where\" is the law written? K-Street. Policy written by corporations.","anchor":"ALEC"},{"code":"5.4.3","level":"Solar","interrogative":"What?","vector":"Quid Pro Quo","definition":"\"What\" for what? This for that. \"I do this, you do that.\"","anchor":"Ukraine Call (2019)"},{"code":"5.4.4","level":"Heart","interrogative":"Why?","vector":"Mercenarism","definition":"\"Why\" fight? For money. Loyalty to the highest bidder.","anchor":"Wagner Group"},{"code":"5.4.5","level":"Throat","interrogative":"How?","vector":"Bribery","definition":"\"How\" do you get it? Cash. Direct exchange of money for official acts.","anchor":"Teapot Dome"},{"code":"5.4.6","level":"Eye","interrogative":"When?","vector":"Spoils System","definition":"\"When\" do we fire them? Victory. Giving government jobs to supporters.","anchor":"Andrew Jackson (1829)"},{"code":"5.4.7","level":"Crown","interrogative":"Did?","vector":"Kleptocracy","definition":"\"Did\" he serve? No, himself. The state exists to steal wealth.","anchor":"Putin's Russia"}]},{"code":"5.5","title":"Capture (How of How)","vectors":[{"code":"5.5.1","level":"Root","interrogative":"Who?","vector":"Poisoning","definition":"\"Who\" allowed it? The Regulator. Agencies allowing citizens to be poisoned.","anchor":"FDA/Big Pharma (OxyContin)"},{"code":"5.5.2","level":"Sacral","interrogative":"Where?","vector":"Revolving Door","definition":"\"Where\" do they work now? Industry. Regulators moving to the companies they regulated.","anchor":"Defense Contractors"},{"code":"5.5.3","level":"Solar","interrogative":"What?","vector":"Deregulation","definition":"\"What\" rules? None. Removing safety rails for profit.","anchor":"2008 Financial Crash"},{"code":"5.5.4","level":"Heart","interrogative":"Why?","vector":"Complicity","definition":"\"Why\" look away? Profit. Government actively helping corporate crime.","anchor":"Boeing 737 MAX"},{"code":"5.5.5","level":"Throat","interrogative":"How?","vector":"Capture","definition":"\"How\" is it legal? They wrote it. Laws written by the industry itself.","anchor":"Healthcare Bill"},{"code":"5.5.6","level":"Eye","interrogative":"When?","vector":"Immunity","definition":"\"When\" is jail? Never. Corporations are above the law.","anchor":"Too Big To Fail"},{"code":"5.5.7","level":"Crown","interrogative":"Did?","vector":"Corporatocracy","definition":"\"Did\" the people decide? No, the Board. Corps rule the state.","anchor":"East India Company"}]},{"code":"5.6","title":"Foreign Ops (Cause of How)","vectors":[{"code":"5.6.1","level":"Root","interrogative":"Who?","vector":"Infiltration","definition":"\"Who\" is he? A Spy. Foreign agents inside the government.","anchor":"Cambridge Five"},{"code":"5.6.2","level":"Sacral","interrogative":"Where?","vector":"Funding","definition":"\"Where\" did the money come from? Moscow. Foreign money deciding elections.","anchor":"2016 Election Interference"},{"code":"5.6.3","level":"Solar","interrogative":"What?","vector":"Influence","definition":"\"What\" did he say? Their lines. Leaders adopting foreign narratives.","anchor":"\"America First\" (1940)"},{"code":"5.6.4","level":"Heart","interrogative":"Why?","vector":"Subversion","definition":"\"Why\" is it crumbling? Active Measures. Undermining morale from within.","anchor":"Bezmenov (KGB)"},{"code":"5.6.5","level":"Throat","interrogative":"How?","vector":"Blackmail","definition":"\"How\" do they control him? Tapes. Kompromat on leaders.","anchor":"Epstein/Sexpionage Rumors"},{"code":"5.6.6","level":"Eye","interrogative":"When?","vector":"Collaboration","definition":"\"When\" did he help? During war. Assisting the enemy.","anchor":"Vichy France"},{"code":"5.6.7","level":"Crown","interrogative":"Did?","vector":"Puppet State","definition":"\"Did\" he lead? No, he followed. Leader installed by foreigner.","anchor":"Yanukovych (Ukraine)"}]},{"code":"5.7","title":"Decree (Effect of How)","vectors":[{"code":"5.7.1","level":"Root","interrogative":"Who?","vector":"Force","definition":"\"Who\" obeys? The fearful. Rule by police/military force.","anchor":"Myanmar Junta"},{"code":"5.7.2","level":"Sacral","interrogative":"Where?","vector":"Seizure","definition":"\"Where\" is your house? Gone. Taking property by executive order.","anchor":"Bolsheviks (1917)"},{"code":"5.7.3","level":"Solar","interrogative":"What?","vector":"Fiat","definition":"\"What\" is law? My word. \"Because I said so.\"","anchor":"Louis XIV \"L'Etat c'est moi\""},{"code":"5.7.4","level":"Heart","interrogative":"Why?","vector":"Cult","definition":"\"Why\" love him? He is God. The Cult of Personality.","anchor":"Kim Il Sung"},{"code":"5.7.5","level":"Throat","interrogative":"How?","vector":"Emergency","definition":"\"How\" is this legal? Emergency. Permanent suspension of norms via crisis.","anchor":"Enabling Act (1933)"},{"code":"5.7.6","level":"Eye","interrogative":"When?","vector":"The Purge","definition":"\"When\" did they vanish? Night. Removing rivals effectively.","anchor":"Night of Long Knives"},{"code":"5.7.7","level":"Crown","interrogative":"Did?","vector":"Despotism","definition":"\"Did\" freedom exist? No. Absolute power.","anchor":"Stalin"}]}]},{"planeNum":6,"codePrefix":"6","sourcePlaneLabel":"Plane 6","title":"The Historical/Causal Foundation (CAUSE?)","shortTitle":"Historical/Causal","interrogative":"CAUSE?","alignmentNote":"","coreForce":"Narrative, Legacy, & Causality.","collapseInversion":"Revisionism & Memory Hole.","subplanes":[{"code":"6.1","title":"Myth-Making (Who of Cause)","vectors":[{"code":"6.1.1","level":"Root","interrogative":"Who?","vector":"Fabrication","definition":"\"Who\" was he? A God. Inventing events/origins for the leader to create divine status.","anchor":"Kim Jong Il Birth Myth"},{"code":"6.1.2","level":"Sacral","interrogative":"Where?","vector":"The Monument","definition":"\"Where\" do we bow? Here. Building physical shrines to traitors or false idols to displace true history.","anchor":"Confederate Statues"},{"code":"6.1.3","level":"Solar","interrogative":"What?","vector":"Lost Cause","definition":"\"What\" happened? We won morally. Reframing a devastating defeat as a moral victory stolen by cheat.","anchor":"The South (Post-1865)"},{"code":"6.1.4","level":"Heart","interrogative":"Why?","vector":"Victim Myth","definition":"\"Why\" did we lose? Stabbed in back. The belief that the nation was undefeated in the field but betrayed at home.","anchor":"Dolchstosslegende (1918)"},{"code":"6.1.5","level":"Throat","interrogative":"How?","vector":"The Textbook","definition":"\"How\" do we teach? Lies. Rewriting school curricula to erase atrocities and enforce loyalty.","anchor":"Japanese History Books"},{"code":"6.1.6","level":"Eye","interrogative":"When?","vector":"Golden Age","definition":"\"When\" was it great? Then. A mythical past time that never existed, used to damn the present.","anchor":"Make America Great Again"},{"code":"6.1.7","level":"Crown","interrogative":"Did?","vector":"Chosen People","definition":"\"Did\" God choose us? Yes. The belief in a divine right to rule that excuses all crimes.","anchor":"Manifest Destiny"}]},{"code":"6.2","title":"Erasure (Where of Cause)","vectors":[{"code":"6.2.1","level":"Root","interrogative":"Who?","vector":"Book Burning","definition":"\"Who\" wrote it? No one. The physical destruction of knowledge carriers.","anchor":"Nazi Book Burnings (1933)"},{"code":"6.2.2","level":"Sacral","interrogative":"Where?","vector":"Iconoclasm","definition":"\"Where\" is the art? Smashing it. Destroying cultural symbols to erase the memory of the past.","anchor":"Bamiyan Buddhas (Taliban)"},{"code":"6.2.3","level":"Solar","interrogative":"What?","vector":"Censorship","definition":"\"What\" happened there? Nothing. Removing entire topics from public discourse (The Void).","anchor":"Tiananmen Square (1989)"},{"code":"6.2.4","level":"Heart","interrogative":"Why?","vector":"Damnatio Memoriae","definition":"\"Why\" is he gone? Erased. Striking names from the record so they are forgotten.","anchor":"Roman Senate"},{"code":"6.2.5","level":"Throat","interrogative":"How?","vector":"Silence","definition":"\"How\" do we speak? Softly. Forbidding speech about the past trauma.","anchor":"Spain's Pact of Forgetting"},{"code":"6.2.6","level":"Eye","interrogative":"When?","vector":"Whitewashing","definition":"\"When\" was slavery? Nice. Cleaning up history to remove guilt.","anchor":"US Slavery Coverage"},{"code":"6.2.7","level":"Crown","interrogative":"Did?","vector":"Oblivion","definition":"\"Did\" they exist? I forgot. Total cultural amnesia; the civilization forgets who it is.","anchor":"Mayan Collapse"}]},{"code":"6.3","title":"Nostalgia (What of Cause)","vectors":[{"code":"6.3.1","level":"Root","interrogative":"Who?","vector":"Re-enactment","definition":"\"Who\" are you? A soldier. Living in the past physically (cosplay as identity).","anchor":"Civil War Re-enactors"},{"code":"6.3.2","level":"Sacral","interrogative":"Where?","vector":"Restoration","definition":"\"Where\" is the border? Old Map. Trying to rebuild empires that died centuries ago.","anchor":"Putin / Mussolini"},{"code":"6.3.3","level":"Solar","interrogative":"What?","vector":"Traditionalism","definition":"\"What\" is true? The Old. Rejecting modernity for \"Perennial\" wisdom (often fascism).","anchor":"Julius Evola"},{"code":"6.3.4","level":"Heart","interrogative":"Why?","vector":"Grievance","definition":"\"Why\" are you sad? Loss. Mourning the loss of unearned privilege.","anchor":"White Grievance Politics"},{"code":"6.3.5","level":"Throat","interrogative":"How?","vector":"Revival","definition":"\"How\" to speak? archaic. Using dead language/symbols to signal purity.","anchor":"Volkish Movement"},{"code":"6.3.6","level":"Eye","interrogative":"When?","vector":"Reaction","definition":"\"When\" is forward? Back. Using new tech to enforce old hierarchies.","anchor":"Nazi Modernism"},{"code":"6.3.7","level":"Crown","interrogative":"Did?","vector":"Stasis","definition":"\"Did\" we change? No. Refusal to evolve or adapt to new reality.","anchor":"Ottoman Empire"}]},{"code":"6.4","title":"Scapegoat (Why of Cause)","vectors":[{"code":"6.4.1","level":"Root","interrogative":"Who?","vector":"The Purge","definition":"\"Who\" goes? Them. Physically removing the scapegoat from society.","anchor":"Stalin's Great Purge"},{"code":"6.4.2","level":"Sacral","interrogative":"Where?","vector":"Expropriation","definition":"\"Where\" is his shop? Taken. Taking the scapegoat's property as punishment.","anchor":"Kristallnacht (1938)"},{"code":"6.4.3","level":"Solar","interrogative":"What?","vector":"The Libel","definition":"\"What\" did they do? Drink blood. False accusations used to justify violence.","anchor":"Blood Libel"},{"code":"6.4.4","level":"Heart","interrogative":"Why?","vector":"Projection","definition":"\"Why\" is it bad? Their fault. Blaming the Other for one's own sins/failures.","anchor":"\"Crooked Hillary\""},{"code":"6.4.5","level":"Throat","interrogative":"How?","vector":"Witch Hunt","definition":"\"How\" do we find them? Trials. Public spectacles of accusation.","anchor":"Salem (1692)"},{"code":"6.4.6","level":"Eye","interrogative":"When?","vector":"The Cabal","definition":"\"When\" did they start? Always. Believing the Scapegoat secretly controls time/history.","anchor":"Protocols of Zion"},{"code":"6.4.7","level":"Crown","interrogative":"Did?","vector":"The Sacrifice","definition":"\"Did\" it work? Yes. Killing the scapegoat to \"save\" the state from divine wrath.","anchor":"Aztec Sacrifice"}]},{"code":"6.5","title":"Conspiracy (How of Cause)","vectors":[{"code":"6.5.1","level":"Root","interrogative":"Who?","vector":"The Spy","definition":"\"Who\" is watching? Everyone. Paranoia about physical safety/surveillance.","anchor":"Red Scare"},{"code":"6.5.2","level":"Sacral","interrogative":"Where?","vector":"The Bank","definition":"\"Where\" is the gold? Stolen. \"They\" control the money supply from the shadows.","anchor":"Rothschild Myths"},{"code":"6.5.3","level":"Solar","interrogative":"What?","vector":"Denialism","definition":"\"What\" is the moon? Fake. Rejecting the official narrative of reality.","anchor":"Moon Landing Denial"},{"code":"6.5.4","level":"Heart","interrogative":"Why?","vector":"Hero Complex","definition":"\"Why\" do you know? I am awake. Only \"We\" act, everyone else is a sheep.","anchor":"QAnon (WWG1WGA)"},{"code":"6.5.5","level":"Throat","interrogative":"How?","vector":"Disinfo","definition":"\"How\" do you know? A leak. Spreading lies as a weapon of war.","anchor":"Russian Active Measures"},{"code":"6.5.6","level":"Eye","interrogative":"When?","vector":"Patterning","definition":"\"When\" does it fit? Always. Seeing connections where none exist (Apophenia).","anchor":"Numerology/Gematria"},{"code":"6.5.7","level":"Crown","interrogative":"Did?","vector":"Gnosis","definition":"\"Did\" Jesus say it? Secretly. Secret knowledge is the only path to salvation.","anchor":"Gnosticism"}]},{"code":"6.6","title":"Dogma (Cause of Cause)","vectors":[{"code":"6.6.1","level":"Root","interrogative":"Who?","vector":"Orthodoxy","definition":"\"Who\" is right? Us Only. Rigid adherence to a single way of being.","anchor":"Religious Fundamentalism"},{"code":"6.6.2","level":"Sacral","interrogative":"Where?","vector":"Heresy","definition":"\"Where\" do they go? Hell. Punishing deviation from the path.","anchor":"The Inquisition"},{"code":"6.6.3","level":"Solar","interrogative":"What?","vector":"The News","definition":"\"What\" is true? The Paper. Only the official organ speaks truth.","anchor":"Pravda / Fox News"},{"code":"6.6.4","level":"Heart","interrogative":"Why?","vector":"Fanaticism","definition":"\"Why\" kill? For Him. Willingness to destroy life for an abstract dogma.","anchor":"ISIS"},{"code":"6.6.5","level":"Throat","interrogative":"How?","vector":"Shibboleth","definition":"\"How\" do you say it? Correctly. Tests of loyalty via language/pronunciation.","anchor":"Cultural Revolution"},{"code":"6.6.6","level":"Eye","interrogative":"When?","vector":"Infallibility","definition":"\"When\" is he wrong? Never. The Leader cannot make a mistake.","anchor":"Papal Infallibility / Trump"},{"code":"6.6.7","level":"Crown","interrogative":"Did?","vector":"Theocracy","definition":"\"Did\" we vote? God voted. Divine law replaces civil law.","anchor":"Iran (Ayatollah)"}]},{"code":"6.7","title":"Amnesia (Effect of Cause)","vectors":[{"code":"6.7.1","level":"Root","interrogative":"Who?","vector":"Repetition","definition":"\"Who\" died? Everyone. Making the same physical mistake again.","anchor":"Invading Russia in Winter"},{"code":"6.7.2","level":"Sacral","interrogative":"Where?","vector":"Decay","definition":"\"Where\" are the plans? Lost. Losing the technical skill to maintain civilization.","anchor":"NASA (Post-Apollo)"},{"code":"6.7.3","level":"Solar","interrogative":"What?","vector":"Dark Age","definition":"\"What\" is reading? Magic. Loss of literacy and scientific method.","anchor":"Fall of Rome"},{"code":"6.7.4","level":"Heart","interrogative":"Why?","vector":"Indifference","definition":"\"Why\" study? Boring. Not caring about the past or its lessons.","anchor":"Gen Z \"Ok Boomer\""},{"code":"6.7.5","level":"Throat","interrogative":"How?","vector":"Dumbing Down","definition":"\"How\" complex? Simple. Media reduces discourse to slogans.","anchor":"TV News Cycle"},{"code":"6.7.6","level":"Eye","interrogative":"When?","vector":"Short Attention","definition":"\"When\" is next? Now. Inability to hold a thought for long durations.","anchor":"TikTok Brain"},{"code":"6.7.7","level":"Crown","interrogative":"Did?","vector":"Sleepwalking","definition":"\"Did\" we see it? No. Drifting into catastrophe without awareness.","anchor":"WWI (The Sleepwalkers)"}]}]},{"planeNum":7,"codePrefix":"7","sourcePlaneLabel":"Plane 7","title":"The Teleological/Global Foundation (EFFECT?)","shortTitle":"Teleological/Global","interrogative":"EFFECT?","alignmentNote":"","coreForce":"Global Standing & Integrity.","collapseInversion":"Geopolitical Suicide.","subplanes":[{"code":"7.1","title":"Isolation (Who of Effect)","vectors":[{"code":"7.1.1","level":"Root","interrogative":"Who?","vector":"The Wall","definition":"\"Who\" stops here? Everyone. Physical barriers separating the nation from the world.","anchor":"Berlin Wall / Trump Wall"},{"code":"7.1.2","level":"Sacral","interrogative":"Where?","vector":"Protectionism","definition":"\"Where\" is the market? Closed. High tariffs destroying trade flow.","anchor":"Smoot-Hawley Tariff (1930)"},{"code":"7.1.3","level":"Solar","interrogative":"What?","vector":"Unilateralism","definition":"\"What\" did UN say? Irrelevant. Acting alone without international sanction.","anchor":"Iraq War (2003)"},{"code":"7.1.4","level":"Heart","interrogative":"Why?","vector":"Xenophobia","definition":"\"Why\" fear? They are different. Fear of the foreign as a contamination.","anchor":"Yellow Peril"},{"code":"7.1.5","level":"Throat","interrogative":"How?","vector":"Silence","definition":"\"How\" do we talk? We leave. Withdrawing from global forums (UNESCO/WHO).","anchor":"US leaving UNHRC"},{"code":"7.1.6","level":"Eye","interrogative":"When?","vector":"Withdrawal","definition":"\"When\" do we leave? Now. Pulling troops back from forward positions.","anchor":"Syria Pullout (2019)"},{"code":"7.1.7","level":"Crown","interrogative":"Did?","vector":"Hermit Kingdom","definition":"\"Did\" we join? No. Total closure of the society.","anchor":"North Korea / Edo Japan"}]},{"code":"7.2","title":"Breach (Where of Effect)","vectors":[{"code":"7.2.1","level":"Root","interrogative":"Who?","vector":"Violation","definition":"\"Who\" crossed? The Army. Breaking physical borders (Invasion).","anchor":"Putin invading Ukraine"},{"code":"7.2.2","level":"Sacral","interrogative":"Where?","vector":"Default","definition":"\"Where\" is the interest? Unpaid. Refusing to honor financial debts.","anchor":"Argentina"},{"code":"7.2.3","level":"Solar","interrogative":"What?","vector":"Reneging","definition":"\"What\" signature? Void. Breaking signed treaties unilaterally.","anchor":"Iran Nuclear Deal (2018)"},{"code":"7.2.4","level":"Heart","interrogative":"Why?","vector":"Bad Faith","definition":"\"Why\" sign? To trick. Negotiating with no intent to honor the deal.","anchor":"Munich Agreement"},{"code":"7.2.5","level":"Throat","interrogative":"How?","vector":"Insult","definition":"\"How\" do we greet? Rude. Diplomatic insults replacing protocol.","anchor":"Trump insulting G7 Allies"},{"code":"7.2.6","level":"Eye","interrogative":"When?","vector":"Madman Theory","definition":"\"When\" does he strike? Randomly. Unpredictability as a strategy of chaos.","anchor":"Nixon's Madman Theory"},{"code":"7.2.7","level":"Crown","interrogative":"Did?","vector":"Perfidy","definition":"\"Did\" he mean peace? No. Using the white flag to get close enough to kill.","anchor":"Trojan Horse"}]},{"code":"7.3","title":"Appeasement (What of Effect)","vectors":[{"code":"7.3.1","level":"Root","interrogative":"Who?","vector":"Surrender","definition":"\"Who\" fights? Not us. Giving up territory without a shot fired.","anchor":"France (1940)"},{"code":"7.3.2","level":"Sacral","interrogative":"Where?","vector":"Tribute","definition":"\"Where\" is the gold? Yours. Paying off an enemy to leave you alone.","anchor":"Danegeld"},{"code":"7.3.3","level":"Solar","interrogative":"What?","vector":"Concession","definition":"\"What\" do you want? Take it. Giving land (Sudetenland) for \"Peace.\"","anchor":"Munich 1938"},{"code":"7.3.4","level":"Heart","interrogative":"Why?","vector":"Fear","definition":"\"Why\" bow? Terror. Acting out of fear of the strongman's anger.","anchor":"Finlandization"},{"code":"7.3.5","level":"Throat","interrogative":"How?","vector":"Flattery","definition":"\"How\" do we speak? Love. Praising the Dictator to gain favor.","anchor":"\"Love Letters\" to Kim"},{"code":"7.3.6","level":"Eye","interrogative":"When?","vector":"Denial","definition":"\"When\" is he bad? Never. Refusing to see the predator as a threat.","anchor":"Chamberlain"},{"code":"7.3.7","level":"Crown","interrogative":"Did?","vector":"Collaboration","definition":"\"Did\" we help? Yes. Joining the enemy to survive.","anchor":"Vichy France"}]},{"code":"7.4","title":"Abandonment (Why of Effect)","vectors":[{"code":"7.4.1","level":"Root","interrogative":"Who?","vector":"Retreat","definition":"\"Who\" runs? Us. Abandoning allies in the field under fire.","anchor":"Kabul Airlift (2021)"},{"code":"7.4.2","level":"Sacral","interrogative":"Where?","vector":"Cutting Aid","definition":"\"Where\" is the ammo? Gone. Stopping supplies to a partner in war.","anchor":"Ukraine Aid Delay (2024)"},{"code":"7.4.3","level":"Solar","interrogative":"What?","vector":"Breaking Pacts","definition":"\"What\" is Article 5? Optional. Threatening to leave defensive alliances.","anchor":"Trump threatening NATO"},{"code":"7.4.4","level":"Heart","interrogative":"Why?","vector":"Coldness","definition":"\"Why\" ignore them? Don't care. Ignoring the pleas of the dying.","anchor":"Rwandan Genocide Ignored"},{"code":"7.4.5","level":"Throat","interrogative":"How?","vector":"Empty Words","definition":"\"How\" did we help? Talk. Prayers, but no action.","anchor":"Budapest Memorandum (1994)"},{"code":"7.4.6","level":"Eye","interrogative":"When?","vector":"Transactional","definition":"\"When\" do we help? If paid. Treating alliances as a mafia protection racket.","anchor":"\"Rent-a-Army\""},{"code":"7.4.7","level":"Crown","interrogative":"Did?","vector":"Isolationism","definition":"\"Did\" we lead? No. \"America First\" means America Alone.","anchor":"USA 1940"}]},{"code":"7.5","title":"Mockery (How of Effect)","vectors":[{"code":"7.5.1","level":"Root","interrogative":"Who?","vector":"The Clown","definition":"\"Who\" leads? A fool. The leader acts in undignified, embarrassing ways.","anchor":"Berlusconi / Boris Johnson"},{"code":"7.5.2","level":"Sacral","interrogative":"Where?","vector":"Incompetence","definition":"\"Where\" is the help? Failed. The state proves it cannot execute basic functions.","anchor":"Katrina Response (2005)"},{"code":"7.5.3","level":"Solar","interrogative":"What?","vector":"Hypocrisy","definition":"\"What\" values? None. Preaching rights while violating them.","anchor":"US Human Rights Record"},{"code":"7.5.4","level":"Heart","interrogative":"Why?","vector":"Disgust","definition":"\"Why\" turn away? Revulsion. The world is morally repulsed by the nation's acts.","anchor":"Guantanamo Bay"},{"code":"7.5.5","level":"Throat","interrogative":"How?","vector":"Laughter","definition":"\"How\" do they react? Laughing. The world openly mocks the leader.","anchor":"UN laughing at Trump (2018)"},{"code":"7.5.6","level":"Eye","interrogative":"When?","vector":"Irrelevance","definition":"\"When\" are we asked? Never. The nation is ignored in serious councils.","anchor":"Post-Imperial Britain"},{"code":"7.5.7","level":"Crown","interrogative":"Did?","vector":"Pity","definition":"\"Did\" we fall? Hard. The fall from greatness is visible to all.","anchor":"Modern Russia"}]},{"code":"7.6","title":"Moral Fall (Cause of Effect)","vectors":[{"code":"7.6.1","level":"Root","interrogative":"Who?","vector":"Atrocity","definition":"\"Who\" died? Civilians. Commission of war crimes by the state.","anchor":"My Lai Massacre"},{"code":"7.6.2","level":"Sacral","interrogative":"Where?","vector":"Plunder","definition":"\"Where\" is the wealth? Stolen. Stealing resources from conquered lands.","anchor":"Colonialism"},{"code":"7.6.3","level":"Solar","interrogative":"What?","vector":"Torture","definition":"\"What\" method? Waterboarding. \"Enhanced Interrogation\" as policy.","anchor":"CIA Torture Program"},{"code":"7.6.4","level":"Heart","interrogative":"Why?","vector":"Cruelty","definition":"\"Why\" separate them? Deterrence. Separating families at the border.","anchor":"Kids in Cages"},{"code":"7.6.5","level":"Throat","interrogative":"How?","vector":"Justification","definition":"\"How\" is it legal? Memos. Lawyers writing documents to defend evil.","anchor":"Torture Memos"},{"code":"7.6.6","level":"Eye","interrogative":"When?","vector":"Corruption","definition":"\"When\" did we rot? Now. Total moral decay of the leadership class.","anchor":"Roman Decadence"},{"code":"7.6.7","level":"Crown","interrogative":"Did?","vector":"Evil Empire","definition":"\"Did\" we become them? Yes. Becoming the villain of history.","anchor":"Star Wars Archetype"}]},{"code":"7.7","title":"Submission (Effect of Effect)","vectors":[{"code":"7.7.1","level":"Root","interrogative":"Who?","vector":"Occupation","definition":"\"Who\" is here? Troops. Enemy soldiers stationed on the soil.","anchor":"Post-WWII Germany"},{"code":"7.7.2","level":"Sacral","interrogative":"Where?","vector":"Debt Slavery","definition":"\"Where\" does money go? To Him. The nation works to pay foreign creditors.","anchor":"Global South IMF Debt"},{"code":"7.7.3","level":"Solar","interrogative":"What?","vector":"Finlandization","definition":"\"What\" can we do? Ask Him. Foreign power has a veto on national policy.","anchor":"Cold War Finland"},{"code":"7.7.4","level":"Heart","interrogative":"Why?","vector":"Inferiority","definition":"\"Why\" copy them? They are better. Internalizing that the owner culture is superior.","anchor":"Colonial Mentality"},{"code":"7.7.5","level":"Throat","interrogative":"How?","vector":"Vassalage","definition":"\"How\" do we rule? As a Puppet. The leader serves a foreign master.","anchor":"Belarus (Lukashenko)"},{"code":"7.7.6","level":"Eye","interrogative":"When?","vector":"Assimilation","definition":"\"When\" do we end? Soon. Being absorbed by the greater empire.","anchor":"The Borg (Archetype)"},{"code":"7.7.7","level":"Crown","interrogative":"Did?","vector":"Extinction","definition":"\"Did\" we exist? Once. The nation ceases to appear on the map.","anchor":"Poland (1795)"}]}]}]</script>
+
+    <script>
+        (function () {
+            const rawEl = document.getElementById('collapse-data');
+            const PLANES = JSON.parse(rawEl.textContent);
+
+            const PLANE_COLORS = {
+                1: '#ef4444',
+                2: '#f97316',
+                3: '#eab308',
+                4: '#10b981',
+                5: '#38bdf8',
+                6: '#818cf8',
+                7: '#c084fc'
+            };
+
+            const LEVELS = [
+                { num: 1, name: 'Root', interrogative: 'Who?' },
+                { num: 2, name: 'Sacral', interrogative: 'Where?' },
+                { num: 3, name: 'Solar', interrogative: 'What?' },
+                { num: 4, name: 'Heart', interrogative: 'Why?' },
+                { num: 5, name: 'Throat', interrogative: 'How?' },
+                { num: 6, name: 'Eye', interrogative: 'When?' },
+                { num: 7, name: 'Crown', interrogative: 'Did?' }
+            ];
+
+            const SUBPLANE_SLOTS = [
+                { slot: 1, interrog: 'Who of Foundation' },
+                { slot: 2, interrog: 'Where of Foundation' },
+                { slot: 3, interrog: 'What of Foundation' },
+                { slot: 4, interrog: 'Why of Foundation' },
+                { slot: 5, interrog: 'How of Foundation' },
+                { slot: 6, interrog: 'Cause of Foundation' },
+                { slot: 7, interrog: 'Effect of Foundation' }
+            ];
+
+            const ALL_VECTORS = [];
+            const VECTOR_MAP = new Map();
+
+            PLANES.forEach((plane) => {
+                plane.color = PLANE_COLORS[plane.planeNum];
+                plane.subplanes.forEach((sub, sIdx) => {
+                    sub.slotNum = sIdx + 1;
+                    sub.vectors.forEach((vec, vIdx) => {
+                        vec.planeNum = plane.planeNum;
+                        vec.sourcePlaneLabel = plane.sourcePlaneLabel;
+                        vec.planeTitle = plane.title;
+                        vec.coreForce = plane.coreForce;
+                        vec.collapseInversion = plane.collapseInversion;
+                        vec.subCode = sub.code;
+                        vec.subTitle = sub.title;
+                        vec.slotNum = sub.slotNum;
+                        vec.levelNum = vIdx + 1;
+                        vec.planeColor = plane.color;
+                        vec.searchBlob = [
+                            vec.code,
+                            vec.vector,
+                            vec.level,
+                            vec.interrogative,
+                            vec.definition,
+                            vec.anchor,
+                            sub.code,
+                            sub.title,
+                            plane.sourcePlaneLabel,
+                            plane.title,
+                            plane.coreForce,
+                            plane.collapseInversion
+                        ].join(' ').toLowerCase();
+                        ALL_VECTORS.push(vec);
+                        VECTOR_MAP.set(vec.code, vec);
+                    });
+                });
+            });
+
+            const state = {
+                activePlane: 1,
+                subFilter: 'all',
+                levelFilter: 'all',
+                searchQuery: '',
+                searchAllPlanes: true,
+                viewMode: window.innerWidth < 900 ? 'deck' : 'matrix',
+                compactGrid: false,
+                stackMode: 'all',
+                modalCode: null,
+                tracerSlot: 7,
+                tracerLevel: 7
+            };
+
+            // Utilities
+            function esc(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function formatRichText(text, query) {
+                let html = esc(text);
+                // Convert inline *word* markdown italics cleanly
+                html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+                if (!query) return html;
+                const terms = query.trim().split(/\s+/).filter(Boolean).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+                if (!terms.length) return html;
+                const rx = new RegExp('(' + terms.join('|') + ')', 'gi');
+                // Highlight only outside HTML tags
+                return html.replace(/(<[^>]+>)|([^<]+)/g, (_, tag, txt) => {
+                    if (tag) return tag;
+                    return txt.replace(rx, '<mark class="hl">$1</mark>');
+                });
+            }
+
+            function setPlaneAccent(planeNum) {
+                const color = PLANE_COLORS[planeNum] || '#ef4444';
+                document.documentElement.style.setProperty('--active-color', color);
+                document.documentElement.style.setProperty('--active-glow', color + '33');
+            }
+
+            function getActivePlaneObj() {
+                return PLANES.find(p => p.planeNum === state.activePlane) || PLANES[0];
+            }
+
+            // Scroll Progress
+            const progressEl = document.getElementById('scroll-progress');
+            window.addEventListener('scroll', () => {
+                const docH = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0;
+                progressEl.style.width = pct + '%';
+            }, { passive: true });
+
+            // Render Section 1 Axis Pills
+            function renderAxisOverviewPills() {
+                const a1 = document.getElementById('axis1-pills');
+                a1.innerHTML = PLANES.map(p =>
+                    `<button type="button" class="mini-jump-pill" style="--pill-color:${p.color}" data-jump-plane="${p.planeNum}">P${p.planeNum} · ${esc(p.interrogative)} (${esc(p.codePrefix)}.x)</button>`
+                ).join('');
+
+                const a2 = document.getElementById('axis2-pills');
+                a2.innerHTML = SUBPLANE_SLOTS.map(s =>
+                    `<button type="button" class="mini-jump-pill" data-jump-slot="${s.slot}">.${s.slot} · ${esc(s.interrog.replace(' of Foundation', ''))}</button>`
+                ).join('');
+
+                const a3 = document.getElementById('axis3-pills');
+                a3.innerHTML = LEVELS.map(l =>
+                    `<button type="button" class="mini-jump-pill" data-jump-level="${l.num}">${l.num} · ${esc(l.name)} (${esc(l.interrogative)})</button>`
+                ).join('');
+
+                a1.addEventListener('click', (e) => {
+                    const btn = e.target.closest('[data-jump-plane]');
+                    if (!btn) return;
+                    selectPlane(Number(btn.dataset.jumpPlane), true);
+                });
+
+                a2.addEventListener('click', (e) => {
+                    const btn = e.target.closest('[data-jump-slot]');
+                    if (!btn) return;
+                    const p = getActivePlaneObj();
+                    const targetSub = p.subplanes[Number(btn.dataset.jumpSlot) - 1];
+                    if (targetSub) {
+                        state.subFilter = targetSub.code;
+                        clearSearchInputOnly();
+                        renderExplorer();
+                        document.getElementById('explorer').scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+
+                a3.addEventListener('click', (e) => {
+                    const btn = e.target.closest('[data-jump-level]');
+                    if (!btn) return;
+                    state.levelFilter = Number(btn.dataset.jumpLevel);
+                    clearSearchInputOnly();
+                    renderExplorer();
+                    document.getElementById('explorer').scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+
+            // Render Section 2 SVG Stack & Inversion Cards
+            function renderStackSection() {
+                const svgLayer = document.getElementById('svg-tiers-layer');
+                const invList = document.getElementById('inversion-list');
+
+                const modeMap = {
+                    all: [1, 2, 3, 4, 5, 6, 7],
+                    material: [1, 2, 3],
+                    institutional: [4, 5],
+                    endgame: [6, 7]
+                };
+                const highlighted = new Set(modeMap[state.stackMode] || [1, 2, 3, 4, 5, 6, 7]);
+
+                // Draw top-to-bottom Plane 7 -> Plane 1 (Crown at top, Root at bottom)
+                const ordered = [...PLANES].reverse();
+                let svgHtml = '';
+                ordered.forEach((p, idx) => {
+                    const y = 16 + idx * 59;
+                    const isHi = highlighted.has(p.planeNum);
+                    const opacity = isHi ? '1' : '0.26';
+                    const isSelected = p.planeNum === state.activePlane;
+                    svgHtml += `
+                        <g class="svg-tier" data-plane="${p.planeNum}" style="cursor:pointer;opacity:${opacity};transition:opacity 0.2s ease;">
+                            <rect x="16" y="${y}" width="648" height="50" rx="10"
+                                fill="${isSelected ? p.color + '29' : '#0f172a'}"
+                                stroke="${p.color}" stroke-width="${isSelected ? 2.2 : 1.15}" />
+                            <rect x="24" y="${y + 8}" width="84" height="34" rx="7" fill="${p.color}24" stroke="${p.color}66" />
+                            <text x="66" y="${y + 29}" text-anchor="middle" fill="${p.color}" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">PLANE ${p.planeNum}</text>
+                            <text x="122" y="${y + 22}" fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="700">${esc(p.shortTitle)} (${esc(p.interrogative)})</text>
+                            <text x="122" y="${y + 39}" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">Core: ${esc(p.coreForce)}</text>
+                            <text x="650" y="${y + 29}" text-anchor="end" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">→ ${esc(p.collapseInversion)}</text>
+                        </g>
+                    `;
+                });
+                svgLayer.innerHTML = svgHtml;
+
+                invList.innerHTML = PLANES.map(p => `
+                    <button type="button" class="inv-card" style="--card-accent:${p.color}" data-inv-plane="${p.planeNum}">
+                        <div class="inv-top">
+                            <span class="inv-plane-tag">PLANE ${p.planeNum} · ${esc(p.codePrefix)}.1–${esc(p.codePrefix)}.7 · ${esc(p.interrogative)}</span>
+                            <span class="inv-title">${esc(p.shortTitle)}</span>
+                        </div>
+                        <div class="inv-flow">
+                            <span>${esc(p.coreForce)}</span>
+                            <span class="inv-arrow">⟶</span>
+                            <span class="inv-ruin">${esc(p.collapseInversion)}</span>
+                        </div>
+                    </button>
+                `).join('');
+            }
+
+            document.getElementById('stack-svg').addEventListener('click', (e) => {
+                const tier = e.target.closest('[data-plane]');
+                if (!tier) return;
+                selectPlane(Number(tier.dataset.plane), true);
+            });
+
+            document.getElementById('inversion-list').addEventListener('click', (e) => {
+                const card = e.target.closest('[data-inv-plane]');
+                if (!card) return;
+                selectPlane(Number(card.dataset.invPlane), true);
+            });
+
+            document.querySelectorAll('.svg-toolbar .mode-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.svg-toolbar .mode-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    state.stackMode = btn.dataset.mode;
+                    renderStackSection();
+                });
+            });
+
+            // Render Plane Tabs
+            function renderPlaneTabs() {
+                const tabsEl = document.getElementById('p-tabs');
+                tabsEl.innerHTML = PLANES.map(p => `
+                    <button type="button"
+                        class="p-tab ${p.planeNum === state.activePlane ? 'active' : ''}"
+                        style="--tab-color:${p.color}"
+                        role="tab"
+                        aria-selected="${p.planeNum === state.activePlane ? 'true' : 'false'}"
+                        data-plane-tab="${p.planeNum}">
+                        <div class="p-tab-top">
+                            <span>Plane ${p.planeNum}</span>
+                            <span>${esc(p.codePrefix)}.1–${esc(p.codePrefix)}.7</span>
+                        </div>
+                        <div class="p-tab-name">${esc(p.shortTitle)} (${esc(p.interrogative)})</div>
+                    </button>
+                `).join('');
+            }
+
+            document.getElementById('p-tabs').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-plane-tab]');
+                if (!btn) return;
+                selectPlane(Number(btn.dataset.planeTab), false);
+            });
+
+            function selectPlane(planeNum, scroll) {
+                state.activePlane = planeNum;
+                state.subFilter = 'all';
+                setPlaneAccent(planeNum);
+                renderPlaneTabs();
+                renderStackSection();
+                renderExplorer();
+                if (scroll) {
+                    document.getElementById('explorer').scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+
+            // Render Plane Banner & Filter Pills
+            function renderPlaneBannerAndFilters() {
+                const p = getActivePlaneObj();
+                const bannerEl = document.getElementById('plane-banner');
+                const noteText = p.alignmentNote
+                    ? esc(p.alignmentNote)
+                    : `7 Sub-Plane Syndromes (${esc(p.codePrefix)}.1–${esc(p.codePrefix)}.7) × 7 Fractal Levels (Root → Crown) = 49 Collapse Vectors.`;
+
+                bannerEl.innerHTML = `
+                    <div>
+                        <div class="plane-banner-kicker">Plane ${p.planeNum} · ${esc(p.codePrefix)}.1–${esc(p.codePrefix)}.7 · Interrogative: ${esc(p.interrogative)}</div>
+                        <h3>${esc(p.sourcePlaneLabel)}: ${esc(p.title)}</h3>
+                        <p class="plane-banner-note">${noteText}</p>
+                    </div>
+                    <div class="force-pair">
+                        <div class="force-box healthy">
+                            <small>Core Force</small>
+                            <strong>${esc(p.coreForce)}</strong>
+                        </div>
+                        <div class="force-box collapse">
+                            <small>Collapse Inversion</small>
+                            <strong>${esc(p.collapseInversion)}</strong>
+                        </div>
+                    </div>
+                `;
+
+                const subEl = document.getElementById('subplane-filters');
+                subEl.innerHTML = `<span class="filter-label">Sub-Plane</span>
+                    <button type="button" class="filter-pill ${state.subFilter === 'all' ? 'active' : ''}" data-sub="all">All 7 (49)</button>` +
+                    p.subplanes.map(sp => {
+                        const shortName = sp.title.replace(/\s*\([^)]+\)$/, '');
+                        return `<button type="button" class="filter-pill ${state.subFilter === sp.code ? 'active' : ''}" data-sub="${esc(sp.code)}">${esc(sp.code)} ${esc(shortName)}</button>`;
+                    }).join('');
+
+                const lvlEl = document.getElementById('level-filters');
+                lvlEl.innerHTML = `<span class="filter-label">Depth Level</span>
+                    <button type="button" class="filter-pill ${state.levelFilter === 'all' ? 'active' : ''}" data-lvl="all">All 7 Levels</button>` +
+                    LEVELS.map(l =>
+                        `<button type="button" class="filter-pill ${state.levelFilter === l.num ? 'active' : ''}" data-lvl="${l.num}">${l.num} · ${esc(l.name)} (${esc(l.interrogative)})</button>`
+                    ).join('');
+            }
+
+            document.getElementById('subplane-filters').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-sub]');
+                if (!btn) return;
+                state.subFilter = btn.dataset.sub;
+                renderExplorer();
+            });
+
+            document.getElementById('level-filters').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-lvl]');
+                if (!btn) return;
+                state.levelFilter = btn.dataset.lvl === 'all' ? 'all' : Number(btn.dataset.lvl);
+                renderExplorer();
+            });
+
+            // Filtering logic
+            function matchesQuery(vec, query) {
+                if (!query) return true;
+                const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+                return terms.every(t => vec.searchBlob.includes(t));
+            }
+
+            function getFilteredVectors() {
+                const query = state.searchQuery.trim();
+                const isGlobalSearch = Boolean(query && state.searchAllPlanes);
+                const pool = isGlobalSearch ? ALL_VECTORS : ALL_VECTORS.filter(v => v.planeNum === state.activePlane);
+
+                return pool.filter(v => {
+                    if (!isGlobalSearch && state.subFilter !== 'all' && v.subCode !== state.subFilter) return false;
+                    if (state.levelFilter !== 'all' && v.levelNum !== state.levelFilter) return false;
+                    if (!matchesQuery(v, query)) return false;
+                    return true;
+                });
+            }
+
+            function renderExplorer() {
+                renderPlaneBannerAndFilters();
+
+                const query = state.searchQuery.trim();
+                const isGlobalSearch = Boolean(query && state.searchAllPlanes);
+                const matches = getFilteredVectors();
+
+                const statusEl = document.getElementById('status-count');
+                if (isGlobalSearch) {
+                    statusEl.innerHTML = `Global search matched <strong>${matches.length}</strong> of <strong>343</strong> vectors across all 7 Planes`;
+                } else {
+                    statusEl.innerHTML = `Showing <strong>${matches.length}</strong> of <strong>49</strong> vectors in Plane ${state.activePlane} (<strong>343</strong> total)`;
+                }
+
+                // Update view buttons
+                document.getElementById('view-matrix-btn').classList.toggle('active', state.viewMode === 'matrix');
+                document.getElementById('view-deck-btn').classList.toggle('active', state.viewMode === 'deck');
+                const densityBtn = document.getElementById('density-btn');
+                densityBtn.textContent = state.compactGrid ? 'Density: Compact' : 'Density: Full Text';
+                densityBtn.classList.toggle('active', state.compactGrid);
+
+                const surface = document.getElementById('explorer-surface');
+
+                if (matches.length === 0) {
+                    surface.innerHTML = `
+                        <div class="empty-state">
+                            <p style="margin:0 0 0.75rem;font-size:1rem;color:#f8fafc;">No collapse vectors match the current filter or search query.</p>
+                            <button type="button" class="toggle-btn" id="empty-reset-btn">Reset All Filters</button>
+                        </div>
+                    `;
+                    document.getElementById('empty-reset-btn').addEventListener('click', resetAllFilters);
+                    return;
+                }
+
+                if (isGlobalSearch) {
+                    renderGlobalSearchResults(surface, matches, query);
+                    return;
+                }
+
+                if (state.viewMode === 'matrix') {
+                    renderMatrixGrid(surface, matches, query);
+                } else {
+                    renderAccordionDeck(surface, matches, query);
+                }
+            }
+
+            function renderGlobalSearchResults(surface, matches, query) {
+                const byPlane = new Map();
+                matches.forEach(v => {
+                    if (!byPlane.has(v.planeNum)) byPlane.set(v.planeNum, []);
+                    byPlane.get(v.planeNum).push(v);
+                });
+
+                let html = '<div class="global-results">';
+                PLANES.forEach(p => {
+                    const list = byPlane.get(p.planeNum);
+                    if (!list || !list.length) return;
+                    html += `
+                        <section class="search-group">
+                            <div class="search-group-head">
+                                <div class="search-group-title">
+                                    <span class="acc-q-badge" style="color:${p.color};border-color:${p.color}66;background:${p.color}1a;">Plane ${p.planeNum}</span>
+                                    <span>${esc(p.title)}</span>
+                                    <span style="font-size:0.78rem;color:#fda4af;font-weight:600;">(${esc(p.collapseInversion)})</span>
+                                </div>
+                                <span class="acc-count">${list.length} match${list.length === 1 ? '' : 'es'}</span>
+                            </div>
+                            <div class="search-group-cards">
+                                ${list.map(v => renderVectorCardHTML(v, query, p.color)).join('')}
+                            </div>
+                        </section>
+                    `;
+                });
+                html += '</div>';
+                surface.innerHTML = html;
+            }
+
+            function renderMatrixGrid(surface, matches, query) {
+                const p = getActivePlaneObj();
+                const visibleSubplanes = p.subplanes.filter(sp => state.subFilter === 'all' || sp.code === state.subFilter);
+                const visibleLevels = LEVELS.filter(l => state.levelFilter === 'all' || l.num === state.levelFilter);
+                const matchMap = new Map(matches.map(m => [m.code, m]));
+
+                const colCount = visibleLevels.length;
+                const gridCols = `210px repeat(${colCount}, minmax(145px, 1fr))`;
+
+                let html = `<div class="matrix-scroll-wrap"><div class="matrix-grid ${state.compactGrid ? 'compact' : ''}" style="grid-template-columns:${gridCols};">`;
+
+                html += `
+                    <div class="matrix-corner">
+                        <strong style="color:#fff;">Syndrome × Level</strong>
+                        <span>Plane ${p.planeNum} (${esc(p.codePrefix)}.x.y)</span>
+                    </div>
+                `;
+
+                visibleLevels.forEach(l => {
+                    html += `
+                        <div class="matrix-col-head">
+                            <span class="matrix-col-code">.${l.num} · ${esc(l.interrogative)}</span>
+                            <span class="matrix-col-title">${esc(l.name)}</span>
+                        </div>
+                    `;
+                });
+
+                visibleSubplanes.forEach(sp => {
+                    const rowVectors = sp.vectors.filter(v => matchMap.has(v.code));
+                    if (!rowVectors.length && query) return;
+
+                    const nameMatch = sp.title.match(/^(.+?)\s*(\([^)]+\))$/);
+                    const mainSubName = nameMatch ? nameMatch[1] : sp.title;
+                    const subParens = nameMatch ? nameMatch[2] : '';
+
+                    html += `
+                        <div class="matrix-row-head">
+                            <span class="matrix-row-code">${esc(sp.code)}</span>
+                            <span class="matrix-row-word">${esc(mainSubName)}</span>
+                            <span class="matrix-row-domain">${esc(subParens)}</span>
+                        </div>
+                    `;
+
+                    visibleLevels.forEach(l => {
+                        const vec = sp.vectors[l.num - 1];
+                        const isMatch = matchMap.has(vec.code);
+                        if (!isMatch) {
+                            html += `<div class="matrix-cell" style="opacity:0.22;cursor:default;">
+                                <div class="cell-top"><span class="cell-coord">${esc(vec.code)}</span></div>
+                                <div class="cell-spec" style="color:var(--text-dim);">Filtered out</div>
+                            </div>`;
+                            return;
+                        }
+                        html += `
+                            <button type="button" class="matrix-cell" data-inspect-code="${esc(vec.code)}">
+                                <div class="cell-top">
+                                    <span class="cell-coord">${esc(vec.code)}</span>
+                                    <span class="cell-interrog">${esc(vec.interrogative)}</span>
+                                </div>
+                                <div class="cell-vector-name">${formatRichText(vec.vector, query)}</div>
+                                <div class="cell-spec">${formatRichText(vec.definition, query)}</div>
+                                <div class="cell-anchor">${formatRichText(vec.anchor, query)}</div>
+                            </button>
+                        `;
+                    });
+                });
+
+                html += `</div></div>`;
+                surface.innerHTML = html;
+            }
+
+            function renderAccordionDeck(surface, matches, query) {
+                const p = getActivePlaneObj();
+                const bySub = new Map();
+                matches.forEach(v => {
+                    if (!bySub.has(v.subCode)) bySub.set(v.subCode, []);
+                    bySub.get(v.subCode).push(v);
+                });
+
+                let html = `
+                    <div class="deck-toolbar">
+                        <button type="button" class="toggle-btn" id="expand-all-acc">Expand All</button>
+                        <button type="button" class="toggle-btn" id="collapse-all-acc">Collapse All</button>
+                    </div>
+                    <div class="accordion-list">
+                `;
+
+                p.subplanes.forEach((sp, idx) => {
+                    const list = bySub.get(sp.code);
+                    if (!list || !list.length) return;
+                    const openByDefault = Boolean(query || state.subFilter !== 'all' || idx === 0);
+                    html += `
+                        <div class="acc-item ${openByDefault ? 'open' : ''}">
+                            <button type="button" class="acc-header" aria-expanded="${openByDefault ? 'true' : 'false'}">
+                                <div class="acc-title-wrap">
+                                    <span class="acc-q-badge">${esc(sp.code)}</span>
+                                    <span class="acc-title">${esc(sp.title)}</span>
+                                </div>
+                                <div class="acc-right">
+                                    <span class="acc-count">${list.length} vector${list.length === 1 ? '' : 's'}</span>
+                                    <span class="acc-chevron" aria-hidden="true">▾</span>
+                                </div>
+                            </button>
+                            <div class="acc-body">
+                                <div class="v-cards-grid">
+                                    ${list.map(v => renderVectorCardHTML(v, query, p.color)).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `</div>`;
+                surface.innerHTML = html;
+
+                const expandBtn = document.getElementById('expand-all-acc');
+                const collapseBtn = document.getElementById('collapse-all-acc');
+                if (expandBtn) {
+                    expandBtn.addEventListener('click', () => {
+                        surface.querySelectorAll('.acc-item').forEach(el => {
+                            el.classList.add('open');
+                            el.querySelector('.acc-header').setAttribute('aria-expanded', 'true');
+                        });
+                    });
+                }
+                if (collapseBtn) {
+                    collapseBtn.addEventListener('click', () => {
+                        surface.querySelectorAll('.acc-item').forEach(el => {
+                            el.classList.remove('open');
+                            el.querySelector('.acc-header').setAttribute('aria-expanded', 'false');
+                        });
+                    });
+                }
+            }
+
+            function renderVectorCardHTML(v, query, accentColor) {
+                const c = accentColor || v.planeColor;
+                return `
+                    <button type="button" class="v-card" style="--active-color:${c}" data-inspect-code="${esc(v.code)}">
+                        <div class="v-card-head">
+                            <span class="cell-coord" style="color:${c};">${esc(v.code)} · ${esc(v.level)}</span>
+                            <span class="cell-interrog">${esc(v.interrogative)}</span>
+                        </div>
+                        <div class="v-card-title">${formatRichText(v.vector, query)}</div>
+                        <div class="v-card-spec">${formatRichText(v.definition, query)}</div>
+                        <div class="cell-anchor">${formatRichText(v.anchor, query)}</div>
+                        <div class="v-card-foot" style="color:${c};">
+                            <span>${esc(v.subTitle)}</span>
+                            <span>Inspect →</span>
+                        </div>
+                    </button>
+                `;
+            }
+
+            // Event delegation on Explorer Surface
+            document.getElementById('explorer-surface').addEventListener('click', (e) => {
+                const accHead = e.target.closest('.acc-header');
+                if (accHead) {
+                    const item = accHead.closest('.acc-item');
+                    const willOpen = !item.classList.contains('open');
+                    item.classList.toggle('open', willOpen);
+                    accHead.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+                    return;
+                }
+                const inspectBtn = e.target.closest('[data-inspect-code]');
+                if (inspectBtn) {
+                    openModal(inspectBtn.dataset.inspectCode);
+                }
+            });
+
+            // Search & Control Bindings
+            const searchInput = document.getElementById('search-input');
+            const searchClear = document.getElementById('search-clear');
+
+            function clearSearchInputOnly() {
+                state.searchQuery = '';
+                searchInput.value = '';
+                searchClear.style.display = 'none';
+            }
+
+            function resetAllFilters() {
+                clearSearchInputOnly();
+                state.subFilter = 'all';
+                state.levelFilter = 'all';
+                renderExplorer();
+            }
+
+            searchInput.addEventListener('input', () => {
+                state.searchQuery = searchInput.value;
+                searchClear.style.display = state.searchQuery ? 'inline-block' : 'none';
+                renderExplorer();
+            });
+
+            searchClear.addEventListener('click', () => {
+                clearSearchInputOnly();
+                renderExplorer();
+                searchInput.focus();
+            });
+
+            document.getElementById('search-scope-toggle').addEventListener('click', function () {
+                state.searchAllPlanes = !state.searchAllPlanes;
+                this.classList.toggle('active', state.searchAllPlanes);
+                this.textContent = state.searchAllPlanes ? 'Scope: All 343 Vectors' : `Scope: Plane ${state.activePlane} Only`;
+                renderExplorer();
+            });
+
+            document.getElementById('reset-filters-btn').addEventListener('click', resetAllFilters);
+
+            document.getElementById('view-matrix-btn').addEventListener('click', () => {
+                state.viewMode = 'matrix';
+                renderExplorer();
+            });
+
+            document.getElementById('view-deck-btn').addEventListener('click', () => {
+                state.viewMode = 'deck';
+                renderExplorer();
+            });
+
+            document.getElementById('density-btn').addEventListener('click', () => {
+                state.compactGrid = !state.compactGrid;
+                renderExplorer();
+            });
+
+            // Cross-Plane Tracer
+            function initTracer() {
+                const subSel = document.getElementById('tracer-sub');
+                const lvlSel = document.getElementById('tracer-lvl');
+
+                subSel.innerHTML = SUBPLANE_SLOTS.map(s =>
+                    `<option value="${s.slot}" ${s.slot === state.tracerSlot ? 'selected' : ''}>Slot .${s.slot} (${esc(s.interrog)})</option>`
+                ).join('');
+
+                lvlSel.innerHTML = LEVELS.map(l =>
+                    `<option value="${l.num}" ${l.num === state.tracerLevel ? 'selected' : ''}>Level .${l.num} · ${esc(l.name)} (${esc(l.interrogative)})</option>`
+                ).join('');
+
+                subSel.addEventListener('change', () => {
+                    state.tracerSlot = Number(subSel.value);
+                    renderTracer();
+                });
+
+                lvlSel.addEventListener('change', () => {
+                    state.tracerLevel = Number(lvlSel.value);
+                    renderTracer();
+                });
+
+                document.querySelectorAll('[data-preset]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const [s, l] = btn.dataset.preset.split(',').map(Number);
+                        state.tracerSlot = s;
+                        state.tracerLevel = l;
+                        subSel.value = String(s);
+                        lvlSel.value = String(l);
+                        renderTracer();
+                    });
+                });
+
+                renderTracer();
+            }
+
+            function renderTracer() {
+                const spine = document.getElementById('tracer-spine');
+                spine.innerHTML = PLANES.map(p => {
+                    const sub = p.subplanes[state.tracerSlot - 1];
+                    const vec = sub.vectors[state.tracerLevel - 1];
+                    return `
+                        <button type="button" class="spine-card" style="--plane-color:${p.color}" data-inspect-code="${esc(vec.code)}">
+                            <div class="spine-layer">PLANE ${p.planeNum} · ${esc(vec.code)}</div>
+                            <div class="spine-sub">${esc(sub.title)}</div>
+                            <div class="spine-title">${esc(vec.vector)}</div>
+                            <div class="spine-spec">${formatRichText(vec.definition, '')}</div>
+                            <div class="cell-anchor">${esc(vec.anchor)}</div>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            document.getElementById('tracer-spine').addEventListener('click', (e) => {
+                const card = e.target.closest('[data-inspect-code]');
+                if (!card) return;
+                openModal(card.dataset.inspectCode);
+            });
+
+            // Modal Inspector
+            const modalBackdrop = document.getElementById('vector-modal');
+
+            function openModal(code) {
+                const vec = VECTOR_MAP.get(code);
+                if (!vec) return;
+                state.modalCode = code;
+
+                const planeObj = PLANES.find(p => p.planeNum === vec.planeNum);
+                const subObj = planeObj.subplanes[vec.slotNum - 1];
+                const color = vec.planeColor;
+
+                document.getElementById('modal-badges').innerHTML = `
+                    <span class="acc-q-badge" style="color:${color};border-color:${color}66;background:${color}1a;">${esc(vec.code)}</span>
+                    <span class="acc-q-badge" style="color:#f8fafc;border-color:rgba(148,163,184,0.35);background:rgba(15,23,42,0.9);">Plane ${vec.planeNum} · ${esc(vec.level)}</span>
+                    <span class="acc-q-badge" style="color:#fda4af;border-color:rgba(248,113,113,0.4);background:rgba(239,68,68,0.12);">${esc(vec.interrogative)}</span>
+                `;
+
+                document.getElementById('modal-title').textContent = `${vec.vector} — ${vec.subTitle}`;
+
+                const chainHtml = subObj.vectors.map(sib => `
+                    <button type="button" class="chain-btn ${sib.code === vec.code ? 'current' : ''}"
+                        style="${sib.code === vec.code ? `background:${color};border-color:${color};` : ''}"
+                        data-modal-code="${esc(sib.code)}">
+                        .${sib.levelNum} ${esc(sib.level)} (${esc(sib.vector)})
+                    </button>
+                `).join('');
+
+                document.getElementById('modal-body').innerHTML = `
+                    <div class="modal-axes">
+                        <div class="modal-axis-box">
+                            <small>Foundation Plane</small>
+                            <strong>Plane ${vec.planeNum}: ${esc(vec.planeTitle)}</strong>
+                        </div>
+                        <div class="modal-axis-box">
+                            <small>Syndrome Sub-Plane</small>
+                            <strong>${esc(vec.subCode)} ${esc(vec.subTitle)}</strong>
+                        </div>
+                        <div class="modal-axis-box">
+                            <small>Core Force → Ruin</small>
+                            <strong>${esc(vec.coreForce)} → <span style="color:#fda4af;">${esc(vec.collapseInversion)}</span></strong>
+                        </div>
+                    </div>
+
+                    <div class="modal-spec-box">
+                        <h4>Mechanism of Ruin (Verbatim)</h4>
+                        <p class="modal-spec-text">${formatRichText(vec.definition, '')}</p>
+                    </div>
+
+                    <div class="modal-anchor-box">
+                        <h4>Historical Anchor</h4>
+                        <p class="modal-anchor-text">${esc(vec.anchor)}</p>
+                    </div>
+
+                    <div>
+                        <div class="modal-subhead">Syndrome Escalation Chain (${esc(vec.subCode)}: Root → Crown)</div>
+                        <div class="chain-strip">${chainHtml}</div>
+                    </div>
+                `;
+
+                modalBackdrop.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modalBackdrop.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            document.getElementById('modal-body').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-modal-code]');
+                if (!btn) return;
+                openModal(btn.dataset.modalCode);
+            });
+
+            document.getElementById('modal-close').addEventListener('click', closeModal);
+            modalBackdrop.addEventListener('click', (e) => {
+                if (e.target === modalBackdrop) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (!modalBackdrop.classList.contains('open')) return;
+                if (e.key === 'Escape') closeModal();
+                if (e.key === 'ArrowLeft') stepModal(-1);
+                if (e.key === 'ArrowRight') stepModal(1);
+            });
+
+            function stepModal(delta) {
+                const idx = ALL_VECTORS.findIndex(v => v.code === state.modalCode);
+                if (idx === -1) return;
+                const nextIdx = (idx + delta + ALL_VECTORS.length) % ALL_VECTORS.length;
+                openModal(ALL_VECTORS[nextIdx].code);
+            }
+
+            document.getElementById('modal-prev').addEventListener('click', () => stepModal(-1));
+            document.getElementById('modal-next').addEventListener('click', () => stepModal(1));
+
+            document.getElementById('modal-jump-matrix').addEventListener('click', () => {
+                const vec = VECTOR_MAP.get(state.modalCode);
+                if (!vec) return;
+                closeModal();
+                state.activePlane = vec.planeNum;
+                state.subFilter = vec.subCode;
+                state.levelFilter = 'all';
+                clearSearchInputOnly();
+                setPlaneAccent(vec.planeNum);
+                renderPlaneTabs();
+                renderStackSection();
+                renderExplorer();
+                document.getElementById('explorer').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            document.getElementById('modal-copy').addEventListener('click', function () {
+                const vec = VECTOR_MAP.get(state.modalCode);
+                if (!vec) return;
+                const txt = `[${vec.code}] ${vec.vector} (${vec.subTitle} · ${vec.level} / ${vec.interrogative})\nMechanism: ${vec.definition}\nHistorical Anchor: ${vec.anchor}`;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(txt).then(() => {
+                        const prev = this.textContent;
+                        this.textContent = 'Copied!';
+                        setTimeout(() => { this.textContent = prev; }, 1400);
+                    });
+                }
+            });
+
+            // Initialize
+            setPlaneAccent(1);
+            renderAxisOverviewPills();
+            renderStackSection();
+            renderPlaneTabs();
+            renderExplorer();
+            initTracer();
+
+            // KaTeX auto-render
+            window.addEventListener('load', () => {
+                if (typeof renderMathInElement === 'function') {
+                    renderMathInElement(document.body, {
+                        delimiters: [
+                            { left: '$$', right: '$$', display: true },
+                            { left: '$', right: '$', display: false }
+                        ],
+                        throwOnError: false
+                    });
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,2840 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 7×7×7 Responsibility Matrix (343-Cell Governance Grid)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --bg-deep: #020617;
+            --bg-surface: #0b1120;
+            --bg-card: rgba(15, 23, 42, 0.84);
+            --bg-card-solid: #0f172a;
+            --bg-elevated: rgba(30, 41, 59, 0.72);
+            --text-main: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-dim: #94a3b8;
+            --border: rgba(148, 163, 184, 0.18);
+            --border-strong: rgba(148, 163, 184, 0.34);
+
+            --q1: #38bdf8;
+            --q2: #818cf8;
+            --q3: #a855f7;
+            --q4: #ec4899;
+            --q5: #f97316;
+            --q6: #eab308;
+            --q7: #22c55e;
+
+            --active-color: #38bdf8;
+            --active-glow: rgba(56, 189, 248, 0.18);
+            --lock-upward: #fb7185;
+            --lock-shield: #34d399;
+            --lock-cost: #fbbf24;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image:
+                linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+                radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.07) 0%, transparent 45%);
+            background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
+        }
+
+        /* Progress Bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--q1), var(--q3), var(--q5), var(--q7));
+            z-index: 9999;
+            transition: width 0.08s linear;
+        }
+
+        /* Sticky Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(2, 6, 23, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar-inner {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0.65rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            min-height: 44px;
+            padding: 0.4rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            color: #7dd3fc;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .back-link:hover {
+            background: rgba(56, 189, 248, 0.18);
+            border-color: rgba(56, 189, 248, 0.55);
+            transform: translateX(-2px);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .nav-badge {
+            padding: 0.22rem 0.6rem;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid var(--border-strong);
+            color: var(--active-color);
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-pill {
+            display: inline-flex;
+            align-items: center;
+            min-height: 40px;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 500;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .nav-pill:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--border);
+        }
+
+        @media (max-width: 767px) {
+            .nav-brand {
+                display: none;
+            }
+            .nav-links {
+                width: 100%;
+                justify-content: space-between;
+                gap: 0.25rem;
+            }
+            .nav-pill {
+                font-size: 0.75rem;
+                padding: 0.3rem 0.5rem;
+                min-height: 38px;
+            }
+        }
+
+        /* Main Container */
+        .page-wrap {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 2rem 1rem 5rem;
+        }
+
+        @media (min-width: 768px) {
+            .page-wrap {
+                padding: 2.75rem 1.75rem 6rem;
+            }
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            max-width: 960px;
+            margin: 0 auto 3rem;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #7dd3fc;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            margin-bottom: 1.1rem;
+        }
+
+        .hero h1 {
+            margin: 0 0 1rem;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+            background: linear-gradient(135deg, #f8fafc 15%, #7dd3fc 55%, #c4b5fd 95%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-lead {
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            color: var(--text-secondary);
+            margin: 0 auto 1.5rem;
+            max-width: 820px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        .stat-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: 999px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .stat-chip strong {
+            font-family: 'JetBrains Mono', monospace;
+            color: #fff;
+        }
+
+        /* Section Titles */
+        .section-block {
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.35rem;
+        }
+
+        .section-title {
+            margin: 0;
+            font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            color: #f8fafc;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 5px;
+            height: 26px;
+            border-radius: 4px;
+            background: var(--active-color);
+            box-shadow: 0 0 12px var(--active-color);
+            flex-shrink: 0;
+        }
+
+        .section-sub {
+            margin: 0.25rem 0 0;
+            color: var(--text-dim);
+            font-size: 0.94rem;
+        }
+
+        /* 3 Orthogonal Axis Cards */
+        .axes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.15rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 960px) {
+            .axes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .axis-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .axis-card:hover {
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
+        }
+
+        .axis-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #7dd3fc;
+        }
+
+        .axis-card h3 {
+            margin: 0;
+            font-size: 1.12rem;
+            color: #fff;
+        }
+
+        .axis-card p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        .axis-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-top: auto;
+            padding-top: 0.35rem;
+        }
+
+        .mini-jump-pill {
+            min-height: 36px;
+            padding: 0.25rem 0.6rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .mini-jump-pill:hover {
+            background: rgba(56, 189, 248, 0.14);
+            border-color: rgba(56, 189, 248, 0.45);
+            color: #fff;
+        }
+
+        /* Lock Rules & Stack Diagram */
+        .locks-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+            gap: 1.35rem;
+            align-items: stretch;
+        }
+
+        @media (max-width: 1023px) {
+            .locks-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        .panel-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.35rem;
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .svg-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 1rem;
+        }
+
+        .mode-btn {
+            min-height: 40px;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-dim);
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .mode-btn.active {
+            background: rgba(56, 189, 248, 0.16);
+            border-color: rgba(56, 189, 248, 0.55);
+            color: #fff;
+        }
+
+        .mode-btn[data-mode="upward"].active {
+            background: rgba(251, 113, 133, 0.16);
+            border-color: var(--lock-upward);
+            color: #fecdd3;
+        }
+
+        .mode-btn[data-mode="shield"].active {
+            background: rgba(52, 211, 153, 0.16);
+            border-color: var(--lock-shield);
+            color: #a7f3d0;
+        }
+
+        .mode-btn[data-mode="cost"].active {
+            background: rgba(251, 191, 36, 0.16);
+            border-color: var(--lock-cost);
+            color: #fde68a;
+        }
+
+        .svg-wrap {
+            width: 100%;
+            overflow: hidden;
+            border-radius: var(--radius-md);
+            background: rgba(2, 6, 23, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            padding: 0.5rem;
+        }
+
+        .svg-wrap svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .svg-tier {
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+
+        .svg-tier:hover rect.tier-bg {
+            stroke-width: 2;
+            fill-opacity: 0.28;
+        }
+
+        .lock-cards-col {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .lock-rule-card {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid var(--border);
+            border-left-width: 4px;
+            border-radius: var(--radius-md);
+            padding: 1.05rem 1.15rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .lock-rule-card.upward { border-left-color: var(--lock-upward); }
+        .lock-rule-card.shield { border-left-color: var(--lock-shield); }
+        .lock-rule-card.cost { border-left-color: var(--lock-cost); }
+
+        .lock-rule-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .lock-rule-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fff;
+        }
+
+        .lock-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+
+        .lock-tag.upward { background: rgba(251, 113, 133, 0.15); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.35); }
+        .lock-tag.shield { background: rgba(52, 211, 153, 0.15); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35); }
+        .lock-tag.cost { background: rgba(251, 191, 36, 0.15); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.35); }
+
+        .lock-rule-card p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .lock-filter-action {
+            align-self: flex-start;
+            min-height: 40px;
+            padding: 0.35rem 0.8rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-strong);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-main);
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lock-filter-action:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--active-color);
+        }
+
+        /* Explorer Control Shell */
+        .explorer-shell {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+
+        @media (max-width: 640px) {
+            .explorer-shell {
+                padding: 0.9rem;
+            }
+        }
+
+        /* Q1-Q7 Tabs */
+        .q-tabs {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 1120px) {
+            .q-tabs {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .q-tabs {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x proximity;
+                padding-bottom: 0.35rem;
+                gap: 0.45rem;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+
+        .q-tab {
+            position: relative;
+            min-height: 56px;
+            padding: 0.55rem 0.65rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.75);
+            color: var(--text-secondary);
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.2rem;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 640px) {
+            .q-tab {
+                min-width: 138px;
+                scroll-snap-align: start;
+            }
+        }
+
+        .q-tab:hover {
+            border-color: var(--plane-color);
+            background: rgba(30, 41, 59, 0.75);
+        }
+
+        .q-tab.active {
+            border-color: var(--plane-color);
+            background: linear-gradient(160deg, color-mix(in srgb, var(--plane-color) 20%, #0f172a), rgba(15, 23, 42, 0.95));
+            box-shadow: 0 0 0 1px var(--plane-color), 0 8px 20px -6px color-mix(in srgb, var(--plane-color) 45%, transparent);
+            color: #fff;
+        }
+
+        .q-tab-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.35rem;
+            width: 100%;
+        }
+
+        .q-code {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--plane-color);
+        }
+
+        .q-count {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            padding: 0.1rem 0.42rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-secondary);
+        }
+
+        .q-count.has-match {
+            background: var(--plane-color);
+            color: #020617;
+            font-weight: 700;
+        }
+
+        .q-name {
+            font-size: 0.76rem;
+            font-weight: 600;
+            line-height: 1.25;
+            color: inherit;
+        }
+
+        /* Active Scope Banner */
+        .scope-banner {
+            border-radius: var(--radius-md);
+            padding: 1rem 1.15rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(120deg, color-mix(in srgb, var(--active-color) 13%, #0b1120), rgba(15, 23, 42, 0.85));
+            border: 1px solid color-mix(in srgb, var(--active-color) 40%, rgba(148, 163, 184, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .scope-banner-title {
+            margin: 0 0 0.25rem;
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+        }
+
+        .scope-banner-desc {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .scope-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            padding: 0.22rem 0.6rem;
+            border-radius: 999px;
+            background: rgba(2, 6, 23, 0.7);
+            border: 1px solid var(--active-color);
+            color: var(--active-color);
+            font-weight: 700;
+        }
+
+        /* Search & Filters Toolbar */
+        .controls-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            padding: 0.9rem;
+            border-radius: var(--radius-md);
+            background: rgba(2, 6, 23, 0.6);
+            border: 1px solid var(--border);
+            margin-bottom: 1.1rem;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-input-wrap {
+            position: relative;
+            flex: 1 1 280px;
+            min-width: 0;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-dim);
+            pointer-events: none;
+            font-size: 0.95rem;
+        }
+
+        #search-input {
+            width: 100%;
+            min-height: 44px;
+            padding: 0.55rem 2.5rem 0.55rem 2.35rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background: rgba(15, 23, 42, 0.92);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        #search-input:focus {
+            border-color: var(--active-color);
+            box-shadow: 0 0 0 3px var(--active-glow);
+        }
+
+        #search-clear {
+            position: absolute;
+            right: 0.35rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: none;
+        }
+
+        #search-clear:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+
+        .search-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+
+        .toggle-btn {
+            min-height: 44px;
+            padding: 0.45rem 0.85rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.85);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .toggle-btn:hover {
+            border-color: var(--border-strong);
+            color: #fff;
+        }
+
+        .toggle-btn.active {
+            background: color-mix(in srgb, var(--active-color) 18%, #0f172a);
+            border-color: var(--active-color);
+            color: #fff;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-dim);
+            margin-right: 0.25rem;
+            min-width: 72px;
+        }
+
+        .filter-pill {
+            min-height: 36px;
+            padding: 0.28rem 0.65rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.7);
+            color: var(--text-dim);
+            font-size: 0.78rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        @media (max-width: 767px) {
+            .filter-pill,
+            .mini-jump-pill,
+            .ref-chip,
+            .chain-btn {
+                min-height: 44px;
+                padding: 0.35rem 0.75rem;
+            }
+        }
+
+        .filter-pill:hover {
+            color: #fff;
+            border-color: var(--border-strong);
+        }
+
+        .filter-pill.active {
+            background: var(--active-color);
+            border-color: var(--active-color);
+            color: #020617;
+            font-weight: 700;
+        }
+
+        .status-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            padding-top: 0.35rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.12);
+            font-size: 0.82rem;
+            color: var(--text-dim);
+        }
+
+        .status-count strong {
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .view-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+
+        /* Desktop 7x7 Matrix Grid */
+        .matrix-scroll-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: rgba(2, 6, 23, 0.55);
+        }
+
+        .matrix-grid {
+            display: grid;
+            min-width: 980px;
+            gap: 1px;
+            background: rgba(148, 163, 184, 0.14);
+        }
+
+        .matrix-corner {
+            background: #070d1b;
+            padding: 0.75rem 0.65rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .matrix-col-head {
+            background: #091224;
+            padding: 0.7rem 0.65rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .matrix-col-code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--active-color);
+        }
+
+        .matrix-col-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .matrix-row-head {
+            background: #091224;
+            padding: 0.75rem 0.7rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 0.25rem;
+        }
+
+        .matrix-row-code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--active-color);
+        }
+
+        .matrix-row-word {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .matrix-row-domain {
+            font-size: 0.73rem;
+            color: var(--text-dim);
+            line-height: 1.3;
+        }
+
+        .matrix-cell {
+            background: rgba(15, 23, 42, 0.92);
+            padding: 0.68rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.42rem;
+            cursor: pointer;
+            transition: background 0.18s ease, box-shadow 0.18s ease;
+            text-align: left;
+            border: none;
+            color: inherit;
+            font-family: inherit;
+            position: relative;
+        }
+
+        .matrix-cell:hover {
+            background: color-mix(in srgb, var(--active-color) 12%, #0f172a);
+            box-shadow: inset 0 0 0 1px var(--active-color);
+            z-index: 2;
+        }
+
+        .matrix-cell.is-highlighted {
+            background: color-mix(in srgb, var(--active-color) 16%, #0f172a);
+            box-shadow: inset 0 0 0 1px var(--active-color);
+        }
+
+        .cell-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.3rem;
+            flex-wrap: wrap;
+        }
+
+        .cell-coord {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--active-color);
+        }
+
+        .cell-spec {
+            font-size: 0.77rem;
+            line-height: 1.44;
+            color: var(--text-secondary);
+        }
+
+        .matrix-grid.compact .cell-spec {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .cell-locks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            margin-top: auto;
+        }
+
+        .mini-lock {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.62rem;
+            padding: 0.1rem 0.36rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .mini-lock.upward { background: rgba(251, 113, 133, 0.16); color: #fda4af; }
+        .mini-lock.shield { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; }
+        .mini-lock.cost { background: rgba(251, 191, 36, 0.16); color: #fcd34d; }
+
+        /* Accordion / Card Deck View */
+        .deck-toolbar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .accordion-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .acc-item {
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.8);
+            overflow: hidden;
+        }
+
+        .acc-header {
+            width: 100%;
+            min-height: 54px;
+            padding: 0.85rem 1rem;
+            background: rgba(15, 23, 42, 0.95);
+            border: none;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            transition: background 0.18s ease;
+        }
+
+        .acc-header:hover {
+            background: rgba(30, 41, 59, 0.85);
+        }
+
+        .acc-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .acc-q-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--active-color) 16%, #020617);
+            border: 1px solid color-mix(in srgb, var(--active-color) 45%, transparent);
+            color: var(--active-color);
+        }
+
+        .acc-title {
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: #fff;
+        }
+
+        .acc-domain {
+            font-size: 0.84rem;
+            color: var(--text-dim);
+        }
+
+        .acc-right {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-shrink: 0;
+        }
+
+        .acc-count {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-dim);
+        }
+
+        .acc-chevron {
+            transition: transform 0.2s ease;
+            color: var(--text-dim);
+        }
+
+        .acc-item.open .acc-chevron {
+            transform: rotate(180deg);
+            color: var(--active-color);
+        }
+
+        .acc-body {
+            display: none;
+            padding: 0.9rem;
+            border-top: 1px solid var(--border);
+            background: rgba(2, 6, 23, 0.45);
+        }
+
+        .acc-item.open .acc-body {
+            display: block;
+        }
+
+        .c-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.75rem;
+        }
+
+        @media (max-width: 640px) {
+            .c-cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .c-card {
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            cursor: pointer;
+            text-align: left;
+            color: inherit;
+            font-family: inherit;
+            min-height: 44px;
+            transition: border-color 0.18s ease, transform 0.18s ease;
+        }
+
+        .c-card:hover {
+            border-color: var(--active-color);
+            transform: translateY(-2px);
+        }
+
+        .c-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .c-card-check {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .c-card-spec {
+            font-size: 0.86rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+
+        .c-card-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-top: auto;
+            padding-top: 0.35rem;
+            font-size: 0.75rem;
+            color: var(--active-color);
+            font-weight: 600;
+        }
+
+        /* Global Search Results Mode */
+        .global-results {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .search-group {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: rgba(2, 6, 23, 0.5);
+            overflow: hidden;
+        }
+
+        .search-group-head {
+            padding: 0.75rem 1rem;
+            background: rgba(15, 23, 42, 0.9);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .search-group-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .search-group-cards {
+            padding: 0.85rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 0.75rem;
+        }
+
+        @media (max-width: 640px) {
+            .search-group-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        mark.hl {
+            background: rgba(250, 204, 21, 0.28);
+            color: #fef08a;
+            padding: 0 2px;
+            border-radius: 3px;
+        }
+
+        /* Cross-Layer Vertical Tracer */
+        .tracer-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+            margin-bottom: 1.1rem;
+        }
+
+        .tracer-select {
+            min-height: 44px;
+            padding: 0.45rem 0.85rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background: rgba(15, 23, 42, 0.95);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+
+        .tracer-spine {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 0.7rem;
+        }
+
+        @media (max-width: 1200px) {
+            .tracer-spine {
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            }
+        }
+
+        .spine-card {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--plane-color);
+            border-radius: var(--radius-md);
+            padding: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            cursor: pointer;
+            text-align: left;
+            color: inherit;
+            font-family: inherit;
+            transition: transform 0.18s ease, border-color 0.18s ease;
+        }
+
+        .spine-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--plane-color);
+        }
+
+        .spine-layer {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--plane-color);
+        }
+
+        .spine-title {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .spine-spec {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        /* Modal / Bottom Drawer */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background: rgba(2, 6, 23, 0.78);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        @media (max-width: 767px) {
+            .modal-backdrop {
+                align-items: flex-end;
+                padding: 0;
+            }
+        }
+
+        .modal-panel {
+            width: 100%;
+            max-width: 820px;
+            max-height: 90vh;
+            background: #0b1120;
+            border: 1px solid var(--border-strong);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+            animation: modalIn 0.2s ease-out;
+        }
+
+        @media (max-width: 767px) {
+            .modal-panel {
+                max-height: 92vh;
+                border-radius: 20px 20px 0 0;
+            }
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-head {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.95);
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .modal-close {
+            min-width: 44px;
+            min-height: 44px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-main);
+            font-size: 1.25rem;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .modal-body {
+            padding: 1.25rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+        }
+
+        .modal-axes {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.6rem;
+        }
+
+        @media (max-width: 640px) {
+            .modal-axes {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .modal-axis-box {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.65rem 0.8rem;
+        }
+
+        .modal-axis-box small {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 0.2rem;
+        }
+
+        .modal-axis-box strong {
+            font-size: 0.88rem;
+            color: #fff;
+        }
+
+        .modal-spec-box {
+            background: rgba(2, 6, 23, 0.65);
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            padding: 1rem 1.1rem;
+        }
+
+        .modal-spec-box h4,
+        .modal-subhead {
+            margin: 0 0 0.45rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--text-dim);
+        }
+
+        .modal-spec-text {
+            margin: 0;
+            font-size: 1.02rem;
+            line-height: 1.65;
+            color: #f8fafc;
+        }
+
+        .ref-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: 0.75rem;
+        }
+
+        .ref-chip {
+            min-height: 36px;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            background: rgba(56, 189, 248, 0.12);
+            color: #7dd3fc;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .ref-chip:hover {
+            background: rgba(56, 189, 248, 0.22);
+            color: #fff;
+        }
+
+        .chain-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .chain-btn {
+            min-height: 40px;
+            padding: 0.32rem 0.65rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.85);
+            color: var(--text-secondary);
+            font-size: 0.76rem;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .chain-btn:hover {
+            border-color: var(--border-strong);
+            color: #fff;
+        }
+
+        .chain-btn.current {
+            background: var(--active-color);
+            border-color: var(--active-color);
+            color: #020617;
+            font-weight: 700;
+        }
+
+        .modal-foot {
+            padding: 0.85rem 1.25rem;
+            border-top: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            border: 1px dashed var(--border-strong);
+            border-radius: var(--radius-md);
+            color: var(--text-dim);
+        }
+
+        .katex {
+            font-size: 1em;
+        }
+
+        footer {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem 3rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="scroll-progress"></div>
+
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="./index.html" class="back-link">← Back to Core Tools</a>
+            <div class="nav-brand">
+                <span class="nav-badge">7×7×7 MATRIX</span>
+                <span>343 Operational Cells</span>
+            </div>
+            <div class="nav-links">
+                <a href="#architecture" class="nav-pill">Architecture</a>
+                <a href="#locks" class="nav-pill">Lock Rules</a>
+                <a href="#explorer" class="nav-pill">343 Grid</a>
+                <a href="#tracer" class="nav-pill">Vertical Trace</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-wrap">
+        <!-- HERO -->
+        <header class="hero">
+            <div class="hero-eyebrow">343-Cell Governance Grid · Anti-Blame-Shifting Coordinate System</div>
+            <h1>The $7 \times 7 \times 7$ Responsibility Matrix</h1>
+            <p class="hero-lead">
+                The $7 \times 7 \times 7$ Responsibility Matrix eliminates institutional blame-shifting by locking every public and private duty to an exact coordinate across three orthogonal axes, yielding $7 \times 7 \times 7 = 343$ discrete operational cells ($Q_i \cdot q_j \cdot c_k$).
+            </p>
+            <div class="hero-stats">
+                <span class="stat-chip"><strong>7</strong> Scope Layers ($Q_1$–$Q_7$)</span>
+                <span class="stat-chip"><strong>7</strong> Duty Questions ($q_1$–$q_7$)</span>
+                <span class="stat-chip"><strong>7</strong> Operational Checks ($c_1$–$c_7$)</span>
+                <span class="stat-chip"><strong>343</strong> Discrete Accountability Cells</span>
+            </div>
+        </header>
+
+        <!-- SECTION 1: SYSTEM ARCHITECTURE -->
+        <section id="architecture" class="section-block">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">1. System Architecture — Three Orthogonal Axes</h2>
+                    <p class="section-sub">Click any axis pill below to jump straight to that coordinate slice in the 343-cell explorer.</p>
+                </div>
+            </div>
+
+            <div class="axes-grid">
+                <article class="axis-card">
+                    <span class="axis-label">Axis 1 · Scale of Authority</span>
+                    <h3>Scope Layer ($Q_1$ to $Q_7$)</h3>
+                    <p>Defines the physical, legal, and social scale of authority from planetary treaties down to individual citizens.</p>
+                    <div class="axis-pills" id="axis1-pills"></div>
+                </article>
+
+                <article class="axis-card">
+                    <span class="axis-label">Axis 2 · Accountability Dimension</span>
+                    <h3>Duty Question ($q_1$ to $q_7$)</h3>
+                    <p>Defines the seven core dimensions of accountability within each scope (<em>Who, What, Where, Why, How, Cause, Effect</em>).</p>
+                    <div class="axis-pills" id="axis2-pills"></div>
+                </article>
+
+                <article class="axis-card">
+                    <span class="axis-label">Axis 3 · Verifiable Execution Control</span>
+                    <h3>Operational Check ($c_1$ to $c_7$)</h3>
+                    <p>Defines the seven verifiable execution controls required to prevent deferral and enforce delivery (<em>Named Worker, Real Capacity, Exact Location, Minimum Standard, Step-by-Step Process, Upstream Link, Final Check &amp; Penalty</em>).</p>
+                    <div class="axis-pills" id="axis3-pills"></div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECTION 2: CORE ACCOUNTABILITY LOCK RULES + INTERACTIVE STACK SVG -->
+        <section id="locks" class="section-block">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Core Accountability Lock Rules</h2>
+                    <p class="section-sub">Structural fault-routing locks that block resource starvation, citizen scapegoating, and deferred maintenance.</p>
+                </div>
+            </div>
+
+            <div class="locks-layout">
+                <div class="panel-card">
+                    <div class="svg-toolbar" role="group" aria-label="Accountability stack visualization mode">
+                        <button type="button" class="mode-btn active" data-mode="overview">All 7 Scope Layers</button>
+                        <button type="button" class="mode-btn" data-mode="upward">Upward Transfer ($c_6 \leftarrow q_5$)</button>
+                        <button type="button" class="mode-btn" data-mode="shield">Downward Shield ($Q_7$)</button>
+                        <button type="button" class="mode-btn" data-mode="cost">Cost-Delay Lock ($c_4 / c_7$)</button>
+                    </div>
+                    <div class="svg-wrap">
+                        <svg id="stack-svg" viewBox="0 0 640 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="7-Layer Scope Hierarchy and Accountability Lock Diagram">
+                            <defs>
+                                <marker id="arrow-upward" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 10 L 5 0 L 10 10 z" fill="#fb7185" />
+                                </marker>
+                                <marker id="arrow-cost" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24" />
+                                </marker>
+                            </defs>
+                            <rect x="0" y="0" width="640" height="430" fill="#020617" rx="10" />
+                            <g id="svg-tiers-layer"></g>
+                            <g id="svg-overlays-layer"></g>
+                        </svg>
+                    </div>
+                    <p id="svg-caption" class="section-sub" style="margin-top:0.75rem; font-size:0.84rem;">
+                        Click any tier in the stack diagram to open its 49 cells in the Grid Explorer below.
+                    </p>
+                </div>
+
+                <div class="lock-cards-col">
+                    <article class="lock-rule-card upward">
+                        <div class="lock-rule-head">
+                            <span class="lock-rule-title">1. Upward Transfer Rule</span>
+                            <span class="lock-tag upward">$c_6$ Upstream Link ← $q_5$ How</span>
+                        </div>
+                        <p>
+                            Whenever a lower layer fails at $c_6$ (<em>Upstream Link</em>) because a higher layer withheld statutory funds, approvals, or capacity at $q_5$ (<em>How</em>), the system automatically logs the breach at the higher layer's coordinate. Higher tiers cannot starve lower tiers of resources and then blame them for service collapse.
+                        </p>
+                        <button type="button" class="lock-filter-action" data-lock-filter="upward">Filter Upward Transfer Cells in Grid →</button>
+                    </article>
+
+                    <article class="lock-rule-card shield">
+                        <div class="lock-rule-head">
+                            <span class="lock-rule-title">2. Downward Shield Rule</span>
+                            <span class="lock-tag shield">$Q_7$ Protected from $Q_3$–$Q_5$ Blame</span>
+                        </div>
+                        <p>
+                            No layer may offload its $q_1$ (<em>Who</em>) or $q_5$ (<em>How</em>) obligations onto a lower layer that lacks $c_2$ (<em>Real Capacity</em>) or $c_3$ (<em>Exact Location</em>) legal control. Blaming an individual citizen ($Q_7$) for systemic infrastructure or policy failures ($Q_3$–$Q_5$) is an invalid coordinate assignment.
+                        </p>
+                        <button type="button" class="lock-filter-action" data-lock-filter="shield">Filter Downward Shield Cells in Grid →</button>
+                    </article>
+
+                    <article class="lock-rule-card cost">
+                        <div class="lock-rule-head">
+                            <span class="lock-rule-title">3. Cost-Delay Lock</span>
+                            <span class="lock-tag cost">$c_4$ Standard + $c_7$ Penalty</span>
+                        </div>
+                        <p>
+                            Deferring preventive maintenance or early intervention triggers an immediate breach at $c_4$ (<em>Minimum Standard</em>) and $c_7$ (<em>Final Check &amp; Penalty</em>). Officeholders cannot save short-term budget optics by allowing problems to compound into expensive systemic emergencies.
+                        </p>
+                        <button type="button" class="lock-filter-action" data-lock-filter="cost">Filter Cost-Delay Lock Cells in Grid →</button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: INTERACTIVE 7x7x7 GRID EXPLORER -->
+        <section id="explorer" class="section-block">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Interactive 7×7×7 Grid Explorer</h2>
+                    <p class="section-sub">Switch Scope Layers ($Q_1$–$Q_7$), filter by Duty Question ($q_1$–$q_7$) or Operational Check ($c_1$–$c_7$), or search all 343 cells live.</p>
+                </div>
+            </div>
+
+            <div class="explorer-shell">
+                <!-- Q1-Q7 Tabs -->
+                <div class="q-tabs" id="q-tabs" role="tablist" aria-label="Scope Layers Q1 through Q7"></div>
+
+                <!-- Active Scope Banner -->
+                <div class="scope-banner" id="scope-banner"></div>
+
+                <!-- Search & Filters -->
+                <div class="controls-bar">
+                    <div class="search-row">
+                        <div class="search-input-wrap">
+                            <span class="search-icon" aria-hidden="true">⌕</span>
+                            <input type="search" id="search-input" autocomplete="off"
+                                placeholder="Search all 343 cells (e.g. Q3.q6.c7, Medicare, pothole, Upward Transfer, Cost-Delay, ombudsman)..."
+                                aria-label="Search all 343 responsibility cells">
+                            <button type="button" id="search-clear" aria-label="Clear search">×</button>
+                        </div>
+                        <div class="search-actions">
+                            <button type="button" id="search-scope-toggle" class="toggle-btn active" title="Search across all 7 Scope Layers simultaneously">
+                                Scope: All 343 Cells
+                            </button>
+                            <button type="button" id="reset-filters-btn" class="toggle-btn">Reset Filters</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-group" id="qsub-filters">
+                        <span class="filter-label">Duty (q₁–q₇)</span>
+                    </div>
+
+                    <div class="filter-group" id="c-filters">
+                        <span class="filter-label">Check (c₁–c₇)</span>
+                    </div>
+
+                    <div class="filter-group" id="lock-filters">
+                        <span class="filter-label">Lock Rule</span>
+                        <button type="button" class="filter-pill active" data-lock="all">All Cells</button>
+                        <button type="button" class="filter-pill" data-lock="upward">Upward Transfer ($q_5 / c_6$)</button>
+                        <button type="button" class="filter-pill" data-lock="shield">Downward Shield ($Q_7 / c_2–c_3$)</button>
+                        <button type="button" class="filter-pill" data-lock="cost">Cost-Delay Lock ($c_4 / c_7$)</button>
+                    </div>
+
+                    <div class="status-row">
+                        <div class="status-count" id="status-count">Showing <strong>49</strong> cells</div>
+                        <div class="view-controls">
+                            <button type="button" id="view-matrix-btn" class="toggle-btn">7×7 Matrix Grid</button>
+                            <button type="button" id="view-deck-btn" class="toggle-btn">Accordion Deck</button>
+                            <button type="button" id="density-btn" class="toggle-btn">Density: Full Spec</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Explorer Render Surface -->
+                <div id="explorer-surface"></div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: CROSS-LAYER VERTICAL TRACE -->
+        <section id="tracer" class="section-block">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Cross-Layer Vertical Trace ($Q_1 \to Q_7$)</h2>
+                    <p class="section-sub">Compare the exact same Duty Question ($q_j$) and Operational Check ($c_k$) vertically across all seven tiers of governance.</p>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="tracer-controls">
+                    <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.86rem;color:var(--text-secondary);">
+                        <span>Duty ($q$):</span>
+                        <select id="tracer-q" class="tracer-select" aria-label="Select Duty Question for vertical trace"></select>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.86rem;color:var(--text-secondary);">
+                        <span>Check ($c$):</span>
+                        <select id="tracer-c" class="tracer-select" aria-label="Select Operational Check for vertical trace"></select>
+                    </label>
+                    <button type="button" class="filter-pill" data-preset="6,7">Preset: $q_6 \cdot c_7$ (Root Cause Penalty)</button>
+                    <button type="button" class="filter-pill" data-preset="5,6">Preset: $q_5 \cdot c_6$ (Funding Upstream Link)</button>
+                    <button type="button" class="filter-pill" data-preset="1,1">Preset: $q_1 \cdot c_1$ (Named Workers)</button>
+                    <button type="button" class="filter-pill" data-preset="3,4">Preset: $q_3 \cdot c_4$ (Boundary Standards)</button>
+                </div>
+                <div id="tracer-spine" class="tracer-spine"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>The $7 \times 7 \times 7$ Responsibility Matrix · 343-Cell Governance Grid</span>
+        <a href="./index.html" class="back-link">← Back to Core Tools</a>
+    </footer>
+
+    <!-- DETAIL MODAL / DRAWER -->
+    <div id="cell-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-panel">
+            <div class="modal-head">
+                <div>
+                    <div id="modal-badges" style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.35rem;"></div>
+                    <h3 id="modal-title" style="margin:0;font-size:1.15rem;color:#fff;"></h3>
+                </div>
+                <button type="button" id="modal-close" class="modal-close" aria-label="Close cell inspector">×</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-foot">
+                <div style="display:flex;gap:0.45rem;">
+                    <button type="button" id="modal-prev" class="toggle-btn">← Prev Cell</button>
+                    <button type="button" id="modal-next" class="toggle-btn">Next Cell →</button>
+                </div>
+                <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                    <button type="button" id="modal-jump-matrix" class="toggle-btn">View in Q Matrix</button>
+                    <button type="button" id="modal-copy" class="toggle-btn">Copy Coordinate</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script id="matrix-data" type="application/json">[{"qNum": 1, "title": "Global Scale", "desc": "Covers planetary commons, international treaties, cross-border pandemics, global maritime/airspace rules, and international courts.", "subplanes": [{"qSub": 1, "word": "Who", "domain": "Global Legal Authority", "cells": [{"Q": 1, "q": 1, "c": 1, "coord": "$Q_1 \\cdot q_1 \\cdot c_1$", "check": "Named Worker", "spec": "UN Secretary-General, treaty secretariat heads, and accredited national ambassadors."}, {"Q": 1, "q": 1, "c": 2, "coord": "$Q_1 \\cdot q_1 \\cdot c_2$", "check": "Real Capacity", "spec": "Ratified member-state voting blocs, diplomatic missions, and treaty secretariats."}, {"Q": 1, "q": 1, "c": 3, "coord": "$Q_1 \\cdot q_1 \\cdot c_3$", "check": "Exact Location", "spec": "UN Headquarters, Geneva agencies, The Hague, and registered treaty depositories."}, {"Q": 1, "q": 1, "c": 4, "coord": "$Q_1 \\cdot q_1 \\cdot c_4$", "check": "Minimum Standard", "spec": "Valid sovereign credentials and formal ratification instruments under international law."}, {"Q": 1, "q": 1, "c": 5, "coord": "$Q_1 \\cdot q_1 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Treaty negotiation, diplomatic signing, domestic ratification, and depository filing."}, {"Q": 1, "q": 1, "c": 6, "coord": "$Q_1 \\cdot q_1 \\cdot c_6$", "check": "Upstream Link", "spec": "Sovereign consent of member nations ( $Q_3$ ) granting treaty competence."}, {"Q": 1, "q": 1, "c": 7, "coord": "$Q_1 \\cdot q_1 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Suspension of voting rights, diplomatic censure, or referral to the International Court of Justice."}]}, {"qSub": 2, "word": "What", "domain": "Global Mandate & Assets", "cells": [{"Q": 1, "q": 2, "c": 1, "coord": "$Q_1 \\cdot q_2 \\cdot c_1$", "check": "Named Worker", "spec": "Agency Directors-General (WHO, ICAO, IMO, IAEA, WTO)."}, {"Q": 1, "q": 2, "c": 2, "coord": "$Q_1 \\cdot q_2 \\cdot c_2$", "check": "Real Capacity", "spec": "Global surveillance networks, international standards registries, and emergency stockpiles."}, {"Q": 1, "q": 2, "c": 3, "coord": "$Q_1 \\cdot q_2 \\cdot c_3$", "check": "Exact Location", "spec": "International waters, global airspace corridors, orbital slots, and cross-border transit hubs."}, {"Q": 1, "q": 2, "c": 4, "coord": "$Q_1 \\cdot q_2 \\cdot c_4$", "check": "Minimum Standard", "spec": "International Health Regulations, nuclear safeguards, and maritime/aviation safety codes."}, {"Q": 1, "q": 2, "c": 5, "coord": "$Q_1 \\cdot q_2 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Global standard-setting, cross-border inspection, and coordinated emergency alert issuance."}, {"Q": 1, "q": 2, "c": 6, "coord": "$Q_1 \\cdot q_2 \\cdot c_6$", "check": "Upstream Link", "spec": "Multilateral charters and Security Council or General Assembly resolutions."}, {"Q": 1, "q": 2, "c": 7, "coord": "$Q_1 \\cdot q_2 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Mandatory treaty compliance audits and international trade or transit decertification."}]}, {"qSub": 3, "word": "Where", "domain": "Global Jurisdiction & Boundaries", "cells": [{"Q": 1, "q": 3, "c": 1, "coord": "$Q_1 \\cdot q_3 \\cdot c_1$", "check": "Named Worker", "spec": "International boundary commissioners and UNCLOS maritime tribunal registrars."}, {"Q": 1, "q": 3, "c": 2, "coord": "$Q_1 \\cdot q_3 \\cdot c_2$", "check": "Real Capacity", "spec": "Satellite monitoring, hydrographic survey teams, and international arbitration panels."}, {"Q": 1, "q": 3, "c": 3, "coord": "$Q_1 \\cdot q_3 \\cdot c_3$", "check": "Exact Location", "spec": "High seas, Antarctica, outer space, international straits, and sovereign borders."}, {"Q": 1, "q": 3, "c": 4, "coord": "$Q_1 \\cdot q_3 \\cdot c_4$", "check": "Minimum Standard", "spec": "Unambiguous coordinates for Exclusive Economic Zones (EEZs) and sovereign airspace."}, {"Q": 1, "q": 3, "c": 5, "coord": "$Q_1 \\cdot q_3 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Charting, bilateral border demarcation, and international boundary arbitration."}, {"Q": 1, "q": 3, "c": 6, "coord": "$Q_1 \\cdot q_3 \\cdot c_6$", "check": "Upstream Link", "spec": "UN Convention on the Law of the Sea (UNCLOS) and foundational territorial treaties."}, {"Q": 1, "q": 3, "c": 7, "coord": "$Q_1 \\cdot q_3 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Non-recognition of illegal annexations and binding ICJ boundary rulings."}]}, {"qSub": 4, "word": "Why", "domain": "Global Public Purpose", "cells": [{"Q": 1, "q": 4, "c": 1, "coord": "$Q_1 \\cdot q_4 \\cdot c_1$", "check": "Named Worker", "spec": "UN High Commissioners (Human Rights, Refugees) and planetary risk rapporteurs."}, {"Q": 1, "q": 4, "c": 2, "coord": "$Q_1 \\cdot q_4 \\cdot c_2$", "check": "Real Capacity", "spec": "Global epidemiological, climate, and conflict early-warning research units."}, {"Q": 1, "q": 4, "c": 3, "coord": "$Q_1 \\cdot q_4 \\cdot c_3$", "check": "Exact Location", "spec": "Global human population, biosphere commons, and displaced populations worldwide."}, {"Q": 1, "q": 4, "c": 4, "coord": "$Q_1 \\cdot q_4 \\cdot c_4$", "check": "Minimum Standard", "spec": "Prevention of global war, pandemic containment, and protection of universal human rights."}, {"Q": 1, "q": 4, "c": 5, "coord": "$Q_1 \\cdot q_4 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Universal Periodic Reviews, global threat assessments, and humanitarian mandate activation."}, {"Q": 1, "q": 4, "c": 6, "coord": "$Q_1 \\cdot q_4 \\cdot c_6$", "check": "Upstream Link", "spec": "UN Charter and Universal Declaration of Human Rights."}, {"Q": 1, "q": 4, "c": 7, "coord": "$Q_1 \\cdot q_4 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Universal jurisdiction prosecution and international humanitarian intervention triggers."}]}, {"qSub": 5, "word": "How", "domain": "Global Financing & Instruments", "cells": [{"Q": 1, "q": 5, "c": 1, "coord": "$Q_1 \\cdot q_5 \\cdot c_1$", "check": "Named Worker", "spec": "World Bank/IMF Managing Directors and treaty trust fund comptrollers."}, {"Q": 1, "q": 5, "c": 2, "coord": "$Q_1 \\cdot q_5 \\cdot c_2$", "check": "Real Capacity", "spec": "Assessed member dues, Special Drawing Rights (SDRs), and multilateral trust funds."}, {"Q": 1, "q": 5, "c": 3, "coord": "$Q_1 \\cdot q_5 \\cdot c_3$", "check": "Exact Location", "spec": "International settlement banks, multilateral clearinghouses, and aid disbursement accounts."}, {"Q": 1, "q": 5, "c": 4, "coord": "$Q_1 \\cdot q_5 \\cdot c_4$", "check": "Minimum Standard", "spec": "Timely payment of assessed member contributions and transparent audit trails."}, {"Q": 1, "q": 5, "c": 5, "coord": "$Q_1 \\cdot q_5 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Scale-of-assessments billing, capital replenishment, and conditional grant disbursement."}, {"Q": 1, "q": 5, "c": 6, "coord": "$Q_1 \\cdot q_5 \\cdot c_6$", "check": "Upstream Link", "spec": "National parliamentary budget appropriations ( $Q_3 \\cdot q_5$ ) fulfilling treaty dues."}, {"Q": 1, "q": 5, "c": 7, "coord": "$Q_1 \\cdot q_5 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Article 19 voting suspension for arrears and multilateral credit freeze."}]}, {"qSub": 6, "word": "Cause", "domain": "Global Root Etiology", "cells": [{"Q": 1, "q": 6, "c": 1, "coord": "$Q_1 \\cdot q_6 \\cdot c_1$", "check": "Named Worker", "spec": "Independent international commissions of inquiry and treaty compliance chairs."}, {"Q": 1, "q": 6, "c": 2, "coord": "$Q_1 \\cdot q_6 \\cdot c_2$", "check": "Real Capacity", "spec": "Cross-border forensic data, supply-chain logs, and historical treaty compliance records."}, {"Q": 1, "q": 6, "c": 3, "coord": "$Q_1 \\cdot q_6 \\cdot c_3$", "check": "Exact Location", "spec": "Transboundary pollution sources, pathogen spillover zones, and global trade chokepoints."}, {"Q": 1, "q": 6, "c": 4, "coord": "$Q_1 \\cdot q_6 \\cdot c_4$", "check": "Minimum Standard", "spec": "Mandatory 24-hour reporting of cross-border biological, nuclear, or environmental hazards."}, {"Q": 1, "q": 6, "c": 5, "coord": "$Q_1 \\cdot q_6 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Independent fact-finding missions, trace-back audits, and systemic bottleneck attribution."}, {"Q": 1, "q": 6, "c": 6, "coord": "$Q_1 \\cdot q_6 \\cdot c_6$", "check": "Upstream Link", "spec": "Unchecked national externalities ( $Q_3$ ) exported across sovereign borders."}, {"Q": 1, "q": 6, "c": 7, "coord": "$Q_1 \\cdot q_6 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Public attribution of transboundary breach and binding state-responsibility liability."}]}, {"qSub": 7, "word": "Effect", "domain": "Global Impact & Enforcement", "cells": [{"Q": 1, "q": 7, "c": 1, "coord": "$Q_1 \\cdot q_7 \\cdot c_1$", "check": "Named Worker", "spec": "ICJ judges, ICC prosecutors, and WTO Appellate Body arbitrators."}, {"Q": 1, "q": 7, "c": 2, "coord": "$Q_1 \\cdot q_7 \\cdot c_2$", "check": "Real Capacity", "spec": "International enforcement registries, peacekeeping mandates, and sanctions monitoring teams."}, {"Q": 1, "q": 7, "c": 3, "coord": "$Q_1 \\cdot q_7 \\cdot c_3$", "check": "Exact Location", "spec": "Affected member nations, global trade corridors, and international court dockets."}, {"Q": 1, "q": 7, "c": 4, "coord": "$Q_1 \\cdot q_7 \\cdot c_4$", "check": "Minimum Standard", "spec": "Zero impunity for treaty violations, war crimes, or uncompensated transboundary damage."}, {"Q": 1, "q": 7, "c": 5, "coord": "$Q_1 \\cdot q_7 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Dispute adjudication, damages quantification, and coordinated sanctions execution."}, {"Q": 1, "q": 7, "c": 6, "coord": "$Q_1 \\cdot q_7 \\cdot c_6$", "check": "Upstream Link", "spec": "Member-state domestic enforcement ( $Q_3 \\cdot q_7$ ) executing international judgments."}, {"Q": 1, "q": 7, "c": 7, "coord": "$Q_1 \\cdot q_7 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Countervailing tariffs, asset freezes, sovereign reparations, and arrest warrants."}]}]}, {"qNum": 2, "title": "Continental & Regional Bloc Scale", "desc": "Covers multi-nation regional unions, customs unions, regional defense pacts, and shared continental grids or river basins.", "subplanes": [{"qSub": 1, "word": "Who", "domain": "Continental Authority", "cells": [{"Q": 2, "q": 1, "c": 1, "coord": "$Q_2 \\cdot q_1 \\cdot c_1$", "check": "Named Worker", "spec": "Regional Commission Presidents, Bloc Chairs, and Regional Council Ministers."}, {"Q": 2, "q": 1, "c": 2, "coord": "$Q_2 \\cdot q_1 \\cdot c_2$", "check": "Real Capacity", "spec": "Regional civil service directorates, joint military commands, and bloc parliaments."}, {"Q": 2, "q": 1, "c": 3, "coord": "$Q_2 \\cdot q_1 \\cdot c_3$", "check": "Exact Location", "spec": "Regional bloc headquarters (e.g., Brussels, Addis Ababa, Jakarta) and joint command centers."}, {"Q": 2, "q": 1, "c": 4, "coord": "$Q_2 \\cdot q_1 \\cdot c_4$", "check": "Minimum Standard", "spec": "Qualified-majority or consensus mandate under the regional founding treaty."}, {"Q": 2, "q": 1, "c": 5, "coord": "$Q_2 \\cdot q_1 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Summit ratification, commissioner confirmation, and regional directive issuance."}, {"Q": 2, "q": 1, "c": 6, "coord": "$Q_2 \\cdot q_1 \\cdot c_6$", "check": "Upstream Link", "spec": "Member-state constitutional delegation ( $Q_3$ ) pooled into the regional bloc."}, {"Q": 2, "q": 1, "c": 7, "coord": "$Q_2 \\cdot q_1 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Parliamentary motion of censure or regional court annulment of executive acts."}]}, {"qSub": 2, "word": "What", "domain": "Continental Mandate & Assets", "cells": [{"Q": 2, "q": 2, "c": 1, "coord": "$Q_2 \\cdot q_2 \\cdot c_1$", "check": "Named Worker", "spec": "Regional Commissioners for Trade, Energy Grids, Biosecurity, and Border Security."}, {"Q": 2, "q": 2, "c": 2, "coord": "$Q_2 \\cdot q_2 \\cdot c_2$", "check": "Real Capacity", "spec": "Cross-border interconnectors, regional customs databases, and joint rapid-response forces."}, {"Q": 2, "q": 2, "c": 3, "coord": "$Q_2 \\cdot q_2 \\cdot c_3$", "check": "Exact Location", "spec": "Single-market customs unions, continental rail/power corridors, and shared river basins."}, {"Q": 2, "q": 2, "c": 4, "coord": "$Q_2 \\cdot q_2 \\cdot c_4$", "check": "Minimum Standard", "spec": "Harmonized product safety, grid frequency stability, and mutual defense readiness."}, {"Q": 2, "q": 2, "c": 5, "coord": "$Q_2 \\cdot q_2 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Regional directive harmonization, joint border patrols, and cross-border grid balancing."}, {"Q": 2, "q": 2, "c": 6, "coord": "$Q_2 \\cdot q_2 \\cdot c_6$", "check": "Upstream Link", "spec": "Global treaty floors ( $Q_1 \\cdot q_2$ ) adapted to regional integration treaties."}, {"Q": 2, "q": 2, "c": 7, "coord": "$Q_2 \\cdot q_2 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Infringement proceedings and suspension of single-market passporting rights."}]}, {"qSub": 3, "word": "Where", "domain": "Continental Jurisdiction & Boundaries", "cells": [{"Q": 2, "q": 3, "c": 1, "coord": "$Q_2 \\cdot q_3 \\cdot c_1$", "check": "Named Worker", "spec": "Regional Border Agency Directors and Customs Union Commissioners."}, {"Q": 2, "q": 3, "c": 2, "coord": "$Q_2 \\cdot q_3 \\cdot c_2$", "check": "Real Capacity", "spec": "External perimeter border guards, customs scanners, and regional airspace controllers."}, {"Q": 2, "q": 3, "c": 3, "coord": "$Q_2 \\cdot q_3 \\cdot c_3$", "check": "Exact Location", "spec": "External perimeter of the regional bloc and internal friction-free transit zones."}, {"Q": 2, "q": 3, "c": 4, "coord": "$Q_2 \\cdot q_3 \\cdot c_4$", "check": "Minimum Standard", "spec": "Uniform customs clearance and biosecurity screening at all external entry ports."}, {"Q": 2, "q": 3, "c": 5, "coord": "$Q_2 \\cdot q_3 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "External perimeter verification, mutual recognition audits, and transit tracking."}, {"Q": 2, "q": 3, "c": 6, "coord": "$Q_2 \\cdot q_3 \\cdot c_6$", "check": "Upstream Link", "spec": "International boundary law ( $Q_1 \\cdot q_3$ ) and member-state accession treaties ( $Q_3$ )."}, {"Q": 2, "q": 3, "c": 7, "coord": "$Q_2 \\cdot q_3 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Reimposition of internal border controls and exclusion from regional transit zones."}]}, {"qSub": 4, "word": "Why", "domain": "Continental Public Purpose", "cells": [{"Q": 2, "q": 4, "c": 1, "coord": "$Q_2 \\cdot q_4 \\cdot c_1$", "check": "Named Worker", "spec": "Regional Ombudsmen and Fundamental Rights Agency Directors."}, {"Q": 2, "q": 4, "c": 2, "coord": "$Q_2 \\cdot q_4 \\cdot c_2$", "check": "Real Capacity", "spec": "Continental economic cohesion analysts and cross-border environmental monitors."}, {"Q": 2, "q": 4, "c": 3, "coord": "$Q_2 \\cdot q_4 \\cdot c_3$", "check": "Exact Location", "spec": "All citizens and ecosystems across the member states of the regional bloc."}, {"Q": 2, "q": 4, "c": 4, "coord": "$Q_2 \\cdot q_4 \\cdot c_4$", "check": "Minimum Standard", "spec": "Regional peace, free movement stability, and prevention of beggar-thy-neighbor policies."}, {"Q": 2, "q": 4, "c": 5, "coord": "$Q_2 \\cdot q_4 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Regional cohesion scorecards, rule-of-law reviews, and cross-border impact audits."}, {"Q": 2, "q": 4, "c": 6, "coord": "$Q_2 \\cdot q_4 \\cdot c_6$", "check": "Upstream Link", "spec": "UN Charter regional arrangements ( $Q_1 \\cdot q_4$ ) and regional founding charters."}, {"Q": 2, "q": 4, "c": 7, "coord": "$Q_2 \\cdot q_4 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Rule-of-law conditionality freezes and regional voting suspension."}]}, {"qSub": 5, "word": "How", "domain": "Continental Financing & Instruments", "cells": [{"Q": 2, "q": 5, "c": 1, "coord": "$Q_2 \\cdot q_5 \\cdot c_1$", "check": "Named Worker", "spec": "Regional Budget Commissioners and Regional Development Bank Presidents."}, {"Q": 2, "q": 5, "c": 2, "coord": "$Q_2 \\cdot q_5 \\cdot c_2$", "check": "Real Capacity", "spec": "Customs duties, Gross National Income (GNI) levies, and regional cohesion bonds."}, {"Q": 2, "q": 5, "c": 3, "coord": "$Q_2 \\cdot q_5 \\cdot c_3$", "check": "Exact Location", "spec": "Regional treasury accounts and cross-border infrastructure clearing funds."}, {"Q": 2, "q": 5, "c": 4, "coord": "$Q_2 \\cdot q_5 \\cdot c_4$", "check": "Minimum Standard", "spec": "Strict fiscal solvency rules, anti-fraud controls, and co-financing ratios."}, {"Q": 2, "q": 5, "c": 5, "coord": "$Q_2 \\cdot q_5 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Multi-year financial framework adoption, structural grant allocation, and audit clearance."}, {"Q": 2, "q": 5, "c": 6, "coord": "$Q_2 \\cdot q_5 \\cdot c_6$", "check": "Upstream Link", "spec": "National treasury remittances ( $Q_3 \\cdot q_5$ ) and external customs tariff collections."}, {"Q": 2, "q": 5, "c": 7, "coord": "$Q_2 \\cdot q_5 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Cohesion fund clawbacks, daily penalty payments, and credit rating downgrades."}]}, {"qSub": 6, "word": "Cause", "domain": "Continental Root Etiology", "cells": [{"Q": 2, "q": 6, "c": 1, "coord": "$Q_2 \\cdot q_6 \\cdot c_1$", "check": "Named Worker", "spec": "Regional Court of Auditors members and Competition Directorate investigators."}, {"Q": 2, "q": 6, "c": 2, "coord": "$Q_2 \\cdot q_6 \\cdot c_2$", "check": "Real Capacity", "spec": "Cross-border tax, subsidy, and supply-chain forensic audit teams."}, {"Q": 2, "q": 6, "c": 3, "coord": "$Q_2 \\cdot q_6 \\cdot c_3$", "check": "Exact Location", "spec": "Illegal state-aid distortions, cross-border tax havens, and bottlenecked interconnectors."}, {"Q": 2, "q": 6, "c": 4, "coord": "$Q_2 \\cdot q_6 \\cdot c_4$", "check": "Minimum Standard", "spec": "Zero tolerance for covert protectionism or unmonitored cross-border pollution."}, {"Q": 2, "q": 6, "c": 5, "coord": "$Q_2 \\cdot q_6 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Antitrust dawn raids, macroeconomic imbalance reviews, and grid-failure inquiries."}, {"Q": 2, "q": 6, "c": 6, "coord": "$Q_2 \\cdot q_6 \\cdot c_6$", "check": "Upstream Link", "spec": "Member-state regulatory arbitrage ( $Q_3$ ) undermining bloc-wide rules."}, {"Q": 2, "q": 6, "c": 7, "coord": "$Q_2 \\cdot q_6 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Mandatory recovery of illegal state aid and structural market divestiture orders."}]}, {"qSub": 7, "word": "Effect", "domain": "Continental Impact & Enforcement", "cells": [{"Q": 2, "q": 7, "c": 1, "coord": "$Q_2 \\cdot q_7 \\cdot c_1$", "check": "Named Worker", "spec": "Judges of the Regional Court of Justice and Regional Competition Commissioners."}, {"Q": 2, "q": 7, "c": 2, "coord": "$Q_2 \\cdot q_7 \\cdot c_2$", "check": "Real Capacity", "spec": "Direct-effect legal enforcement mechanisms and lump-sum fine collection powers."}, {"Q": 2, "q": 7, "c": 3, "coord": "$Q_2 \\cdot q_7 \\cdot c_3$", "check": "Exact Location", "spec": "Member-state courts, regulated corporations, and cross-border consumers."}, {"Q": 2, "q": 7, "c": 4, "coord": "$Q_2 \\cdot q_7 \\cdot c_4$", "check": "Minimum Standard", "spec": "Supremacy and uniform enforcement of regional law across all member states."}, {"Q": 2, "q": 7, "c": 5, "coord": "$Q_2 \\cdot q_7 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Preliminary rulings, infringement judgments, and automatic deduction from bloc transfers."}, {"Q": 2, "q": 7, "c": 6, "coord": "$Q_2 \\cdot q_7 \\cdot c_6$", "check": "Upstream Link", "spec": "International dispute enforcement ( $Q_1 \\cdot q_7$ ) and national judicial compliance ( $Q_3 \\cdot q_7$ )."}, {"Q": 2, "q": 7, "c": 7, "coord": "$Q_2 \\cdot q_7 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Daily compounding fines, corporate turnover penalties, and trade privilege revocation."}]}]}, {"qNum": 3, "title": "National / Federal Scale", "desc": "Covers sovereign national governments, federal parliaments, national taxation, currency, defense, Medicare/social security, and national infrastructure networks.", "subplanes": [{"qSub": 1, "word": "Who", "domain": "National Authority", "cells": [{"Q": 3, "q": 1, "c": 1, "coord": "$Q_3 \\cdot q_1 \\cdot c_1$", "check": "Named Worker", "spec": "Prime Minister/President, Federal Cabinet Ministers, and Federal Agency Secretaries."}, {"Q": 3, "q": 1, "c": 2, "coord": "$Q_3 \\cdot q_1 \\cdot c_2$", "check": "Real Capacity", "spec": "Federal Parliament, national civil service departments, and statutory regulators."}, {"Q": 3, "q": 1, "c": 3, "coord": "$Q_3 \\cdot q_1 \\cdot c_3$", "check": "Exact Location", "spec": "National Capital, Parliament House, and federal ministerial departments."}, {"Q": 3, "q": 1, "c": 4, "coord": "$Q_3 \\cdot q_1 \\cdot c_4$", "check": "Minimum Standard", "spec": "Constitutional eligibility, democratic election mandate, and ministerial code compliance."}, {"Q": 3, "q": 1, "c": 5, "coord": "$Q_3 \\cdot q_1 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "General election, parliamentary confidence vote, royal/presidential commission, and gazettal."}, {"Q": 3, "q": 1, "c": 6, "coord": "$Q_3 \\cdot q_1 \\cdot c_6$", "check": "Upstream Link", "spec": "National Constitution and sovereign electorate mandate ( $Q_7$ )."}, {"Q": 3, "q": 1, "c": 7, "coord": "$Q_3 \\cdot q_1 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "No-confidence dismissal, electoral defeat, corruption commission referral, or impeachment."}]}, {"qSub": 2, "word": "What", "domain": "National Mandate & Assets", "cells": [{"Q": 3, "q": 2, "c": 1, "coord": "$Q_3 \\cdot q_2 \\cdot c_1$", "check": "Named Worker", "spec": "Ministers for Defense, Health, Treasury, Communications, Immigration, and Infrastructure."}, {"Q": 3, "q": 2, "c": 2, "coord": "$Q_3 \\cdot q_2 \\cdot c_2$", "check": "Real Capacity", "spec": "Defense forces, Medicare/welfare systems, NBN/telecom backbones, and national highways."}, {"Q": 3, "q": 2, "c": 3, "coord": "$Q_3 \\cdot q_2 \\cdot c_3$", "check": "Exact Location", "spec": "National borders, federal facilities, Commonwealth lands, and national telecommunications grids."}, {"Q": 3, "q": 2, "c": 4, "coord": "$Q_3 \\cdot q_2 \\cdot c_4$", "check": "Minimum Standard", "spec": "Sovereign defense readiness, universal primary healthcare access, and currency stability."}, {"Q": 3, "q": 2, "c": 5, "coord": "$Q_3 \\cdot q_2 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Federal legislation, national program administration, and intergovernmental grant agreements."}, {"Q": 3, "q": 2, "c": 6, "coord": "$Q_3 \\cdot q_2 \\cdot c_6$", "check": "Upstream Link", "spec": "Constitutional enumerated powers and ratified international treaties ( $Q_1 \\cdot q_2$ )."}, {"Q": 3, "q": 2, "c": 7, "coord": "$Q_3 \\cdot q_2 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Senate estimates scrutiny, High Court invalidation, and Auditor-General performance audits."}]}, {"qSub": 3, "word": "Where", "domain": "National Jurisdiction & Boundaries", "cells": [{"Q": 3, "q": 3, "c": 1, "coord": "$Q_3 \\cdot q_3 \\cdot c_1$", "check": "Named Worker", "spec": "Minister for Home Affairs, Border Force Commissioner, and Federal Electoral Commissioner."}, {"Q": 3, "q": 3, "c": 2, "coord": "$Q_3 \\cdot q_3 \\cdot c_2$", "check": "Real Capacity", "spec": "Maritime patrol vessels, airport customs posts, and national geospatial mapping agencies."}, {"Q": 3, "q": 3, "c": 3, "coord": "$Q_3 \\cdot q_3 \\cdot c_3$", "check": "Exact Location", "spec": "Entire sovereign territory, territorial sea (12 nautical miles), and national airspace."}, {"Q": 3, "q": 3, "c": 4, "coord": "$Q_3 \\cdot q_3 \\cdot c_4$", "check": "Minimum Standard", "spec": "Unbroken sovereign border integrity and uniform federal law application nationwide."}, {"Q": 3, "q": 3, "c": 5, "coord": "$Q_3 \\cdot q_3 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Customs clearance, visa adjudication, maritime surveillance, and federal boundary updates."}, {"Q": 3, "q": 3, "c": 6, "coord": "$Q_3 \\cdot q_3 \\cdot c_6$", "check": "Upstream Link", "spec": "International territorial recognition ( $Q_1 \\cdot q_3$ ) and constitutional federation boundaries."}, {"Q": 3, "q": 3, "c": 7, "coord": "$Q_3 \\cdot q_3 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Federal court injunctions and statutory penalties for customs or territorial breaches."}]}, {"qSub": 4, "word": "Why", "domain": "National Public Purpose", "cells": [{"Q": 3, "q": 4, "c": 1, "coord": "$Q_3 \\cdot q_4 \\cdot c_1$", "check": "Named Worker", "spec": "Commonwealth Ombudsman, Human Rights President, and Productivity Commission Chair."}, {"Q": 3, "q": 4, "c": 2, "coord": "$Q_3 \\cdot q_4 \\cdot c_2$", "check": "Real Capacity", "spec": "National statistical bureau (ABS), actuarial modeling teams, and national security councils."}, {"Q": 3, "q": 4, "c": 3, "coord": "$Q_3 \\cdot q_4 \\cdot c_3$", "check": "Exact Location", "spec": "All national citizens, permanent residents, and national economic/ecological assets."}, {"Q": 3, "q": 4, "c": 4, "coord": "$Q_3 \\cdot q_4 \\cdot c_4$", "check": "Minimum Standard", "spec": "National security, macroeconomic stability, and minimum living/health safety nets."}, {"Q": 3, "q": 4, "c": 5, "coord": "$Q_3 \\cdot q_4 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Intergenerational Reports, national census analysis, and systemic policy reviews."}, {"Q": 3, "q": 4, "c": 6, "coord": "$Q_3 \\cdot q_4 \\cdot c_6$", "check": "Upstream Link", "spec": "Constitutional preamble (\"peace, order, and good government\") and UN rights obligations ( $Q_1 \\cdot q_4$ )."}, {"Q": 3, "q": 4, "c": 7, "coord": "$Q_3 \\cdot q_4 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Royal Commissions of Inquiry and electoral accountability for national decline."}]}, {"qSub": 5, "word": "How", "domain": "National Financing & Instruments", "cells": [{"Q": 3, "q": 5, "c": 1, "coord": "$Q_3 \\cdot q_5 \\cdot c_1$", "check": "Named Worker", "spec": "Federal Treasurer, Minister for Finance, Tax Commissioner, and Central Bank Governor."}, {"Q": 3, "q": 5, "c": 2, "coord": "$Q_3 \\cdot q_5 \\cdot c_2$", "check": "Real Capacity", "spec": "Income/corporate/GST tax revenue, sovereign bond issuance, and monetary policy tools."}, {"Q": 3, "q": 5, "c": 3, "coord": "$Q_3 \\cdot q_5 \\cdot c_3$", "check": "Exact Location", "spec": "Consolidated Revenue Fund, Central Bank reserves, and federal grant transfer portals."}, {"Q": 3, "q": 5, "c": 4, "coord": "$Q_3 \\cdot q_5 \\cdot c_4$", "check": "Minimum Standard", "spec": "Sufficient vertical fiscal transfers to match state/local service mandates ( $c_6$  of  $Q_4$ / $Q_5$ )."}, {"Q": 3, "q": 5, "c": 5, "coord": "$Q_3 \\cdot q_5 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Annual Federal Budget, Appropriation Bills, GST distribution, and tied-grant execution."}, {"Q": 3, "q": 5, "c": 6, "coord": "$Q_3 \\cdot q_5 \\cdot c_6$", "check": "Upstream Link", "spec": "Constitutional taxation powers and sovereign credit markets."}, {"Q": 3, "q": 5, "c": 7, "coord": "$Q_3 \\cdot q_5 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Supply blockage in Parliament, sovereign credit downgrade, and audit disallowance."}]}, {"qSub": 6, "word": "Cause", "domain": "National Root Etiology", "cells": [{"Q": 3, "q": 6, "c": 1, "coord": "$Q_3 \\cdot q_6 \\cdot c_1$", "check": "Named Worker", "spec": "Auditor-General, National Anti-Corruption Commissioner, and Royal Commissioners."}, {"Q": 3, "q": 6, "c": 2, "coord": "$Q_3 \\cdot q_6 \\cdot c_2$", "check": "Real Capacity", "spec": "Longitudinal tax, Medicare, housing, and infrastructure depreciation databases."}, {"Q": 3, "q": 6, "c": 3, "coord": "$Q_3 \\cdot q_6 \\cdot c_3$", "check": "Exact Location", "spec": "Federal policy bottlenecks (e.g., Medicare rebate freezes, tax distortions, aged-care deficits)."}, {"Q": 3, "q": 6, "c": 4, "coord": "$Q_3 \\cdot q_6 \\cdot c_4$", "check": "Minimum Standard", "spec": "Mandatory indexation of essential health/welfare rates to real inflation costs."}, {"Q": 3, "q": 6, "c": 5, "coord": "$Q_3 \\cdot q_6 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Forensic performance audits tracing state hospital/housing crises back to federal funding caps."}, {"Q": 3, "q": 6, "c": 6, "coord": "$Q_3 \\cdot q_6 \\cdot c_6$", "check": "Upstream Link", "spec": "Global economic shocks ( $Q_1 \\cdot q_6$ ) or multi-decade federal structural policy neglect."}, {"Q": 3, "q": 6, "c": 7, "coord": "$Q_3 \\cdot q_6 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Upward Transfer Lock: Federal layer logged as primary fault when underfunding starves  $Q_4$ / $Q_5$ ."}]}, {"qSub": 7, "word": "Effect", "domain": "National Impact & Enforcement", "cells": [{"Q": 3, "q": 7, "c": 1, "coord": "$Q_3 \\cdot q_7 \\cdot c_1$", "check": "Named Worker", "spec": "High Court Justices, Federal Court Judges, and National Regulatory Chairs (ACCC, ASIC, APRA)."}, {"Q": 3, "q": 7, "c": 2, "coord": "$Q_3 \\cdot q_7 \\cdot c_2$", "check": "Real Capacity", "spec": "Federal police, civil penalty enforcement teams, and national redress schemes."}, {"Q": 3, "q": 7, "c": 3, "coord": "$Q_3 \\cdot q_7 \\cdot c_3$", "check": "Exact Location", "spec": "National markets, federal jurisdictions, and affected citizen cohorts nationwide."}, {"Q": 3, "q": 7, "c": 4, "coord": "$Q_3 \\cdot q_7 \\cdot c_4$", "check": "Minimum Standard", "spec": "Timely judicial remedies, regulatory deterrence, and full statutory compensation."}, {"Q": 3, "q": 7, "c": 5, "coord": "$Q_3 \\cdot q_7 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Federal prosecution, class-action adjudication, and mandatory corrective orders."}, {"Q": 3, "q": 7, "c": 6, "coord": "$Q_3 \\cdot q_7 \\cdot c_6$", "check": "Upstream Link", "spec": "Constitutional judicial power and international treaty enforcement obligations ( $Q_1 \\cdot q_7$ )."}, {"Q": 3, "q": 7, "c": 7, "coord": "$Q_3 \\cdot q_7 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Statutory fines, corporate license revocation, ministerial resignation, and citizen redress payouts."}]}]}, {"qNum": 4, "title": "State / Provincial Scale", "desc": "Covers state/provincial governments, public hospitals, state schools, police/emergency services, major highways, and statutory oversight of local councils.", "subplanes": [{"qSub": 1, "word": "Who", "domain": "State Authority", "cells": [{"Q": 4, "q": 1, "c": 1, "coord": "$Q_4 \\cdot q_1 \\cdot c_1$", "check": "Named Worker", "spec": "State Premier/Governor, State Cabinet Ministers, and State Departmental Secretaries."}, {"Q": 4, "q": 1, "c": 2, "coord": "$Q_4 \\cdot q_1 \\cdot c_2$", "check": "Real Capacity", "spec": "State Parliament, state public service agencies, and regional health/transport boards."}, {"Q": 4, "q": 1, "c": 3, "coord": "$Q_4 \\cdot q_1 \\cdot c_3$", "check": "Exact Location", "spec": "State Capital, State Parliament House, and state ministerial offices."}, {"Q": 4, "q": 1, "c": 4, "coord": "$Q_4 \\cdot q_1 \\cdot c_4$", "check": "Minimum Standard", "spec": "Valid state electoral mandate, constitutional oath, and ministerial disclosure compliance."}, {"Q": 4, "q": 1, "c": 5, "coord": "$Q_4 \\cdot q_1 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "State election, Governor's commission, Cabinet appointment, and statutory instrument gazettal."}, {"Q": 4, "q": 1, "c": 6, "coord": "$Q_4 \\cdot q_1 \\cdot c_6$", "check": "Upstream Link", "spec": "State Constitution and residual powers preserved under the Federal Constitution ( $Q_3$ )."}, {"Q": 4, "q": 1, "c": 7, "coord": "$Q_4 \\cdot q_1 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Legislative Assembly no-confidence vote, ICAC corruption findings, or electoral removal."}]}, {"qSub": 2, "word": "What", "domain": "State Mandate & Assets", "cells": [{"Q": 4, "q": 2, "c": 1, "coord": "$Q_4 \\cdot q_2 \\cdot c_1$", "check": "Named Worker", "spec": "State Ministers for Health, Education, Transport, Police, Housing, and Local Government."}, {"Q": 4, "q": 2, "c": 2, "coord": "$Q_4 \\cdot q_2 \\cdot c_2$", "check": "Real Capacity", "spec": "Public hospitals, ambulances, state schools, state highways, rail networks, and public housing."}, {"Q": 4, "q": 2, "c": 3, "coord": "$Q_4 \\cdot q_2 \\cdot c_3$", "check": "Exact Location", "spec": "Hospital wards, school campuses, arterial highway corridors, and state crown lands."}, {"Q": 4, "q": 2, "c": 4, "coord": "$Q_4 \\cdot q_2 \\cdot c_4$", "check": "Minimum Standard", "spec": "Safe ED triage times, teacher-to-student ratios, highway safety ratings, and emergency dispatch times."}, {"Q": 4, "q": 2, "c": 5, "coord": "$Q_4 \\cdot q_2 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Hospital bed management, school staffing, arterial road maintenance, and state policing."}, {"Q": 4, "q": 2, "c": 6, "coord": "$Q_4 \\cdot q_2 \\cdot c_6$", "check": "Upstream Link", "spec": "National Health/Education Reform Agreements ( $Q_3 \\cdot q_2$ ) and state statutory acts."}, {"Q": 4, "q": 2, "c": 7, "coord": "$Q_4 \\cdot q_2 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "State Auditor-General operational audits, coronial inquests, and parliamentary inquiries."}]}, {"qSub": 3, "word": "Where", "domain": "State Jurisdiction & Boundaries", "cells": [{"Q": 4, "q": 3, "c": 1, "coord": "$Q_4 \\cdot q_3 \\cdot c_1$", "check": "Named Worker", "spec": "State Surveyor-General, Registrar-General, and Minister for Local Government."}, {"Q": 4, "q": 3, "c": 2, "coord": "$Q_4 \\cdot q_3 \\cdot c_2$", "check": "Real Capacity", "spec": "Land titles registry, state spatial mapping systems, and local government boundary commissions."}, {"Q": 4, "q": 3, "c": 3, "coord": "$Q_4 \\cdot q_3 \\cdot c_3$", "check": "Exact Location", "spec": "All land, inland waters, and coastal waters (up to 3 nautical miles) within state borders."}, {"Q": 4, "q": 3, "c": 4, "coord": "$Q_4 \\cdot q_3 \\cdot c_4$", "check": "Minimum Standard", "spec": "Torrens title land certainty and clear boundary demarcation between all local councils ( $Q_5$ )."}, {"Q": 4, "q": 3, "c": 5, "coord": "$Q_4 \\cdot q_3 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Land title registration, state zoning gazettal, and council boundary proclamations."}, {"Q": 4, "q": 3, "c": 6, "coord": "$Q_4 \\cdot q_3 \\cdot c_6$", "check": "Upstream Link", "spec": "Federal constitutional state boundaries ( $Q_3 \\cdot q_3$ )."}, {"Q": 4, "q": 3, "c": 7, "coord": "$Q_4 \\cdot q_3 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "State Supreme Court boundary/title rulings and invalidation of ultra vires local zoning."}]}, {"qSub": 4, "word": "Why", "domain": "State Public Purpose", "cells": [{"Q": 4, "q": 4, "c": 1, "coord": "$Q_4 \\cdot q_4 \\cdot c_1$", "check": "Named Worker", "spec": "State Ombudsman, State Coroner, and Health Care Complaints Commissioner."}, {"Q": 4, "q": 4, "c": 2, "coord": "$Q_4 \\cdot q_4 \\cdot c_2$", "check": "Real Capacity", "spec": "State epidemiological, crime, transport safety, and housing-waitlist analytics units."}, {"Q": 4, "q": 4, "c": 3, "coord": "$Q_4 \\cdot q_4 \\cdot c_3$", "check": "Exact Location", "spec": "All residents, patients, students, and road users within the state."}, {"Q": 4, "q": 4, "c": 4, "coord": "$Q_4 \\cdot q_4 \\cdot c_4$", "check": "Minimum Standard", "spec": "Zero preventable deaths in state care, safe public transit, and basic housing shelter."}, {"Q": 4, "q": 4, "c": 5, "coord": "$Q_4 \\cdot q_4 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Coronial recommendations, public hospital performance reporting, and waitlist triage."}, {"Q": 4, "q": 4, "c": 6, "coord": "$Q_4 \\cdot q_4 \\cdot c_6$", "check": "Upstream Link", "spec": "State statutory duty of care and national human service charters ( $Q_3 \\cdot q_4$ )."}, {"Q": 4, "q": 4, "c": 7, "coord": "$Q_4 \\cdot q_4 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Adverse coronial findings, royal commissions, and statutory health/safety sanctions."}]}, {"qSub": 5, "word": "How", "domain": "State Financing & Instruments", "cells": [{"Q": 4, "q": 5, "c": 1, "coord": "$Q_4 \\cdot q_5 \\cdot c_1$", "check": "Named Worker", "spec": "State Treasurer, Under-Treasurer, and Health/Transport Chief Financial Officers."}, {"Q": 4, "q": 5, "c": 2, "coord": "$Q_4 \\cdot q_5 \\cdot c_2$", "check": "Real Capacity", "spec": "Federal GST/NHRA grants, payroll tax, stamp duty, mining royalties, and state borrowings."}, {"Q": 4, "q": 5, "c": 3, "coord": "$Q_4 \\cdot q_5 \\cdot c_3$", "check": "Exact Location", "spec": "State Consolidated Fund, Local Health District budgets, and state infrastructure funds."}, {"Q": 4, "q": 5, "c": 4, "coord": "$Q_4 \\cdot q_5 \\cdot c_4$", "check": "Minimum Standard", "spec": "Adequate nurse/teacher staffing budgets and capital maintenance floors (no deferred decay)."}, {"Q": 4, "q": 5, "c": 5, "coord": "$Q_4 \\cdot q_5 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "State Budget appropriations, activity-based hospital funding, and local council grant transfers."}, {"Q": 4, "q": 5, "c": 6, "coord": "$Q_4 \\cdot q_5 \\cdot c_6$", "check": "Upstream Link", "spec": "Federal tied grants and GST distribution ( $Q_3 \\cdot q_5$ )—logged here if Canberra caps funds."}, {"Q": 4, "q": 5, "c": 7, "coord": "$Q_4 \\cdot q_5 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Public Accounts Committee censure, Treasury budget intervention, or upward fault log to  $Q_3$ ."}]}, {"qSub": 6, "word": "Cause", "domain": "State Root Etiology", "cells": [{"Q": 4, "q": 6, "c": 1, "coord": "$Q_4 \\cdot q_6 \\cdot c_1$", "check": "Named Worker", "spec": "State Auditor-General, Chief Health Officer, and Infrastructure Commissioner."}, {"Q": 4, "q": 6, "c": 2, "coord": "$Q_4 \\cdot q_6 \\cdot c_2$", "check": "Real Capacity", "spec": "Ambulance ramping logs, surgical waitlists, highway pavement sensors, and housing registries."}, {"Q": 4, "q": 6, "c": 3, "coord": "$Q_4 \\cdot q_6 \\cdot c_3$", "check": "Exact Location", "spec": "Ward exit blocks, state planning bottlenecks, and under-maintained arterial bridges."}, {"Q": 4, "q": 6, "c": 4, "coord": "$Q_4 \\cdot q_6 \\cdot c_4$", "check": "Minimum Standard", "spec": "Immediate trigger when hospital occupancy exceeds 85% or road roughness breaches safety limits."}, {"Q": 4, "q": 6, "c": 5, "coord": "$Q_4 \\cdot q_6 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Root-cause tracing separating state bed-management failures from federal aged-care blocks ( $Q_3$ )."}, {"Q": 4, "q": 6, "c": 6, "coord": "$Q_4 \\cdot q_6 \\cdot c_6$", "check": "Upstream Link", "spec": "Federal Medicare/aged-care bottlenecks ( $Q_3 \\cdot q_6$ ) or state under-investment in capacity."}, {"Q": 4, "q": 6, "c": 7, "coord": "$Q_4 \\cdot q_6 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Cost-Delay Lock: Immediate breach recorded when state defers ward openings or road maintenance."}]}, {"qSub": 7, "word": "Effect", "domain": "State Impact & Enforcement", "cells": [{"Q": 4, "q": 7, "c": 1, "coord": "$Q_4 \\cdot q_7 \\cdot c_1$", "check": "Named Worker", "spec": "State Supreme Court Judges, Civil & Administrative Tribunal (NCAT/VCAT) Presidents, and Police Commissioners."}, {"Q": 4, "q": 7, "c": 2, "coord": "$Q_4 \\cdot q_7 \\cdot c_2$", "check": "Real Capacity", "spec": "State courts, statutory compensation schemes, and local council dismissal/administration powers."}, {"Q": 4, "q": 7, "c": 3, "coord": "$Q_4 \\cdot q_7 \\cdot c_3$", "check": "Exact Location", "spec": "State courts, public facilities, and affected local council areas."}, {"Q": 4, "q": 7, "c": 4, "coord": "$Q_4 \\cdot q_7 \\cdot c_4$", "check": "Minimum Standard", "spec": "Binding administrative review, tort liability for negligence, and swift council intervention."}, {"Q": 4, "q": 7, "c": 5, "coord": "$Q_4 \\cdot q_7 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Tribunal adjudication, negligence payouts, and appointment of statutory administrators to failing councils."}, {"Q": 4, "q": 7, "c": 6, "coord": "$Q_4 \\cdot q_7 \\cdot c_6$", "check": "Upstream Link", "spec": "High Court appellate oversight ( $Q_3 \\cdot q_7$ ) and state statutory enforcement acts."}, {"Q": 4, "q": 7, "c": 7, "coord": "$Q_4 \\cdot q_7 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Damages awards against the Crown, dismissal of failing local councils ( $Q_5$ ), and executive removal."}]}]}, {"qNum": 5, "title": "Local Council / Municipal Scale", "desc": "Covers city/shire councils, local streets and potholes, waste collection, local water/sewerage (where municipal), parks, and local development approvals.", "subplanes": [{"qSub": 1, "word": "Who", "domain": "Local Council Authority", "cells": [{"Q": 5, "q": 1, "c": 1, "coord": "$Q_5 \\cdot q_1 \\cdot c_1$", "check": "Named Worker", "spec": "Elected Mayor, Ward Councillors, and Council General Manager / CEO."}, {"Q": 5, "q": 1, "c": 2, "coord": "$Q_5 \\cdot q_1 \\cdot c_2$", "check": "Real Capacity", "spec": "Elected council chamber quorum, municipal engineering staff, and town planners."}, {"Q": 5, "q": 1, "c": 3, "coord": "$Q_5 \\cdot q_1 \\cdot c_3$", "check": "Exact Location", "spec": "Council Chambers, Shire/City Administration Building, and municipal works depots."}, {"Q": 5, "q": 1, "c": 4, "coord": "$Q_5 \\cdot q_1 \\cdot c_4$", "check": "Minimum Standard", "spec": "Valid local election declaration, pecuniary interest disclosure, and code-of-conduct compliance."}, {"Q": 5, "q": 1, "c": 5, "coord": "$Q_5 \\cdot q_1 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Local government election, oath of office, council resolution voting, and CEO delegation."}, {"Q": 5, "q": 1, "c": 6, "coord": "$Q_5 \\cdot q_1 \\cdot c_6$", "check": "Upstream Link", "spec": "State Local Government Act ( $Q_4 \\cdot q_1$ ) establishing the council's corporate charter."}, {"Q": 5, "q": 1, "c": 7, "coord": "$Q_5 \\cdot q_1 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Ministerial suspension, dismissal of council by State Governor ( $Q_4 \\cdot q_7$ ), or councillor surcharge."}]}, {"qSub": 2, "word": "What", "domain": "Local Council Mandate & Assets", "cells": [{"Q": 5, "q": 2, "c": 1, "coord": "$Q_5 \\cdot q_2 \\cdot c_1$", "check": "Named Worker", "spec": "Director of Infrastructure/Engineering, Director of Planning, and Waste Services Manager."}, {"Q": 5, "q": 2, "c": 2, "coord": "$Q_5 \\cdot q_2 \\cdot c_2$", "check": "Real Capacity", "spec": "Asphalt patching crews, graders, garbage trucks, local libraries, parks, and stormwater drains."}, {"Q": 5, "q": 2, "c": 3, "coord": "$Q_5 \\cdot q_2 \\cdot c_3$", "check": "Exact Location", "spec": "Local suburban/rural roads, footpaths, kerbside bins, council parks, and local community halls."}, {"Q": 5, "q": 2, "c": 4, "coord": "$Q_5 \\cdot q_2 \\cdot c_4$", "check": "Minimum Standard", "spec": "Maximum pothole repair turnaround (e.g., 48 hrs for arterial hazards), weekly waste pickup, and safe footpaths."}, {"Q": 5, "q": 2, "c": 5, "coord": "$Q_5 \\cdot q_2 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Citizen defect logging, work-order dispatch, physical road repair, and development assessment."}, {"Q": 5, "q": 2, "c": 6, "coord": "$Q_5 \\cdot q_2 \\cdot c_6$", "check": "Upstream Link", "spec": "State planning codes and road classification schedules ( $Q_4 \\cdot q_2$ )."}, {"Q": 5, "q": 2, "c": 7, "coord": "$Q_5 \\cdot q_2 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Infrastructure backlog audit penalties, public liability claims, and state planning panel takeover."}]}, {"qSub": 3, "word": "Where", "domain": "Local Council Jurisdiction & Boundaries", "cells": [{"Q": 5, "q": 3, "c": 1, "coord": "$Q_5 \\cdot q_3 \\cdot c_1$", "check": "Named Worker", "spec": "Council GIS / Cadastral Officer and Chief Building/Compliance Ranger."}, {"Q": 5, "q": 3, "c": 2, "coord": "$Q_5 \\cdot q_3 \\cdot c_2$", "check": "Real Capacity", "spec": "Municipal asset GIS register, road reserve maps, and council ranger patrol vehicles."}, {"Q": 5, "q": 3, "c": 3, "coord": "$Q_5 \\cdot q_3 \\cdot c_3$", "check": "Exact Location", "spec": "Gazetted Local Government Area (LGA) boundaries and public road reserves (excluding private lots)."}, {"Q": 5, "q": 3, "c": 4, "coord": "$Q_5 \\cdot q_3 \\cdot c_4$", "check": "Minimum Standard", "spec": "Clear distinction between council road reserves, state highways ( $Q_4$ ), and private driveways ( $Q_7$ )."}, {"Q": 5, "q": 3, "c": 5, "coord": "$Q_5 \\cdot q_3 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Local Environmental Plan (LEP) zoning, subdivision certification, and road-reserve permit checks."}, {"Q": 5, "q": 3, "c": 6, "coord": "$Q_5 \\cdot q_3 \\cdot c_6$", "check": "Upstream Link", "spec": "State Local Government boundary proclamations ( $Q_4 \\cdot q_3$ )."}, {"Q": 5, "q": 3, "c": 7, "coord": "$Q_5 \\cdot q_3 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Land and Environment Court invalidation of ultra vires council decisions."}]}, {"qSub": 4, "word": "Why", "domain": "Local Council Public Purpose", "cells": [{"Q": 5, "q": 4, "c": 1, "coord": "$Q_5 \\cdot q_4 \\cdot c_1$", "check": "Named Worker", "spec": "Council Public Officer, Internal Ombudsman, and Community Engagement Manager."}, {"Q": 5, "q": 4, "c": 2, "coord": "$Q_5 \\cdot q_4 \\cdot c_2$", "check": "Real Capacity", "spec": "Local asset condition surveys, resident satisfaction scorecards, and flood/bushfire risk maps."}, {"Q": 5, "q": 4, "c": 3, "coord": "$Q_5 \\cdot q_4 \\cdot c_3$", "check": "Exact Location", "spec": "All ratepayers, residents, local businesses, and visitors within the LGA."}, {"Q": 5, "q": 4, "c": 4, "coord": "$Q_5 \\cdot q_4 \\cdot c_4$", "check": "Minimum Standard", "spec": "Safe local mobility, public sanitation, flood drainage readiness, and orderly land use."}, {"Q": 5, "q": 4, "c": 5, "coord": "$Q_5 \\cdot q_4 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Community Strategic Plan consultation, annual asset health audits, and public exhibition of plans."}, {"Q": 5, "q": 4, "c": 6, "coord": "$Q_5 \\cdot q_4 \\cdot c_6$", "check": "Upstream Link", "spec": "Statutory charter principles under the State Local Government Act ( $Q_4 \\cdot q_4$ )."}, {"Q": 5, "q": 4, "c": 7, "coord": "$Q_5 \\cdot q_4 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "State Office of Local Government performance improvement orders."}]}, {"qSub": 5, "word": "How", "domain": "Local Council Financing & Instruments", "cells": [{"Q": 5, "q": 5, "c": 1, "coord": "$Q_5 \\cdot q_5 \\cdot c_1$", "check": "Named Worker", "spec": "Council Chief Financial Officer, Rates Revenue Manager, and Procurement Lead."}, {"Q": 5, "q": 5, "c": 2, "coord": "$Q_5 \\cdot q_5 \\cdot c_2$", "check": "Real Capacity", "spec": "Annual property rates, waste/water user charges, developer contributions, and state/federal road grants."}, {"Q": 5, "q": 5, "c": 3, "coord": "$Q_5 \\cdot q_5 \\cdot c_3$", "check": "Exact Location", "spec": "Municipal General Fund, restricted infrastructure reserves, and council tender portals."}, {"Q": 5, "q": 5, "c": 4, "coord": "$Q_5 \\cdot q_5 \\cdot c_4$", "check": "Minimum Standard", "spec": "100% annual asset renewal ratio (capital spend matches annual road/drain depreciation)."}, {"Q": 5, "q": 5, "c": 5, "coord": "$Q_5 \\cdot q_5 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Rate levying, Operational Plan adoption, competitive tendering, and contractor payment."}, {"Q": 5, "q": 5, "c": 6, "coord": "$Q_5 \\cdot q_5 \\cdot c_6$", "check": "Upstream Link", "spec": "State rate-pegging limits ( $Q_4 \\cdot q_5$ ) and Federal Financial Assistance / Roads to Recovery grants ( $Q_3 \\cdot q_5$ )."}, {"Q": 5, "q": 5, "c": 7, "coord": "$Q_5 \\cdot q_5 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Audit qualification, freeze on discretionary executive spending, or upward fault log if rate-pegged/underfunded."}]}, {"qSub": 6, "word": "Cause", "domain": "Local Council Root Etiology", "cells": [{"Q": 5, "q": 6, "c": 1, "coord": "$Q_5 \\cdot q_6 \\cdot c_1$", "check": "Named Worker", "spec": "Municipal Asset Manager and Audit, Risk & Improvement Committee (ARIC) Chair."}, {"Q": 5, "q": 6, "c": 2, "coord": "$Q_5 \\cdot q_6 \\cdot c_2$", "check": "Real Capacity", "spec": "Road surface laser-scan logs, drainage blockage records, and DA processing-time trackers."}, {"Q": 5, "q": 6, "c": 3, "coord": "$Q_5 \\cdot q_6 \\cdot c_3$", "check": "Exact Location", "spec": "Unsealed/cracked road segments, clogged stormwater culverts, and stalled zoning zones."}, {"Q": 5, "q": 6, "c": 4, "coord": "$Q_5 \\cdot q_6 \\cdot c_4$", "check": "Minimum Standard", "spec": "Preventive crack-sealing before water penetrates road base (stopping pothole formation)."}, {"Q": 5, "q": 6, "c": 5, "coord": "$Q_5 \\cdot q_6 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Tracing road collapse to deferred resealing budgets vs. extreme weather or state grant cuts."}, {"Q": 5, "q": 6, "c": 6, "coord": "$Q_5 \\cdot q_6 \\cdot c_6$", "check": "Upstream Link", "spec": "State rate caps ( $Q_4 \\cdot q_6$ ) or federal regional road grant shortfalls ( $Q_3 \\cdot q_6$ )."}, {"Q": 5, "q": 6, "c": 7, "coord": "$Q_5 \\cdot q_6 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Cost-Delay Lock & Downward Shield: Council penalized for deferred resealing; resident ( $Q_7$ ) shielded from road blame."}]}, {"qSub": 7, "word": "Effect", "domain": "Local Council Impact & Enforcement", "cells": [{"Q": 5, "q": 7, "c": 1, "coord": "$Q_5 \\cdot q_7 \\cdot c_1$", "check": "Named Worker", "spec": "Council General Manager, Municipal Rangers, and Land & Environment Court Commissioners."}, {"Q": 5, "q": 7, "c": 2, "coord": "$Q_5 \\cdot q_7 \\cdot c_2$", "check": "Real Capacity", "spec": "Municipal liability insurance, resident vehicle-damage claim fund, and bylaw enforcement officers."}, {"Q": 5, "q": 7, "c": 3, "coord": "$Q_5 \\cdot q_7 \\cdot c_3$", "check": "Exact Location", "spec": "Damaged local streets, non-compliant building sites, and ratepayer compensation claims."}, {"Q": 5, "q": 7, "c": 4, "coord": "$Q_5 \\cdot q_7 \\cdot c_4$", "check": "Minimum Standard", "spec": "Strict compliance with response SLAs and non-deflection of known hazard liability."}, {"Q": 5, "q": 7, "c": 5, "coord": "$Q_5 \\cdot q_7 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Public defect scorecard reporting, resident damage reimbursement, and bylaw penalty notices."}, {"Q": 5, "q": 7, "c": 6, "coord": "$Q_5 \\cdot q_7 \\cdot c_6$", "check": "Upstream Link", "spec": "State administrative tribunals and ministerial intervention powers ( $Q_4 \\cdot q_7$ )."}, {"Q": 5, "q": 7, "c": 7, "coord": "$Q_5 \\cdot q_7 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Mandatory compensation payouts to damaged motorists, council dismissal, and executive contract termination."}]}]}, {"qNum": 6, "title": "Community / Civic / Workplace Scale", "desc": "Covers neighborhoods, local GP clinics, schools, workplaces, strata/body corporates, sporting clubs, and community support organizations.", "subplanes": [{"qSub": 1, "word": "Who", "domain": "Community & Workplace Authority", "cells": [{"Q": 6, "q": 1, "c": 1, "coord": "$Q_6 \\cdot q_1 \\cdot c_1$", "check": "Named Worker", "spec": "School Principals, Practice Managers, Workplace CEOs/Site Managers, and Strata Chairs."}, {"Q": 6, "q": 1, "c": 2, "coord": "$Q_6 \\cdot q_1 \\cdot c_2$", "check": "Real Capacity", "spec": "School boards, clinic staff, workplace WHS committees, and incorporated association boards."}, {"Q": 6, "q": 1, "c": 3, "coord": "$Q_6 \\cdot q_1 \\cdot c_3$", "check": "Exact Location", "spec": "Local school grounds, medical clinics, workplaces, factories, and strata complexes."}, {"Q": 6, "q": 1, "c": 4, "coord": "$Q_6 \\cdot q_1 \\cdot c_4$", "check": "Minimum Standard", "spec": "Valid corporate/association registration, WHS officer certification, and clinical accreditation."}, {"Q": 6, "q": 1, "c": 5, "coord": "$Q_6 \\cdot q_1 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Board election, employment appointment, and statutory duty-holder registration."}, {"Q": 6, "q": 1, "c": 6, "coord": "$Q_6 \\cdot q_1 \\cdot c_6$", "check": "Upstream Link", "spec": "State/Federal incorporation, WHS, and health/education licensing laws ( $Q_3$ / $Q_4$ )."}, {"Q": 6, "q": 1, "c": 7, "coord": "$Q_6 \\cdot q_1 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Board removal, professional deregistration, or corporate director disqualification."}]}, {"qSub": 2, "word": "What", "domain": "Community Mandate & Assets", "cells": [{"Q": 6, "q": 2, "c": 1, "coord": "$Q_6 \\cdot q_2 \\cdot c_1$", "check": "Named Worker", "spec": "Clinic Lead GP, WHS Safety Manager, Strata Building Manager, and Club Secretary."}, {"Q": 6, "q": 2, "c": 2, "coord": "$Q_6 \\cdot q_2 \\cdot c_2$", "check": "Real Capacity", "spec": "GP consultation slots, classroom seats, safe machinery, common-property lifts/roofs, and volunteer rosters."}, {"Q": 6, "q": 2, "c": 3, "coord": "$Q_6 \\cdot q_2 \\cdot c_3$", "check": "Exact Location", "spec": "Consulting rooms, factory floors, common strata hallways, and local community facilities."}, {"Q": 6, "q": 2, "c": 4, "coord": "$Q_6 \\cdot q_2 \\cdot c_4$", "check": "Minimum Standard", "spec": "Safe workplace standards, infection control, fire-safety certification, and child-safety compliance."}, {"Q": 6, "q": 2, "c": 5, "coord": "$Q_6 \\cdot q_2 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Appointment triage, workplace hazard inspections, strata maintenance, and safeguarding checks."}, {"Q": 6, "q": 2, "c": 6, "coord": "$Q_6 \\cdot q_2 \\cdot c_6$", "check": "Upstream Link", "spec": "Council development approvals ( $Q_5 \\cdot q_2$ ) and state/federal sector regulations ( $Q_3$ / $Q_4$ )."}, {"Q": 6, "q": 2, "c": 7, "coord": "$Q_6 \\cdot q_2 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "WorkSafe prohibition notices, clinic accreditation suspension, or strata compulsory management."}]}, {"qSub": 3, "word": "Where", "domain": "Community Jurisdiction & Boundaries", "cells": [{"Q": 6, "q": 3, "c": 1, "coord": "$Q_6 \\cdot q_3 \\cdot c_1$", "check": "Named Worker", "spec": "Strata Secretary, Workplace Site Controller, and Facility Manager."}, {"Q": 6, "q": 3, "c": 2, "coord": "$Q_6 \\cdot q_3 \\cdot c_2$", "check": "Real Capacity", "spec": "Strata plans, workplace site perimeter maps, and lease/title boundary schedules."}, {"Q": 6, "q": 3, "c": 3, "coord": "$Q_6 \\cdot q_3 \\cdot c_3$", "check": "Exact Location", "spec": "Private commercial premises, common strata property, and leased community grounds."}, {"Q": 6, "q": 3, "c": 4, "coord": "$Q_6 \\cdot q_3 \\cdot c_4$", "check": "Minimum Standard", "spec": "Exact boundary between common strata property ( $Q_6$ ), public footpaths ( $Q_5$ ), and private lots ( $Q_7$ )."}, {"Q": 6, "q": 3, "c": 5, "coord": "$Q_6 \\cdot q_3 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Access control, visitor sign-in, strata bylaw boundary enforcement, and lease compliance."}, {"Q": 6, "q": 3, "c": 6, "coord": "$Q_6 \\cdot q_3 \\cdot c_6$", "check": "Upstream Link", "spec": "State land titles ( $Q_4 \\cdot q_3$ ) and council zoning consents ( $Q_5 \\cdot q_3$ )."}, {"Q": 6, "q": 3, "c": 7, "coord": "$Q_6 \\cdot q_3 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Trespass enforcement, lease forfeiture, or tribunal boundary orders."}]}, {"qSub": 4, "word": "Why", "domain": "Community Public Purpose", "cells": [{"Q": 6, "q": 4, "c": 1, "coord": "$Q_6 \\cdot q_4 \\cdot c_1$", "check": "Named Worker", "spec": "WHS Representative, Patient Advocate, School Counsellor, and Community Welfare Officer."}, {"Q": 6, "q": 4, "c": 2, "coord": "$Q_6 \\cdot q_4 \\cdot c_2$", "check": "Real Capacity", "spec": "Incident registers, student/patient feedback channels, and neighborhood watch networks."}, {"Q": 6, "q": 4, "c": 3, "coord": "$Q_6 \\cdot q_4 \\cdot c_3$", "check": "Exact Location", "spec": "Employees, patients, students, strata residents, and local neighborhood members."}, {"Q": 6, "q": 4, "c": 4, "coord": "$Q_6 \\cdot q_4 \\cdot c_4$", "check": "Minimum Standard", "spec": "Zero preventable workplace injuries, safe care delivery, and mutual neighborhood support."}, {"Q": 6, "q": 4, "c": 5, "coord": "$Q_6 \\cdot q_4 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Hazard reporting, clinical incident reviews, and community welfare check-ins."}, {"Q": 6, "q": 4, "c": 6, "coord": "$Q_6 \\cdot q_4 \\cdot c_6$", "check": "Upstream Link", "spec": "Statutory Duty of Care under WHS, Health, and Education Acts ( $Q_3$ / $Q_4$ )."}, {"Q": 6, "q": 4, "c": 7, "coord": "$Q_6 \\cdot q_4 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Regulator safety investigations, duty-of-care negligence claims, and loss of community charter."}]}, {"qSub": 5, "word": "How", "domain": "Community Financing & Instruments", "cells": [{"Q": 6, "q": 5, "c": 1, "coord": "$Q_6 \\cdot q_5 \\cdot c_1$", "check": "Named Worker", "spec": "Business/Clinic CFO, School Business Manager, and Strata Treasurer."}, {"Q": 6, "q": 5, "c": 2, "coord": "$Q_6 \\cdot q_5 \\cdot c_2$", "check": "Real Capacity", "spec": "Medicare billings, business revenue, strata sinking funds, school grants, and public liability insurance."}, {"Q": 6, "q": 5, "c": 3, "coord": "$Q_6 \\cdot q_5 \\cdot c_3$", "check": "Exact Location", "spec": "Operating accounts, audited strata capital works funds, and payroll systems."}, {"Q": 6, "q": 5, "c": 4, "coord": "$Q_6 \\cdot q_5 \\cdot c_4$", "check": "Minimum Standard", "spec": "Funded 10-year strata maintenance plan, solvent payroll/superannuation, and valid insurance."}, {"Q": 6, "q": 5, "c": 5, "coord": "$Q_6 \\cdot q_5 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Invoicing, strata levy collection, supplier payment, and annual financial audit."}, {"Q": 6, "q": 5, "c": 6, "coord": "$Q_6 \\cdot q_5 \\cdot c_6$", "check": "Upstream Link", "spec": "Federal Medicare rebates ( $Q_3 \\cdot q_5$ ) and state school/community grants ( $Q_4 \\cdot q_5$ )."}, {"Q": 6, "q": 5, "c": 7, "coord": "$Q_6 \\cdot q_5 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Insolvent trading liability, regulator fines, or upward fault log if Medicare/grant freezes force closures."}]}, {"qSub": 6, "word": "Cause", "domain": "Community Root Etiology", "cells": [{"Q": 6, "q": 6, "c": 1, "coord": "$Q_6 \\cdot q_6 \\cdot c_1$", "check": "Named Worker", "spec": "WHS Lead Investigator, Clinical Governance Chair, and Strata Building Inspector."}, {"Q": 6, "q": 6, "c": 2, "coord": "$Q_6 \\cdot q_6 \\cdot c_2$", "check": "Real Capacity", "spec": "Near-miss safety logs, clinic appointment wait-time data, and building defect reports."}, {"Q": 6, "q": 6, "c": 3, "coord": "$Q_6 \\cdot q_6 \\cdot c_3$", "check": "Exact Location", "spec": "Unmaintained plant equipment, bulk-billing clinic closures, and deferred strata roof/fire repairs."}, {"Q": 6, "q": 6, "c": 4, "coord": "$Q_6 \\cdot q_6 \\cdot c_4$", "check": "Minimum Standard", "spec": "Immediate hazard isolation upon defect detection; zero deferral of fire/structural repairs."}, {"Q": 6, "q": 6, "c": 5, "coord": "$Q_6 \\cdot q_6 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Root-cause incident analysis distinguishing internal negligence from upstream rebate/grant cuts."}, {"Q": 6, "q": 6, "c": 6, "coord": "$Q_6 \\cdot q_6 \\cdot c_6$", "check": "Upstream Link", "spec": "Inadequate federal Medicare rebates ( $Q_3 \\cdot q_6$ ) or state regulatory bottlenecks ( $Q_4 \\cdot q_6$ )."}, {"Q": 6, "q": 6, "c": 7, "coord": "$Q_6 \\cdot q_6 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Downward Shield: Clinics/employers cannot blame patients or workers for structural staffing/safety deficits."}]}, {"qSub": 7, "word": "Effect", "domain": "Community Impact & Enforcement", "cells": [{"Q": 6, "q": 7, "c": 1, "coord": "$Q_6 \\cdot q_7 \\cdot c_1$", "check": "Named Worker", "spec": "WorkSafe Inspectors, Health Regulators (AHPRA), and Strata Tribunal Members."}, {"Q": 6, "q": 7, "c": 2, "coord": "$Q_6 \\cdot q_7 \\cdot c_2$", "check": "Real Capacity", "spec": "Statutory fines, enforceable undertakings, workers' compensation, and strata tribunal orders."}, {"Q": 6, "q": 7, "c": 3, "coord": "$Q_6 \\cdot q_7 \\cdot c_3$", "check": "Exact Location", "spec": "Workplaces, clinics, schools, and strata buildings under enforcement orders."}, {"Q": 6, "q": 7, "c": 4, "coord": "$Q_6 \\cdot q_7 \\cdot c_4$", "check": "Minimum Standard", "spec": "Full remediation of safety/clinical breaches and restitution to injured workers or residents."}, {"Q": 6, "q": 7, "c": 5, "coord": "$Q_6 \\cdot q_7 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Improvement/prohibition notice compliance, tribunal hearings, and compensation settlement."}, {"Q": 6, "q": 7, "c": 6, "coord": "$Q_6 \\cdot q_7 \\cdot c_6$", "check": "Upstream Link", "spec": "State/Federal courts and statutory enforcement agencies ( $Q_3 \\cdot q_7$  /  $Q_4 \\cdot q_7$ )."}, {"Q": 6, "q": 7, "c": 7, "coord": "$Q_6 \\cdot q_7 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Industrial manslaughter/WHS fines, clinic closure, personal director liability, and damages payouts."}]}]}, {"qNum": 7, "title": "Household & Individual Scale", "desc": "Covers individual citizens, parents/guardians, homeowners, tenants, vehicle drivers, and personal daily conduct—strictly bounded by the **Downward Shield Rule**.", "subplanes": [{"qSub": 1, "word": "Who", "domain": "Household & Individual Authority", "cells": [{"Q": 7, "q": 1, "c": 1, "coord": "$Q_7 \\cdot q_1 \\cdot c_1$", "check": "Named Worker", "spec": "Legal adult individual, parent/legal guardian, registered homeowner, or named leaseholder."}, {"Q": 7, "q": 1, "c": 2, "coord": "$Q_7 \\cdot q_1 \\cdot c_2$", "check": "Real Capacity", "spec": "Personal physical/mental capacity, household adult carers, and legal guardianship authority."}, {"Q": 7, "q": 1, "c": 3, "coord": "$Q_7 \\cdot q_1 \\cdot c_3$", "check": "Exact Location", "spec": "Private residence, leased dwelling, private vehicle, and immediate personal custody."}, {"Q": 7, "q": 1, "c": 4, "coord": "$Q_7 \\cdot q_1 \\cdot c_4$", "check": "Minimum Standard", "spec": "Legal age of majority, valid driver/occupational licenses, and lawful parental responsibility."}, {"Q": 7, "q": 1, "c": 5, "coord": "$Q_7 \\cdot q_1 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Identity verification, property title/lease execution, and birth/guardianship registration."}, {"Q": 7, "q": 1, "c": 6, "coord": "$Q_7 \\cdot q_1 \\cdot c_6$", "check": "Upstream Link", "spec": "State civil registration and legal capacity statutes ( $Q_4 \\cdot q_1$ )."}, {"Q": 7, "q": 1, "c": 7, "coord": "$Q_7 \\cdot q_1 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "License suspension, guardianship intervention, or personal civil/criminal liability."}]}, {"qSub": 2, "word": "What", "domain": "Household & Individual Mandate & Assets", "cells": [{"Q": 7, "q": 2, "c": 1, "coord": "$Q_7 \\cdot q_2 \\cdot c_1$", "check": "Named Worker", "spec": "Property owner-occupier, tenant, vehicle operator, and parent/carer."}, {"Q": 7, "q": 2, "c": 2, "coord": "$Q_7 \\cdot q_2 \\cdot c_2$", "check": "Real Capacity", "spec": "Private home structure, private driveway/yard, personal vehicle, and household food/care supplies."}, {"Q": 7, "q": 2, "c": 3, "coord": "$Q_7 \\cdot q_2 \\cdot c_3$", "check": "Exact Location", "spec": "Inside private lot boundaries (never public streets, hospitals, or state infrastructure)."}, {"Q": 7, "q": 2, "c": 4, "coord": "$Q_7 \\cdot q_2 \\cdot c_4$", "check": "Minimum Standard", "spec": "Working smoke alarms, roadworthy private vehicle, dependent child care, and lawful civic conduct."}, {"Q": 7, "q": 2, "c": 5, "coord": "$Q_7 \\cdot q_2 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Private home upkeep, vehicle servicing, child school attendance, and reporting public hazards."}, {"Q": 7, "q": 2, "c": 6, "coord": "$Q_7 \\cdot q_2 \\cdot c_6$", "check": "Upstream Link", "spec": "Access to public utilities, roads, schools, and Medicare provided by  $Q_3$ – $Q_5$ ."}, {"Q": 7, "q": 2, "c": 7, "coord": "$Q_7 \\cdot q_2 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Private insurance voidance, defect notices on private vehicles, or child-welfare intervention."}]}, {"qSub": 3, "word": "Where", "domain": "Household & Individual Jurisdiction & Boundaries", "cells": [{"Q": 7, "q": 3, "c": 1, "coord": "$Q_7 \\cdot q_3 \\cdot c_1$", "check": "Named Worker", "spec": "Registered property owner or named residential tenant."}, {"Q": 7, "q": 3, "c": 2, "coord": "$Q_7 \\cdot q_3 \\cdot c_2$", "check": "Real Capacity", "spec": "Surveyed residential lot lines, fences, and private dwelling interior."}, {"Q": 7, "q": 3, "c": 3, "coord": "$Q_7 \\cdot q_3 \\cdot c_3$", "check": "Exact Location", "spec": "Strictly within private property title boundaries (stopping at the front boundary/kerb)."}, {"Q": 7, "q": 3, "c": 4, "coord": "$Q_7 \\cdot q_3 \\cdot c_4$", "check": "Minimum Standard", "spec": "Zero encroachment onto public roads/parks ( $Q_5$ ) and zero interference with neighbors ( $Q_7$ )."}, {"Q": 7, "q": 3, "c": 5, "coord": "$Q_7 \\cdot q_3 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Maintaining private fences/gutters and requesting council permits for kerb crossings."}, {"Q": 7, "q": 3, "c": 6, "coord": "$Q_7 \\cdot q_3 \\cdot c_6$", "check": "Upstream Link", "spec": "State land title deed ( $Q_4 \\cdot q_3$ ) and council residential zoning ( $Q_5 \\cdot q_3$ )."}, {"Q": 7, "q": 3, "c": 7, "coord": "$Q_7 \\cdot q_3 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Downward Shield: Individual has zero legal authority or liability for public street potholes outside lot lines."}]}, {"qSub": 4, "word": "Why", "domain": "Household & Individual Purpose", "cells": [{"Q": 7, "q": 4, "c": 1, "coord": "$Q_7 \\cdot q_4 \\cdot c_1$", "check": "Named Worker", "spec": "Individual citizen and household head/carer."}, {"Q": 7, "q": 4, "c": 2, "coord": "$Q_7 \\cdot q_4 \\cdot c_2$", "check": "Real Capacity", "spec": "Personal health literacy, household emergency plan, and family support network."}, {"Q": 7, "q": 4, "c": 3, "coord": "$Q_7 \\cdot q_4 \\cdot c_3$", "check": "Exact Location", "spec": "Self, dependent children, elderly family members in care, and immediate neighbors."}, {"Q": 7, "q": 4, "c": 4, "coord": "$Q_7 \\cdot q_4 \\cdot c_4$", "check": "Minimum Standard", "spec": "Basic personal safety, care of dependents, and non-harm to fellow citizens."}, {"Q": 7, "q": 4, "c": 5, "coord": "$Q_7 \\cdot q_4 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Seeking timely medical care, following emergency evacuations, and exercising democratic vote."}, {"Q": 7, "q": 4, "c": 6, "coord": "$Q_7 \\cdot q_4 \\cdot c_6$", "check": "Upstream Link", "spec": "Fundamental human rights and social contract protections guaranteed by  $Q_1$ – $Q_5$ ."}, {"Q": 7, "q": 4, "c": 7, "coord": "$Q_7 \\cdot q_4 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Personal harm from neglecting solvable private risks—never blame for unavailable public services."}]}, {"qSub": 5, "word": "How", "domain": "Household & Individual Financing & Instruments", "cells": [{"Q": 7, "q": 5, "c": 1, "coord": "$Q_7 \\cdot q_5 \\cdot c_1$", "check": "Named Worker", "spec": "Individual income earner, taxpayer, and household budget holder."}, {"Q": 7, "q": 5, "c": 2, "coord": "$Q_7 \\cdot q_5 \\cdot c_2$", "check": "Real Capacity", "spec": "Post-tax wages, household savings, personal insurance, and lawful pension/welfare entitlements."}, {"Q": 7, "q": 5, "c": 3, "coord": "$Q_7 \\cdot q_5 \\cdot c_3$", "check": "Exact Location", "spec": "Personal bank accounts, household budget, and ATO/council payment portals."}, {"Q": 7, "q": 5, "c": 4, "coord": "$Q_7 \\cdot q_5 \\cdot c_4$", "check": "Minimum Standard", "spec": "Payment of lawful taxes ( $Q_3$ ) and council rates ( $Q_5$ ) that fund public infrastructure."}, {"Q": 7, "q": 5, "c": 5, "coord": "$Q_7 \\cdot q_5 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Filing tax returns, paying rates/rent/utilities, and maintaining private home/vehicle upkeep."}, {"Q": 7, "q": 5, "c": 6, "coord": "$Q_7 \\cdot q_5 \\cdot c_6$", "check": "Upstream Link", "spec": "Living-wage markets, affordable housing supply, and bulk-billed healthcare ( $Q_3$ – $Q_6$ )."}, {"Q": 7, "q": 5, "c": 7, "coord": "$Q_7 \\cdot q_5 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Tax/rate arrears interest or private debt default—while locking in the citizen's right to funded public services."}]}, {"qSub": 6, "word": "Cause", "domain": "Household & Individual Root Etiology", "cells": [{"Q": 7, "q": 6, "c": 1, "coord": "$Q_7 \\cdot q_6 \\cdot c_1$", "check": "Named Worker", "spec": "Individual citizen (or GP/social worker assisting an individual in crisis)."}, {"Q": 7, "q": 6, "c": 2, "coord": "$Q_7 \\cdot q_6 \\cdot c_2$", "check": "Real Capacity", "spec": "Personal medical history, household budget logs, and records of service denials/waitlists."}, {"Q": 7, "q": 6, "c": 3, "coord": "$Q_7 \\cdot q_6 \\cdot c_3$", "check": "Exact Location", "spec": "Private lifestyle/home choices vs. external systemic barriers (closed GP clinics, unaffordable rent)."}, {"Q": 7, "q": 6, "c": 4, "coord": "$Q_7 \\cdot q_6 \\cdot c_4$", "check": "Minimum Standard", "spec": "Strict separation between personal agency and macro-structural deprivation."}, {"Q": 7, "q": 6, "c": 5, "coord": "$Q_7 \\cdot q_6 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Auditing whether a personal crisis stems from individual action or an upstream failure at  $Q_3$ – $Q_6$ ."}, {"Q": 7, "q": 6, "c": 6, "coord": "$Q_7 \\cdot q_6 \\cdot c_6$", "check": "Upstream Link", "spec": "Systemic housing shortages, GP bulk-billing collapse, or wage stagnation ( $Q_3$ – $Q_6$ )."}, {"Q": 7, "q": 6, "c": 7, "coord": "$Q_7 \\cdot q_6 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Downward Shield Rule: Prohibits politicians from blaming \"Harry down the street\" for macro systemic decay."}]}, {"qSub": 7, "word": "Effect", "domain": "Household & Individual Impact & Enforcement", "cells": [{"Q": 7, "q": 7, "c": 1, "coord": "$Q_7 \\cdot q_7 \\cdot c_1$", "check": "Named Worker", "spec": "Individual citizen (as voter, litigant, claimant, or liable party for personal breaches)."}, {"Q": 7, "q": 7, "c": 2, "coord": "$Q_7 \\cdot q_7 \\cdot c_2$", "check": "Real Capacity", "spec": "Ballot paper, ombudsman complaint rights, small-claims/tribunal standing, and personal civil liability."}, {"Q": 7, "q": 7, "c": 3, "coord": "$Q_7 \\cdot q_7 \\cdot c_3$", "check": "Exact Location", "spec": "Polling booth, administrative tribunal, local council customer portal, and personal residence."}, {"Q": 7, "q": 7, "c": 4, "coord": "$Q_7 \\cdot q_7 \\cdot c_4$", "check": "Minimum Standard", "spec": "Accountable for direct personal/private-property harms; entitled to redress for public failures."}, {"Q": 7, "q": 7, "c": 5, "coord": "$Q_7 \\cdot q_7 \\cdot c_5$", "check": "Step-by-Step Process", "spec": "Paying personal fines for private breaches; lodging formal claims and voting out failing officials ( $Q_3$ – $Q_5$ )."}, {"Q": 7, "q": 7, "c": 6, "coord": "$Q_7 \\cdot q_7 \\cdot c_6$", "check": "Upstream Link", "spec": "Institutional accountability mechanisms across  $Q_1$ – $Q_6$  enforcing the social contract."}, {"Q": 7, "q": 7, "c": 7, "coord": "$Q_7 \\cdot q_7 \\cdot c_7$", "check": "Final Check & Penalty", "spec": "Personal fines/restitution for private harm; electoral dismissal and statutory compensation when  $Q_3$ – $Q_5$  fail."}]}]}]</script>
+
+    <script>
+        (() => {
+            const DATA = JSON.parse(document.getElementById('matrix-data').textContent);
+
+            const PLANE_META = {
+                1: { color: '#38bdf8', short: 'Global' },
+                2: { color: '#818cf8', short: 'Continental' },
+                3: { color: '#a855f7', short: 'National' },
+                4: { color: '#ec4899', short: 'State' },
+                5: { color: '#f97316', short: 'Local Council' },
+                6: { color: '#eab308', short: 'Community' },
+                7: { color: '#22c55e', short: 'Household' }
+            };
+
+            const Q_DUTIES = [
+                { id: 1, word: 'Who', desc: 'Authority & Officeholders' },
+                { id: 2, word: 'What', desc: 'Mandate & Assets' },
+                { id: 3, word: 'Where', desc: 'Jurisdiction & Boundaries' },
+                { id: 4, word: 'Why', desc: 'Public Purpose' },
+                { id: 5, word: 'How', desc: 'Financing & Instruments' },
+                { id: 6, word: 'Cause', desc: 'Root Etiology' },
+                { id: 7, word: 'Effect', desc: 'Impact & Enforcement' }
+            ];
+
+            const C_CHECKS = [
+                { id: 1, label: 'Named Worker' },
+                { id: 2, label: 'Real Capacity' },
+                { id: 3, label: 'Exact Location' },
+                { id: 4, label: 'Minimum Standard' },
+                { id: 5, label: 'Step-by-Step Process' },
+                { id: 6, label: 'Upstream Link' },
+                { id: 7, label: 'Final Check & Penalty' }
+            ];
+
+            // Flatten all 343 cells with fast lookup
+            const ALL_CELLS = [];
+            const CELL_MAP = new Map();
+            DATA.forEach(scope => {
+                scope.subplanes.forEach(sub => {
+                    sub.cells.forEach(cell => {
+                        const lockTags = computeLockTags(cell);
+                        const enriched = {
+                            ...cell,
+                            key: `${cell.Q}.${cell.q}.${cell.c}`,
+                            scopeTitle: scope.title,
+                            scopeDesc: scope.desc,
+                            qWord: sub.word,
+                            qDomain: sub.domain,
+                            lockTags,
+                            searchBlob: [
+                                `Q${cell.Q}.q${cell.q}.c${cell.c}`,
+                                `Q${cell.Q} q${cell.q} c${cell.c}`,
+                                `Q${cell.Q}·q${cell.q}·c${cell.c}`,
+                                scope.title,
+                                sub.word,
+                                sub.domain,
+                                cell.check,
+                                cell.spec,
+                                lockTags.join(' ')
+                            ].join(' ').toLowerCase()
+                        };
+                        ALL_CELLS.push(enriched);
+                        CELL_MAP.set(enriched.key, enriched);
+                    });
+                });
+            });
+
+            function computeLockTags(cell) {
+                const tags = [];
+                const txt = cell.spec.toLowerCase();
+                if (cell.c === 6 || cell.q === 5 || txt.includes('upward transfer')) {
+                    tags.push('upward');
+                }
+                if (cell.Q === 7 || cell.c === 2 || cell.c === 3 || txt.includes('downward shield')) {
+                    tags.push('shield');
+                }
+                if (cell.c === 4 || cell.c === 7 || txt.includes('cost-delay')) {
+                    tags.push('cost');
+                }
+                return tags;
+            }
+
+            // State
+            const state = {
+                activeQ: 1,
+                filterQSub: 0, // 0 = all q1-q7
+                filterC: 0,    // 0 = all c1-c7
+                filterLock: 'all', // all | upward | shield | cost
+                searchQuery: '',
+                searchAllLayers: true,
+                viewMode: window.innerWidth >= 1024 ? 'matrix' : 'deck',
+                userSetViewMode: false,
+                compactMatrix: false,
+                openAccordions: new Set([1, 2, 3, 4, 5, 6, 7]),
+                modalKey: null,
+                tracerQ: 6,
+                tracerC: 7,
+                svgMode: 'overview'
+            };
+
+            // Helpers
+            function escapeHtml(str) {
+                return str
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            // Highlight text safely while preserving $...$ KaTeX expressions
+            function formatSpecHtml(text, query) {
+                const parts = text.split(/(\$[^$]+\$)/g);
+                const qClean = (query || '').trim();
+                const regex = qClean ? new RegExp(`(${qClean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi') : null;
+                return parts.map(part => {
+                    if (part.startsWith('$') && part.endsWith('$')) {
+                        return escapeHtml(part);
+                    }
+                    let safe = escapeHtml(part);
+                    // Bold Markdown **...** if present
+                    safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+                    if (regex && qClean.length >= 2) {
+                        safe = safe.replace(regex, '<mark class="hl">$1</mark>');
+                    }
+                    return safe;
+                }).join('');
+            }
+
+            function renderMath(target) {
+                if (typeof renderMathInElement === 'function' && target) {
+                    try {
+                        renderMathInElement(target, {
+                            delimiters: [
+                                { left: '$$', right: '$$', display: true },
+                                { left: '$', right: '$', display: false }
+                            ],
+                            throwOnError: false
+                        });
+                    } catch (e) { /* safe fallback */ }
+                }
+            }
+
+            function setPlaneColor(qNum) {
+                const color = PLANE_META[qNum].color;
+                document.documentElement.style.setProperty('--active-color', color);
+                document.documentElement.style.setProperty('--active-glow', color + '2e');
+            }
+
+            function matchesSearch(cell, query) {
+                const q = query.trim().toLowerCase();
+                if (!q) return true;
+                // Normalize coordinate dots/spaces/cdot
+                const norm = q.replace(/[·\s]+/g, '.');
+                if (cell.key.includes(norm)) return true;
+                return cell.searchBlob.includes(q);
+            }
+
+            function matchesFilters(cell, ignoreQ = false) {
+                if (!ignoreQ && cell.Q !== state.activeQ) return false;
+                if (state.filterQSub !== 0 && cell.q !== state.filterQSub) return false;
+                if (state.filterC !== 0 && cell.c !== state.filterC) return false;
+                if (state.filterLock !== 'all' && !cell.lockTags.includes(state.filterLock)) return false;
+                if (!matchesSearch(cell, state.searchQuery)) return false;
+                return true;
+            }
+
+            function lockBadgeHtml(tags) {
+                const map = {
+                    upward: '<span class="mini-lock upward">Upward Transfer</span>',
+                    shield: '<span class="mini-lock shield">Downward Shield</span>',
+                    cost: '<span class="mini-lock cost">Cost-Delay Lock</span>'
+                };
+                return tags.map(t => map[t] || '').join('');
+            }
+
+            // Initialize Axis Quick-Jump Pills
+            function initAxisPills() {
+                const a1 = document.getElementById('axis1-pills');
+                a1.innerHTML = DATA.map(s =>
+                    `<button type="button" class="mini-jump-pill" style="border-color:${PLANE_META[s.qNum].color}55;color:${PLANE_META[s.qNum].color}" data-jump-q="${s.qNum}">Q${s.qNum} ${PLANE_META[s.qNum].short}</button>`
+                ).join('');
+
+                const a2 = document.getElementById('axis2-pills');
+                a2.innerHTML = Q_DUTIES.map(d =>
+                    `<button type="button" class="mini-jump-pill" data-jump-qsub="${d.id}">q${d.id} ${d.word}</button>`
+                ).join('');
+
+                const a3 = document.getElementById('axis3-pills');
+                a3.innerHTML = C_CHECKS.map(c =>
+                    `<button type="button" class="mini-jump-pill" data-jump-c="${c.id}">c${c.id} ${c.label}</button>`
+                ).join('');
+
+                a1.addEventListener('click', e => {
+                    const btn = e.target.closest('[data-jump-q]');
+                    if (!btn) return;
+                    state.activeQ = Number(btn.dataset.jumpQ);
+                    jumpToExplorer();
+                });
+                a2.addEventListener('click', e => {
+                    const btn = e.target.closest('[data-jump-qsub]');
+                    if (!btn) return;
+                    state.filterQSub = Number(btn.dataset.jumpQsub);
+                    jumpToExplorer();
+                });
+                a3.addEventListener('click', e => {
+                    const btn = e.target.closest('[data-jump-c]');
+                    if (!btn) return;
+                    state.filterC = Number(btn.dataset.jumpC);
+                    jumpToExplorer();
+                });
+            }
+
+            function jumpToExplorer() {
+                renderAll();
+                document.getElementById('explorer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            // Initialize SVG Stack Diagram
+            function renderStackSvg() {
+                const tiersG = document.getElementById('svg-tiers-layer');
+                const overlaysG = document.getElementById('svg-overlays-layer');
+                const caption = document.getElementById('svg-caption');
+
+                let tiersHtml = '';
+                const startY = 20;
+                const rowH = 48;
+                const gap = 8;
+
+                DATA.forEach((scope, idx) => {
+                    const y = startY + idx * (rowH + gap);
+                    const color = PLANE_META[scope.qNum].color;
+                    const isSelected = scope.qNum === state.activeQ;
+                    const dimmed =
+                        (state.svgMode === 'shield' && scope.qNum < 3) ||
+                        (state.svgMode === 'upward' && scope.qNum > 6);
+                    const opacity = dimmed ? 0.45 : 1;
+
+                    tiersHtml += `
+                        <g class="svg-tier" data-svg-q="${scope.qNum}" opacity="${opacity}">
+                            <rect class="tier-bg" x="26" y="${y}" width="440" height="${rowH}" rx="9"
+                                fill="${color}" fill-opacity="${isSelected ? '0.24' : '0.12'}"
+                                stroke="${color}" stroke-width="${isSelected ? '2' : '1'}" />
+                            <text x="42" y="${y + 21}" fill="${color}" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">Q${scope.qNum}</text>
+                            <text x="74" y="${y + 21}" fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="700">${escapeHtml(scope.title)}</text>
+                            <text x="42" y="${y + 38}" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10.5">${escapeHtml(scope.desc.slice(0, 74))}${scope.desc.length > 74 ? '…' : ''}</text>
+                            <rect x="404" y="${y + 12}" width="50" height="22" rx="11" fill="#020617" fill-opacity="0.7" stroke="${color}" stroke-opacity="0.45" />
+                            <text x="429" y="${y + 27}" text-anchor="middle" fill="${color}" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">49</text>
+                        </g>
+                    `;
+                });
+                tiersG.innerHTML = tiersHtml;
+
+                let ovHtml = '';
+                if (state.svgMode === 'overview') {
+                    ovHtml = `
+                        <rect x="484" y="20" width="134" height="384" rx="10" fill="#0f172a" stroke="#334155" />
+                        <text x="551" y="46" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">343 CELLS</text>
+                        <text x="551" y="72" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">7 Scope Layers</text>
+                        <text x="551" y="92" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">× 7 Duty Questions</text>
+                        <text x="551" y="112" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">× 7 Checks each</text>
+                        <line x1="504" y1="136" x2="598" y2="136" stroke="#334155" />
+                        <text x="551" y="164" text-anchor="middle" fill="#fb7185" font-family="Inter, sans-serif" font-size="11" font-weight="700">Upward Transfer</text>
+                        <text x="551" y="182" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10">Starved c6 routes</text>
+                        <text x="551" y="196" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10">fault up to q5</text>
+                        <text x="551" y="238" text-anchor="middle" fill="#34d399" font-family="Inter, sans-serif" font-size="11" font-weight="700">Downward Shield</text>
+                        <text x="551" y="256" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10">Protects Q7 from</text>
+                        <text x="551" y="270" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10">Q3–Q5 failures</text>
+                        <text x="551" y="312" text-anchor="middle" fill="#fbbf24" font-family="Inter, sans-serif" font-size="11" font-weight="700">Cost-Delay Lock</text>
+                        <text x="551" y="330" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10">Deferred upkeep</text>
+                        <text x="551" y="344" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10">breaches c4 &amp; c7</text>
+                    `;
+                    caption.textContent = 'Click any tier in the stack diagram to open its 49 cells in the Grid Explorer below.';
+                } else if (state.svgMode === 'upward') {
+                    ovHtml = `
+                        <path d="M 480 268 C 535 268, 535 156, 480 156" fill="none" stroke="#fb7185" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#arrow-upward)" />
+                        <path d="M 480 212 C 520 212, 520 156, 480 156" fill="none" stroke="#fb7185" stroke-width="2.5" marker-end="url(#arrow-upward)" />
+                        <rect x="492" y="88" width="132" height="118" rx="10" fill="#1f1020" stroke="#fb7185" />
+                        <text x="558" y="114" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">UPWARD TRANSFER</text>
+                        <text x="558" y="136" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="10.5">Q4/Q5 fail at c6</text>
+                        <text x="558" y="152" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">when Q3 withholds</text>
+                        <text x="558" y="168" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">statutory funds at q5.</text>
+                        <text x="558" y="190" text-anchor="middle" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">Breach logged at Q3</text>
+                    `;
+                    caption.textContent = 'Upward Transfer: Resource starvation at q5 automatically logs the c6 breach onto the higher funding layer.';
+                } else if (state.svgMode === 'shield') {
+                    ovHtml = `
+                        <line x1="20" y1="352" x2="472" y2="352" stroke="#34d399" stroke-width="3.5" stroke-dasharray="8 4" />
+                        <rect x="190" y="340" width="120" height="22" rx="11" fill="#064e3b" stroke="#34d399" />
+                        <text x="250" y="355" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">SHIELD BARRIER</text>
+                        <rect x="484" y="210" width="140" height="175" rx="10" fill="#06281e" stroke="#34d399" />
+                        <text x="554" y="236" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">DOWNWARD SHIELD</text>
+                        <text x="554" y="260" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="10.5">Q3–Q5 cannot</text>
+                        <text x="554" y="276" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">offload q1 or q5</text>
+                        <text x="554" y="292" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">duties onto Q7</text>
+                        <text x="554" y="310" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">citizens lacking</text>
+                        <text x="554" y="326" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">c2 capacity or</text>
+                        <text x="554" y="342" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">c3 legal control.</text>
+                    `;
+                    caption.textContent = 'Downward Shield: Blaming an individual citizen (Q7) for systemic infrastructure or policy failure (Q3–Q5) is invalid.';
+                } else if (state.svgMode === 'cost') {
+                    ovHtml = `
+                        <rect x="484" y="130" width="140" height="164" rx="10" fill="#231a06" stroke="#fbbf24" />
+                        <text x="554" y="156" text-anchor="middle" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">COST-DELAY LOCK</text>
+                        <text x="554" y="182" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="10.5">Deferred upkeep</text>
+                        <text x="554" y="198" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">triggers immediate</text>
+                        <text x="554" y="214" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">breach at c4 &amp; c7.</text>
+                        <text x="554" y="242" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="10">Blocks short-term</text>
+                        <text x="554" y="258" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="10">budget optics</text>
+                        <text x="554" y="274" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="10">deferral</text>
+                        <line x1="466" y1="212" x2="484" y2="212" stroke="#fbbf24" stroke-width="2.5" marker-end="url(#arrow-cost)" />
+                        <line x1="466" y1="268" x2="484" y2="268" stroke="#fbbf24" stroke-width="2.5" marker-end="url(#arrow-cost)" />
+                    `;
+                    caption.textContent = 'Cost-Delay Lock: Deferring preventive maintenance immediately triggers c4 (Minimum Standard) and c7 (Penalty) breaches.';
+                }
+                overlaysG.innerHTML = ovHtml;
+            }
+
+            // Initialize Filter Pills
+            function initFilterPills() {
+                const qSubGroup = document.getElementById('qsub-filters');
+                qSubGroup.innerHTML = '<span class="filter-label">Duty (q₁–q₇)</span>' +
+                    '<button type="button" class="filter-pill active" data-qsub="0">All (q₁–q₇)</button>' +
+                    Q_DUTIES.map(d => `<button type="button" class="filter-pill" data-qsub="${d.id}">q${d.id} ${d.word}</button>`).join('');
+
+                const cGroup = document.getElementById('c-filters');
+                cGroup.innerHTML = '<span class="filter-label">Check (c₁–c₇)</span>' +
+                    '<button type="button" class="filter-pill active" data-c="0">All (c₁–c₇)</button>' +
+                    C_CHECKS.map(c => `<button type="button" class="filter-pill" data-c="${c.id}">c${c.id} ${c.label.replace('Step-by-Step ', '').replace('Final Check & ', '')}</button>`).join('');
+            }
+
+            // Render Q1-Q7 Tabs
+            function renderQTabs() {
+                const container = document.getElementById('q-tabs');
+                const searching = state.searchQuery.trim().length > 0 && state.searchAllLayers;
+
+                container.innerHTML = DATA.map(scope => {
+                    const color = PLANE_META[scope.qNum].color;
+                    const isActive = scope.qNum === state.activeQ;
+                    let matchCount = 49;
+                    if (searching || state.filterQSub || state.filterC || state.filterLock !== 'all') {
+                        matchCount = ALL_CELLS.filter(cell => cell.Q === scope.qNum && matchesFilters(cell, true)).length;
+                    }
+                    const badgeClass = (searching && matchCount > 0) ? 'q-count has-match' : 'q-count';
+                    const badgeLabel = searching ? `${matchCount} hit${matchCount === 1 ? '' : 's'}` : `${matchCount}`;
+
+                    return `
+                        <button type="button" class="q-tab ${isActive ? 'active' : ''}" role="tab"
+                            aria-selected="${isActive}" style="--plane-color:${color}" data-q="${scope.qNum}">
+                            <div class="q-tab-top">
+                                <span class="q-code">$Q_${scope.qNum}$</span>
+                                <span class="${badgeClass}">${badgeLabel}</span>
+                            </div>
+                            <span class="q-name">${escapeHtml(scope.title)}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            // Render Active Scope Banner
+            function renderScopeBanner() {
+                const scope = DATA.find(s => s.qNum === state.activeQ);
+                const banner = document.getElementById('scope-banner');
+                banner.innerHTML = `
+                    <div>
+                        <h3 class="scope-banner-title">
+                            <span class="scope-badge">$Q_${scope.qNum}$</span>
+                            <span>${escapeHtml(scope.title)}</span>
+                        </h3>
+                        <p class="scope-banner-desc">${formatSpecHtml(scope.desc)}</p>
+                    </div>
+                    <span class="scope-badge">49 Cells · 7×7 Sub-Grid</span>
+                `;
+            }
+
+            // Render Explorer Surface
+            function renderExplorerSurface() {
+                const surface = document.getElementById('explorer-surface');
+                const query = state.searchQuery.trim();
+                const useGlobalSearch = query.length > 0 && state.searchAllLayers;
+
+                // Update control states
+                document.getElementById('view-matrix-btn').classList.toggle('active', state.viewMode === 'matrix');
+                document.getElementById('view-deck-btn').classList.toggle('active', state.viewMode === 'deck');
+                document.getElementById('density-btn').textContent = `Density: ${state.compactMatrix ? 'Compact' : 'Full Spec'}`;
+                document.getElementById('density-btn').style.display = (!useGlobalSearch && state.viewMode === 'matrix') ? 'inline-flex' : 'none';
+
+                // Sync filter pill active states
+                document.querySelectorAll('#qsub-filters .filter-pill').forEach(b => {
+                    b.classList.toggle('active', Number(b.dataset.qsub) === state.filterQSub);
+                });
+                document.querySelectorAll('#c-filters .filter-pill').forEach(b => {
+                    b.classList.toggle('active', Number(b.dataset.c) === state.filterC);
+                });
+                document.querySelectorAll('#lock-filters .filter-pill').forEach(b => {
+                    b.classList.toggle('active', b.dataset.lock === state.filterLock);
+                });
+
+                if (useGlobalSearch) {
+                    const hits = ALL_CELLS.filter(cell => matchesFilters(cell, true));
+                    const groupsPresent = new Set(hits.map(h => h.Q)).size;
+                    document.getElementById('status-count').innerHTML =
+                        `Found <strong>${hits.length}</strong> of <strong>343</strong> cells across <strong>${groupsPresent}</strong> Scope Layer${groupsPresent === 1 ? '' : 's'}`;
+
+                    if (hits.length === 0) {
+                        surface.innerHTML = `<div class="empty-state">No cells matched "<strong>${escapeHtml(query)}</strong>" with the active filters. Try clearing filters or searching another coordinate/term.</div>`;
+                        return;
+                    }
+
+                    let html = '<div class="global-results">';
+                    DATA.forEach(scope => {
+                        const groupHits = hits.filter(h => h.Q === scope.qNum);
+                        if (!groupHits.length) return;
+                        const color = PLANE_META[scope.qNum].color;
+                        html += `
+                            <div class="search-group" style="--plane-color:${color}">
+                                <div class="search-group-head">
+                                    <div class="search-group-title">
+                                        <span class="scope-badge" style="border-color:${color};color:${color}">$Q_${scope.qNum}$</span>
+                                        <span>${escapeHtml(scope.title)}</span>
+                                        <span class="q-count has-match" style="background:${color}">${groupHits.length}</span>
+                                    </div>
+                                    <button type="button" class="toggle-btn" data-open-scope="${scope.qNum}">Open $Q_${scope.qNum}$ Matrix →</button>
+                                </div>
+                                <div class="search-group-cards">
+                                    ${groupHits.map(cell => `
+                                        <button type="button" class="c-card" data-inspect="${cell.key}" style="--active-color:${color}">
+                                            <div class="c-card-head">
+                                                <span class="cell-coord" style="color:${color}">${escapeHtml(cell.coord)}</span>
+                                                <span class="c-card-check">${escapeHtml(cell.check)}</span>
+                                            </div>
+                                            <div style="font-size:0.75rem;color:var(--text-dim);font-weight:600;">$q_${cell.q}$ ${escapeHtml(cell.qWord)} — ${escapeHtml(cell.qDomain)}</div>
+                                            <div class="c-card-spec">${formatSpecHtml(cell.spec, query)}</div>
+                                            <div class="cell-locks">${lockBadgeHtml(cell.lockTags)}</div>
+                                            <div class="c-card-foot" style="color:${color}">
+                                                <span>Inspect Coordinate &amp; Chain →</span>
+                                            </div>
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                    surface.innerHTML = html;
+                    return;
+                }
+
+                // Single-Layer Filtered Cells
+                const layerCells = ALL_CELLS.filter(cell => matchesFilters(cell, false));
+                document.getElementById('status-count').innerHTML =
+                    `Showing <strong>${layerCells.length}</strong> of <strong>49</strong> cells in $Q_${state.activeQ}$ (${ALL_CELLS.length} total across matrix)`;
+
+                if (layerCells.length === 0) {
+                    surface.innerHTML = `<div class="empty-state">No cells in $Q_${state.activeQ}$ match the active filters. Try switching Scope Layer or clicking Reset Filters.</div>`;
+                    return;
+                }
+
+                if (state.viewMode === 'matrix') {
+                    renderMatrixGrid(surface, layerCells, query);
+                } else {
+                    renderAccordionDeck(surface, layerCells, query);
+                }
+            }
+
+            function renderMatrixGrid(surface, layerCells, query) {
+                const scope = DATA.find(s => s.qNum === state.activeQ);
+                const visibleCols = C_CHECKS.filter(c => state.filterC === 0 || c.id === state.filterC);
+                const visibleRows = scope.subplanes.filter(sp => state.filterQSub === 0 || sp.qSub === state.filterQSub);
+
+                const colTemplate = `185px repeat(${visibleCols.length}, minmax(150px, 1fr))`;
+                const compactClass = state.compactMatrix ? 'compact' : '';
+
+                let html = `<div class="matrix-scroll-wrap"><div class="matrix-grid ${compactClass}" style="grid-template-columns:${colTemplate};">`;
+
+                // Header Row
+                html += `<div class="matrix-corner"><span>$Q_${scope.qNum}$ AXIS</span><strong style="color:#fff;">Duty ($q$) \\ Check ($c$)</strong></div>`;
+                visibleCols.forEach(c => {
+                    html += `
+                        <div class="matrix-col-head">
+                            <span class="matrix-col-code">$c_${c.id}$</span>
+                            <span class="matrix-col-title">${escapeHtml(c.label)}</span>
+                        </div>
+                    `;
+                });
+
+                // Rows
+                visibleRows.forEach(sub => {
+                    const rowCells = visibleCols.map(col => {
+                        const cell = CELL_MAP.get(`${scope.qNum}.${sub.qSub}.${col.id}`);
+                        const passesLock = state.filterLock === 'all' || cell.lockTags.includes(state.filterLock);
+                        const passesSearch = matchesSearch(cell, query);
+                        return (passesLock && passesSearch) ? cell : null;
+                    });
+
+                    if (rowCells.every(c => c === null)) return;
+
+                    html += `
+                        <div class="matrix-row-head">
+                            <span class="matrix-row-code">$Q_${scope.qNum} \\cdot q_${sub.qSub}$</span>
+                            <span class="matrix-row-word">${escapeHtml(sub.word)}</span>
+                            <span class="matrix-row-domain">${escapeHtml(sub.domain)}</span>
+                        </div>
+                    `;
+
+                    rowCells.forEach(cell => {
+                        if (!cell) {
+                            html += `<div class="matrix-cell" style="opacity:0.22;cursor:default;"><span class="cell-coord">—</span></div>`;
+                            return;
+                        }
+                        const isHi = state.filterLock !== 'all' || query.length > 0;
+                        html += `
+                            <button type="button" class="matrix-cell ${isHi ? 'is-highlighted' : ''}" data-inspect="${cell.key}" title="Click to inspect ${cell.key}">
+                                <div class="cell-top">
+                                    <span class="cell-coord">${escapeHtml(cell.coord)}</span>
+                                </div>
+                                <div class="cell-spec">${formatSpecHtml(cell.spec, query)}</div>
+                                <div class="cell-locks">${lockBadgeHtml(cell.lockTags)}</div>
+                            </button>
+                        `;
+                    });
+                });
+
+                html += `</div></div>`;
+                surface.innerHTML = html;
+            }
+
+            function renderAccordionDeck(surface, layerCells, query) {
+                const scope = DATA.find(s => s.qNum === state.activeQ);
+                let html = `
+                    <div class="deck-toolbar">
+                        <button type="button" class="toggle-btn" id="expand-all-btn">Expand All $q_1$–$q_7$</button>
+                        <button type="button" class="toggle-btn" id="collapse-all-btn">Collapse All</button>
+                    </div>
+                    <div class="accordion-list">
+                `;
+
+                scope.subplanes.forEach(sub => {
+                    if (state.filterQSub !== 0 && sub.qSub !== state.filterQSub) return;
+                    const matchingCells = layerCells.filter(c => c.q === sub.qSub);
+                    if (!matchingCells.length) return;
+                    const isOpen = state.openAccordions.has(sub.qSub) || state.filterQSub !== 0 || query.length > 0 || state.filterC !== 0 || state.filterLock !== 'all';
+
+                    html += `
+                        <article class="acc-item ${isOpen ? 'open' : ''}" data-acc-qsub="${sub.qSub}">
+                            <button type="button" class="acc-header" aria-expanded="${isOpen}">
+                                <div class="acc-title-wrap">
+                                    <span class="acc-q-badge">$Q_${scope.qNum} \\cdot q_${sub.qSub}$</span>
+                                    <span class="acc-title">${escapeHtml(sub.word)}</span>
+                                    <span class="acc-domain">— ${escapeHtml(sub.domain)}</span>
+                                </div>
+                                <div class="acc-right">
+                                    <span class="acc-count">${matchingCells.length} check${matchingCells.length === 1 ? '' : 's'}</span>
+                                    <span class="acc-chevron">▾</span>
+                                </div>
+                            </button>
+                            <div class="acc-body">
+                                <div class="c-cards-grid">
+                                    ${matchingCells.map(cell => `
+                                        <button type="button" class="c-card" data-inspect="${cell.key}">
+                                            <div class="c-card-head">
+                                                <span class="cell-coord">${escapeHtml(cell.coord)}</span>
+                                                <span class="c-card-check">${escapeHtml(cell.check)}</span>
+                                            </div>
+                                            <div class="c-card-spec">${formatSpecHtml(cell.spec, query)}</div>
+                                            <div class="cell-locks">${lockBadgeHtml(cell.lockTags)}</div>
+                                            <div class="c-card-foot">
+                                                <span>Inspect Coordinate &amp; Chain →</span>
+                                            </div>
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                });
+
+                html += `</div>`;
+                surface.innerHTML = html;
+            }
+
+            // Cross-Layer Vertical Tracer
+            function initTracerSelectors() {
+                const qSel = document.getElementById('tracer-q');
+                const cSel = document.getElementById('tracer-c');
+                qSel.innerHTML = Q_DUTIES.map(d => `<option value="${d.id}">q${d.id} — ${d.word} (${d.desc})</option>`).join('');
+                cSel.innerHTML = C_CHECKS.map(c => `<option value="${c.id}">c${c.id} — ${c.label}</option>`).join('');
+                qSel.value = String(state.tracerQ);
+                cSel.value = String(state.tracerC);
+            }
+
+            function renderTracer() {
+                const spine = document.getElementById('tracer-spine');
+                const cells = DATA.map(s => CELL_MAP.get(`${s.qNum}.${state.tracerQ}.${state.tracerC}`));
+                spine.innerHTML = cells.map(cell => {
+                    const color = PLANE_META[cell.Q].color;
+                    return `
+                        <button type="button" class="spine-card" style="--plane-color:${color}" data-inspect="${cell.key}">
+                            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
+                                <span class="spine-layer">${escapeHtml(cell.coord)}</span>
+                                <span style="font-size:0.7rem;color:var(--text-dim);">${PLANE_META[cell.Q].short}</span>
+                            </div>
+                            <span class="spine-title">${escapeHtml(cell.qDomain)}</span>
+                            <span class="spine-spec">${formatSpecHtml(cell.spec)}</span>
+                            <div class="cell-locks">${lockBadgeHtml(cell.lockTags)}</div>
+                        </button>
+                    `;
+                }).join('');
+                renderMath(spine);
+            }
+
+            // Modal Inspector
+            function extractCoordLinks(specText) {
+                const matches = [];
+                const seen = new Set();
+                const re = /\$Q_(\d)(?:\s*\\cdot\s*q_(\d))?(?:\s*\\cdot\s*c_(\d))?\$/g;
+                let m;
+                while ((m = re.exec(specText)) !== null) {
+                    const Q = Number(m[1]);
+                    const q = m[2] ? Number(m[2]) : null;
+                    const c = m[3] ? Number(m[3]) : null;
+                    const id = `${Q}-${q || 0}-${c || 0}`;
+                    if (!seen.has(id)) {
+                        seen.add(id);
+                        matches.push({ Q, q, c, raw: m[0] });
+                    }
+                }
+                return matches;
+            }
+
+            function openModal(cellKey) {
+                const cell = CELL_MAP.get(cellKey);
+                if (!cell) return;
+                state.modalKey = cellKey;
+                const color = PLANE_META[cell.Q].color;
+                const modal = document.getElementById('cell-modal');
+                const badges = document.getElementById('modal-badges');
+                const title = document.getElementById('modal-title');
+                const body = document.getElementById('modal-body');
+
+                badges.innerHTML = `
+                    <span class="scope-badge" style="border-color:${color};color:${color}">${escapeHtml(cell.coord)}</span>
+                    <span class="scope-badge" style="border-color:var(--border-strong);color:var(--text-secondary)">$Q_${cell.Q}$ ${escapeHtml(cell.scopeTitle)}</span>
+                    ${lockBadgeHtml(cell.lockTags)}
+                `;
+                title.textContent = `${cell.check} — ${cell.qWord} (${cell.qDomain})`;
+
+                const refLinks = extractCoordLinks(cell.spec);
+                const lockDiagnostics = [];
+                if (cell.lockTags.includes('upward')) {
+                    lockDiagnostics.push(`<div class="lock-rule-card upward" style="padding:0.75rem 0.9rem;"><strong style="color:#fda4af;font-size:0.84rem;">Upward Transfer Rule Active</strong><p style="font-size:0.82rem;">If this coordinate fails due to withheld statutory funds or approvals from a higher tier at $q_5$, fault logs upward onto the funding layer.</p></div>`);
+                }
+                if (cell.lockTags.includes('shield')) {
+                    lockDiagnostics.push(`<div class="lock-rule-card shield" style="padding:0.75rem 0.9rem;"><strong style="color:#6ee7b7;font-size:0.84rem;">Downward Shield Rule Active</strong><p style="font-size:0.82rem;">Obligations cannot be offloaded onto a lower layer (especially $Q_7$ citizens) lacking $c_2$ Real Capacity or $c_3$ Exact Location legal control.</p></div>`);
+                }
+                if (cell.lockTags.includes('cost')) {
+                    lockDiagnostics.push(`<div class="lock-rule-card cost" style="padding:0.75rem 0.9rem;"><strong style="color:#fcd34d;font-size:0.84rem;">Cost-Delay Lock Active</strong><p style="font-size:0.82rem;">Deferring preventive action triggers an immediate accountability breach across $c_4$ (Minimum Standard) and $c_7$ (Final Check &amp; Penalty).</p></div>`);
+                }
+
+                // Row strip c1-c7
+                const rowStrip = C_CHECKS.map(chk => {
+                    const k = `${cell.Q}.${cell.q}.${chk.id}`;
+                    return `<button type="button" class="chain-btn ${chk.id === cell.c ? 'current' : ''}" style="--active-color:${color}" data-inspect="${k}">$c_${chk.id}$ ${escapeHtml(chk.label)}</button>`;
+                }).join('');
+
+                // Vertical strip Q1-Q7
+                const colStrip = DATA.map(sc => {
+                    const k = `${sc.qNum}.${cell.q}.${cell.c}`;
+                    const scColor = PLANE_META[sc.qNum].color;
+                    return `<button type="button" class="chain-btn ${sc.qNum === cell.Q ? 'current' : ''}" style="--active-color:${scColor}" data-inspect="${k}">$Q_${sc.qNum}$ ${PLANE_META[sc.qNum].short}</button>`;
+                }).join('');
+
+                body.innerHTML = `
+                    <div class="modal-axes">
+                        <div class="modal-axis-box">
+                            <small>Axis 1 · Scope Layer</small>
+                            <strong style="color:${color}">$Q_${cell.Q}$ ${escapeHtml(cell.scopeTitle)}</strong>
+                        </div>
+                        <div class="modal-axis-box">
+                            <small>Axis 2 · Duty Question</small>
+                            <strong>$q_${cell.q}$ ${escapeHtml(cell.qWord)} — ${escapeHtml(cell.qDomain)}</strong>
+                        </div>
+                        <div class="modal-axis-box">
+                            <small>Axis 3 · Operational Check</small>
+                            <strong>$c_${cell.c}$ ${escapeHtml(cell.check)}</strong>
+                        </div>
+                    </div>
+
+                    <div class="modal-spec-box">
+                        <h4>Scale Specification</h4>
+                        <p class="modal-spec-text">${formatSpecHtml(cell.spec)}</p>
+                        ${refLinks.length ? `
+                            <div class="ref-chips">
+                                ${refLinks.map(r => {
+                                    const targetKey = `${r.Q}.${r.q || cell.q}.${r.c || (r.q ? 6 : 1)}`;
+                                    return `<button type="button" class="ref-chip" data-jump-ref="${targetKey}" data-ref-q="${r.Q}" data-ref-qsub="${r.q || 0}">Jump to ${escapeHtml(r.raw)} →</button>`;
+                                }).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    ${lockDiagnostics.length ? `
+                        <div>
+                            <h4 class="modal-subhead">Applicable Accountability Locks</h4>
+                            <div style="display:flex;flex-direction:column;gap:0.55rem;">${lockDiagnostics.join('')}</div>
+                        </div>
+                    ` : ''}
+
+                    <div>
+                        <h4 class="modal-subhead">Horizontal Execution Chain ($Q_${cell.Q} \\cdot q_${cell.q}$ across $c_1$–$c_7$)</h4>
+                        <div class="chain-strip">${rowStrip}</div>
+                    </div>
+
+                    <div>
+                        <h4 class="modal-subhead">Vertical Scale Siblings ($Q_1$–$Q_7$ at $q_${cell.q} \\cdot c_${cell.c}$)</h4>
+                        <div class="chain-strip">${colStrip}</div>
+                    </div>
+                `;
+
+                const idx = ALL_CELLS.findIndex(c => c.key === cellKey);
+                document.getElementById('modal-prev').disabled = idx <= 0;
+                document.getElementById('modal-next').disabled = idx >= ALL_CELLS.length - 1;
+                document.getElementById('modal-copy').textContent = 'Copy Coordinate';
+
+                modal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                renderMath(modal);
+            }
+
+            function closeModal() {
+                document.getElementById('cell-modal').classList.remove('open');
+                document.body.style.overflow = '';
+                state.modalKey = null;
+            }
+
+            function renderAll() {
+                setPlaneColor(state.activeQ);
+                renderStackSvg();
+                renderQTabs();
+                renderScopeBanner();
+                renderExplorerSurface();
+                renderMath(document.getElementById('q-tabs'));
+                renderMath(document.getElementById('scope-banner'));
+                renderMath(document.getElementById('status-count'));
+                renderMath(document.getElementById('explorer-surface'));
+            }
+
+            // Event Wiring
+            document.addEventListener('click', e => {
+                const qTab = e.target.closest('.q-tab');
+                if (qTab) {
+                    state.activeQ = Number(qTab.dataset.q);
+                    if (state.searchQuery.trim() && state.searchAllLayers) {
+                        // Clicking a Q tab while searching lets user inspect that layer cleanly
+                        state.searchAllLayers = false;
+                        document.getElementById('search-scope-toggle').classList.remove('active');
+                        document.getElementById('search-scope-toggle').textContent = `Scope: Q${state.activeQ} Only`;
+                    }
+                    renderAll();
+                    return;
+                }
+
+                const svgTier = e.target.closest('[data-svg-q]');
+                if (svgTier) {
+                    state.activeQ = Number(svgTier.dataset.svgQ);
+                    jumpToExplorer();
+                    return;
+                }
+
+                const modeBtn = e.target.closest('.mode-btn');
+                if (modeBtn) {
+                    state.svgMode = modeBtn.dataset.mode;
+                    document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b === modeBtn));
+                    renderStackSvg();
+                    return;
+                }
+
+                const lockAction = e.target.closest('[data-lock-filter]');
+                if (lockAction) {
+                    state.filterLock = lockAction.dataset.lockFilter;
+                    if (state.filterLock === 'shield') state.activeQ = 7;
+                    jumpToExplorer();
+                    return;
+                }
+
+                const qsubPill = e.target.closest('#qsub-filters .filter-pill');
+                if (qsubPill) {
+                    state.filterQSub = Number(qsubPill.dataset.qsub);
+                    renderAll();
+                    return;
+                }
+
+                const cPill = e.target.closest('#c-filters .filter-pill');
+                if (cPill) {
+                    state.filterC = Number(cPill.dataset.c);
+                    renderAll();
+                    return;
+                }
+
+                const lockPill = e.target.closest('#lock-filters .filter-pill');
+                if (lockPill) {
+                    state.filterLock = lockPill.dataset.lock;
+                    renderAll();
+                    return;
+                }
+
+                const openScopeBtn = e.target.closest('[data-open-scope]');
+                if (openScopeBtn) {
+                    state.activeQ = Number(openScopeBtn.dataset.openScope);
+                    state.searchAllLayers = false;
+                    document.getElementById('search-scope-toggle').classList.remove('active');
+                    document.getElementById('search-scope-toggle').textContent = `Scope: Q${state.activeQ} Only`;
+                    renderAll();
+                    return;
+                }
+
+                const accHead = e.target.closest('.acc-header');
+                if (accHead) {
+                    const item = accHead.closest('.acc-item');
+                    const qSub = Number(item.dataset.accQsub);
+                    if (state.openAccordions.has(qSub)) state.openAccordions.delete(qSub);
+                    else state.openAccordions.add(qSub);
+                    item.classList.toggle('open');
+                    accHead.setAttribute('aria-expanded', item.classList.contains('open'));
+                    return;
+                }
+
+                if (e.target.closest('#expand-all-btn')) {
+                    state.openAccordions = new Set([1, 2, 3, 4, 5, 6, 7]);
+                    renderAll();
+                    return;
+                }
+                if (e.target.closest('#collapse-all-btn')) {
+                    state.openAccordions.clear();
+                    renderAll();
+                    return;
+                }
+
+                const inspectBtn = e.target.closest('[data-inspect]');
+                if (inspectBtn) {
+                    openModal(inspectBtn.dataset.inspect);
+                    return;
+                }
+
+                const refJump = e.target.closest('[data-jump-ref]');
+                if (refJump) {
+                    openModal(refJump.dataset.jumpRef);
+                    return;
+                }
+
+                const presetBtn = e.target.closest('[data-preset]');
+                if (presetBtn) {
+                    const [pq, pc] = presetBtn.dataset.preset.split(',').map(Number);
+                    state.tracerQ = pq;
+                    state.tracerC = pc;
+                    document.getElementById('tracer-q').value = String(pq);
+                    document.getElementById('tracer-c').value = String(pc);
+                    renderTracer();
+                    return;
+                }
+            });
+
+            // Search Input
+            const searchInput = document.getElementById('search-input');
+            const searchClear = document.getElementById('search-clear');
+            searchInput.addEventListener('input', () => {
+                state.searchQuery = searchInput.value;
+                searchClear.style.display = state.searchQuery ? 'block' : 'none';
+                renderAll();
+            });
+            searchClear.addEventListener('click', () => {
+                searchInput.value = '';
+                state.searchQuery = '';
+                searchClear.style.display = 'none';
+                renderAll();
+                searchInput.focus();
+            });
+
+            document.getElementById('search-scope-toggle').addEventListener('click', function () {
+                state.searchAllLayers = !state.searchAllLayers;
+                this.classList.toggle('active', state.searchAllLayers);
+                this.textContent = state.searchAllLayers ? 'Scope: All 343 Cells' : `Scope: Q${state.activeQ} Only`;
+                renderAll();
+            });
+
+            document.getElementById('reset-filters-btn').addEventListener('click', () => {
+                state.filterQSub = 0;
+                state.filterC = 0;
+                state.filterLock = 'all';
+                state.searchQuery = '';
+                searchInput.value = '';
+                searchClear.style.display = 'none';
+                state.searchAllLayers = true;
+                document.getElementById('search-scope-toggle').classList.add('active');
+                document.getElementById('search-scope-toggle').textContent = 'Scope: All 343 Cells';
+                renderAll();
+            });
+
+            document.getElementById('view-matrix-btn').addEventListener('click', () => {
+                state.viewMode = 'matrix';
+                state.userSetViewMode = true;
+                renderAll();
+            });
+
+            document.getElementById('view-deck-btn').addEventListener('click', () => {
+                state.viewMode = 'deck';
+                state.userSetViewMode = true;
+                renderAll();
+            });
+
+            document.getElementById('density-btn').addEventListener('click', () => {
+                state.compactMatrix = !state.compactMatrix;
+                renderAll();
+            });
+
+            // Tracer Selectors
+            document.getElementById('tracer-q').addEventListener('change', e => {
+                state.tracerQ = Number(e.target.value);
+                renderTracer();
+            });
+            document.getElementById('tracer-c').addEventListener('change', e => {
+                state.tracerC = Number(e.target.value);
+                renderTracer();
+            });
+
+            // Modal Controls
+            document.getElementById('modal-close').addEventListener('click', closeModal);
+            document.getElementById('cell-modal').addEventListener('click', e => {
+                if (e.target.id === 'cell-modal') closeModal();
+            });
+            document.getElementById('modal-prev').addEventListener('click', () => {
+                const idx = ALL_CELLS.findIndex(c => c.key === state.modalKey);
+                if (idx > 0) openModal(ALL_CELLS[idx - 1].key);
+            });
+            document.getElementById('modal-next').addEventListener('click', () => {
+                const idx = ALL_CELLS.findIndex(c => c.key === state.modalKey);
+                if (idx >= 0 && idx < ALL_CELLS.length - 1) openModal(ALL_CELLS[idx + 1].key);
+            });
+            document.getElementById('modal-jump-matrix').addEventListener('click', () => {
+                const cell = CELL_MAP.get(state.modalKey);
+                if (!cell) return;
+                state.activeQ = cell.Q;
+                state.filterQSub = 0;
+                state.filterC = 0;
+                state.filterLock = 'all';
+                state.searchAllLayers = false;
+                document.getElementById('search-scope-toggle').classList.remove('active');
+                document.getElementById('search-scope-toggle').textContent = `Scope: Q${cell.Q} Only`;
+                closeModal();
+                jumpToExplorer();
+            });
+            document.getElementById('modal-copy').addEventListener('click', function () {
+                const cell = CELL_MAP.get(state.modalKey);
+                if (!cell) return;
+                const summary = `Q${cell.Q} · q${cell.q} · c${cell.c} [${cell.scopeTitle} | ${cell.qWord}: ${cell.check}] — ${cell.spec}`;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(summary).then(() => {
+                        this.textContent = 'Copied ✓';
+                    });
+                } else {
+                    this.textContent = `Q${cell.Q}·q${cell.q}·c${cell.c}`;
+                }
+            });
+
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && state.modalKey) closeModal();
+                if (e.key === '/' && document.activeElement !== searchInput && !state.modalKey) {
+                    e.preventDefault();
+                    searchInput.focus();
+                }
+            });
+
+            // Scroll Progress
+            window.addEventListener('scroll', () => {
+                const docH = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+                document.getElementById('scroll-progress').style.width = `${pct}%`;
+            }, { passive: true });
+
+            // Responsive mode switch if user hasn't manually overridden
+            window.addEventListener('resize', () => {
+                if (!state.userSetViewMode) {
+                    const nextMode = window.innerWidth >= 1024 ? 'matrix' : 'deck';
+                    if (nextMode !== state.viewMode) {
+                        state.viewMode = nextMode;
+                        renderExplorerSurface();
+                        renderMath(document.getElementById('explorer-surface'));
+                    }
+                }
+            });
+
+            // Boot
+            initAxisPills();
+            initFilterPills();
+            initTracerSelectors();
+            renderAll();
+            renderTracer();
+
+            // Re-run KaTeX once deferred CDN scripts finish loading
+            window.addEventListener('load', () => {
+                renderMath(document.body);
+            });
+        })();
+    </script>
+</body>
+
+</html>

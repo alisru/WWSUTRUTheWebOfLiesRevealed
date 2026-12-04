@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Mechanics of Collapse: A Vector-Based Probability Function for Civil War | WWSUTRU</title>
+  <meta name="description" content="Subject: The Quantifiable Probability of Fratricide — Defining the mathematical relationship between societal vectors that leads to the ignition of civil war.">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('wwsutru_broadsheet_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root,
+    html[data-theme="dark"] {
+      --bg-paper: #101216;
+      --bg-surface: #171a20;
+      --bg-elevated: #1e222a;
+      --bg-topbar: rgba(16, 18, 22, 0.92);
+      --text-primary: #eee9de;
+      --text-secondary: #b7bcc7;
+      --text-muted: #848a98;
+      --border-hairline: rgba(238, 233, 222, 0.13);
+      --border-strong: rgba(238, 233, 222, 0.28);
+      --accent-crimson: #e4574f;
+      --accent-amber: #e6a93f;
+      --accent-cyan: #48b8d0;
+      --accent-emerald: #38b87c;
+      --accent-quote-bg: rgba(228, 87, 79, 0.08);
+      --table-stripe: rgba(238, 233, 222, 0.03);
+      --shadow-scroll-rgb: 16, 18, 22;
+      --sheet-backdrop: rgba(8, 9, 12, 0.74);
+      --pill-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      --grid-line: rgba(238, 233, 222, 0.07);
+    }
+
+    html[data-theme="light"] {
+      --bg-paper: #f4f1ea;
+      --bg-surface: #eae4d8;
+      --bg-elevated: #fcfaf5;
+      --bg-topbar: rgba(244, 241, 234, 0.93);
+      --text-primary: #17181c;
+      --text-secondary: #3f434e;
+      --text-muted: #626875;
+      --border-hairline: rgba(23, 24, 28, 0.14);
+      --border-strong: rgba(23, 24, 28, 0.34);
+      --accent-crimson: #b3261e;
+      --accent-amber: #a36407;
+      --accent-cyan: #0e7490;
+      --accent-emerald: #157f4b;
+      --accent-quote-bg: rgba(179, 38, 30, 0.06);
+      --table-stripe: rgba(23, 24, 28, 0.035);
+      --shadow-scroll-rgb: 244, 241, 234;
+      --sheet-backdrop: rgba(23, 24, 28, 0.48);
+      --pill-shadow: 0 10px 28px rgba(23, 24, 28, 0.22);
+      --grid-line: rgba(23, 24, 28, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-editorial { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; }
+    .font-mono-meta { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--accent-cyan) 0%, var(--accent-amber) 55%, var(--accent-crimson) 100%);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    .broadsheet-topbar {
+      background-color: var(--bg-topbar);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .masthead-double-rule {
+      border-top: 3px solid var(--text-primary);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .masthead-bottom-rule {
+      border-bottom: 2px solid var(--text-primary);
+    }
+
+    .utility-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0 0.9rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .utility-btn:hover {
+      border-color: var(--accent-amber);
+      background-color: var(--bg-elevated);
+    }
+
+    .utility-btn:focus-visible,
+    .preset-btn:focus-visible,
+    .filter-chip:focus-visible,
+    input[type="range"]:focus-visible {
+      outline: 2px solid var(--accent-amber);
+      outline-offset: 2px;
+    }
+
+    .preset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+      background-color: var(--bg-elevated);
+    }
+
+    .preset-btn.is-active {
+      border-color: var(--accent-amber);
+      background-color: rgba(230, 169, 63, 0.14);
+      color: var(--accent-amber);
+      font-weight: 600;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip.is-active {
+      border-color: var(--accent-crimson);
+      background-color: var(--accent-quote-bg);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Range sliders: accessible 44px hit height */
+    .vector-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 44px;
+      background: transparent;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .vector-slider::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border-strong);
+    }
+
+    .vector-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-amber);
+      border: 2px solid var(--bg-paper);
+      margin-top: -8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease;
+    }
+
+    .vector-slider:hover::-webkit-slider-thumb {
+      transform: scale(1.12);
+    }
+
+    .vector-slider::-moz-range-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border-strong);
+    }
+
+    .vector-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-amber);
+      border: 2px solid var(--bg-paper);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .forensic-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.75rem;
+    }
+
+    .forensic-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.65rem;
+    }
+
+    .equation-box {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-amber);
+      border-radius: 0.5rem;
+      padding: 1rem 1.25rem;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+
+    .callout-quote {
+      background-color: var(--accent-quote-bg);
+      border-left: 4px solid var(--accent-crimson);
+      border-radius: 0 0.5rem 0.5rem 0;
+      padding: 1rem 1.25rem;
+    }
+
+    /* Prose typography */
+    .article-prose h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-top: 3rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border-strong);
+      scroll-margin-top: 5.5rem;
+    }
+
+    .article-prose h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.2rem, 2vw, 1.45rem);
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text-primary);
+      margin-top: 1.75rem;
+      margin-bottom: 0.75rem;
+      scroll-margin-top: 5.5rem;
+    }
+
+    .article-prose p {
+      font-size: 1.0625rem;
+      line-height: 1.72;
+      color: var(--text-secondary);
+      margin-bottom: 0.9rem;
+    }
+
+    .article-prose strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Desktop sticky ToC */
+    .toc-rail {
+      position: sticky;
+      top: 5rem;
+      max-height: calc(100vh - 6.5rem);
+      overflow-y: auto;
+      padding-right: 0.5rem;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 0.42rem 0.7rem;
+      border-left: 2px solid transparent;
+      font-size: 0.84rem;
+      line-height: 1.35;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .toc-link:hover {
+      color: var(--text-primary);
+      border-left-color: var(--border-strong);
+    }
+
+    .toc-link.is-sub {
+      padding-left: 1.35rem;
+      font-size: 0.78rem;
+    }
+
+    .toc-link.is-active {
+      color: var(--accent-amber);
+      border-left-color: var(--accent-amber);
+      background-color: rgba(230, 169, 63, 0.08);
+      font-weight: 600;
+    }
+
+    /* Mobile floating ToC pill + drawer */
+    .mobile-toc-pill {
+      position: fixed;
+      bottom: 1.15rem;
+      right: 1rem;
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-height: 46px;
+      padding: 0 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      box-shadow: var(--pill-shadow);
+      cursor: pointer;
+    }
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background-color: var(--sheet-backdrop);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .sheet-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 56;
+      max-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-elevated);
+      border-top: 1px solid var(--border-strong);
+      border-radius: 1rem 1rem 0 0;
+      transform: translateY(105%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sheet-panel.is-open {
+      transform: translateY(0);
+    }
+
+    /* Responsive tables with mobile stack fallback */
+    .broadsheet-table-shell {
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.75rem;
+      background-color: var(--bg-surface);
+      overflow: hidden;
+      margin: 1.25rem 0;
+    }
+
+    .broadsheet-table-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+    }
+
+    .table-scroll-viewport {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .broadsheet-table th {
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-amber);
+      border-bottom: 1px solid var(--border-strong);
+      background-color: var(--bg-elevated);
+    }
+
+    .broadsheet-table td {
+      padding: 0.8rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    .broadsheet-table tbody tr:nth-child(even) td {
+      background-color: var(--table-stripe);
+    }
+
+    @media (max-width: 639px) {
+      .broadsheet-table-shell.is-stacked .broadsheet-table thead {
+        display: none;
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody tr {
+        display: block;
+        border-bottom: 2px solid var(--border-strong);
+        padding: 0.5rem 0;
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table td {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        border-bottom: 1px solid var(--border-hairline);
+        padding: 0.6rem 0.9rem;
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table td::before {
+        content: attr(data-label);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--accent-amber);
+        font-weight: 600;
+      }
+    }
+
+    /* KaTeX overflow safety on narrow viewports */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.25rem 0;
+      margin: 0.4rem 0;
+    }
+
+    details > summary {
+      list-style: none;
+      cursor: pointer;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Topbar -->
+  <header class="broadsheet-topbar sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html" class="utility-btn shrink-0" aria-label="Back to Kinetic Attrition">
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Kinetic Attrition</span>
+        </a>
+        <span class="hidden md:inline-block font-mono-meta text-xs uppercase tracking-[0.14em] truncate"
+              style="color: var(--text-muted);">
+          WWSUTRU // FRATRICIDE PROBABILITY DOSSIER
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="#simulator" class="utility-btn hidden sm:inline-flex">
+          <span>Simulator</span>
+        </a>
+        <button id="theme-toggle" type="button" class="utility-btn" aria-pressed="false" aria-label="Toggle color theme">
+          <span id="theme-icon" aria-hidden="true">&#9728;</span>
+          <span id="theme-label">Daylight</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Broadsheet Shell -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-24">
+    <!-- Masthead -->
+    <div class="masthead-double-rule py-5 mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="font-mono-meta text-xs uppercase tracking-[0.16em]" style="color: var(--accent-crimson);">
+          Kinetic &amp; Military Attrition &middot; Vector Physics Analysis
+        </span>
+        <div class="flex flex-wrap items-center gap-3 font-mono-meta text-xs" style="color: var(--text-muted);">
+          <span id="meta-reading-time">Calculating read time...</span>
+          <span aria-hidden="true">&middot;</span>
+          <span id="meta-word-count">Calculating words...</span>
+        </div>
+      </div>
+
+      <h1 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight mb-4"
+          style="color: var(--text-primary);">
+        The Mechanics of Collapse: A Vector-Based Probability Function for Civil War
+      </h1>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 border-t masthead-bottom-rule pb-4"
+           style="border-top-color: var(--border-hairline);">
+        <div class="forensic-elevated px-4 py-3">
+          <div class="font-mono-meta text-[11px] uppercase tracking-[0.12em] mb-1" style="color: var(--accent-amber);">
+            Subject
+          </div>
+          <p class="text-sm sm:text-base font-medium m-0" style="color: var(--text-primary);">
+            The Quantifiable Probability of Fratricide
+          </p>
+        </div>
+        <div class="forensic-elevated px-4 py-3">
+          <div class="font-mono-meta text-[11px] uppercase tracking-[0.12em] mb-1" style="color: var(--accent-cyan);">
+            Purpose
+          </div>
+          <p class="text-sm sm:text-base m-0" style="color: var(--text-secondary);">
+            To define the mathematical relationship between societal vectors that leads to the ignition of civil war.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Layout Grid: Desktop ToC Rail + Content Column -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Desktop ToC Rail -->
+      <aside id="desktop-toc-rail" class="hidden lg:block lg:col-span-3">
+        <div class="toc-rail forensic-card p-4">
+          <div class="font-mono-meta text-[11px] uppercase tracking-[0.14em] font-semibold mb-3 pb-2 border-b"
+               style="color: var(--accent-amber); border-color: var(--border-hairline);">
+            Investigation Sections
+          </div>
+          <nav id="desktop-toc" aria-label="Section navigation" class="space-y-0.5"></nav>
+          <div class="mt-4 pt-3 border-t" style="border-color: var(--border-hairline);">
+            <a href="#simulator" class="utility-btn w-full text-center">Jump to Strain Simulator</a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Article & Interactive Lab -->
+      <main id="article-content" class="lg:col-span-9 article-prose min-w-0">
+
+        <!-- SECTION 1 -->
+        <section id="sec-probability-equation">
+          <h2>1. The Probability Equation</h2>
+          <p>
+            The probability of a nation descending into civil war (\(P_{CW}\)) can be modeled as a function of three primary vector forces:
+          </p>
+
+          <div class="equation-box">
+            $$P_{CW} \approx f\left( \Delta T, -\psi, \frac{G_r}{G_p} \right)$$
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-5">
+            <div class="forensic-card p-4 border-t-4" style="border-top-color: var(--accent-crimson);">
+              <div class="font-mono-meta text-xs uppercase tracking-wider mb-1" style="color: var(--accent-crimson);">
+                Vector 01 &middot; Binding Crack
+              </div>
+              <div class="text-lg font-bold mb-1" style="color: var(--text-primary);">
+                \(\Delta T\) (Delta Truth)
+              </div>
+              <p class="text-sm m-0" style="color: var(--text-secondary);">
+                The Polarization of Reality.
+              </p>
+            </div>
+
+            <div class="forensic-card p-4 border-t-4" style="border-top-color: var(--accent-amber);">
+              <div class="font-mono-meta text-xs uppercase tracking-wider mb-1" style="color: var(--accent-amber);">
+                Vector 02 &middot; Internal Pressure
+              </div>
+              <div class="text-lg font-bold mb-1" style="color: var(--text-primary);">
+                \(-\psi\) (Negative Psi)
+              </div>
+              <p class="text-sm m-0" style="color: var(--text-secondary);">
+                The Loss of Potentiality (Will).
+              </p>
+            </div>
+
+            <div class="forensic-card p-4 border-t-4" style="border-top-color: var(--accent-cyan);">
+              <div class="font-mono-meta text-xs uppercase tracking-wider mb-1" style="color: var(--accent-cyan);">
+                Vector 03 &middot; Inertial Dampener
+              </div>
+              <div class="text-lg font-bold mb-1" style="color: var(--text-primary);">
+                \(\frac{G_r}{G_p}\) (The Rebel's Ratio)
+              </div>
+              <p class="text-sm m-0" style="color: var(--text-secondary);">
+                Grievance vs. Opportunity Cost.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- INTERACTIVE LAB: COLLAPSE PROBABILITY & STRAIN SIMULATOR -->
+        <section id="simulator" class="my-8 forensic-card p-4 sm:p-6 border-2" style="border-color: var(--border-strong);" aria-labelledby="sim-heading">
+          <div class="flex flex-wrap items-start justify-between gap-4 pb-4 mb-5 border-b" style="border-color: var(--border-hairline);">
+            <div>
+              <div class="font-mono-meta text-[11px] uppercase tracking-[0.15em] mb-1" style="color: var(--accent-amber);">
+                Interactive Physics Lab &middot; Weighted State Model
+              </div>
+              <h2 id="sim-heading" class="!mt-0 !mb-1 !border-0 !pb-0 font-editorial text-2xl sm:text-3xl font-bold">
+                Collapse Probability &amp; Strain Simulator
+              </h2>
+              <p class="text-sm m-0" style="color: var(--text-muted);">
+                Adjust Binding Energy (\(\Delta T\)), Blocked Will (\(-\psi\)), and the Rebel's Ratio (\(G_r / G_p\)) to inspect stability vs. fracture threshold.
+              </p>
+            </div>
+            <div class="forensic-elevated px-4 py-2.5 text-right shrink-0">
+              <div class="font-mono-meta text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">
+                Live \(P_{CW}\) Output
+              </div>
+              <div id="sim-pcw-readout" class="font-mono-meta text-2xl sm:text-3xl font-bold" style="color: var(--accent-crimson);">
+                80.3%
+              </div>
+              <div id="sim-phase-badge" class="font-mono-meta text-xs font-semibold uppercase tracking-wider">
+                Ignition Phase
+              </div>
+            </div>
+          </div>
+
+          <!-- Preset Scenario Buttons -->
+          <div class="mb-6">
+            <div class="font-mono-meta text-[11px] uppercase tracking-[0.12em] mb-2" style="color: var(--text-muted);">
+              Load Reference Scenario
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2" role="group" aria-label="Preset Scenarios">
+              <button type="button" class="preset-btn" data-preset="ideal">Constitutional Ideal</button>
+              <button type="button" class="preset-btn" data-preset="obama">Obama Era (2008–2016)</button>
+              <button type="button" class="preset-btn is-active" data-preset="us2025">Current US State (Late 2025)</button>
+              <button type="button" class="preset-btn" data-preset="recession">Thinning Walls (Recession)</button>
+              <button type="button" class="preset-btn" data-preset="override">Ideological Override</button>
+            </div>
+          </div>
+
+          <!-- Two-Column Simulator Workspace: Controls Left, SVG Visuals Right -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+            <!-- Sliders & Trigger Controls -->
+            <div class="xl:col-span-5 space-y-4">
+              <!-- Slider 1: Delta T -->
+              <div class="forensic-elevated p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <label for="slider-dt" class="text-sm font-semibold" style="color: var(--text-primary);">
+                    \(\Delta T\) &middot; Polarization of Truth
+                  </label>
+                  <span id="val-dt" class="font-mono-meta text-sm font-bold" style="color: var(--accent-crimson);">0.95</span>
+                </div>
+                <input id="slider-dt" type="range" min="0" max="1.20" step="0.01" value="0.95" class="vector-slider">
+                <div class="flex items-center justify-between font-mono-meta text-[11px]" style="color: var(--text-muted);">
+                  <span>0.0 Consensus</span>
+                  <span id="stage-dt-label" style="color: var(--accent-amber);">Fact Divergence &rarr; Dehumanization</span>
+                  <span>1.20</span>
+                </div>
+              </div>
+
+              <!-- Slider 2: Negative Psi -->
+              <div class="forensic-elevated p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <label for="slider-psi" class="text-sm font-semibold" style="color: var(--text-primary);">
+                    \(-\psi\) &middot; Loss of Potentiality (Will)
+                  </label>
+                  <span id="val-psi" class="font-mono-meta text-sm font-bold" style="color: var(--accent-amber);">0.80</span>
+                </div>
+                <input id="slider-psi" type="range" min="0" max="1.00" step="0.01" value="0.80" class="vector-slider">
+                <div class="flex items-center justify-between font-mono-meta text-[11px]" style="color: var(--text-muted);">
+                  <span>0.0 Open Path</span>
+                  <span id="stage-psi-label">Reflected into Resistance (&sigma;)</span>
+                  <span>1.00 Blocked</span>
+                </div>
+              </div>
+
+              <!-- Slider 3 & 4: Gr and Gp -->
+              <div class="forensic-elevated p-3.5 space-y-3">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <label for="slider-gr" class="text-sm font-semibold" style="color: var(--text-primary);">
+                      \(G_r\) &middot; Grievance / Greed (Numerator)
+                    </label>
+                    <span id="val-gr" class="font-mono-meta text-sm font-bold" style="color: var(--accent-cyan);">0.45</span>
+                  </div>
+                  <input id="slider-gr" type="range" min="0" max="1.00" step="0.01" value="0.45" class="vector-slider">
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <label for="slider-gp" class="text-sm font-semibold" style="color: var(--text-primary);">
+                      \(G_p\) &middot; Opportunity Cost / Walls (Denominator)
+                    </label>
+                    <span id="val-gp" class="font-mono-meta text-sm font-bold" style="color: var(--accent-emerald);">0.90</span>
+                  </div>
+                  <input id="slider-gp" type="range" min="0.05" max="1.00" step="0.01" value="0.90" class="vector-slider">
+                </div>
+
+                <div class="pt-2 border-t flex items-center justify-between font-mono-meta text-xs" style="border-color: var(--border-hairline);">
+                  <span style="color: var(--text-muted);">Rebel's Ratio (\(G_r / G_p\)):</span>
+                  <span id="val-ratio" class="font-bold" style="color: var(--text-primary);">0.50 (Thick Walls)</span>
+                </div>
+              </div>
+
+              <!-- Trigger Event Selector -->
+              <div class="forensic-elevated p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <label for="select-trigger" class="text-sm font-semibold" style="color: var(--text-primary);">
+                    Trigger Event (\(E_t\))
+                  </label>
+                  <span id="val-ignition" class="font-mono-meta text-xs font-bold uppercase px-2 py-0.5 rounded">
+                    Latent Field
+                  </span>
+                </div>
+                <select id="select-trigger"
+                        class="w-full min-h-[44px] px-3 rounded-lg border font-mono-meta text-xs"
+                        style="background-color: var(--bg-surface); border-color: var(--border-strong); color: var(--text-primary);">
+                  <option value="0">None (Saturated Field — Awaiting E_t)</option>
+                  <option value="1">1. Crisis of Legitimacy (Contested Election / Coup)</option>
+                  <option value="2">2. The Martyr Event (Validates Narrative of Decay)</option>
+                  <option value="3">3. The Security Collapse (Failed State Violence)</option>
+                </select>
+                <p id="ignition-note" class="text-xs mt-2 mb-0" style="color: var(--text-muted);">
+                  Formula: \(Ignition = (P_{CW} &gt; Threshold) \times E_t\)
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive SVG Phase Curve & Pressure Vessel Gauge -->
+            <div class="xl:col-span-7 space-y-4">
+              <!-- SVG 1: Phase Transition Curve & Fracture Threshold -->
+              <div class="forensic-elevated p-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span class="font-mono-meta text-xs uppercase tracking-wider font-semibold" style="color: var(--text-primary);">
+                    Phase Transition Curve: Stability vs. Fracture Threshold
+                  </span>
+                  <span class="font-mono-meta text-[11px]" style="color: var(--text-muted);">
+                    Threshold: 60% Pre-Kinetic / 80% Ignition
+                  </span>
+                </div>
+
+                <div class="w-full">
+                  <svg id="phase-curve-svg" viewBox="0 0 640 280" class="w-full h-auto block" role="img"
+                       aria-label="Interactive phase transition curve showing stability versus fracture threshold">
+                    <!-- Horizontal Phase Bands -->
+                    <rect x="54" y="204" width="560" height="40" fill="#38b87c" fill-opacity="0.09" />
+                    <rect x="54" y="164" width="560" height="40" fill="#48b8d0" fill-opacity="0.09" />
+                    <rect x="54" y="124" width="560" height="40" fill="#e6a93f" fill-opacity="0.10" />
+                    <rect x="54" y="84" width="560" height="40" fill="#e47b3f" fill-opacity="0.13" />
+                    <rect x="54" y="44" width="560" height="40" fill="#e4574f" fill-opacity="0.16" />
+
+                    <!-- Grid lines & labels -->
+                    <g stroke="var(--grid-line)" stroke-width="1">
+                      <line x1="54" y1="244" x2="614" y2="244" />
+                      <line x1="54" y1="204" x2="614" y2="204" />
+                      <line x1="54" y1="164" x2="614" y2="164" />
+                      <line x1="54" y1="124" x2="614" y2="124" />
+                      <line x1="54" y1="84" x2="614" y2="84" />
+                      <line x1="54" y1="44" x2="614" y2="44" />
+                    </g>
+
+                    <!-- Y Axis labels -->
+                    <g fill="var(--text-muted)" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="end">
+                      <text x="48" y="247">0%</text>
+                      <text x="48" y="207">20%</text>
+                      <text x="48" y="167">40%</text>
+                      <text x="48" y="127">60%</text>
+                      <text x="48" y="87">80%</text>
+                      <text x="48" y="47">100%</text>
+                    </g>
+
+                    <!-- Phase Band Labels on Right -->
+                    <g font-family="IBM Plex Mono, monospace" font-size="9.5" text-anchor="end" font-weight="600">
+                      <text x="608" y="228" fill="#38b87c">STABLE (0–20%)</text>
+                      <text x="608" y="188" fill="#48b8d0">STRAINED (20–40%)</text>
+                      <text x="608" y="148" fill="#e6a93f">UNSTABLE (40–60%)</text>
+                      <text x="608" y="108" fill="#e47b3f">PRE-KINETIC (60–80%)</text>
+                      <text x="608" y="68" fill="#e4574f">IGNITION PHASE (80–99%)</text>
+                    </g>
+
+                    <!-- Critical Threshold Dashed Line (60% Fracture Warning & 80% Saturated Field) -->
+                    <line x1="54" y1="124" x2="614" y2="124" stroke="#e6a93f" stroke-width="1.5" stroke-dasharray="5 4" />
+                    <line x1="54" y1="84" x2="614" y2="84" stroke="#e4574f" stroke-width="1.5" stroke-dasharray="6 4" />
+                    <text x="62" y="79" fill="#e4574f" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600">
+                      SATURATED FIELD THRESHOLD (80%)
+                    </text>
+
+                    <!-- Phase Curve Gradient & Path -->
+                    <defs>
+                      <linearGradient id="curveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#38b87c" />
+                        <stop offset="35%" stop-color="#48b8d0" />
+                        <stop offset="60%" stop-color="#e6a93f" />
+                        <stop offset="82%" stop-color="#e47b3f" />
+                        <stop offset="100%" stop-color="#e4574f" />
+                      </linearGradient>
+                    </defs>
+
+                    <path id="phase-curve-path" fill="none" stroke="url(#curveGrad)" stroke-width="3.5" stroke-linecap="round" />
+
+                    <!-- Live Marker Crosshair -->
+                    <line id="sim-crosshair-x" x1="54" y1="244" x2="54" y2="244" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="3 3" />
+                    <line id="sim-crosshair-y" x1="54" y1="244" x2="54" y2="244" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="3 3" />
+                    <circle id="sim-marker-halo" cx="54" cy="244" r="12" fill="#e4574f" fill-opacity="0.22" />
+                    <circle id="sim-marker-dot" cx="54" cy="244" r="5.5" fill="#e4574f" stroke="var(--bg-paper)" stroke-width="2" />
+
+                    <!-- X Axis Label -->
+                    <text x="334" y="268" fill="var(--text-muted)" font-family="IBM Plex Mono, monospace" font-size="10.5" text-anchor="middle">
+                      WEIGHTED VECTOR STRAIN INDEX  [(ΔT × 1.5) + (-ψ × 1.0) + (Ratio × 0.5)] / 3
+                    </text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- SVG 2: Pressure Vessel Structural Integrity Bars + Equation Substitution -->
+              <div class="forensic-elevated p-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="font-mono-meta text-xs uppercase tracking-wider font-semibold" style="color: var(--text-primary);">
+                    Pressure Vessel Anatomy (Weighted Force Decomposition)
+                  </span>
+                  <span id="sim-vessel-status" class="font-mono-meta text-xs font-semibold" style="color: var(--accent-amber);">
+                    Vessel Integrity: Compromised
+                  </span>
+                </div>
+
+                <!-- 3-Force Bar Breakdown -->
+                <div class="space-y-3">
+                  <div>
+                    <div class="flex justify-between font-mono-meta text-xs mb-1">
+                      <span style="color: var(--text-secondary);">Binding Energy Crack (\(\Delta T \times 1.5\))</span>
+                      <span id="bar-dt-val" style="color: var(--accent-crimson);">1.425 / 1.500 (50% weight)</span>
+                    </div>
+                    <div class="h-3 rounded-full overflow-hidden" style="background-color: var(--bg-paper); border: 1px solid var(--border-hairline);">
+                      <div id="bar-dt-fill" class="h-full transition-all duration-150" style="width: 79%; background-color: var(--accent-crimson);"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between font-mono-meta text-xs mb-1">
+                      <span style="color: var(--text-secondary);">Internal Pressure (\(-\psi \times 1.0\))</span>
+                      <span id="bar-psi-val" style="color: var(--accent-amber);">0.800 / 1.000 (33.3% weight)</span>
+                    </div>
+                    <div class="h-3 rounded-full overflow-hidden" style="background-color: var(--bg-paper); border: 1px solid var(--border-hairline);">
+                      <div id="bar-psi-fill" class="h-full transition-all duration-150" style="width: 80%; background-color: var(--accent-amber);"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between font-mono-meta text-xs mb-1">
+                      <span style="color: var(--text-secondary);">Inertial Breach (\(\text{Ratio}_{\text{eff}} \times 0.5\))</span>
+                      <span id="bar-ratio-val" style="color: var(--accent-cyan);">0.250 / 0.500 (16.7% weight)</span>
+                    </div>
+                    <div class="h-3 rounded-full overflow-hidden" style="background-color: var(--bg-paper); border: 1px solid var(--border-hairline);">
+                      <div id="bar-ratio-fill" class="h-full transition-all duration-150" style="width: 25%; background-color: var(--accent-cyan);"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Live Substituted Formula -->
+                <div id="sim-live-formula" class="mt-4 p-3 rounded-lg font-mono-meta text-xs sm:text-sm overflow-x-auto"
+                     style="background-color: var(--bg-paper); border: 1px solid var(--border-hairline); color: var(--text-primary);">
+                  P_CW = [ (0.95 &times; 1.5) + (0.80 &times; 1.0) + (0.50 &times; 0.5) ] / 3 = 0.825 (82.5%)
+                </div>
+                <p id="sim-diagnosis-text" class="text-xs sm:text-sm mt-2.5 mb-0" style="color: var(--text-secondary);">
+                  Huge crack (\(\Delta T\)) and high internal pressure (\(-\psi\)), dampened only by strong economic walls (\(G_p\)).
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section id="sec-variable-breakdown">
+          <h2>2. Variable Breakdown</h2>
+
+          <h3>A. The Polarization of Truth (\(\Delta T\))</h3>
+          <p class="font-editorial italic text-lg" style="color: var(--accent-crimson);">
+            &ldquo;The Distance Between Realities&rdquo;
+          </p>
+          <div class="forensic-card p-5 space-y-3 my-4">
+            <p class="m-0"><strong>Definition:</strong> The semantic and ontological distance between the dominant narratives of opposing factions.</p>
+            <p class="m-0"><strong>Function:</strong> As \(\Delta T\) increases, the &ldquo;Requirement Vector&rdquo; (\(\upsilon\))&mdash;the shared agreement to coexist&mdash;weakens.</p>
+          </div>
+
+          <p><strong>Stages of Polarization:</strong></p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
+            <div class="forensic-elevated p-4 border-l-4" style="border-left-color: var(--accent-emerald);">
+              <div class="font-mono-meta text-xs font-semibold mb-1" style="color: var(--accent-emerald);">Stage 1 &middot; \(\Delta T \approx 0.2\)</div>
+              <div class="font-bold mb-1" style="color: var(--text-primary);">Policy Disagreement</div>
+              <p class="text-sm m-0">&ldquo;We disagree on tax rates.&rdquo;</p>
+            </div>
+
+            <div class="forensic-elevated p-4 border-l-4" style="border-left-color: var(--accent-cyan);">
+              <div class="font-mono-meta text-xs font-semibold mb-1" style="color: var(--accent-cyan);">Stage 2 &middot; \(\Delta T \approx 0.5\)</div>
+              <div class="font-bold mb-1" style="color: var(--text-primary);">Values Clash</div>
+              <p class="text-sm m-0">&ldquo;We disagree on what is moral.&rdquo;</p>
+            </div>
+
+            <div class="forensic-elevated p-4 border-l-4" style="border-left-color: var(--accent-amber);">
+              <div class="font-mono-meta text-xs font-semibold mb-1" style="color: var(--accent-amber);">Stage 3 &middot; \(\Delta T \approx 0.8\)</div>
+              <div class="font-bold mb-1" style="color: var(--text-primary);">Fact Divergence</div>
+              <p class="text-sm m-0">&ldquo;We disagree on basic history and biology.&rdquo;</p>
+            </div>
+
+            <div class="forensic-elevated p-4 border-l-4" style="border-left-color: var(--accent-crimson);">
+              <div class="font-mono-meta text-xs font-semibold mb-1" style="color: var(--accent-crimson);">Stage 4 &middot; \(\Delta T &gt; 1.0\) &rarr; Critical Precursor</div>
+              <div class="font-bold mb-1" style="color: var(--text-primary);">Dehumanization</div>
+              <p class="text-sm m-0">&ldquo;The other side is an existential evil.&rdquo;</p>
+            </div>
+          </div>
+
+          <h3>B. The Loss of Potentiality (\(-\psi\))</h3>
+          <p class="font-editorial italic text-lg" style="color: var(--accent-amber);">
+            &ldquo;The Extinction of Hope&rdquo;
+          </p>
+          <div class="forensic-card p-5 space-y-3 my-4">
+            <p class="m-0">
+              <strong>Definition:</strong> The perception by a faction that the current system offers <strong>zero legal pathways</strong> to achieve their survival or goals.
+            </p>
+            <p class="m-0">
+              <strong>The Vector Law:</strong> Will (\(\psi\)) is a vector magnitude. It <em>must</em> go somewhere. If the forward path (legal participation) is blocked (\(Limit \to 0\)), the vector reflects backwards into <strong>Resistance</strong> (\(\sigma\)).
+            </p>
+            <div>
+              <p class="mb-2"><strong>Indicators:</strong></p>
+              <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base m-0" style="color: var(--text-secondary);">
+                <li>Belief that elections are permanently rigged.</li>
+                <li>Belief that demographics ensure permanent minority status.</li>
+                <li>Belief that the state is actively trying to eliminate the group.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>C. The Rebel's Ratio (\(\frac{G_r}{G_p}\))</h3>
+          <p class="font-editorial italic text-lg" style="color: var(--accent-cyan);">
+            &ldquo;The Economics of Violence&rdquo;
+          </p>
+          <p><strong>Definition:</strong> The cost-benefit analysis of taking up arms.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+            <div class="forensic-card p-5">
+              <div class="font-mono-meta text-xs uppercase tracking-wider mb-2" style="color: var(--accent-crimson);">
+                Numerator (\(G_r\) &mdash; Grievance / Greed)
+              </div>
+              <p class="text-sm mb-3">
+                The intensity of the motivation to rebel. Can be material (resources) or ideological (revenge).
+              </p>
+              <ul class="list-disc pl-5 space-y-2 text-sm m-0" style="color: var(--text-secondary);">
+                <li><strong>Relative Deprivation:</strong> &ldquo;I am poorer than I should be compared to <em>them</em>.&rdquo;</li>
+                <li><strong>Resource Capture:</strong> &ldquo;If we fight, we can take their land/resources.&rdquo;</li>
+                <li><strong>Existential Threat:</strong> &ldquo;If we don't fight, we will be destroyed.&rdquo;</li>
+              </ul>
+            </div>
+
+            <div class="forensic-card p-5">
+              <div class="font-mono-meta text-xs uppercase tracking-wider mb-2" style="color: var(--accent-emerald);">
+                Denominator (\(G_p\) &mdash; Opportunity Cost)
+              </div>
+              <p class="text-sm mb-3">
+                What is lost by rebelling? (Jobs, family safety, future prospects).
+              </p>
+              <ul class="list-disc pl-5 space-y-2 text-sm m-0" style="color: var(--text-secondary);">
+                <li><strong>Income:</strong> If you have a good job, you lose it by fighting.</li>
+                <li><strong>Assets:</strong> If you own a home, war threatens its value.</li>
+                <li><strong>Future Prospects:</strong> If you believe your children will have a good life, you don't risk it.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout-quote my-4">
+            <p class="m-0">
+              <strong>The Ignition Point:</strong> When \(G_p \to 0\) (e.g., massive youth unemployment), the ratio approaches infinity. War becomes the &ldquo;rational&rdquo; economic choice.
+            </p>
+          </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section id="sec-trigger-function">
+          <h2>3. The Trigger Function (Ignition)</h2>
+          <p>
+            A high probability (\(P_{CW}\)) creates a &ldquo;saturated field.&rdquo; It requires a <strong>Trigger Event (\(E_t\))</strong> to collapse the potential into kinetic reality.
+          </p>
+
+          <div class="equation-box">
+            $$Ignition = (P_{CW} > Threshold) \times E_t$$
+          </div>
+
+          <h3>Common Trigger Events (\(E_t\))</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
+            <div class="forensic-card p-4">
+              <div class="font-mono-meta text-xs font-bold uppercase mb-1" style="color: var(--accent-amber);">Trigger 01</div>
+              <h4 class="font-bold text-base mb-2" style="color: var(--text-primary);">The Crisis of Legitimacy</h4>
+              <p class="text-sm m-0">
+                A contested election or coup where both sides claim the &ldquo;Requirement Vector&rdquo; (\(\upsilon\)) of the state. (e.g., US 1860, Spain 1936).
+              </p>
+            </div>
+
+            <div class="forensic-card p-4">
+              <div class="font-mono-meta text-xs font-bold uppercase mb-1" style="color: var(--accent-crimson);">Trigger 02</div>
+              <h4 class="font-bold text-base mb-2" style="color: var(--text-primary);">The Martyr Event</h4>
+              <p class="text-sm m-0">
+                A high-profile death that validates the &ldquo;Narrative of Decay&rdquo; and proves that \(-\psi\) is absolute.
+              </p>
+            </div>
+
+            <div class="forensic-card p-4">
+              <div class="font-mono-meta text-xs font-bold uppercase mb-1" style="color: var(--accent-cyan);">Trigger 03</div>
+              <h4 class="font-bold text-base mb-2" style="color: var(--text-primary);">The Security Collapse</h4>
+              <p class="text-sm m-0">
+                A moment where the state attempts violence but fails, signaling that the cost of rebellion (\(G_p\)) has dropped.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section id="sec-percentage-scale">
+          <h2>4. Generalised &ldquo;Percentage to War&rdquo; Scale</h2>
+          <p>Based on the variables, we can estimate a nation's position on the trajectory:</p>
+
+          <div class="space-y-2.5 my-5">
+            <div class="forensic-card p-4 flex flex-col sm:flex-row sm:items-center gap-3 border-l-4" style="border-left-color: #38b87c;">
+              <div class="font-mono-meta text-sm font-bold shrink-0 sm:w-44" style="color: #38b87c;">0–20% (Stable)</div>
+              <p class="text-sm sm:text-base m-0">\(\Delta T\) is low. Policy disagreements exist, but the system is viewed as legitimate. \(G_p\) is high.</p>
+            </div>
+
+            <div class="forensic-card p-4 flex flex-col sm:flex-row sm:items-center gap-3 border-l-4" style="border-left-color: #48b8d0;">
+              <div class="font-mono-meta text-sm font-bold shrink-0 sm:w-44" style="color: #48b8d0;">20–40% (Strained)</div>
+              <p class="text-sm sm:text-base m-0">\(\Delta T\) rises. Rhetoric becomes heated. Specific grievances (\(G_r\)) emerge, but \(-\psi\) is low (people still vote hoping for change).</p>
+            </div>
+
+            <div class="forensic-card p-4 flex flex-col sm:flex-row sm:items-center gap-3 border-l-4" style="border-left-color: #e6a93f;">
+              <div class="font-mono-meta text-sm font-bold shrink-0 sm:w-44" style="color: #e6a93f;">40–60% (Unstable)</div>
+              <p class="text-sm sm:text-base m-0">\(\Delta T\) is high (competing realities). Episodic violence occurs. Trust in institutions falters. \(-\psi\) begins to grow in fringe groups.</p>
+            </div>
+
+            <div class="forensic-card p-4 flex flex-col sm:flex-row sm:items-center gap-3 border-l-4" style="border-left-color: #e47b3f;">
+              <div class="font-mono-meta text-sm font-bold shrink-0 sm:w-44" style="color: #e47b3f;">60–80% (Pre-Kinetic)</div>
+              <p class="text-sm sm:text-base m-0">\(\Delta T\) is extreme (dehumanization). \(-\psi\) is widespread in at least one major faction (&ldquo;We cannot win legally&rdquo;). Paramilitary groups form.</p>
+            </div>
+
+            <div class="forensic-card p-4 flex flex-col sm:flex-row sm:items-center gap-3 border-l-4" style="border-left-color: #e4574f;">
+              <div class="font-mono-meta text-sm font-bold shrink-0 sm:w-44" style="color: #e4574f;">80–99% (Ignition Phase)</div>
+              <p class="text-sm sm:text-base m-0">The &ldquo;Social Contract&rdquo; has effectively collapsed. The state has lost the monopoly on violence. Waiting for \(E_t\) (Trigger).</p>
+            </div>
+
+            <div class="forensic-card p-4 flex flex-col sm:flex-row sm:items-center gap-3 border-l-4" style="border-left-color: #ff2e4c; background-color: var(--accent-quote-bg);">
+              <div class="font-mono-meta text-sm font-bold shrink-0 sm:w-44" style="color: #ff2e4c;">100% (Civil War)</div>
+              <p class="text-sm sm:text-base m-0 font-semibold" style="color: var(--text-primary);">Kinetic engagement between organized factions.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5 -->
+        <section id="sec-conclusion">
+          <h2>5. Conclusion: The Ideological Override</h2>
+          <div class="callout-quote my-4 space-y-3">
+            <p class="m-0">
+              The most dangerous combination for a modern, high-capacity state is <strong>High \(\Delta T\) + High \(-\psi\)</strong>.
+            </p>
+            <p class="m-0">
+              Economic desperation (\(\frac{G_r}{G_p}\)) is less necessary if the Ideological Capture is strong enough. If a population believes they are fighting &ldquo;evil&rdquo; (\(\Delta T\)) and that they have &ldquo;no choice&rdquo; (\(-\psi\)), they will fight even if they are wealthy. This is the <strong>Ideological Override</strong> of the economic model.
+            </p>
+          </div>
+        </section>
+
+        <!-- SECTION 6 -->
+        <section id="sec-anatomy-function">
+          <h2>6. The Anatomy of the Function</h2>
+          <p>
+            The probability of internal conflict (\(P_{CW}\)) is modeled as a <strong>Weighted State Analysis</strong> of three fundamental vector forces. The formula structure is derived from the physics of <strong>Pressure Vessels</strong>: calculating the structural integrity of a container against the internal pressure of its contents.
+          </p>
+
+          <h3>The Equation</h3>
+          <div class="equation-box">
+            $$P_{CW} \approx \frac{(\text{Binding Energy} \times 1.5) + (\text{Internal Pressure} \times 1.0) + (\text{Inertial Resistance} \times 0.5)}{3}$$
+          </div>
+
+          <p>This is the generalized form. In the specific context of sociopolitical analysis, the variables are defined as:</p>
+          <div class="equation-box">
+            $$P_{CW} \approx \frac{(\Delta T \times 1.5) + (-\psi \times 1.0) + (\text{Ratio} \times 0.5)}{3}$$
+          </div>
+
+          <h3>The Universal Force Equation: A Unifying Framework</h3>
+          <p>
+            The structure of the <strong>Fratricide Probability Function</strong> is homologous to the <strong>Universal Force Equation</strong> used in physics to describe field interactions (like gravity or electromagnetism), but adapted for the complex, non-linear domain of human sociology.
+          </p>
+          <p>In physics, the generalized field equation is:</p>
+          <div class="equation-box">
+            $$F = k \times \sigma \times V$$
+          </div>
+          <ul class="list-disc pl-6 space-y-1.5 my-3" style="color: var(--text-secondary);">
+            <li>\(k\) = A constant of proportionality (Resistance/Density).</li>
+            <li>\(\sigma\) = The Strain or Potential difference.</li>
+            <li>\(V\) = The Volume or Magnitude of the interacting bodies.</li>
+          </ul>
+
+          <p><strong>The Direct Mapping:</strong></p>
+          <div class="broadsheet-table-shell" data-broadsheet-table>
+            <div class="broadsheet-table-toolbar">
+              <span class="font-mono-meta text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">
+                Physics-to-Social Force Mapping
+              </span>
+              <button type="button" class="utility-btn sm:hidden table-mode-toggle" aria-pressed="false">Stack Rows</button>
+            </div>
+            <div class="table-scroll-viewport">
+              <table class="broadsheet-table">
+                <thead>
+                  <tr>
+                    <th>Field Term</th>
+                    <th>Physics Domain</th>
+                    <th>Social / Vector Domain</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Gravity / Electric Field (\(k\))</strong></td>
+                    <td>Defines the strength of the interaction medium.</td>
+                    <td>The <strong>Weights (1.5, 1.0, 0.5)</strong> define the &ldquo;conductivity&rdquo; of the social medium. High-capacity societies are highly conductive to Ideology (\(k=1.5\)) but resistant to Economics (\(k=0.5\)).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Strain / Potential (\(\sigma\))</strong></td>
+                    <td>The difference in potential (voltage).</td>
+                    <td>\(\Delta T\) <strong>(Truth Polarization)</strong>. It measures the &ldquo;potential difference&rdquo; between two reality tunnels. High \(\Delta T\) creates high &ldquo;voltage.&rdquo;</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Volume / Mass (\(V\))</strong></td>
+                    <td>Amount of matter/energy involved.</td>
+                    <td>\(-\psi\) <strong>(Loss of Potentiality)</strong>. Represents the <em>magnitude</em> of the human will being compressed.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Distance / Resistance (\(r^2\))</strong></td>
+                    <td>Reduces force over distance.</td>
+                    <td><strong>Inverse of the Ratio (\(\frac{G_p}{G_r}\))</strong>. High Opportunity Cost (\(G_p\)) acts like a large distance (\(r\)), reducing the effective force of the conflict.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 7 -->
+        <section id="sec-derivation">
+          <h2>7. Derivation of the Variables (The Physics of Conflict)</h2>
+          <p>Each variable represents a specific physical analogue applied to the vector field of a nation-state.</p>
+
+          <div class="space-y-4 my-5">
+            <details open class="forensic-card p-5">
+              <summary class="flex items-center justify-between gap-4">
+                <div>
+                  <div class="font-mono-meta text-xs uppercase tracking-wider" style="color: var(--accent-crimson);">
+                    Variable A &middot; Weight 1.5
+                  </div>
+                  <h3 class="!m-0 !mt-0.5">Binding Energy (\(\Delta T\)) &mdash; &ldquo;The Structural Integrity of the Container&rdquo;</h3>
+                </div>
+                <span class="font-mono-meta text-xs px-2.5 py-1 rounded border" style="border-color: var(--border-strong); color: var(--text-muted);">Toggle</span>
+              </summary>
+              <div class="pt-4 mt-4 border-t space-y-2.5" style="border-color: var(--border-hairline);">
+                <p class="m-0"><strong>Physics Analogue: Atomic Binding Energy.</strong> The force that holds a nucleus together against the natural repulsion of its protons.</p>
+                <p class="m-0"><strong>Social Analogue: Consensus Reality.</strong> The shared agreements (laws, facts, history) that hold diverse groups together despite their natural friction.</p>
+                <p class="m-0"><strong>The Function:</strong> This variable measures the <strong>Distance</strong> between the narrative centers of opposing groups.</p>
+                <ul class="list-disc pl-5 space-y-1 text-sm sm:text-base m-0" style="color: var(--text-secondary);">
+                  <li><strong>Low Distance:</strong> Strong Binding Energy (High Stability).</li>
+                  <li><strong>High Distance:</strong> Weak Binding Energy (Structural Failure).</li>
+                </ul>
+                <p class="m-0 pt-1">
+                  <strong>Why Weighted 1.5?</strong> In the Information Age, the <em>container</em> is made of information. A fracture here is a &ldquo;force multiplier&rdquo; that destabilizes the entire system. If the container breaks, the contents spill, regardless of pressure.
+                </p>
+              </div>
+            </details>
+
+            <details open class="forensic-card p-5">
+              <summary class="flex items-center justify-between gap-4">
+                <div>
+                  <div class="font-mono-meta text-xs uppercase tracking-wider" style="color: var(--accent-amber);">
+                    Variable B &middot; Weight 1.0
+                  </div>
+                  <h3 class="!m-0 !mt-0.5">Internal Pressure (\(-\psi\)) &mdash; &ldquo;The Energy of the Reaction&rdquo;</h3>
+                </div>
+                <span class="font-mono-meta text-xs px-2.5 py-1 rounded border" style="border-color: var(--border-strong); color: var(--text-muted);">Toggle</span>
+              </summary>
+              <div class="pt-4 mt-4 border-t space-y-2.5" style="border-color: var(--border-hairline);">
+                <p class="m-0"><strong>Physics Analogue: Volumetric Pressure.</strong> The force exerted by a gas when it is compressed or when its expansion is blocked.</p>
+                <p class="m-0"><strong>Social Analogue: Loss of Potentiality.</strong> The psychological force generated when a group's &ldquo;Will&rdquo; (\(\psi\))&mdash;their drive to advance&mdash;is blocked by the system.</p>
+                <p class="m-0"><strong>The Function:</strong> This variable measures the <strong>Magnitude</strong> of the blocked vector.</p>
+                <ul class="list-disc pl-5 space-y-1 text-sm sm:text-base m-0" style="color: var(--text-secondary);">
+                  <li><strong>Forward Flow:</strong> Low Pressure (Will is expressed as action).</li>
+                  <li><strong>Blocked Flow:</strong> High Pressure (Will is compressed into resistance).</li>
+                </ul>
+                <p class="m-0 pt-1">
+                  <strong>Why Weighted 1.0?</strong> This is the <strong>Baseline Energy</strong>. Conflict requires energy. This variable represents the raw fuel for the explosion. There is a direct, linear relationship: More blockage = More pressure.
+                </p>
+              </div>
+            </details>
+
+            <details open class="forensic-card p-5">
+              <summary class="flex items-center justify-between gap-4">
+                <div>
+                  <div class="font-mono-meta text-xs uppercase tracking-wider" style="color: var(--accent-cyan);">
+                    Variable C &middot; Weight 0.5
+                  </div>
+                  <h3 class="!m-0 !mt-0.5">Inertial Resistance (\(\frac{G_r}{G_p}\)) &mdash; &ldquo;The Thickness of the Walls&rdquo;</h3>
+                </div>
+                <span class="font-mono-meta text-xs px-2.5 py-1 rounded border" style="border-color: var(--border-strong); color: var(--text-muted);">Toggle</span>
+              </summary>
+              <div class="pt-4 mt-4 border-t space-y-2.5" style="border-color: var(--border-hairline);">
+                <p class="m-0"><strong>Physics Analogue: Inertia / Friction.</strong> The property of matter that resists changes in motion. A heavy object requires significant force to move.</p>
+                <p class="m-0"><strong>Social Analogue: Economic Comfort / Opportunity Cost.</strong> A wealthy, functioning economy creates &ldquo;Social Inertia.&rdquo; It is difficult to mobilize a population that is comfortable.</p>
+                <p class="m-0"><strong>The Function:</strong> This acts as a <strong>Dampener</strong>. It divides the energy of the other variables.</p>
+                <ul class="list-disc pl-5 space-y-1 text-sm sm:text-base m-0" style="color: var(--text-secondary);">
+                  <li><strong>High Inertia:</strong> Thick walls (Low risk of rupture).</li>
+                  <li><strong>Low Inertia:</strong> Thin walls (High risk of rupture).</li>
+                </ul>
+                <p class="m-0 pt-1">
+                  <strong>Why Weighted 0.5?</strong> Economics is a &ldquo;passive&rdquo; force. While important, history shows that <strong>high pressure</strong> (ideology/despair) can blow through even &ldquo;thick walls&rdquo; (wealth). People will sacrifice comfort for belief. Therefore, it is weighted lower than the active drivers.
+                </p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- SECTION 8 -->
+        <section id="sec-system-logic">
+          <h2>8. The Logic of the System</h2>
+          <p>The formula models a <strong>Criticality Test</strong>.</p>
+          <ol class="list-decimal pl-6 space-y-2 my-3" style="color: var(--text-secondary);">
+            <li>We measure the <strong>Crack</strong> in the system (\(\Delta T\)).</li>
+            <li>We measure the <strong>Pressure</strong> building up inside (\(-\psi\)).</li>
+            <li>We measure the <strong>Strength</strong> of the dampeners holding it back (Ratio).</li>
+          </ol>
+
+          <p><strong>The Result (\(P_{CW}\)):</strong> A probability score that tells us how close the vessel is to bursting.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-5">
+            <div class="forensic-card p-4 border-t-4" style="border-top-color: var(--accent-emerald);">
+              <div class="font-mono-meta text-xs uppercase font-bold mb-1" style="color: var(--accent-emerald);">Stable State</div>
+              <p class="text-sm m-0">Small crack, low pressure, thick walls.</p>
+            </div>
+            <div class="forensic-card p-4 border-t-4" style="border-top-color: var(--accent-amber);">
+              <div class="font-mono-meta text-xs uppercase font-bold mb-1" style="color: var(--accent-amber);">Current US State</div>
+              <p class="text-sm m-0"><strong>Huge crack</strong> (High \(\Delta T\)), <strong>High pressure</strong> (High \(-\psi\)), but <strong>Thick walls</strong> (Strong Economy).</p>
+            </div>
+            <div class="forensic-card p-4 border-t-4" style="border-top-color: var(--accent-crimson);">
+              <div class="font-mono-meta text-xs uppercase font-bold mb-1" style="color: var(--accent-crimson);">The Danger</div>
+              <p class="text-sm m-0">If the walls thin (Recession) or the crack widens further (Constitutional Crisis), the probability hits <strong>100% (Ignition)</strong>.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 9 -->
+        <section id="sec-us-cases">
+          <h2>9. Real-Time Application: US Vector Analysis (Late 2025)</h2>
+          <p>The following section applies the probability model to four specific, observable cases in the US political landscape as of late 2025.</p>
+
+          <div class="flex flex-wrap gap-2 my-4" role="group" aria-label="Filter US Vector Cases">
+            <button type="button" class="filter-chip is-active" data-case-filter="all">All 4 Cases</button>
+            <button type="button" class="filter-chip" data-case-filter="dt">\(\Delta T\) Truth Schism</button>
+            <button type="button" class="filter-chip" data-case-filter="psi">\(-\psi\) Blocked Will</button>
+            <button type="button" class="filter-chip" data-case-filter="ratio">\(\frac{G_r}{G_p}\) Economic Ratio</button>
+          </div>
+
+          <div id="us-cases-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+            <article class="forensic-card p-5 space-y-3" data-tags="dt psi">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono-meta text-xs uppercase tracking-wider font-bold" style="color: var(--accent-crimson);">Case 1</span>
+                <span class="font-mono-meta text-[11px] px-2 py-0.5 rounded" style="background-color: var(--accent-quote-bg); color: var(--accent-crimson);">\(\Delta T = 0.95\) Critical</span>
+              </div>
+              <h3 class="!mt-0 !mb-1 text-lg">The &ldquo;Retribution&rdquo; Nomination Crisis</h3>
+              <p class="text-sm m-0">
+                <strong>The Event:</strong> The withdrawal of multiple Cabinet nominees (e.g., Paul Ingrassia, Erick Siebert) due to &ldquo;insufficient loyalty&rdquo; or refusals to prosecute political enemies.
+              </p>
+              <div class="forensic-elevated p-3 text-sm space-y-2">
+                <p class="m-0"><strong>\(\Delta T\) (Polarization of Truth): Critical (0.95).</strong> The state enforces a contested narrative as the Official Truth, creating a &ldquo;Reality Schism&rdquo; within the government.</p>
+                <p class="m-0"><strong>\(-\psi\) (Loss of Potentiality): High.</strong> Civil servants perceive &ldquo;Zero Potentiality&rdquo; for advancement without compromising integrity, forcing a choice between Submission or Exit.</p>
+              </div>
+              <p class="text-sm m-0 pt-1">
+                <strong>Hegemonic Impact:</strong> The &ldquo;Requirement Vector&rdquo; (\(\upsilon\)) shifts from <strong>Rule of Law</strong> to <strong>Rule of Person</strong>.
+              </p>
+            </article>
+
+            <article class="forensic-card p-5 space-y-3" data-tags="dt ratio">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono-meta text-xs uppercase tracking-wider font-bold" style="color: var(--accent-amber);">Case 2</span>
+                <span class="font-mono-meta text-[11px] px-2 py-0.5 rounded" style="background-color: rgba(230,169,63,0.14); color: var(--accent-amber);">Sentiment ~51.0</span>
+              </div>
+              <h3 class="!mt-0 !mb-1 text-lg">The Economic &ldquo;Vibecession&rdquo; (The Sentiment Gap)</h3>
+              <p class="text-sm m-0">
+                <strong>The Event:</strong> Robust macroeconomic data contrasts with abysmal consumer sentiment (University of Michigan index ~51.0).
+              </p>
+              <div class="forensic-elevated p-3 text-sm space-y-2">
+                <p class="m-0"><strong>\(\Delta T\): High.</strong> Economic reality is filtered through partisanship.</p>
+                <p class="m-0"><strong>\(\frac{G_r}{G_p}\) (Rebel's Ratio): Rising Dangerously.</strong> Current \(G_p\) is high, but future \(G_p\) (home ownership, retirement) is perceived as <strong>Zero</strong>.</p>
+              </div>
+              <p class="text-sm m-0 pt-1">
+                <strong>Hegemonic Impact:</strong> This is the hidden fuel for instability. A shock (recession) would remove the final dampener.
+              </p>
+            </article>
+
+            <article class="forensic-card p-5 space-y-3" data-tags="psi">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono-meta text-xs uppercase tracking-wider font-bold" style="color: var(--accent-crimson);">Case 3</span>
+                <span class="font-mono-meta text-[11px] px-2 py-0.5 rounded" style="background-color: var(--accent-quote-bg); color: var(--accent-crimson);">\(-\psi\) Extreme</span>
+              </div>
+              <h3 class="!mt-0 !mb-1 text-lg">The &ldquo;Vigilante&rdquo; Shift (Decentralized Violence)</h3>
+              <p class="text-sm m-0">
+                <strong>The Event:</strong> A shift to stochastic, &ldquo;lone wolf&rdquo; violence targeting soft targets (e.g., threats against election officials).
+              </p>
+              <div class="forensic-elevated p-3 text-sm space-y-2">
+                <p class="m-0"><strong>\(-\psi\) (Loss of Potentiality): Extreme.</strong> Perpetrators believe the system is terminally broken; violence is the only vector for change.</p>
+                <p class="m-0"><strong>\(\sigma\) (Strain): High.</strong> The &ldquo;Civic Shield&rdquo; is eroding as fear drives good people out.</p>
+              </div>
+              <p class="text-sm m-0 pt-1">
+                <strong>Hegemonic Impact:</strong> The state loses its monopoly on violence to a pervasive &ldquo;Atmosphere of Terror&rdquo; (&ldquo;Rhizomatic War&rdquo;).
+              </p>
+            </article>
+
+            <article class="forensic-card p-5 space-y-3" data-tags="dt">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono-meta text-xs uppercase tracking-wider font-bold" style="color: var(--accent-crimson);">Case 4</span>
+                <span class="font-mono-meta text-[11px] px-2 py-0.5 rounded" style="background-color: var(--accent-quote-bg); color: var(--accent-crimson);">\(\Delta T\) Total</span>
+              </div>
+              <h3 class="!mt-0 !mb-1 text-lg">The Institutional Trust Collapse</h3>
+              <p class="text-sm m-0">
+                <strong>The Event:</strong> Trust in major institutions is at historic lows.
+              </p>
+              <div class="forensic-elevated p-3 text-sm space-y-2">
+                <p class="m-0"><strong>\(\Delta T\): Total.</strong> There is no shared &ldquo;Referee.&rdquo; Every institution is viewed as a combatant.</p>
+              </div>
+              <p class="text-sm m-0 pt-1">
+                <strong>Hegemonic Impact:</strong> The state loses <strong>Legitimacy</strong>. Compliance becomes transactional rather than moral.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION 10 -->
+        <section id="sec-comparative">
+          <h2>10. Comparative Vector Analysis (Ideal vs. Obama vs. Trump)</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-5">
+            <div class="forensic-card p-5 border-t-4" style="border-top-color: var(--accent-emerald);">
+              <div class="font-mono-meta text-xs uppercase tracking-wider mb-1" style="color: var(--accent-emerald);">Era A &middot; Reference Vector</div>
+              <h3 class="!mt-0 !mb-3 text-lg">The Constitutional Ideal</h3>
+              <ul class="space-y-2.5 text-sm m-0 pl-0 list-none" style="color: var(--text-secondary);">
+                <li><strong>\(\Delta T\): Near Zero.</strong> Disagreement on policy, consensus on principles.</li>
+                <li><strong>\(\psi\): Universal &amp; Maximized.</strong> &ldquo;American Dream&rdquo; is operational.</li>
+                <li><strong>\(\upsilon\): Voluntary &amp; Balanced.</strong> &ldquo;Consent of the Governed.&rdquo;</li>
+              </ul>
+            </div>
+
+            <div class="forensic-card p-5 border-t-4" style="border-top-color: var(--accent-amber);">
+              <div class="font-mono-meta text-xs uppercase tracking-wider mb-1" style="color: var(--accent-amber);">Era B &middot; 2008–2016</div>
+              <h3 class="!mt-0 !mb-3 text-lg">The Obama Era: The Bifurcation Point</h3>
+              <ul class="space-y-2.5 text-sm m-0 pl-0 list-none" style="color: var(--text-secondary);">
+                <li><strong>\(\Delta T\): Rising (0.4 \(\to\) 0.7).</strong> &ldquo;Birther&rdquo; conspiracy and Tea Party shift disagreement to legitimacy.</li>
+                <li><strong>\(-\psi\): Emerging.</strong> 2008 Financial Crisis shatters economic potentiality for the working class.</li>
+                <li><strong>\(\upsilon\): Contested.</strong> Executive Orders erode the &ldquo;Consent of the Governed&rdquo; narrative.</li>
+              </ul>
+            </div>
+
+            <div class="forensic-card p-5 border-t-4" style="border-top-color: var(--accent-crimson);">
+              <div class="font-mono-meta text-xs uppercase tracking-wider mb-1" style="color: var(--accent-crimson);">Era C &middot; 2016–2025</div>
+              <h3 class="!mt-0 !mb-3 text-lg">The Trump Era &amp; Beyond: The Vector Collapse</h3>
+              <ul class="space-y-2.5 text-sm m-0 pl-0 list-none" style="color: var(--text-secondary);">
+                <li><strong>\(\Delta T\): Critical (0.95).</strong> &ldquo;Big Lie&rdquo; vs. &ldquo;Fascist Coup&rdquo; creates warring realities.</li>
+                <li><strong>\(-\psi\): High.</strong> Both sides believe the system is existentially rigged (&ldquo;Deep State&rdquo; vs. &ldquo;Minority Rule&rdquo;).</li>
+                <li><strong>Comparison:</strong> The system is operating <em>orthogonally</em> to its design. &ldquo;Consent of the Governed&rdquo; is replaced by &ldquo;Coercion of the Winner.&rdquo;</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 11 -->
+        <section id="sec-anarchy-authority">
+          <h2>11. Anarchy and Authority: Vector Mechanics</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+            <div class="forensic-card p-5">
+              <h3 class="!mt-0">Anarchy: The Entropic Baseline</h3>
+              <p class="text-sm sm:text-base">
+                <strong>Definition:</strong> Anarchy is the symptom of the rules that be; failing. It is the absence of a directing &ldquo;Requirement Vector&rdquo; (\(\upsilon\)).
+              </p>
+              <p class="text-sm sm:text-base m-0">
+                <strong>Vector Logic:</strong> Rules guide individual Will (\(\psi\)). When rules fail (High Strain \(\sigma\)), the guides shatter, and Will becomes unbound (Anarchy).
+              </p>
+            </div>
+
+            <div class="forensic-card p-5">
+              <h3 class="!mt-0">Authority: The Physics of Trust</h3>
+              <p class="text-sm sm:text-base mb-2">
+                <strong>Definition:</strong> Authority (\(\Upsilon\)) is applied Trust.
+              </p>
+              <div class="equation-box !my-2">
+                $$\Upsilon = f(Trust) \approx \text{Coercion} (C) + \text{Trust} (T)$$
+              </div>
+              <ul class="list-disc pl-5 space-y-1 text-sm m-0" style="color: var(--text-secondary);">
+                <li>High Trust (\(T \to 1\)) \(\rightarrow\) Low Coercion (\(C \to 0\)).</li>
+                <li>Low Trust (\(T \to 0\)) \(\rightarrow\) High Coercion (\(C \to 1\)).</li>
+                <li>If Trust = 0, Government becomes <strong>Occupation</strong>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>The Propaganda Modifier</h3>
+          <div class="equation-box">
+            $$Anarchy \propto \frac{1}{Trust} \approx \text{GovActions} \times (\text{Propaganda}_{internal} + \text{Propaganda}_{external})$$
+          </div>
+          <p>
+            <strong>Additive Force:</strong> Internal and External propaganda <em>sum</em> together (\(+\)) to increase total narrative dissonance.
+          </p>
+
+          <!-- Interactive Trust vs Coercion & Propaganda Widget -->
+          <div class="forensic-card p-4 sm:p-5 my-5 border" style="border-color: var(--border-strong);">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="font-mono-meta text-xs uppercase tracking-wider font-semibold" style="color: var(--accent-cyan);">
+                Interactive Lab &middot; Trust, Coercion &amp; Propaganda Modifier
+              </span>
+              <span id="trust-regime-badge" class="font-mono-meta text-xs font-bold px-2.5 py-1 rounded">
+                Contested Legitimacy
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="forensic-elevated p-3">
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <label for="slider-trust">Trust (\(T\))</label>
+                  <span id="val-trust" class="font-mono-meta" style="color: var(--accent-emerald);">0.35</span>
+                </div>
+                <input id="slider-trust" type="range" min="0.02" max="1.00" step="0.01" value="0.35" class="vector-slider">
+                <div class="font-mono-meta text-[11px]" style="color: var(--text-muted);">
+                  Required Coercion (\(C\)): <strong id="val-coercion" style="color: var(--accent-crimson);">0.65</strong>
+                </div>
+              </div>
+
+              <div class="forensic-elevated p-3">
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <label for="slider-prop-int">Internal Propaganda</label>
+                  <span id="val-prop-int" class="font-mono-meta" style="color: var(--accent-amber);">0.60</span>
+                </div>
+                <input id="slider-prop-int" type="range" min="0" max="1.00" step="0.01" value="0.60" class="vector-slider">
+                <div class="font-mono-meta text-[11px]" style="color: var(--text-muted);">Domestic partisan amplification</div>
+              </div>
+
+              <div class="forensic-elevated p-3">
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <label for="slider-prop-ext">External Propaganda</label>
+                  <span id="val-prop-ext" class="font-mono-meta" style="color: var(--accent-crimson);">0.40</span>
+                </div>
+                <input id="slider-prop-ext" type="range" min="0" max="1.00" step="0.01" value="0.40" class="vector-slider">
+                <div class="font-mono-meta text-[11px]" style="color: var(--text-muted);">Foreign narrative dissonance</div>
+              </div>
+            </div>
+
+            <div class="mt-3 p-3 rounded-lg flex flex-wrap items-center justify-between gap-3 font-mono-meta text-xs"
+                 style="background-color: var(--bg-paper); border: 1px solid var(--border-hairline);">
+              <span>Additive Dissonance (\(\text{Prop}_{int} + \text{Prop}_{ext}\)): <strong id="val-prop-sum">1.00</strong></span>
+              <span>Anarchy Pressure (\(\propto 1 / T\)): <strong id="val-anarchy-idx" style="color: var(--accent-crimson);">2.86&times;</strong></span>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Floating ToC Pill & Bottom Sheet Drawer -->
+  <button id="mobile-toc-pill" type="button" class="mobile-toc-pill lg:hidden" aria-expanded="false" aria-controls="mobile-toc-sheet">
+    <span class="font-mono-meta text-xs font-semibold uppercase tracking-wider">Sections</span>
+    <span id="mobile-toc-progress" class="font-mono-meta text-xs px-2 py-0.5 rounded-full"
+          style="background-color: var(--bg-surface); color: var(--accent-amber);">1/11</span>
+  </button>
+
+  <div id="mobile-toc-backdrop" class="sheet-backdrop lg:hidden" aria-hidden="true"></div>
+  <div id="mobile-toc-sheet" class="sheet-panel lg:hidden" role="dialog" aria-modal="true" aria-labelledby="mobile-toc-title" aria-hidden="true">
+    <div class="flex justify-center pt-2.5 pb-1">
+      <span class="w-10 h-1 rounded-full" style="background-color: var(--border-strong);"></span>
+    </div>
+    <div class="px-5 py-3 flex items-center justify-between border-b" style="border-color: var(--border-hairline);">
+      <div>
+        <h2 id="mobile-toc-title" class="font-mono-meta text-xs uppercase tracking-[0.12em] font-semibold m-0"
+            style="color: var(--accent-amber);">
+          Contents
+        </h2>
+        <p id="mobile-sheet-meta" class="font-mono-meta text-[11px] mt-0.5 mb-0" style="color: var(--text-muted);">
+          Jump to section
+        </p>
+      </div>
+      <button id="mobile-toc-close" type="button" class="utility-btn" aria-label="Close sections menu">Close &#10005;</button>
+    </div>
+    <nav id="mobile-toc-list" class="overflow-y-auto px-5 py-3 space-y-1"></nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- 1. Theme Toggle ---
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      var themeLabel = document.getElementById('theme-label');
+
+      function applyThemeUI(theme) {
+        var isLight = theme === 'light';
+        htmlEl.setAttribute('data-theme', theme);
+        themeBtn.setAttribute('aria-pressed', String(isLight));
+        themeIcon.textContent = isLight ? '\u263E' : '\u2600';
+        themeLabel.textContent = isLight ? 'Charcoal' : 'Daylight';
+      }
+
+      applyThemeUI(htmlEl.getAttribute('data-theme') || 'dark');
+
+      themeBtn.addEventListener('click', function () {
+        var next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyThemeUI(next);
+        try { localStorage.setItem('wwsutru_broadsheet_theme', next); } catch (e) {}
+      });
+
+      // --- 2. Word Count & Reading Time ---
+      var articleEl = document.getElementById('article-content');
+      var readingTimeEl = document.getElementById('meta-reading-time');
+      var wordCountEl = document.getElementById('meta-word-count');
+      var mobileSheetMeta = document.getElementById('mobile-sheet-meta');
+
+      if (articleEl) {
+        var rawText = (articleEl.innerText || articleEl.textContent || '').trim();
+        var words = rawText ? rawText.split(/\s+/).length : 0;
+        var minutes = Math.max(1, Math.ceil(words / 225));
+        var timeStr = minutes + ' min read';
+        var wordStr = words.toLocaleString() + ' words';
+        if (readingTimeEl) readingTimeEl.textContent = timeStr;
+        if (wordCountEl) wordCountEl.textContent = wordStr;
+        if (mobileSheetMeta) mobileSheetMeta.textContent = timeStr + ' · ' + wordStr;
+      }
+
+      // --- 3. Auto-generate Desktop & Mobile ToC ---
+      var desktopToc = document.getElementById('desktop-toc');
+      var desktopRail = document.getElementById('desktop-toc-rail');
+      var mobileTocList = document.getElementById('mobile-toc-list');
+      var mobileProgressPill = document.getElementById('mobile-toc-progress');
+      var mobilePillBtn = document.getElementById('mobile-toc-pill');
+      var headings = articleEl ? Array.prototype.slice.call(articleEl.querySelectorAll('h2, h3')) : [];
+      var h2List = headings.filter(function (h) { return h.tagName === 'H2'; });
+
+      function slugify(text, idx) {
+        var base = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        return base || 'section-' + idx;
+      }
+
+      if (headings.length === 0) {
+        if (desktopRail) desktopRail.style.display = 'none';
+        if (mobilePillBtn) mobilePillBtn.style.display = 'none';
+      } else {
+        headings.forEach(function (heading, idx) {
+          if (!heading.id) heading.id = slugify(heading.textContent, idx + 1) + '-' + (idx + 1);
+          var isSub = heading.tagName === 'H3';
+
+          if (desktopToc) {
+            var dLink = document.createElement('a');
+            dLink.href = '#' + heading.id;
+            dLink.textContent = heading.textContent.trim();
+            dLink.className = 'toc-link' + (isSub ? ' is-sub' : '');
+            dLink.setAttribute('data-toc-target', heading.id);
+            desktopToc.appendChild(dLink);
+          }
+
+          if (mobileTocList) {
+            var mLink = document.createElement('a');
+            mLink.href = '#' + heading.id;
+            mLink.textContent = heading.textContent.trim();
+            mLink.className = 'block py-2.5 px-3 rounded text-sm transition-colors ' + (isSub ? 'pl-7 opacity-85' : 'font-semibold');
+            mLink.style.color = 'var(--text-primary)';
+            mLink.setAttribute('data-toc-target', heading.id);
+            mLink.addEventListener('click', function () { closeBottomSheet(); });
+            mobileTocList.appendChild(mLink);
+          }
+        });
+      }
+
+      // --- 4. Scrollspy & Reading Progress ---
+      var progressBar = document.getElementById('reading-progress');
+      var desktopLinks = desktopToc ? Array.prototype.slice.call(desktopToc.querySelectorAll('[data-toc-target]')) : [];
+
+      function updateScrollState() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(2) + '%';
+
+        var activeId = headings.length ? headings[0].id : null;
+        var offset = 120;
+        for (var i = 0; i < headings.length; i++) {
+          if (headings[i].getBoundingClientRect().top <= offset) {
+            activeId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+
+        desktopLinks.forEach(function (link) {
+          var isActive = link.getAttribute('data-toc-target') === activeId;
+          link.classList.toggle('is-active', isActive);
+        });
+
+        if (mobileProgressPill && h2List.length) {
+          var currentH2 = 1;
+          for (var j = 0; j < h2List.length; j++) {
+            if (h2List[j].getBoundingClientRect().top <= offset + 20) {
+              currentH2 = j + 1;
+            }
+          }
+          mobileProgressPill.textContent = currentH2 + '/' + h2List.length;
+        }
+      }
+
+      var scrollTicking = false;
+      window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(function () {
+            updateScrollState();
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      }, { passive: true });
+      updateScrollState();
+
+      // --- 5. Mobile Bottom Sheet Controls ---
+      var sheetBackdrop = document.getElementById('mobile-toc-backdrop');
+      var sheetPanel = document.getElementById('mobile-toc-sheet');
+      var sheetCloseBtn = document.getElementById('mobile-toc-close');
+
+      function openBottomSheet() {
+        sheetBackdrop.classList.add('is-open');
+        sheetPanel.classList.add('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'false');
+        sheetPanel.setAttribute('aria-hidden', 'false');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'true');
+        if (sheetCloseBtn) sheetCloseBtn.focus();
+      }
+
+      function closeBottomSheet() {
+        sheetBackdrop.classList.remove('is-open');
+        sheetPanel.classList.remove('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'true');
+        sheetPanel.setAttribute('aria-hidden', 'true');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (mobilePillBtn) mobilePillBtn.addEventListener('click', openBottomSheet);
+      if (sheetCloseBtn) sheetCloseBtn.addEventListener('click', closeBottomSheet);
+      if (sheetBackdrop) sheetBackdrop.addEventListener('click', closeBottomSheet);
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && sheetPanel && sheetPanel.classList.contains('is-open')) {
+          closeBottomSheet();
+          if (mobilePillBtn) mobilePillBtn.focus();
+        }
+      });
+
+      // --- 6. Responsive Table Stacking ---
+      var shells = Array.prototype.slice.call(document.querySelectorAll('[data-broadsheet-table]'));
+      shells.forEach(function (shell) {
+        var table = shell.querySelector('table');
+        var toggleBtn = shell.querySelector('.table-mode-toggle');
+        if (table) {
+          var headers = Array.prototype.slice.call(table.querySelectorAll('thead th')).map(function (th) {
+            return th.textContent.trim();
+          });
+          Array.prototype.slice.call(table.querySelectorAll('tbody tr')).forEach(function (tr) {
+            Array.prototype.slice.call(tr.children).forEach(function (td, colIdx) {
+              if (headers[colIdx]) td.setAttribute('data-label', headers[colIdx]);
+            });
+          });
+        }
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', function () {
+            var stacked = shell.classList.toggle('is-stacked');
+            toggleBtn.setAttribute('aria-pressed', String(stacked));
+            toggleBtn.textContent = stacked ? 'Table View' : 'Stack Rows';
+          });
+        }
+      });
+
+      // --- 7. Collapse Probability & Strain Simulator ---
+      var sliderDt = document.getElementById('slider-dt');
+      var sliderPsi = document.getElementById('slider-psi');
+      var sliderGr = document.getElementById('slider-gr');
+      var sliderGp = document.getElementById('slider-gp');
+      var selectTrigger = document.getElementById('select-trigger');
+      var presetBtns = Array.prototype.slice.call(document.querySelectorAll('[data-preset]'));
+
+      var presets = {
+        ideal:     { dt: 0.10, psi: 0.05, gr: 0.15, gp: 0.90, trigger: '0', note: 'Constitutional Ideal: Near-zero ΔT, universal ψ, thick economic walls.' },
+        obama:     { dt: 0.55, psi: 0.40, gr: 0.45, gp: 0.60, trigger: '0', note: 'Obama Era (2008–2016): Bifurcation point. ΔT rises (0.4 → 0.7) while post-2008 −ψ emerges.' },
+        us2025:    { dt: 0.95, psi: 0.80, gr: 0.45, gp: 0.90, trigger: '0', note: 'Current US State: Huge crack (High ΔT), High pressure (High −ψ), but Thick walls (Strong Economy).' },
+        recession: { dt: 0.95, psi: 0.80, gr: 0.70, gp: 0.20, trigger: '1', note: 'Thinning Walls: Economic recession collapses G_p, driving Rebel Ratio upward into 100% Ignition.' },
+        override:  { dt: 1.08, psi: 0.90, gr: 0.35, gp: 0.90, trigger: '0', note: 'Ideological Override: Even with thick economic walls (G_p = 0.90), extreme ΔT + −ψ drives saturated war risk.' }
+      };
+
+      // Build static SVG phase curve path (x from 54 to 614, y from 244 to 44)
+      var curvePath = document.getElementById('phase-curve-path');
+      if (curvePath) {
+        var pts = [];
+        for (var s = 0; s <= 100; s += 2) {
+          var x = 54 + (s / 100) * 560;
+          var y = 244 - (s / 100) * 200;
+          pts.push((s === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1));
+        }
+        curvePath.setAttribute('d', pts.join(' '));
+      }
+
+      function classifyPolarization(dt) {
+        if (dt < 0.35) return { label: 'Stage 1: Policy Disagreement', color: '#38b87c' };
+        if (dt < 0.65) return { label: 'Stage 2: Values Clash', color: '#48b8d0' };
+        if (dt <= 1.00) return { label: 'Stage 3: Fact Divergence', color: '#e6a93f' };
+        return { label: 'Stage 4: Dehumanization (Critical Precursor)', color: '#e4574f' };
+      }
+
+      function classifyPhase(pct) {
+        if (pct < 20) return { name: 'Stable (0–20%)', color: '#38b87c', vessel: 'Vessel Integrity: Intact' };
+        if (pct < 40) return { name: 'Strained (20–40%)', color: '#48b8d0', vessel: 'Vessel Integrity: Hairline Stress' };
+        if (pct < 60) return { name: 'Unstable (40–60%)', color: '#e6a93f', vessel: 'Vessel Integrity: Structural Fatigue' };
+        if (pct < 80) return { name: 'Pre-Kinetic (60–80%)', color: '#e47b3f', vessel: 'Vessel Integrity: Critical Crack' };
+        if (pct < 99.5) return { name: 'Ignition Phase (80–99%)', color: '#e4574f', vessel: 'Vessel Integrity: Saturated Field' };
+        return { name: 'Civil War (100%)', color: '#ff2e4c', vessel: 'Vessel Integrity: Rupture / Ignition' };
+      }
+
+      function updateSimulator(customNote) {
+        var dt = parseFloat(sliderDt.value);
+        var psi = parseFloat(sliderPsi.value);
+        var gr = parseFloat(sliderGr.value);
+        var gp = parseFloat(sliderGp.value);
+        var trig = selectTrigger.value;
+
+        var rawRatio = gr / gp;
+        // Effective ratio bounded at 1.60 for weighted vessel score while displaying exact raw ratio
+        var effRatio = Math.min(1.60, rawRatio);
+
+        var termDt = dt * 1.5;
+        var termPsi = psi * 1.0;
+        var termRatio = effRatio * 0.5;
+        var rawScore = (termDt + termPsi + termRatio) / 3.0;
+        var clampedPct = Math.min(100, Math.max(0, rawScore * 100));
+
+        // Readouts
+        document.getElementById('val-dt').textContent = dt.toFixed(2);
+        document.getElementById('val-psi').textContent = psi.toFixed(2);
+        document.getElementById('val-gr').textContent = gr.toFixed(2);
+        document.getElementById('val-gp').textContent = gp.toFixed(2);
+
+        var wallDesc = gp >= 0.70 ? 'Thick Walls' : (gp >= 0.40 ? 'Moderate Walls' : 'Thin Walls');
+        document.getElementById('val-ratio').textContent = rawRatio.toFixed(2) + ' (' + wallDesc + ')';
+
+        var dtStage = classifyPolarization(dt);
+        var dtLabelEl = document.getElementById('stage-dt-label');
+        dtLabelEl.textContent = dtStage.label;
+        dtLabelEl.style.color = dtStage.color;
+
+        var psiLabelEl = document.getElementById('stage-psi-label');
+        psiLabelEl.textContent = psi >= 0.6 ? 'Reflected into Resistance (\u03C3)' : (psi >= 0.3 ? 'Pressure Building' : 'Forward Legal Flow');
+
+        var phase = classifyPhase(clampedPct);
+        var readoutEl = document.getElementById('sim-pcw-readout');
+        var badgeEl = document.getElementById('sim-phase-badge');
+        readoutEl.textContent = clampedPct.toFixed(1) + '%';
+        readoutEl.style.color = phase.color;
+        badgeEl.textContent = phase.name;
+        badgeEl.style.color = phase.color;
+        document.getElementById('sim-vessel-status').textContent = phase.vessel;
+        document.getElementById('sim-vessel-status').style.color = phase.color;
+
+        // Trigger / Ignition evaluation (Threshold = 60% Pre-Kinetic / 80% Saturated)
+        var ignEl = document.getElementById('val-ignition');
+        var aboveThreshold = clampedPct >= 60;
+        if (trig !== '0' && aboveThreshold) {
+          ignEl.textContent = 'IGNITION ACTIVE';
+          ignEl.style.backgroundColor = 'rgba(228, 87, 79, 0.22)';
+          ignEl.style.color = '#ff4d4d';
+        } else if (aboveThreshold) {
+          ignEl.textContent = 'Saturated (Awaiting E_t)';
+          ignEl.style.backgroundColor = 'rgba(230, 169, 63, 0.18)';
+          ignEl.style.color = 'var(--accent-amber)';
+        } else if (trig !== '0') {
+          ignEl.textContent = 'Absorbed (Below Threshold)';
+          ignEl.style.backgroundColor = 'rgba(72, 184, 208, 0.16)';
+          ignEl.style.color = 'var(--accent-cyan)';
+        } else {
+          ignEl.textContent = 'Latent Field';
+          ignEl.style.backgroundColor = 'var(--bg-surface)';
+          ignEl.style.color = 'var(--text-muted)';
+        }
+
+        // SVG Cursor Update
+        var cx = 54 + (clampedPct / 100) * 560;
+        var cy = 244 - (clampedPct / 100) * 200;
+        var dot = document.getElementById('sim-marker-dot');
+        var halo = document.getElementById('sim-marker-halo');
+        var chX = document.getElementById('sim-crosshair-x');
+        var chY = document.getElementById('sim-crosshair-y');
+        if (dot && halo && chX && chY) {
+          dot.setAttribute('cx', cx.toFixed(1));
+          dot.setAttribute('cy', cy.toFixed(1));
+          dot.setAttribute('fill', phase.color);
+          halo.setAttribute('cx', cx.toFixed(1));
+          halo.setAttribute('cy', cy.toFixed(1));
+          halo.setAttribute('fill', phase.color);
+          chX.setAttribute('x1', cx.toFixed(1));
+          chX.setAttribute('y1', cy.toFixed(1));
+          chX.setAttribute('x2', cx.toFixed(1));
+          chX.setAttribute('y2', '244');
+          chY.setAttribute('x1', '54');
+          chY.setAttribute('y1', cy.toFixed(1));
+          chY.setAttribute('x2', cx.toFixed(1));
+          chY.setAttribute('y2', cy.toFixed(1));
+        }
+
+        // Force Breakdown Bars
+        document.getElementById('bar-dt-val').textContent = termDt.toFixed(3) + ' (max 1.80, weight 1.5)';
+        document.getElementById('bar-dt-fill').style.width = Math.min(100, (termDt / 1.8) * 100).toFixed(1) + '%';
+
+        document.getElementById('bar-psi-val').textContent = termPsi.toFixed(3) + ' (max 1.00, weight 1.0)';
+        document.getElementById('bar-psi-fill').style.width = Math.min(100, (termPsi / 1.0) * 100).toFixed(1) + '%';
+
+        document.getElementById('bar-ratio-val').textContent = termRatio.toFixed(3) + ' (raw G_r/G_p = ' + rawRatio.toFixed(2) + ', weight 0.5)';
+        document.getElementById('bar-ratio-fill').style.width = Math.min(100, (termRatio / 0.8) * 100).toFixed(1) + '%';
+
+        document.getElementById('sim-live-formula').textContent =
+          'P_CW = [ (' + dt.toFixed(2) + ' \u00D7 1.5) + (' + psi.toFixed(2) + ' \u00D7 1.0) + (' + effRatio.toFixed(2) + ' \u00D7 0.5) ] / 3 = ' +
+          rawScore.toFixed(3) + ' \u2192 ' + clampedPct.toFixed(1) + '% [' + phase.name + ']';
+
+        var diagEl = document.getElementById('sim-diagnosis-text');
+        if (customNote) {
+          diagEl.textContent = customNote;
+        } else if (dt > 0.9 && psi > 0.75 && gp > 0.7) {
+          diagEl.textContent = 'High \u0394T + High -\u03C8 with thick economic walls: Ideological Override risk dominates even without immediate recession.';
+        } else if (gp < 0.35 && gr > 0.5) {
+          diagEl.textContent = 'Opportunity Cost (G_p) is collapsing: Rebel Ratio approaches critical levels, thinning vessel walls.';
+        } else if (clampedPct < 25) {
+          diagEl.textContent = 'Low narrative distance and open legal potentiality keep the vessel safely within the Stable regime.';
+        } else {
+          diagEl.textContent = 'Active strain across Reality Polarization (\u0394T), Blocked Will (-\u03C8), and Rebel Ratio (G_r/G_p).';
+        }
+      }
+
+      [sliderDt, sliderPsi, sliderGr, sliderGp, selectTrigger].forEach(function (el) {
+        if (!el) return;
+        el.addEventListener('input', function () {
+          presetBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          updateSimulator();
+        });
+      });
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-preset');
+          var p = presets[key];
+          if (!p) return;
+          presetBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          sliderDt.value = p.dt;
+          sliderPsi.value = p.psi;
+          sliderGr.value = p.gr;
+          sliderGp.value = p.gp;
+          selectTrigger.value = p.trigger;
+          updateSimulator(p.note);
+        });
+      });
+
+      updateSimulator(presets.us2025.note);
+
+      // --- 8. US Case Filter Chips ---
+      var filterChips = Array.prototype.slice.call(document.querySelectorAll('[data-case-filter]'));
+      var caseCards = Array.prototype.slice.call(document.querySelectorAll('#us-cases-grid article'));
+      filterChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var tag = chip.getAttribute('data-case-filter');
+          filterChips.forEach(function (c) { c.classList.remove('is-active'); });
+          chip.classList.add('is-active');
+          caseCards.forEach(function (card) {
+            var tags = (card.getAttribute('data-tags') || '').split(' ');
+            var show = tag === 'all' || tags.indexOf(tag) !== -1;
+            card.style.display = show ? '' : 'none';
+          });
+        });
+      });
+
+      // --- 9. Trust vs Coercion & Propaganda Widget (Section 11) ---
+      var sliderTrust = document.getElementById('slider-trust');
+      var sliderPropInt = document.getElementById('slider-prop-int');
+      var sliderPropExt = document.getElementById('slider-prop-ext');
+
+      function updateTrustLab() {
+        if (!sliderTrust || !sliderPropInt || !sliderPropExt) return;
+        var t = parseFloat(sliderTrust.value);
+        var c = Math.max(0, 1 - t);
+        var pi = parseFloat(sliderPropInt.value);
+        var pe = parseFloat(sliderPropExt.value);
+        var pSum = pi + pe;
+        var anarchyIdx = 1 / t;
+
+        document.getElementById('val-trust').textContent = t.toFixed(2);
+        document.getElementById('val-coercion').textContent = c.toFixed(2);
+        document.getElementById('val-prop-int').textContent = pi.toFixed(2);
+        document.getElementById('val-prop-ext').textContent = pe.toFixed(2);
+        document.getElementById('val-prop-sum').textContent = pSum.toFixed(2);
+        document.getElementById('val-anarchy-idx').textContent = anarchyIdx.toFixed(2) + '\u00D7';
+
+        var badge = document.getElementById('trust-regime-badge');
+        if (t >= 0.70) {
+          badge.textContent = 'High Trust \u2192 Low Coercion';
+          badge.style.backgroundColor = 'rgba(56, 184, 124, 0.16)';
+          badge.style.color = '#38b87c';
+        } else if (t >= 0.25) {
+          badge.textContent = 'Contested Legitimacy';
+          badge.style.backgroundColor = 'rgba(230, 169, 63, 0.16)';
+          badge.style.color = '#e6a93f';
+        } else {
+          badge.textContent = 'Trust \u2192 0: Occupation State';
+          badge.style.backgroundColor = 'rgba(228, 87, 79, 0.20)';
+          badge.style.color = '#e4574f';
+        }
+      }
+
+      [sliderTrust, sliderPropInt, sliderPropExt].forEach(function (el) {
+        if (el) el.addEventListener('input', updateTrustLab);
+      });
+      updateTrustLab();
+
+      // --- 10. KaTeX Auto-Render (Strictly $$, \(...\), \[...\] only) ---
+      function renderAllMath() {
+        if (typeof window.renderMathInElement === 'function') {
+          window.renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        renderAllMath();
+      } else {
+        window.addEventListener('load', renderAllMath);
+      }
+    })();
+  </script>
+</body>
+
+</html>

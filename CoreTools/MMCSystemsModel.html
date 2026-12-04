@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Maximizer-Minimizer-Compliant (MMC) Systems Model | WWSUTRU</title>
+  <meta name="description" content="The Maximizer-Minimizer-Compliant (MMC) Systems Model">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('wwsutru_broadsheet_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root,
+    html[data-theme="dark"] {
+      --bg-paper: #111215;
+      --bg-surface: #181a1f;
+      --bg-elevated: #20232b;
+      --bg-topbar: rgba(17, 18, 21, 0.90);
+      --text-primary: #ede9df;
+      --text-secondary: #b4b8c2;
+      --text-muted: #828794;
+      --border-hairline: rgba(237, 233, 223, 0.13);
+      --border-strong: rgba(237, 233, 223, 0.30);
+      --accent-crimson: #e04f47;
+      --accent-amber: #e2a43b;
+      --accent-quote-bg: rgba(224, 79, 71, 0.08);
+      --table-stripe: rgba(237, 233, 223, 0.03);
+      --shadow-scroll-rgb: 17, 18, 21;
+      --sheet-backdrop: rgba(8, 9, 12, 0.72);
+      --pill-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    html[data-theme="light"] {
+      --bg-paper: #f4f1ea;
+      --bg-surface: #eae5da;
+      --bg-elevated: #fbf9f4;
+      --bg-topbar: rgba(244, 241, 234, 0.92);
+      --text-primary: #17181b;
+      --text-secondary: #40444e;
+      --text-muted: #646975;
+      --border-hairline: rgba(23, 24, 27, 0.14);
+      --border-strong: rgba(23, 24, 27, 0.34);
+      --accent-crimson: #a8241e;
+      --accent-amber: #9e6208;
+      --accent-quote-bg: rgba(168, 36, 30, 0.06);
+      --table-stripe: rgba(23, 24, 27, 0.035);
+      --shadow-scroll-rgb: 244, 241, 234;
+      --sheet-backdrop: rgba(23, 24, 27, 0.48);
+      --pill-shadow: 0 10px 28px rgba(23, 24, 27, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-editorial { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; }
+    .font-mono-meta { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--accent-crimson) 0%, var(--accent-amber) 100%);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    .broadsheet-topbar {
+      background-color: var(--bg-topbar);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .masthead-double-rule {
+      border-top: 3px solid var(--text-primary);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .masthead-bottom-rule {
+      border-bottom: 2px solid var(--text-primary);
+    }
+
+    .broadsheet-prose {
+      max-width: 68ch;
+      width: 100%;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(1.0625rem, 0.3vw + 0.98rem, 1.125rem);
+      line-height: 1.72;
+      color: var(--text-primary);
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .broadsheet-prose > :first-child { margin-top: 0; }
+
+    .broadsheet-prose p {
+      margin-top: 0;
+      margin-bottom: 1.35rem;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose strong { font-weight: 700; color: var(--text-primary); }
+    .broadsheet-prose em { font-style: italic; }
+
+    .broadsheet-prose a {
+      color: var(--accent-crimson);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      word-break: break-word;
+      transition: color 0.15s ease;
+    }
+    .broadsheet-prose a:hover { color: var(--accent-amber); }
+
+    .broadsheet-prose h1,
+    .broadsheet-prose h2,
+    .broadsheet-prose h3,
+    .broadsheet-prose h4 {
+      font-family: 'Newsreader', Georgia, serif;
+      color: var(--text-primary);
+      scroll-margin-top: 5.25rem;
+      letter-spacing: -0.015em;
+    }
+
+    .broadsheet-prose h2 {
+      font-size: clamp(1.45rem, 1.8vw + 1.0rem, 1.92rem);
+      font-weight: 600;
+      line-height: 1.22;
+      margin-top: 2.75rem;
+      margin-bottom: 1.05rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-strong);
+      position: relative;
+    }
+
+    .broadsheet-prose h2::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 3.25rem;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-crimson), var(--accent-amber));
+    }
+
+    .broadsheet-prose h3 {
+      font-size: clamp(1.2rem, 1vw + 0.92rem, 1.44rem);
+      font-weight: 600;
+      line-height: 1.28;
+      margin-top: 2.0rem;
+      margin-bottom: 0.72rem;
+    }
+
+    .broadsheet-prose h4 {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.35;
+      margin-top: 1.55rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent-amber);
+    }
+
+    #article-content > p:first-of-type::first-letter,
+    #article-content > h2:first-of-type + p::first-letter {
+      font-family: 'Newsreader', Georgia, serif;
+      float: left;
+      font-size: 3.75rem;
+      line-height: 0.82;
+      font-weight: 700;
+      padding-top: 0.25rem;
+      padding-right: 0.65rem;
+      padding-bottom: 0.1rem;
+      color: var(--accent-crimson);
+    }
+
+    .broadsheet-prose ul,
+    .broadsheet-prose ol {
+      margin-top: 0.25rem;
+      margin-bottom: 1.4rem;
+      padding-left: 1.45rem;
+    }
+
+    .broadsheet-prose ul { list-style: none; }
+
+    .broadsheet-prose ul > li {
+      position: relative;
+      margin-bottom: 0.68rem;
+      padding-left: 0.25rem;
+    }
+
+    .broadsheet-prose ul > li::before {
+      content: "";
+      position: absolute;
+      left: -1.15rem;
+      top: 0.68em;
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-crimson);
+      transform: rotate(45deg);
+    }
+
+    .broadsheet-prose ul ul { margin-top: 0.5rem; margin-bottom: 0.45rem; }
+    .broadsheet-prose ul ul > li::before {
+      background-color: transparent;
+      border: 1.5px solid var(--accent-amber);
+      width: 6px;
+      height: 6px;
+      transform: none;
+      border-radius: 9999px;
+    }
+
+    .broadsheet-prose ol { list-style-type: decimal; }
+    .broadsheet-prose ol > li { margin-bottom: 0.68rem; padding-left: 0.25rem; }
+    .broadsheet-prose ol > li::marker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose hr {
+      border: 0;
+      height: 1px;
+      background: var(--border-hairline);
+      margin: 2.3rem 0;
+      position: relative;
+      overflow: visible;
+    }
+
+    .broadsheet-prose hr::after {
+      content: "◆";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 0 0.75rem;
+      background-color: var(--bg-paper);
+      color: var(--accent-amber);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      transition: background-color 0.25s ease;
+    }
+
+    .broadsheet-prose blockquote {
+      margin: 1.9rem 0;
+      padding: 1.1rem 1.35rem;
+      background-color: var(--accent-quote-bg);
+      border-left: 4px solid var(--accent-crimson);
+      border-top: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.08rem, 0.6vw + 0.96rem, 1.25rem);
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose blockquote p:last-child { margin-bottom: 0; }
+
+    .broadsheet-prose code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.87em;
+      padding: 0.14em 0.38em;
+      border-radius: 3px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose pre {
+      margin: 1.65rem 0;
+      padding: 1rem 1.15rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-amber);
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-prose pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table-shell {
+      margin: 1.8rem 0;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .broadsheet-table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+    }
+
+    .table-scroll-container { position: relative; width: 100%; }
+    .table-scroll-viewport { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    .table-scroll-container::before,
+    .table-scroll-container::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 2;
+    }
+    .table-scroll-container::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container.can-scroll-left::before { opacity: 1; }
+    .table-scroll-container.can-scroll-right::after { opacity: 1; }
+
+    .broadsheet-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-table thead th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-amber);
+      background-color: var(--bg-elevated);
+      padding: 0.75rem 0.9rem;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .broadsheet-table tbody td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table tbody tr:nth-child(even) { background-color: var(--table-stripe); }
+    .broadsheet-table tbody tr:last-child td { border-bottom: none; }
+
+    @media (max-width: 639px) {
+      .broadsheet-table-shell.is-stacked .table-scroll-container::before,
+      .broadsheet-table-shell.is-stacked .table-scroll-container::after { display: none; }
+      .broadsheet-table-shell.is-stacked .table-scroll-viewport { overflow-x: visible; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table { min-width: 0; display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table thead { display: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody { display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody tr {
+        display: block;
+        padding: 0.75rem 0.9rem;
+        border-bottom: 1px solid var(--border-strong);
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td {
+        display: grid;
+        grid-template-columns: 7.5rem 1fr;
+        gap: 0.65rem;
+        padding: 0.35rem 0;
+        border-bottom: 1px dashed var(--border-hairline);
+        font-size: 0.9rem;
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td:last-child { border-bottom: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td::before {
+        content: attr(data-label);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--accent-amber);
+        padding-top: 0.15rem;
+      }
+    }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.5rem 0.25rem;
+      margin: 1rem 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 0.36rem 0 0.36rem 0.75rem;
+      border-left: 2px solid var(--border-hairline);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      line-height: 1.38;
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .toc-link:hover { color: var(--text-primary); border-left-color: var(--border-strong); }
+    .toc-link.is-sub { padding-left: 1.3rem; font-size: 0.79rem; }
+    .toc-link.is-active { color: var(--text-primary); font-weight: 600; border-left-color: var(--accent-crimson); }
+
+    .mobile-toc-pill {
+      position: fixed;
+      right: 1rem;
+      bottom: max(1.15rem, env(safe-area-inset-bottom));
+      z-index: 45;
+      min-height: 44px;
+      padding: 0.55rem 0.95rem;
+      border-radius: 9999px;
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--pill-shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    @media (min-width: 1024px) { .mobile-toc-pill { display: none; } }
+
+    .bottom-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: var(--sheet-backdrop);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .bottom-sheet-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+    .bottom-sheet-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 55;
+      max-height: 76vh;
+      background-color: var(--bg-elevated);
+      border-top: 2px solid var(--accent-crimson);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.45);
+      transform: translateY(105%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    .bottom-sheet-panel.is-open { transform: translateY(0); }
+
+    .utility-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+    .utility-btn:hover { border-color: var(--accent-amber); }
+
+    @media print {
+      .broadsheet-topbar, #reading-progress, .mobile-toc-pill, .bottom-sheet-backdrop, .bottom-sheet-panel, aside#desktop-toc-rail { display: none !important; }
+      html, body { background: #ffffff !important; color: #000000 !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <header class="broadsheet-topbar sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html"
+           class="font-mono-meta text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border transition-colors shrink-0"
+           style="border-color: var(--border-hairline); color: var(--text-primary); background-color: var(--bg-surface);">
+          <span aria-hidden="true">←</span>
+          <span>Core Tools</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle"
+                type="button"
+                class="utility-btn"
+                aria-label="Toggle daylight print or dark charcoal reading mode"
+                aria-pressed="false">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span id="theme-label">Daylight</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-24">
+    <section aria-label="Article Masthead" class="mb-10 sm:mb-12">
+      <div class="masthead-double-rule py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono-meta text-[11px] sm:text-xs uppercase tracking-[0.12em]">
+        <span style="color: var(--accent-crimson); font-weight: 600;">Core Tools</span>
+        <span class="flex items-center gap-2" style="color: var(--text-secondary);">
+          
+          <span id="meta-reading-time">— min read</span>
+          <span aria-hidden="true">·</span>
+          <span id="meta-word-count">— words</span>
+        </span>
+      </div>
+
+      <div class="py-6 sm:py-8 masthead-bottom-rule">
+        <h1 class="font-editorial font-bold tracking-tight"
+            style="font-size: clamp(1.9rem, 4vw + 0.75rem, 3.05rem); line-height: 1.12; color: var(--text-primary);">
+          The Maximizer-Minimizer-Compliant (MMC) Systems Model
+        </h1>
+        
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-10 xl:gap-14 items-start">
+      <aside id="desktop-toc-rail"
+             aria-label="Table of Contents"
+             class="hidden lg:block sticky top-20 self-start max-h-[calc(100vh-6rem)] overflow-y-auto pr-2">
+        <div class="font-mono-meta text-[11px] uppercase tracking-[0.14em] mb-3 pb-2 border-b"
+             style="color: var(--accent-amber); border-color: var(--border-hairline);">
+          Contents
+        </div>
+        <nav id="desktop-toc" class="space-y-0.5"></nav>
+      </aside>
+
+      <main class="min-w-0">
+        <article id="article-content" class="broadsheet-prose">
+          <h2>Core Premise</h2>
+<p>Traditional political and economic frameworks analyze human behavior through the lens of formal institutions—such as parties, markets, currencies, and legal codes. The <strong>Maximizer-Minimizer-Compliant (MMC) Systems Model</strong> operates one layer deeper. It models society as a thermodynamic and informational system governed by three foundational dynamics: <strong>net capacity generation</strong>, <strong>parasitic extraction</strong>, and <strong>signal-driven compliance</strong>.</p>
+<p>By stripping away historical branding and ideological rhetoric, the model evaluates any social structure, institution, or policy based on its measurable impact on real human capacity and freedom of choice.</p>
+<h2>1. The Three Foundational Behavioral Roles</h2>
+<p>Every human group—from a small team to a nation-state—is shaped by the interaction of three distinct behavioral modes:</p>
+<h3>Maximizers ( \(v_{\text{max}}\) )</h3>
+<ul>
+<li><strong>Behavioral Signature:</strong> Productive, constructive, inclusive, and generative.</li>
+<li><strong>Systemic Function:</strong> Maximizers focus on positive-sum outcomes. They build infrastructure, solve root problems, create knowledge, and expand the total pool of resources and capabilities available to everyone.</li>
+<li><strong>Structural Vulnerability:</strong> Because maximizers operate in good faith and prioritize solving problems over manipulating rules, they are vulnerable to exploitation by actors who weaponize social norms and procedural trust.</li>
+</ul>
+<h3>Minimizers ( \(v_{\text{min}}\) )</h3>
+<ul>
+<li><strong>Behavioral Signature:</strong> Reductive, regressive, exclusionary, and extractive.</li>
+<li><strong>Systemic Function:</strong> Minimizers operate on a zero-sum worldview—normalized through axioms such as <em>&quot;it is a dog-eat-dog world&quot;</em> or <em>&quot;survival of the fittest.&quot;</em> Rather than generating new value, they seek to capture existing surplus, concentrate power, and restrict access for others (<em>&quot;if they cannot have it their way, no one can&quot;</em>).</li>
+<li><strong>The Parasitic Flaw:</strong> Minimizers extract more capacity than they generate. Consequently, they are structurally dependent on maximizers to innovate, produce resources, and solve crises. If minimizers extract too rapidly or suppress too many maximizers, the host system runs out of surplus and collapses.</li>
+<li><strong>Camouflage &amp; The Veil of Decorum:</strong> In a rule-of-law society, overt physical coercion triggers immediate retaliation. Smart minimizers adapt by operating behind the veil of procedural norms, legal loopholes, and social decorum. They engineer problems they are legally permitted to create, knowing maximizers will absorb the cost of fixing them rather than break rules or escalate into physical conflict.</li>
+<li><strong>Civilizational Scaling:</strong> Minimizing strategies scale proportionally to the capacity of the host civilization. A local minimizer manufactures small-scale friction to extract from a community; an actor seeking geopolitical power must manufacture systemic crises at a national or global scale—carefully pacing their extraction so it never crosses the threshold that triggers a unified immune response from the host population.</li>
+</ul>
+<h3>The Compliant ( \(v_c\) )</h3>
+<ul>
+<li><strong>Behavioral Signature:</strong> Reactive, consensus-seeking, and signal-dependent.</li>
+<li><strong>Systemic Function:</strong> The compliant are neither inherently generative nor inherently predatory; they align with whichever group projects the loudest, clearest, or safest social signal.</li>
+<li><strong>Kinetic Mass:</strong> The compliant represent the decisive mass of any society. Because minimizers are universally disliked when exposed, any successful minimizer must disguise themselves as a maximizer—at least on behalf of their target audience—to capture the loyalty of the compliant.</li>
+</ul>
+<h2>2. The Behavioral Vector Spectrum</h2>
+<p>Rather than sorting individuals into rigid, permanent castes, every actor in a society occupies a dynamic position within a three-dimensional behavioral state space at any given time  \(t\) :</p>
+<p>$$
+\vec{v}(t) = [v_{\text{min}}(t), v_c(t), v_{\text{max}}(t)]
+$$</p>
+<p>where each component represents the proportion of an actor's behavior allocated to minimizing ( \(v_{\text{min}}\) ), compliance ( \(v_c\) ), and maximizing ( \(v_{\text{max}}\) ), constrained by:</p>
+<p>$$
+v_{\text{min}}(t) + v_c(t) + v_{\text{max}}(t) = 1, \quad v_i(t) \ge 0
+$$</p>
+<h3>Environmental Forces &amp; State Transitions</h3>
+<p>An individual's vector is continuously pushed and pulled by surrounding system conditions:</p>
+<ul>
+<li><strong>Truth Saturation Pulls Toward</strong> \(v_{\text{max}}\) <strong>:</strong> In high-clarity environments where cause and effect are transparent, generative solutions are visibly superior and extraction is immediately exposed. Under these conditions, compliant weight ( \(v_c\) ) naturally migrates toward maximizing behavior ( \(v_{\text{max}}\) ).</li>
+<li><strong>Fatigue and Scarcity Push Toward</strong> \(v_c\) <strong>and</strong> \(v_{\text{min}}\) <strong>:</strong> Operating as a maximizer requires high cognitive energy, agency, and trust. When an environment is flooded with chronic stress, economic insecurity, and contradictory noise, actors experience exhaustion—retreating into passive compliance ( \(v_c\) ) or defensive, survival-driven minimizing ( \(v_{\text{min}}\) ) to protect their immediate circle.</li>
+<li><strong>Tribal Lock-In (Motivated Reasoning):</strong> Once a minimizer convinces a bloc of compliant actors that they are <em>&quot;maximizing for our team,&quot;</em> those compliant actors invest their own cognitive energy performing mental gymnastics to rationalize erratic, self-harming, or destructive leadership decisions.</li>
+</ul>
+<h2>3. Information Terraforming &amp; Systemic Misdirection</h2>
+<p>A minimizer cannot survive in a solution environment saturated with truth. If foundational problems are permanently solved and information flows without friction, any remaining dysfunction is immediately traceable to its architect.</p>
+<p>Just as an organism alters its physical habitat to survive, minimizers <strong>terraform their informational environment</strong>—deliberately lowering the saturation and flow rate of truth by injecting artificial complexity, ambiguity, and emotional noise into societal systems.</p>
+<h3>Core Mechanics of Environmental Control</h3>
+<ol>
+<li><strong>Piecemeal &amp; Handicapped Solutions:</strong> Instead of resolving structural bottlenecks, minimizing governance releases watered-down policies engineered to remain incomplete (such as financialized funds or symbolic subsidies that leave root supply constraints untouched). Keeping the underlying crisis alive ensures ongoing public dependency and preserves political leverage.</li>
+<li><strong>The Smokescreen Effect:</strong> When an extractive policy or institutional transfer is underway, illogical or absurd public controversies are amplified to consume media bandwidth and public outrage, diverting scrutiny away from quiet structural changes.</li>
+<li><strong>The Good-Cop, Bad-Cop, Crazy-Cop Cycle:</strong> When two dominant political factions deliver equally stagnant outcomes, voters defect toward alternatives. To reset the duopoly, the system relies on stark behavioral contrast: if one faction makes an objectively irrational, self-destructive move (<em>&quot;standing in fire&quot;</em>), the merely mediocre or subtly extractive faction appears responsible by comparison and recaptures the compliant majority.</li>
+<li><strong>Weaponized Exhaustion:</strong> Sustained outrage and contradiction induce civic fatigue. A population that is perpetually angry, confused, and exhausted lacks the bandwidth to organize as maximizers, defaulting to compliant tribalism.</li>
+</ol>
+<h2>4. Ex-Ante Projection vs. Ex-Post Failure</h2>
+<p>Distinguishing genuine engineering mistakes from deliberate extraction does not require reading minds. It requires auditing a policy's <strong>ex-ante predictive trajectory</strong> (what first-principles analysis projected at the moment of design) alongside its <strong>ex-post feedback response</strong> (how architects react when friction emerges).</p>
+<table>
+<thead>
+<tr>
+<th>Diagnostic Dimension</th>
+<th>Maximizing Design (Success)</th>
+<th>Honest Design Failure (Flawed Execution)</th>
+<th>Projected Dysfunction (Minimizing Design)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ex-Ante Projection</td>
+<td>Models clearly show root-cause resolution and net capacity growth.</td>
+<td>Models project net capacity growth, but overlook complex edge cases.</td>
+<td>Basic math shows the design cannot solve the root problem and preserves bottlenecks.</td>
+</tr>
+<tr>
+<td>Complexity-to-Utility Ratio</td>
+<td>As simple and transparent as the physical problem allows.</td>
+<td>Moderate complexity aimed at solving technical constraints.</td>
+<td>High artificial complexity, opaque intermediaries, and legal loopholes.</td>
+</tr>
+<tr>
+<td>Ex-Post Response to Failure</td>
+<td>Friction is minimized; system scales cleanly.</td>
+<td>Architects treat failure as diagnostic data, admit flaws, and iterate rapidly.</td>
+<td>Architects deflect blame, demand more funding/power, and add new layers of rules.</td>
+</tr>
+<tr>
+<td>Beneficiary of Failure</td>
+<td>No one profits from failure; success creates shared surplus.</td>
+<td>Everyone loses when the design underperforms.</td>
+<td>Specific gatekeepers, rent-seekers, or political factions gain leverage from the ongoing crisis.</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Deterministic Option-Space Expansion</h2>
+<p>To eliminate subjective ideological disputes over what constitutes &quot;good&quot; governance, the MMC model evaluates actions by their deterministic physical and social consequences. Every policy or institutional rule alters the <strong>accessible option space</strong> ( \(\Omega\) ) available to the population—the set of viable, non-destructive choices, capabilities, and degrees of freedom individuals can actually exercise.</p>
+<p>Let  \(\vert{}\Omega(t)\vert{}\)  represent the effective size of the population's accessible option space at time  \(t\) :</p>
+<ul>
+<li><strong>Maximizing Effect (</strong> \(\Delta \vert{}\Omega\vert{} > 0\) <strong>):</strong></li>
+</ul>
+<p>$$
+\Delta \vert{}\Omega\vert{} = \vert{}\Omega(t_1)\vert{} - \vert{}\Omega(t_0)\vert{} > 0
+$$</p>
+<p>An action deterministically expands the range of viable life paths, economic agency, and self-determination across the broader population without exporting hidden debt or systemic fragility onto the future.</p>
+<ul>
+<li><strong>Minimizing Effect (</strong> \(\Delta \vert{}\Omega\vert{} < 0\) <strong>):</strong></li>
+</ul>
+<p>$$
+\Delta \vert{}\Omega\vert{} = \vert{}\Omega(t_1)\vert{} - \vert{}\Omega(t_0)\vert{} < 0
+$$</p>
+<p>An action narrows viable options for the general public—through artificial scarcity, gatekeeping, debt traps, or regulatory friction—in order to concentrate optionality and rent-extraction power within a smaller group.</p>
+<h2>6. Resolving Intertemporal Option Trade-Offs</h2>
+<p>A critical boundary condition arises when an action restricts immediate choices at  \(t_0\)  ( \(\Delta \vert{}\Omega(t_0)\vert{} < 0\) ) in order to prevent systemic collapse or unlock vastly greater freedom at  \(t_1\)  ( \(\Delta \vert{}\Omega(t_1)\vert{} > 0\) )—for example, enforcing ecological conservation limits, retiring national debt, or dismantling a fragile monopoly.</p>
+<p>To evaluate choices across time horizons without falling prey to minimizers who demand permanent sacrifice on false promises, the model evaluates the <strong>Net Intertemporal Option Sum</strong> ( \(\Phi\) ) across  \(N\)  future time intervals:</p>
+<p>$$
+\Phi = \sum_{k=1}^{N} \gamma^{k-1} \, \Delta \vert{}\Omega(t_k)\vert{}
+$$</p>
+<p>where  \(\gamma \in (0, 1]\)  is a sustainability factor ensuring future generations' option spaces are not discounted to zero. For a short-term restriction ( \(\Delta \vert{}\Omega(t_0)\vert{} < 0\) ) to qualify as a genuine maximizing investment ( \(\Phi > 0\) ), it must pass three structural tests:</p>
+<ol>
+<li><strong>Direct Causal Coupling:</strong> There must be a transparent, verifiable physical or institutional mechanism converting the short-term constraint into long-term capacity (e.g., observable infrastructure build-out or measurable resource recovery), rather than routing extracted value through unaccountable intermediaries.</li>
+<li><strong>Symmetry of Sacrifice:</strong> The architects and institutional elites enforcing the short-term restriction must bear proportional constraints at  \(t_0\) . If the public's options shrink while the architects' options expand, the policy is extractive.</li>
+<li><strong>Hard Sunset &amp; Milestone Triggers:</strong> Any restriction on  \(\Omega\)  must be bound to objective, measurable completion thresholds that automatically dissolve the restriction once target capacity is achieved—preventing &quot;temporary&quot; controls from hardening into permanent extraction.</li>
+</ol>
+<h2>7. Real-World Example: Australian Laws in Late 2026</h2>
+<p>Looking at Australian federal politics in late November and early December 2026 shows how the MMC model works in real life. Instead of sticking to fixed teams, Labor, the Coalition (Liberal and Nationals), and the Greens teamed up in opposite ways within a single week. This happened right around the 28 November 2026 Victorian state election, where voters moved away from traditional loyalties—the Liberals won government, Labor won fewer lower-house seats than the Greens, and One Nation gained more first-choice votes.</p>
+<h3>Case A: The Domestic Gas Reservation Bill 2026 (Labor + Coalition vs. Greens)</h3>
+<p>In late November 2026, Labor and the Coalition worked together in the Senate to pass the <em>Domestic Gas Reservation Bill 2026</em>. Under this law, major gas exporters must keep <strong>up to 20%</strong> of their gas for Australian homes and businesses starting on 1 January 2028.</p>
+<ul>
+<li><strong>How each side explained it:</strong></li>
+<li><strong>Labor &amp; the Coalition (Maximizer view):</strong> Industry Minister Tim Ayres said the law is a balanced way to secure local gas supplies and lower energy bills without scaring away international buyers. Coalition members, including Nationals Senator Bridget McKenzie, supported the bill after adding special exemptions for Western Australia and an investment review. They argued these rules protect the economy in the long run ( \(\Phi > 0\) ).</li>
+<li><strong>The Greens (Minimizer view):</strong> Greens Senator David Shoebridge voted against the bill after his proposal for a 25% export tax failed. He argued that saying <em>&quot;up to 20%&quot;</em> instead of setting a strict minimum, waiting until 2028 to start, leaving out existing export contracts, and giving ministers too much personal choice makes the law weak. In MMC terms, he saw it as a watered-down rule that protects big gas companies' profits rather than fixing high energy bills.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>MMC Check</th>
+<th>Gas Reservation Bill 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Early Design Check (Ex-Ante)</td>
+<td>The rules leave room for doubt. Because existing contracts are exempt and the &quot;up to 20%&quot; limit is flexible, consumers will see almost no price drop right now ( \(t_0\) ). Future benefits after 2028 depend entirely on whether ministers choose to enforce the limit strictly.</td>
+</tr>
+<tr>
+<td>Complexity vs. Usefulness</td>
+<td>High complexity for unclear results. Special rules for Western Australia, flexible caps, and review steps were added to keep gas companies happy.</td>
+</tr>
+<tr>
+<td>Change in Options ( \(\Delta \vert{}\Omega\vert{}\) )</td>
+<td>Almost zero immediate benefit ( \(\Delta \vert{}\Omega(t_0)\vert{} \approx 0\) ) for households and businesses before 2028. Long-term value ( \(\Phi\) ) depends on whether future governments actually use the rules to lower prices.</td>
+</tr>
+</tbody>
+</table>
+<h3>Case B: The Australia–EU Free Trade Agreement (Labor + Greens vs. Coalition)</h3>
+<p>Just days later, on 1 December 2026, the Greens (through Senator Sarah Hanson-Young) agreed to back Labor's Australia–European Union Free Trade Agreement. This deal removes import taxes (tariffs) on 98% of Australian goods sold to the EU—including better access for Australian beef and sheep meat—and cuts the 5% tax on European cars sold in Australia. It also legally ties the trade deal to Australia's Paris Agreement climate goals.</p>
+<ul>
+<li><strong>How each side explained it:</strong></li>
+<li><strong>Labor, Business &amp; the Greens (Maximizer &amp; Long-Term view):</strong> Government estimates show the deal could add up to $7.8 billion to Australia's economy by 2030, giving businesses and shoppers more choices ( \(\Delta \vert{}\Omega_{\text{trade}}\vert{} > 0\) ). The Greens supported the deal because the EU can cancel trade benefits if Australia breaks its climate promises. They argued this protects the environment and future generations' options ( \(\Phi > 0\) ).</li>
+<li><strong>The Coalition (Option-Limiting view):</strong> Liberal Leader Angus Taylor and Nationals Leader Matt Canavan opposed the deal. They argued that letting foreign trade penalties punish Australia over climate rules takes away future Australian governments' freedom to set their own energy and climate policies ( \(\Delta \vert{}\Omega_{\text{sovereignty}}\vert{} < 0\) ). They were also unhappy with the terms for Australian farmers and steelmakers.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>MMC Check</th>
+<th>Australia–EU Free Trade Agreement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Early Design Check (Ex-Ante)</td>
+<td>Cutting taxes across 27 EU countries clearly creates new export and shopping options ( \(\Delta \vert{}\Omega_{\text{trade}}\vert{} > 0\) ), while linking trade access to strict climate rules.</td>
+</tr>
+<tr>
+<td>Complexity vs. Usefulness</td>
+<td>Simple tax cuts on goods, combined with strict legal rules tying trade to climate targets.</td>
+</tr>
+<tr>
+<td>Long-Term Trade-Off ( \(\Phi\) )</td>
+<td>Shows a clear clash between two types of freedom: protecting a safe climate for the future (stopping future governments from weakening climate goals) versus keeping democratic freedom for future parliaments to change laws without foreign trade penalties.</td>
+</tr>
+</tbody>
+</table>
+<h3>Main Lesson</h3>
+<p>Looking at both laws side by side confirms a key point of the MMC model. Political parties do not stay purely &quot;maximizer&quot; or &quot;minimizer&quot; all the time—they switch partners depending on the issue. More importantly, each party describes the exact same rules in opposite ways: the supporters call them smart protections for the future ( \(\Phi > 0\) ), while the critics call them traps that limit people's freedom ( \(\Delta \vert{}\Omega\vert{} < 0\) ).</p>
+
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <button id="mobile-toc-pill"
+          type="button"
+          class="mobile-toc-pill"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="mobile-toc-sheet">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <line x1="4" y1="6" x2="20" y2="6"></line>
+      <line x1="4" y1="12" x2="15" y2="12"></line>
+      <line x1="4" y1="18" x2="18" y2="18"></line>
+    </svg>
+    <span>Sections</span>
+    <span id="mobile-toc-progress"
+          class="px-1.5 py-0.5 rounded text-[10px]"
+          style="background-color: var(--accent-quote-bg); color: var(--accent-amber);">
+      1/1
+    </span>
+  </button>
+
+  <div id="mobile-toc-backdrop" class="bottom-sheet-backdrop" aria-hidden="true"></div>
+  <div id="mobile-toc-sheet"
+       class="bottom-sheet-panel"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="mobile-toc-title"
+       aria-hidden="true">
+    <div class="flex justify-center pt-2.5 pb-1">
+      <span class="w-10 h-1 rounded-full" style="background-color: var(--border-strong);"></span>
+    </div>
+    <div class="px-5 py-3 flex items-center justify-between border-b"
+         style="border-color: var(--border-hairline);">
+      <div>
+        <h2 id="mobile-toc-title" class="font-mono-meta text-xs uppercase tracking-[0.12em] font-semibold"
+            style="color: var(--accent-amber);">
+          Contents
+        </h2>
+        <p id="mobile-sheet-meta" class="font-mono-meta text-[11px] mt-0.5" style="color: var(--text-muted);">
+          Jump to section
+        </p>
+      </div>
+      <button id="mobile-toc-close" type="button" class="utility-btn" aria-label="Close sections menu">Close ✕</button>
+    </div>
+    <nav id="mobile-toc-list" class="overflow-y-auto px-5 py-3 space-y-1"></nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      var themeLabel = document.getElementById('theme-label');
+
+      function applyThemeUI(theme) {
+        var isLight = theme === 'light';
+        htmlEl.setAttribute('data-theme', theme);
+        themeBtn.setAttribute('aria-pressed', String(isLight));
+        themeIcon.textContent = isLight ? '☾' : '☀';
+        themeLabel.textContent = isLight ? 'Charcoal' : 'Daylight';
+      }
+
+      applyThemeUI(htmlEl.getAttribute('data-theme') || 'dark');
+
+      themeBtn.addEventListener('click', function () {
+        var next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyThemeUI(next);
+        try { localStorage.setItem('wwsutru_broadsheet_theme', next); } catch (e) {}
+      });
+
+      var articleEl = document.getElementById('article-content');
+      var readingTimeEl = document.getElementById('meta-reading-time');
+      var wordCountEl = document.getElementById('meta-word-count');
+      var mobileSheetMeta = document.getElementById('mobile-sheet-meta');
+
+      if (articleEl) {
+        var rawText = (articleEl.innerText || articleEl.textContent || '').trim();
+        var words = rawText ? rawText.split(/\s+/).length : 0;
+        var minutes = Math.max(1, Math.ceil(words / 225));
+        var timeStr = minutes + ' min read';
+        var wordStr = words.toLocaleString() + ' words';
+        if (readingTimeEl) readingTimeEl.textContent = timeStr;
+        if (wordCountEl) wordCountEl.textContent = wordStr;
+        if (mobileSheetMeta) mobileSheetMeta.textContent = timeStr + ' · ' + wordStr;
+      }
+
+      var desktopToc = document.getElementById('desktop-toc');
+      var desktopRail = document.getElementById('desktop-toc-rail');
+      var mobileTocList = document.getElementById('mobile-toc-list');
+      var mobileProgressPill = document.getElementById('mobile-toc-progress');
+      var mobilePillBtn = document.getElementById('mobile-toc-pill');
+      var headings = articleEl ? Array.prototype.slice.call(articleEl.querySelectorAll('h2, h3')) : [];
+      var h2List = headings.filter(function (h) { return h.tagName === 'H2'; });
+
+      function slugify(text, idx) {
+        var base = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        return base || 'section-' + idx;
+      }
+
+      if (headings.length === 0) {
+        if (desktopRail) desktopRail.style.display = 'none';
+        if (mobilePillBtn) mobilePillBtn.style.display = 'none';
+      } else {
+        headings.forEach(function (heading, idx) {
+          if (!heading.id) heading.id = slugify(heading.textContent, idx + 1) + '-' + (idx + 1);
+          var isSub = heading.tagName === 'H3';
+
+          if (desktopToc) {
+            var dLink = document.createElement('a');
+            dLink.href = '#' + heading.id;
+            dLink.textContent = heading.textContent.trim();
+            dLink.className = 'toc-link' + (isSub ? ' is-sub' : '');
+            dLink.setAttribute('data-toc-target', heading.id);
+            desktopToc.appendChild(dLink);
+          }
+
+          if (mobileTocList) {
+            var mLink = document.createElement('a');
+            mLink.href = '#' + heading.id;
+            mLink.textContent = heading.textContent.trim();
+            mLink.className = 'block py-2.5 px-3 rounded text-sm transition-colors ' + (isSub ? 'pl-7 opacity-85' : 'font-semibold');
+            mLink.style.color = 'var(--text-primary)';
+            mLink.setAttribute('data-toc-target', heading.id);
+            mLink.addEventListener('click', function () { closeBottomSheet(); });
+            mobileTocList.appendChild(mLink);
+          }
+        });
+      }
+
+      var progressBar = document.getElementById('reading-progress');
+      var desktopLinks = desktopToc ? Array.prototype.slice.call(desktopToc.querySelectorAll('[data-toc-target]')) : [];
+
+      function updateScrollState() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(2) + '%';
+
+        var activeId = headings.length ? headings[0].id : null;
+        var offset = 120;
+        for (var i = 0; i < headings.length; i++) {
+          if (headings[i].getBoundingClientRect().top <= offset) {
+            activeId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+
+        desktopLinks.forEach(function (link) {
+          var isActive = link.getAttribute('data-toc-target') === activeId;
+          link.classList.toggle('is-active', isActive);
+          if (isActive && desktopRail && desktopRail.scrollHeight > desktopRail.clientHeight) {
+            var linkRect = link.getBoundingClientRect();
+            var railRect = desktopRail.getBoundingClientRect();
+            if (linkRect.top < railRect.top + 32 || linkRect.bottom > railRect.bottom - 32) {
+              link.scrollIntoView({ block: 'nearest' });
+            }
+          }
+        });
+
+        if (mobileProgressPill && h2List.length) {
+          var currentH2 = 1;
+          for (var j = 0; j < h2List.length; j++) {
+            if (h2List[j].getBoundingClientRect().top <= offset + 20) {
+              currentH2 = j + 1;
+            }
+          }
+          mobileProgressPill.textContent = currentH2 + '/' + h2List.length;
+        }
+      }
+
+      var scrollTicking = false;
+      window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(function () {
+            updateScrollState();
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      }, { passive: true });
+      updateScrollState();
+
+      var sheetBackdrop = document.getElementById('mobile-toc-backdrop');
+      var sheetPanel = document.getElementById('mobile-toc-sheet');
+      var sheetCloseBtn = document.getElementById('mobile-toc-close');
+
+      function openBottomSheet() {
+        sheetBackdrop.classList.add('is-open');
+        sheetPanel.classList.add('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'false');
+        sheetPanel.setAttribute('aria-hidden', 'false');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'true');
+        if (sheetCloseBtn) sheetCloseBtn.focus();
+      }
+
+      function closeBottomSheet() {
+        sheetBackdrop.classList.remove('is-open');
+        sheetPanel.classList.remove('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'true');
+        sheetPanel.setAttribute('aria-hidden', 'true');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (mobilePillBtn) mobilePillBtn.addEventListener('click', openBottomSheet);
+      if (sheetCloseBtn) sheetCloseBtn.addEventListener('click', closeBottomSheet);
+      if (sheetBackdrop) sheetBackdrop.addEventListener('click', closeBottomSheet);
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && sheetPanel && sheetPanel.classList.contains('is-open')) {
+          closeBottomSheet();
+          if (mobilePillBtn) mobilePillBtn.focus();
+        }
+      });
+
+      function initTables() {
+        if (!articleEl) return;
+        var rawTables = Array.prototype.slice.call(articleEl.querySelectorAll('table'));
+        rawTables.forEach(function (tbl, idx) {
+          if (tbl.closest('[data-broadsheet-table]')) return;
+          tbl.classList.add('broadsheet-table');
+          var shell = document.createElement('div');
+          shell.className = 'broadsheet-table-shell';
+          shell.setAttribute('data-broadsheet-table', '');
+          shell.innerHTML =
+            '<div class="broadsheet-table-toolbar">' +
+              '<span class="font-mono-meta text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Table ' + (idx + 1) + '</span>' +
+              '<button type="button" class="utility-btn sm:hidden table-mode-toggle" aria-pressed="false">Stack Rows</button>' +
+            '</div>' +
+            '<div class="table-scroll-container"><div class="table-scroll-viewport"></div></div>';
+          tbl.parentNode.insertBefore(shell, tbl);
+          shell.querySelector('.table-scroll-viewport').appendChild(tbl);
+        });
+
+        var shells = Array.prototype.slice.call(document.querySelectorAll('[data-broadsheet-table]'));
+        shells.forEach(function (shell) {
+          var container = shell.querySelector('.table-scroll-container');
+          var viewport = shell.querySelector('.table-scroll-viewport');
+          var table = shell.querySelector('table');
+          var toggleBtn = shell.querySelector('.table-mode-toggle');
+
+          if (table) {
+            var headers = Array.prototype.slice.call(table.querySelectorAll('thead th')).map(function (th) {
+              return th.textContent.trim();
+            });
+            var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+            rows.forEach(function (tr) {
+              Array.prototype.slice.call(tr.children).forEach(function (td, colIdx) {
+                if (headers[colIdx]) td.setAttribute('data-label', headers[colIdx]);
+              });
+            });
+          }
+
+          function syncScrollShadows() {
+            if (!viewport || !container) return;
+            var maxScroll = viewport.scrollWidth - viewport.clientWidth;
+            container.classList.toggle('can-scroll-left', viewport.scrollLeft > 4);
+            container.classList.toggle('can-scroll-right', maxScroll > 4 && viewport.scrollLeft < maxScroll - 4);
+          }
+
+          if (viewport) {
+            viewport.addEventListener('scroll', syncScrollShadows, { passive: true });
+            window.addEventListener('resize', syncScrollShadows, { passive: true });
+            syncScrollShadows();
+          }
+
+          if (toggleBtn) {
+            toggleBtn.addEventListener('click', function () {
+              var stacked = shell.classList.toggle('is-stacked');
+              toggleBtn.setAttribute('aria-pressed', String(stacked));
+              toggleBtn.textContent = stacked ? 'Table View' : 'Stack Rows';
+              syncScrollShadows();
+            });
+          }
+        });
+      }
+
+      initTables();
+
+      function renderAllMath() {
+        if (typeof window.renderMathInElement === 'function') {
+          window.renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        renderAllMath();
+      } else {
+        window.addEventListener('load', renderAllMath);
+      }
+    })();
+  </script>
+</body>
+
+</html>

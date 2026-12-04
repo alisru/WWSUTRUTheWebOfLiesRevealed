@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beyond the Protest Satellite: A Sovereign Governing Strategy and Messaging Framework | WWSUTRU</title>
+  <meta name="description" content="Beyond the Protest Satellite: A Sovereign Governing Strategy and Messaging Framework">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('wwsutru_broadsheet_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root,
+    html[data-theme="dark"] {
+      --bg-paper: #111215;
+      --bg-surface: #181a1f;
+      --bg-elevated: #20232b;
+      --bg-topbar: rgba(17, 18, 21, 0.90);
+      --text-primary: #ede9df;
+      --text-secondary: #b4b8c2;
+      --text-muted: #828794;
+      --border-hairline: rgba(237, 233, 223, 0.13);
+      --border-strong: rgba(237, 233, 223, 0.30);
+      --accent-crimson: #e04f47;
+      --accent-amber: #e2a43b;
+      --accent-quote-bg: rgba(224, 79, 71, 0.08);
+      --table-stripe: rgba(237, 233, 223, 0.03);
+      --shadow-scroll-rgb: 17, 18, 21;
+      --sheet-backdrop: rgba(8, 9, 12, 0.72);
+      --pill-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    html[data-theme="light"] {
+      --bg-paper: #f4f1ea;
+      --bg-surface: #eae5da;
+      --bg-elevated: #fbf9f4;
+      --bg-topbar: rgba(244, 241, 234, 0.92);
+      --text-primary: #17181b;
+      --text-secondary: #40444e;
+      --text-muted: #646975;
+      --border-hairline: rgba(23, 24, 27, 0.14);
+      --border-strong: rgba(23, 24, 27, 0.34);
+      --accent-crimson: #a8241e;
+      --accent-amber: #9e6208;
+      --accent-quote-bg: rgba(168, 36, 30, 0.06);
+      --table-stripe: rgba(23, 24, 27, 0.035);
+      --shadow-scroll-rgb: 244, 241, 234;
+      --sheet-backdrop: rgba(23, 24, 27, 0.48);
+      --pill-shadow: 0 10px 28px rgba(23, 24, 27, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-editorial { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; }
+    .font-mono-meta { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--accent-crimson) 0%, var(--accent-amber) 100%);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    .broadsheet-topbar {
+      background-color: var(--bg-topbar);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .masthead-double-rule {
+      border-top: 3px solid var(--text-primary);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .masthead-bottom-rule {
+      border-bottom: 2px solid var(--text-primary);
+    }
+
+    .broadsheet-prose {
+      max-width: 68ch;
+      width: 100%;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(1.0625rem, 0.3vw + 0.98rem, 1.125rem);
+      line-height: 1.72;
+      color: var(--text-primary);
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .broadsheet-prose > :first-child { margin-top: 0; }
+
+    .broadsheet-prose p {
+      margin-top: 0;
+      margin-bottom: 1.35rem;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose strong { font-weight: 700; color: var(--text-primary); }
+    .broadsheet-prose em { font-style: italic; }
+
+    .broadsheet-prose a {
+      color: var(--accent-crimson);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      word-break: break-word;
+      transition: color 0.15s ease;
+    }
+    .broadsheet-prose a:hover { color: var(--accent-amber); }
+
+    .broadsheet-prose h1,
+    .broadsheet-prose h2,
+    .broadsheet-prose h3,
+    .broadsheet-prose h4 {
+      font-family: 'Newsreader', Georgia, serif;
+      color: var(--text-primary);
+      scroll-margin-top: 5.25rem;
+      letter-spacing: -0.015em;
+    }
+
+    .broadsheet-prose h2 {
+      font-size: clamp(1.45rem, 1.8vw + 1.0rem, 1.92rem);
+      font-weight: 600;
+      line-height: 1.22;
+      margin-top: 2.75rem;
+      margin-bottom: 1.05rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-strong);
+      position: relative;
+    }
+
+    .broadsheet-prose h2::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 3.25rem;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-crimson), var(--accent-amber));
+    }
+
+    .broadsheet-prose h3 {
+      font-size: clamp(1.2rem, 1vw + 0.92rem, 1.44rem);
+      font-weight: 600;
+      line-height: 1.28;
+      margin-top: 2.0rem;
+      margin-bottom: 0.72rem;
+    }
+
+    .broadsheet-prose h4 {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.35;
+      margin-top: 1.55rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent-amber);
+    }
+
+    #article-content > p:first-of-type::first-letter,
+    #article-content > h2:first-of-type + p::first-letter {
+      font-family: 'Newsreader', Georgia, serif;
+      float: left;
+      font-size: 3.75rem;
+      line-height: 0.82;
+      font-weight: 700;
+      padding-top: 0.25rem;
+      padding-right: 0.65rem;
+      padding-bottom: 0.1rem;
+      color: var(--accent-crimson);
+    }
+
+    .broadsheet-prose ul,
+    .broadsheet-prose ol {
+      margin-top: 0.25rem;
+      margin-bottom: 1.4rem;
+      padding-left: 1.45rem;
+    }
+
+    .broadsheet-prose ul { list-style: none; }
+
+    .broadsheet-prose ul > li {
+      position: relative;
+      margin-bottom: 0.68rem;
+      padding-left: 0.25rem;
+    }
+
+    .broadsheet-prose ul > li::before {
+      content: "";
+      position: absolute;
+      left: -1.15rem;
+      top: 0.68em;
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-crimson);
+      transform: rotate(45deg);
+    }
+
+    .broadsheet-prose ul ul { margin-top: 0.5rem; margin-bottom: 0.45rem; }
+    .broadsheet-prose ul ul > li::before {
+      background-color: transparent;
+      border: 1.5px solid var(--accent-amber);
+      width: 6px;
+      height: 6px;
+      transform: none;
+      border-radius: 9999px;
+    }
+
+    .broadsheet-prose ol { list-style-type: decimal; }
+    .broadsheet-prose ol > li { margin-bottom: 0.68rem; padding-left: 0.25rem; }
+    .broadsheet-prose ol > li::marker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose hr {
+      border: 0;
+      height: 1px;
+      background: var(--border-hairline);
+      margin: 2.3rem 0;
+      position: relative;
+      overflow: visible;
+    }
+
+    .broadsheet-prose hr::after {
+      content: "◆";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 0 0.75rem;
+      background-color: var(--bg-paper);
+      color: var(--accent-amber);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      transition: background-color 0.25s ease;
+    }
+
+    .broadsheet-prose blockquote {
+      margin: 1.9rem 0;
+      padding: 1.1rem 1.35rem;
+      background-color: var(--accent-quote-bg);
+      border-left: 4px solid var(--accent-crimson);
+      border-top: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.08rem, 0.6vw + 0.96rem, 1.25rem);
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose blockquote p:last-child { margin-bottom: 0; }
+
+    .broadsheet-prose code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.87em;
+      padding: 0.14em 0.38em;
+      border-radius: 3px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose pre {
+      margin: 1.65rem 0;
+      padding: 1rem 1.15rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-amber);
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-prose pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table-shell {
+      margin: 1.8rem 0;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .broadsheet-table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+    }
+
+    .table-scroll-container { position: relative; width: 100%; }
+    .table-scroll-viewport { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    .table-scroll-container::before,
+    .table-scroll-container::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 2;
+    }
+    .table-scroll-container::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container.can-scroll-left::before { opacity: 1; }
+    .table-scroll-container.can-scroll-right::after { opacity: 1; }
+
+    .broadsheet-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-table thead th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-amber);
+      background-color: var(--bg-elevated);
+      padding: 0.75rem 0.9rem;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .broadsheet-table tbody td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table tbody tr:nth-child(even) { background-color: var(--table-stripe); }
+    .broadsheet-table tbody tr:last-child td { border-bottom: none; }
+
+    @media (max-width: 639px) {
+      .broadsheet-table-shell.is-stacked .table-scroll-container::before,
+      .broadsheet-table-shell.is-stacked .table-scroll-container::after { display: none; }
+      .broadsheet-table-shell.is-stacked .table-scroll-viewport { overflow-x: visible; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table { min-width: 0; display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table thead { display: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody { display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody tr {
+        display: block;
+        padding: 0.75rem 0.9rem;
+        border-bottom: 1px solid var(--border-strong);
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td {
+        display: grid;
+        grid-template-columns: 7.5rem 1fr;
+        gap: 0.65rem;
+        padding: 0.35rem 0;
+        border-bottom: 1px dashed var(--border-hairline);
+        font-size: 0.9rem;
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td:last-child { border-bottom: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td::before {
+        content: attr(data-label);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--accent-amber);
+        padding-top: 0.15rem;
+      }
+    }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.5rem 0.25rem;
+      margin: 1rem 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 0.36rem 0 0.36rem 0.75rem;
+      border-left: 2px solid var(--border-hairline);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      line-height: 1.38;
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .toc-link:hover { color: var(--text-primary); border-left-color: var(--border-strong); }
+    .toc-link.is-sub { padding-left: 1.3rem; font-size: 0.79rem; }
+    .toc-link.is-active { color: var(--text-primary); font-weight: 600; border-left-color: var(--accent-crimson); }
+
+    .mobile-toc-pill {
+      position: fixed;
+      right: 1rem;
+      bottom: max(1.15rem, env(safe-area-inset-bottom));
+      z-index: 45;
+      min-height: 44px;
+      padding: 0.55rem 0.95rem;
+      border-radius: 9999px;
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--pill-shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    @media (min-width: 1024px) { .mobile-toc-pill { display: none; } }
+
+    .bottom-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: var(--sheet-backdrop);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .bottom-sheet-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+    .bottom-sheet-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 55;
+      max-height: 76vh;
+      background-color: var(--bg-elevated);
+      border-top: 2px solid var(--accent-crimson);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.45);
+      transform: translateY(105%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    .bottom-sheet-panel.is-open { transform: translateY(0); }
+
+    .utility-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+    .utility-btn:hover { border-color: var(--accent-amber); }
+
+    @media print {
+      .broadsheet-topbar, #reading-progress, .mobile-toc-pill, .bottom-sheet-backdrop, .bottom-sheet-panel, aside#desktop-toc-rail { display: none !important; }
+      html, body { background: #ffffff !important; color: #000000 !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <header class="broadsheet-topbar sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html"
+           class="font-mono-meta text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border transition-colors shrink-0"
+           style="border-color: var(--border-hairline); color: var(--text-primary); background-color: var(--bg-surface);">
+          <span aria-hidden="true">←</span>
+          <span>Australia</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle"
+                type="button"
+                class="utility-btn"
+                aria-label="Toggle daylight print or dark charcoal reading mode"
+                aria-pressed="false">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span id="theme-label">Daylight</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-24">
+    <section aria-label="Article Masthead" class="mb-10 sm:mb-12">
+      <div class="masthead-double-rule py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono-meta text-[11px] sm:text-xs uppercase tracking-[0.12em]">
+        <span style="color: var(--accent-crimson); font-weight: 600;">Australia</span>
+        <span class="flex items-center gap-2" style="color: var(--text-secondary);">
+          
+          <span id="meta-reading-time">— min read</span>
+          <span aria-hidden="true">·</span>
+          <span id="meta-word-count">— words</span>
+        </span>
+      </div>
+
+      <div class="py-6 sm:py-8 masthead-bottom-rule">
+        <h1 class="font-editorial font-bold tracking-tight"
+            style="font-size: clamp(1.9rem, 4vw + 0.75rem, 3.05rem); line-height: 1.12; color: var(--text-primary);">
+          Beyond the Protest Satellite: A Sovereign Governing Strategy and Messaging Framework
+        </h1>
+        
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-10 xl:gap-14 items-start">
+      <aside id="desktop-toc-rail"
+             aria-label="Table of Contents"
+             class="hidden lg:block sticky top-20 self-start max-h-[calc(100vh-6rem)] overflow-y-auto pr-2">
+        <div class="font-mono-meta text-[11px] uppercase tracking-[0.14em] mb-3 pb-2 border-b"
+             style="color: var(--accent-amber); border-color: var(--border-hairline);">
+          Contents
+        </div>
+        <nav id="desktop-toc" class="space-y-0.5"></nav>
+      </aside>
+
+      <main class="min-w-0">
+        <article id="article-content" class="broadsheet-prose">
+          <p><strong>Analytical Framework:</strong> The Psochic Hegemony &amp; Value Physics</p>
+<p><strong>Context:</strong> Post-2026 Victorian State Election Realignment &amp; National Strategic Outlook</p>
+<h2>1. Executive Thesis: Escaping the &quot;MALGA&quot; Satellite Trap</h2>
+<p>The November 2026 Victorian state election demonstrated that long-standing voter allegiance to the Australian Labor–Coalition duopoly is no longer structurally locked. According to Victorian Electoral Commission (VEC) tallies and ABC projections, sitting Premier Ben Carroll lost the 50-year Labor stronghold of Niddrie following a 24.5% primary swing, while One Nation surged from <strong>0.22% of the statewide primary vote in 2022 to roughly one-fifth (~21%)</strong>—winning up to eight Legislative Council seats. Meanwhile, the Australian Greens reached a record <strong>eight lower-house seats</strong> and roughly seven upper-house seats on approximately 15% of the primary vote, remaining largely concentrated in inner-metropolitan Melbourne.</p>
+<p>The primary barrier preventing the Greens from scaling into a nationwide governing force is not voter hostility to universal public services or environmental stewardship, but an internal strategic posture that functions as <strong>&quot;MALGA&quot; (Make Australian Labor Great Again)</strong>. When we define our mission around &quot;pushing Labor left,&quot; &quot;keeping the major parties honest,&quot; or &quot;making the bigger party more inclusive,&quot; we voluntarily signal to the electorate that we do not expect—or intend—to govern in our own right.</p>
+<h3>Mapping Our Posture in the Psochic Hegemony</h3>
+<p>Within the <strong>Psochic Hegemony</strong> coordinate space  \((\upsilon, \psi) \in [-2, +2]^2\) —where  \(\upsilon\)  measures the Scope of Beneficiary ( \(+2\)  Everyone / Systemic Justice to  \(-2\)  Only Me / Pure Extraction) and  \(\psi\)  measures the Action of Will ( \(+2\)  Proactive Creation to  \(-2\)  Suppressive/Passive Restraint):</p>
+<ul>
+<li><strong>The Satellite Trap</strong> \((+\upsilon, -\psi)\) <strong>—<em><strong><strong>The Lesser Good</strong></strong></em>:</strong> Orbiting a major party's gravitational mass locks us into a reactive, secondary posture. Voters in outer-suburban and regional electorates interpret this posture as a protest pressure-valve rather than an executive alternative capable of managing budgets, infrastructure, and national security.</li>
+<li><strong>The Sovereign Governing Vector</strong> \((+2\upsilon, +2\psi)\) <strong>—<em><strong><strong>The Greater Good / Productive Horizon</strong></strong></em>:</strong> Scaling beyond an inner-city ceiling requires stepping out of Labor's shadow entirely—speaking and organizing as an independent governing authority committed to universal material benefit across every Australian postcode, from inner-city renters to outer-suburban mortgage holders and regional producers.</li>
+</ul>
+<h2>2. Structural Diagnosis: The Duopoly Loop and Sovereign Vulnerability</h2>
+<p>The Labor–Coalition duopoly operates as a mutually insulating procurement and asset-recycling cycle that diffuses political accountability across electoral terms:</p>
+<ol>
+<li><strong>Pre-Election Contract Lock-In:</strong> Incumbent governments frequently execute binding, multi-billion-dollar infrastructure contracts immediately prior to elections—such as the Napthine Coalition's $6.8B–$8B East West Link contract in 2014 (which Victorian Auditor-General reporting showed cost taxpayers over $1.1B gross to cancel in 2015) and the Allan/Carroll Labor government's $14.7B in binding Suburban Rail Loop (SRL) East construction and operations contracts ahead of November 2026.</li>
+<li><strong>The Inherited-Crisis Pivot:</strong> When the opposing major party wins office on public frustration over debt and cost blowouts, it cites those binding contracts to justify breaking election pledges or liquidating remaining public monopolies—exemplified by Liberal leader Jess Wilson's late-campaign proposal for a <strong>$9.2 billion, 90-year lease (2027–2117)</strong> of Melbourne Water's Western and Eastern sewage treatment plants.</li>
+<li><strong>Erosion of Domestic and Geopolitical Sovereignty:</strong> As detailed in my broader strategic research (<em>The Cost of Living Siege</em> and <em>China's Hypothetical Australia Battle Plan</em>), chronic debt accumulation and utility privatization compound Australia's exposure to foreign state-linked capital and supply-chain chokepoints across urban rail operations (including MTR Corporation and CCCC-owned John Holland), electricity and gas distribution grids (State Grid Corporation of China stakes in Jemena and ElectraNet), maritime ports (Darwin, Newcastle, Melbourne), refined fuels, and fertilizer/AdBlue feedstocks.</li>
+</ol>
+<p>Neither major party has an incentive to dismantle the underlying tax and procurement architecture—such as negative gearing, the 50% capital gains tax discount, or commercial-in-confidence public-private partnerships—because both parties' donor networks and fiscal models depend on it. Breaking that cycle requires a third force willing to campaign directly against the structural mechanism itself.</p>
+<h2>3. Cognitive Mechanics: Countering Scapegoating Without &quot;Complexity Handwaving&quot;</h2>
+<p>A critical lesson from One Nation's 2026 surge is how right-wing populism captures disillusioned voters under conditions of acute economic strain ( \(\sigma\) ).</p>
+<h3>Why Conventional Progressive Rebuttals Fail</h3>
+<ul>
+<li><strong>Weaponizing the Primordial Unknown:</strong> When households are exhausted by mortgage stress, rising energy bills, and overcrowded hospitals, their cognitive bandwidth for abstract policy debate is severely compressed. Populist messaging succeeds by pointing to a vague, looming external threat—the &quot;primordial unknown&quot;—and offering an intuitive, physical lever (such as halting immigration or scrapping climate targets).</li>
+<li><strong>The &quot;Complexity Handwave&quot; Trap:</strong> When political leaders or progressive commentators respond by saying <em>&quot;immigration isn't the problem, housing and infrastructure are deeply complex issues, and we need to reduce pressure before we can solve them,&quot;</em> exhausted voters hear an admission of helplessness. Telling people a problem is &quot;too complex&quot; validates their fear that no one in government is willing or able to fix their daily reality.</li>
+<li><strong>The Complexity Inversion:</strong> Voters are conditioned to assume that a &quot;real&quot; solution must be more complicated than the crisis itself. In practice, <strong>a manufactured crisis is always more complicated than its cure</strong>, because sustaining rent extraction requires layers of tax concessions, corporate middlemen, regulatory loopholes, and diversionary narratives.</li>
+</ul>
+<h3>Letting Voters Reach the Governance-Failure Conclusion Themselves</h3>
+<p>To counter scapegoating effectively, we must <strong>never waste energy lecturing voters that their anger is misplaced</strong>. Instead, we must expose the exact financial or legislative mechanism causing the shortage—presenting clear receipts so voters independently conclude that the crisis is a deliberate failure of governance:</p>
+<ul>
+<li><em>Do not say:</em> &quot;Migrants aren't causing the housing crisis; urban planning is complex.&quot;</li>
+<li><em>Do show:</em> &quot;Grattan Institute and ATO data show that 92% of property investor tax breaks go to buying existing houses rather than building new ones—meaning your taxes pay speculators to outbid first-home buyers at auction while stamp duty penalizes families trying to buy a home to live in.&quot;</li>
+</ul>
+<h2>4. The Four-Pillar Sovereign Policy and Messaging Matrix</h2>
+<p>The matrix below translates our core policy areas into self-evident, anti-scapegoat governance arguments designed specifically for outer-suburban mortgage belts and regional communities.</p>
+<h3>Pillar 1: Housing — Ending the Speculator Currency Trap</h3>
+<ul>
+<li><strong>Right-Populist / Scapegoat Narrative:</strong> <em>&quot;Migrants and international students are taking all the available homes and driving up rents.&quot;</em></li>
+<li><strong>&quot;MALGA&quot; / Protest Framing (Avoid):</strong> <em>&quot;Migration is good for the economy; we need to pressure Labor to modestly increase social housing funding over the next decade.&quot;</em></li>
+<li><strong>Sovereign Governing Policy Anchor:</strong></li>
+<li>Abolish stamp duty for all owner-occupiers purchasing homes under <strong>$1.1 million</strong> (with tapered concessions up to $1.6 million).</li>
+<li>Phase out negative gearing and the 50% capital gains tax discount on established investment properties, alongside a progressive land tax surcharge on portfolios exceeding $5 million.</li>
+<li>Establish a <strong>Public Housing Builder</strong> to construct 88,000+ quality homes directly at cost, paired with a two-year emergency rent freeze and permanent CPI/wage-linked rent caps.</li>
+<li><strong>Self-Evident Voter Pitch:</strong></li>
+</ul>
+<blockquote>
+<p><em>&quot;92% of property investor tax handouts go to buying existing houses—not building a single new home. Right now, the tax code uses your money to subsidize multi-property speculators outbidding your kids at Saturday auction, while slugging ordinary families tens of thousands in stamp duty just to buy a place to live. We’re scrapping stamp duty for owner-occupiers under $1.1 million, cutting off tax breaks for speculators buying existing homes, and putting a public builder to work constructing homes at cost.&quot;</em></p>
+</blockquote>
+<ul>
+<li><strong>Implementation &amp; Fiscal Considerations:</strong> Because mainstream economists and property industry groups argue that removing negative gearing and capping rents could temporarily reduce private investor liquidity or require significant upfront state capital to replace lost stamp duty revenue, our costings must explicitly show how land-tax surcharges and federal revenue transfers balance the state ledger.</li>
+</ul>
+<h3>Pillar 2: Energy and Fuel Security — Sovereign Power Over Foreign Monopolies</h3>
+<ul>
+<li><strong>Right-Populist / Scapegoat Narrative:</strong> <em>&quot;Net zero, renewables, and inner-city activists are blowing up your power bills and ruining regional farmland.&quot;</em></li>
+<li><strong>&quot;MALGA&quot; / Protest Framing (Avoid):</strong> <em>&quot;We must declare a climate emergency and accelerate emissions targets across the grid.&quot;</em></li>
+<li><strong>Sovereign Governing Policy Anchor:</strong></li>
+<li>Launch a <strong>Public Electricity Retailer</strong> and a <strong>National Energy Network</strong> rollout providing zero-interest, deferred-repayment loans and grants for household rooftop solar and 50,000 community-scale batteries.</li>
+<li>Redirect the <strong>$15 billion per year</strong> in federal fossil-fuel subsidies and royalty loopholes—and double coal and offshore gas royalties—to fund household electrification and regional industrial jobs.</li>
+<li>Reclaim majority Australian public ownership over electricity transmission and distribution networks, and mandate domestic manufacturing of grid batteries, inverters, and urea/AdBlue feedstocks.</li>
+<li><strong>Self-Evident Voter Pitch:</strong></li>
+</ul>
+<blockquote>
+<p><em>&quot;Australia is one of the sunniest, most energy-rich nations on Earth, yet multinational gas giants export our gas while paying next to no royalties, and foreign-owned grid monopolies charge families a fortune for power. We’re taking the $15 billion handed to fossil fuel corporations every year and putting solar and community batteries directly onto suburban roofs and regional towns—cutting household power bills toward zero while keeping our grid in Australian hands.&quot;</em></p>
+</blockquote>
+<ul>
+<li><strong>Implementation &amp; Fiscal Considerations:</strong> Because energy market analysts note that rapidly scaling community batteries and grid connections requires skilled electrical labor and transmission upgrades—while resource-export states warn of industry pushback against higher royalties—our rollout must pair clear TAFE trade-training pipelines with explicit regional job guarantees.</li>
+</ul>
+<h3>Pillar 3: Cost of Living and Market Duopolies — Cutting the Rentier Toll</h3>
+<ul>
+<li><strong>Right-Populist / Scapegoat Narrative:</strong> <em>&quot;Government spending and wage growth cause inflation; the answer is austerity and deregulation.&quot;</em></li>
+<li><strong>&quot;MALGA&quot; / Protest Framing (Avoid):</strong> <em>&quot;We need another Senate inquiry into supermarket pricing and temporary relief vouchers.&quot;</em></li>
+<li><strong>Sovereign Governing Policy Anchor:</strong></li>
+<li>Seed <strong>10 publicly owned supermarkets</strong> ($350 million initial rollout) in outer-suburban and regional food deserts to establish transparent price competition, outlaw supermarket price gouging, introduce divestiture powers to break up the Coles–Woolworths duopoly, and enforce fair farmgate parity floors.</li>
+<li>Make metropolitan and regional trains, trams, and buses <strong>permanently free</strong> (or capped at 50-cent flat fares), saving outer-suburban commuters over $2,500 annually.</li>
+<li>Bring <strong>dental and mental health into Medicare</strong> and provide free childcare and TAFE, funded by a <strong>0.05% levy on the Big Four banks</strong> and super-profits taxes on mining and gambling corporations.</li>
+<li><strong>Self-Evident Voter Pitch:</strong></li>
+</ul>
+<blockquote>
+<p><em>&quot;Coles and Woolworths control two-thirds of Australia's groceries—squeezing farmers at the farmgate and gouging families at the checkout while hiding behind 'thin' net profit margins. You don't fix a rigged duopoly with another inquiry. We’re making price gouging illegal, opening public supermarkets to force real price competition, making suburban and regional trains free, and taxing Big Four bank windfalls to put dental into Medicare.&quot;</em></p>
+</blockquote>
+<ul>
+<li><strong>Implementation &amp; Fiscal Considerations:</strong> To address retail economists' warnings regarding thin grocery logistics margins and banking sector claims that windfall levies could be passed onto borrowers, our legislation must pair public supermarkets with existing independent wholesale networks and enforce strict anti-pass-through protections on home loan rates.</li>
+</ul>
+<h3>Pillar 4: Infrastructure and National Sovereignty — No More Poison-Pill Sell-Offs</h3>
+<ul>
+<li><strong>Right-Populist / Scapegoat Narrative:</strong> <em>&quot;The state is broke because of wasteful projects; we have to lease out public assets to pay down debt.&quot;</em></li>
+<li><strong>&quot;MALGA&quot; / Protest Framing (Avoid):</strong> <em>&quot;We oppose privatization in principle and support more sustainable urban transit.&quot;</em></li>
+<li><strong>Sovereign Governing Policy Anchor:</strong></li>
+<li>Legislatively block the <strong>90-year lease of Melbourne Water’s sewage plants</strong>, prohibit long-term concessions on essential water, sanitation, rail, and port monopolies, and halt new private toll roads.</li>
+<li>Enforce an <strong>&quot;Infrastructure Before Zoning&quot;</strong> mandate requiring state governments to fund and build 10-to-20-minute regional rail frequencies, outer-suburban rail electrification (Melton, Wyndham Vale, Upfield), local buses, and hospital beds <em>before</em> private developers capture rezoning windfalls.</li>
+<li>Enact a statutory <strong>Right to Repair</strong> with open diagnostics for farmers and tradespeople, alongside mandatory Australian majority equity and sovereign domestic engineering capability on critical transport and digital infrastructure.</li>
+<li><strong>Self-Evident Voter Pitch:</strong></li>
+</ul>
+<blockquote>
+<p><em>&quot;Labor and the Liberals run the exact same tag-team: one signs secretive multi-billion-dollar contracts with foreign state-owned builders, and the other tries to lease out 90% of Melbourne’s sewage system for 90 years to pay the bill—leaving families stuck with private toll roads, clogged outer-suburban rail lines, and higher rates until 2117. We’re banning the sell-off of essential water and rail monopolies, stopping private toll roads, and building fast, frequent suburban and regional trains first.&quot;</em></p>
+</blockquote>
+<ul>
+<li><strong>Implementation &amp; Fiscal Considerations:</strong> Because Treasury officials emphasize that blocking asset-recycling proceeds requires alternative debt-stabilization measures, our budget framework offsets foregone lease revenue by reprioritizing mega-project timelines, ending corporate tax concessions, and capturing land-value uplift around new transport corridors.</li>
+</ul>
+<h2>5. Operational Execution: Replicating Reach Without Legacy Media</h2>
+<p>Because commercial media ecosystems and algorithmic outrage feeds naturally amplify tribal scapegoating  \((-\upsilon, +\psi)\)  while penalizing nuanced systemic policy, we must bypass legacy gatekeepers using four operational rules:</p>
+<ol>
+<li><strong>Lead With Receipts, Never Moralizing:</strong> Open every public intervention with concrete numbers, timelines, and physical assets (<em>&quot;$15B in fossil fuel subsidies,&quot; &quot;92% of investor loans,&quot; &quot;a 90-year lease on Melbourne's sewage&quot;</em>). Treat moral fairness as the self-evident conclusion of the math rather than an opening lecture.</li>
+<li><strong>Saturate Hyper-Local Digital Channels:</strong> Replicate the decentralized distribution mechanics of populist movements—short-form vertical video (TikTok, Instagram Reels, YouTube Shorts), local suburb and regional town Facebook groups, and trade/agricultural podcasts—focused exclusively on hyper-local cost-of-living and infrastructure receipts.</li>
+<li><strong>Eliminate Minority-Government Deferral Language:</strong> Retire framing centered on <em>&quot;what we will ask Labor to do.&quot;</em> Speak consistently in the active voice of an executive government outlining what we will legislate, build, and protect from Day 1.</li>
+<li><strong>Unite Regional Producers and Urban Workers:</strong> Build explicit structural bridges between regional farmers and tradespeople (via Right to Repair, farmgate parity, regional rail, and water protection) and outer-suburban families (via stamp duty abolition, free transit, public energy, and anti-duopoly grocery reform).</li>
+</ol>
+<h2>6. Applied 30-Second Messaging Scripts (Outer-Suburban &amp; Regional Deployment)</h2>
+<h3>Script A: Housing (Targeting Outer-Suburban Mortgage Belts)</h3>
+<blockquote>
+<p><em>&quot;If you’re angry that your kids can’t buy a home in the suburb they grew up in, look at where your tax dollars are going. 92% of property investor tax breaks go to buying existing houses—not building a single new one. The major parties literally use your taxes to pay speculators to outbid first-home buyers at auction, then hit your family with $40,000 in stamp duty. Blaming migrants won't fix a rigged tax code. We’re scrapping stamp duty for owner-occupiers under $1.1 million, ending tax handouts for speculators buying existing homes, and putting a public builder to work building homes at cost.&quot;</em></p>
+</blockquote>
+<h3>Script B: Energy Bills (Targeting Regional Towns &amp; Outer Suburbs)</h3>
+<blockquote>
+<p><em>&quot;Every time your power bill arrives, you’re paying for a political choice. Australia is one of the sunniest, most energy-rich countries in the world—yet multinational gas corporations export our gas while paying next to no royalties, and foreign-owned grid monopolies clip the ticket on every kilowatt you use. Instead of handing $15 billion a year in subsidies to fossil fuel giants, a Greens government redirects that money straight onto your roof—with public solar and community batteries that drop household power bills toward zero and keep our energy grid in Australian hands.&quot;</em></p>
+</blockquote>
+<h3>Script C: Groceries &amp; Cost of Living (Targeting Regional &amp; Suburban Families)</h3>
+<blockquote>
+<p><em>&quot;Farmers are getting squeezed at the farmgate while families get gouged at the checkout—and Coles and Woolworths tell you they’re barely making a profit because they control two-thirds of the market. Another parliamentary inquiry won't lower your grocery bill by one cent. We’re making supermarket price gouging illegal, breaking up the duopoly, and opening publicly owned supermarkets in regional towns and outer suburbs to force real price competition—while taxing the Big Four banks’ windfall profits to make trains free and put dental into Medicare.&quot;</em></p>
+</blockquote>
+<h3>Script D: Infrastructure &amp; The 90-Year Sewage Lease (Targeting Victorian Ratepayers)</h3>
+<blockquote>
+<p><em>&quot;Labor and the Liberals play the exact same game with your money. One signs secretive, multi-billion-dollar contracts with foreign state-owned builders, and the other tries to lease out 90% of Melbourne’s sewage system for 90 years to pay off the debt—leaving you stuck with private toll roads, overcrowded suburban trains, and higher water rates until 2117. Public water, sewage, and rail aren't casino chips for treasurers to sell off. We’re banning 90-year monopoly leases, keeping essential utilities 100% publicly owned, and building frequent suburban and regional rail before developers pocket a single rezoning dollar.&quot;</em></p>
+</blockquote>
+
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <button id="mobile-toc-pill"
+          type="button"
+          class="mobile-toc-pill"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="mobile-toc-sheet">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <line x1="4" y1="6" x2="20" y2="6"></line>
+      <line x1="4" y1="12" x2="15" y2="12"></line>
+      <line x1="4" y1="18" x2="18" y2="18"></line>
+    </svg>
+    <span>Sections</span>
+    <span id="mobile-toc-progress"
+          class="px-1.5 py-0.5 rounded text-[10px]"
+          style="background-color: var(--accent-quote-bg); color: var(--accent-amber);">
+      1/1
+    </span>
+  </button>
+
+  <div id="mobile-toc-backdrop" class="bottom-sheet-backdrop" aria-hidden="true"></div>
+  <div id="mobile-toc-sheet"
+       class="bottom-sheet-panel"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="mobile-toc-title"
+       aria-hidden="true">
+    <div class="flex justify-center pt-2.5 pb-1">
+      <span class="w-10 h-1 rounded-full" style="background-color: var(--border-strong);"></span>
+    </div>
+    <div class="px-5 py-3 flex items-center justify-between border-b"
+         style="border-color: var(--border-hairline);">
+      <div>
+        <h2 id="mobile-toc-title" class="font-mono-meta text-xs uppercase tracking-[0.12em] font-semibold"
+            style="color: var(--accent-amber);">
+          Contents
+        </h2>
+        <p id="mobile-sheet-meta" class="font-mono-meta text-[11px] mt-0.5" style="color: var(--text-muted);">
+          Jump to section
+        </p>
+      </div>
+      <button id="mobile-toc-close" type="button" class="utility-btn" aria-label="Close sections menu">Close ✕</button>
+    </div>
+    <nav id="mobile-toc-list" class="overflow-y-auto px-5 py-3 space-y-1"></nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      var themeLabel = document.getElementById('theme-label');
+
+      function applyThemeUI(theme) {
+        var isLight = theme === 'light';
+        htmlEl.setAttribute('data-theme', theme);
+        themeBtn.setAttribute('aria-pressed', String(isLight));
+        themeIcon.textContent = isLight ? '☾' : '☀';
+        themeLabel.textContent = isLight ? 'Charcoal' : 'Daylight';
+      }
+
+      applyThemeUI(htmlEl.getAttribute('data-theme') || 'dark');
+
+      themeBtn.addEventListener('click', function () {
+        var next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyThemeUI(next);
+        try { localStorage.setItem('wwsutru_broadsheet_theme', next); } catch (e) {}
+      });
+
+      var articleEl = document.getElementById('article-content');
+      var readingTimeEl = document.getElementById('meta-reading-time');
+      var wordCountEl = document.getElementById('meta-word-count');
+      var mobileSheetMeta = document.getElementById('mobile-sheet-meta');
+
+      if (articleEl) {
+        var rawText = (articleEl.innerText || articleEl.textContent || '').trim();
+        var words = rawText ? rawText.split(/\s+/).length : 0;
+        var minutes = Math.max(1, Math.ceil(words / 225));
+        var timeStr = minutes + ' min read';
+        var wordStr = words.toLocaleString() + ' words';
+        if (readingTimeEl) readingTimeEl.textContent = timeStr;
+        if (wordCountEl) wordCountEl.textContent = wordStr;
+        if (mobileSheetMeta) mobileSheetMeta.textContent = timeStr + ' · ' + wordStr;
+      }
+
+      var desktopToc = document.getElementById('desktop-toc');
+      var desktopRail = document.getElementById('desktop-toc-rail');
+      var mobileTocList = document.getElementById('mobile-toc-list');
+      var mobileProgressPill = document.getElementById('mobile-toc-progress');
+      var mobilePillBtn = document.getElementById('mobile-toc-pill');
+      var headings = articleEl ? Array.prototype.slice.call(articleEl.querySelectorAll('h2, h3')) : [];
+      var h2List = headings.filter(function (h) { return h.tagName === 'H2'; });
+
+      function slugify(text, idx) {
+        var base = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        return base || 'section-' + idx;
+      }
+
+      if (headings.length === 0) {
+        if (desktopRail) desktopRail.style.display = 'none';
+        if (mobilePillBtn) mobilePillBtn.style.display = 'none';
+      } else {
+        headings.forEach(function (heading, idx) {
+          if (!heading.id) heading.id = slugify(heading.textContent, idx + 1) + '-' + (idx + 1);
+          var isSub = heading.tagName === 'H3';
+
+          if (desktopToc) {
+            var dLink = document.createElement('a');
+            dLink.href = '#' + heading.id;
+            dLink.textContent = heading.textContent.trim();
+            dLink.className = 'toc-link' + (isSub ? ' is-sub' : '');
+            dLink.setAttribute('data-toc-target', heading.id);
+            desktopToc.appendChild(dLink);
+          }
+
+          if (mobileTocList) {
+            var mLink = document.createElement('a');
+            mLink.href = '#' + heading.id;
+            mLink.textContent = heading.textContent.trim();
+            mLink.className = 'block py-2.5 px-3 rounded text-sm transition-colors ' + (isSub ? 'pl-7 opacity-85' : 'font-semibold');
+            mLink.style.color = 'var(--text-primary)';
+            mLink.setAttribute('data-toc-target', heading.id);
+            mLink.addEventListener('click', function () { closeBottomSheet(); });
+            mobileTocList.appendChild(mLink);
+          }
+        });
+      }
+
+      var progressBar = document.getElementById('reading-progress');
+      var desktopLinks = desktopToc ? Array.prototype.slice.call(desktopToc.querySelectorAll('[data-toc-target]')) : [];
+
+      function updateScrollState() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(2) + '%';
+
+        var activeId = headings.length ? headings[0].id : null;
+        var offset = 120;
+        for (var i = 0; i < headings.length; i++) {
+          if (headings[i].getBoundingClientRect().top <= offset) {
+            activeId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+
+        desktopLinks.forEach(function (link) {
+          var isActive = link.getAttribute('data-toc-target') === activeId;
+          link.classList.toggle('is-active', isActive);
+          if (isActive && desktopRail && desktopRail.scrollHeight > desktopRail.clientHeight) {
+            var linkRect = link.getBoundingClientRect();
+            var railRect = desktopRail.getBoundingClientRect();
+            if (linkRect.top < railRect.top + 32 || linkRect.bottom > railRect.bottom - 32) {
+              link.scrollIntoView({ block: 'nearest' });
+            }
+          }
+        });
+
+        if (mobileProgressPill && h2List.length) {
+          var currentH2 = 1;
+          for (var j = 0; j < h2List.length; j++) {
+            if (h2List[j].getBoundingClientRect().top <= offset + 20) {
+              currentH2 = j + 1;
+            }
+          }
+          mobileProgressPill.textContent = currentH2 + '/' + h2List.length;
+        }
+      }
+
+      var scrollTicking = false;
+      window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(function () {
+            updateScrollState();
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      }, { passive: true });
+      updateScrollState();
+
+      var sheetBackdrop = document.getElementById('mobile-toc-backdrop');
+      var sheetPanel = document.getElementById('mobile-toc-sheet');
+      var sheetCloseBtn = document.getElementById('mobile-toc-close');
+
+      function openBottomSheet() {
+        sheetBackdrop.classList.add('is-open');
+        sheetPanel.classList.add('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'false');
+        sheetPanel.setAttribute('aria-hidden', 'false');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'true');
+        if (sheetCloseBtn) sheetCloseBtn.focus();
+      }
+
+      function closeBottomSheet() {
+        sheetBackdrop.classList.remove('is-open');
+        sheetPanel.classList.remove('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'true');
+        sheetPanel.setAttribute('aria-hidden', 'true');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (mobilePillBtn) mobilePillBtn.addEventListener('click', openBottomSheet);
+      if (sheetCloseBtn) sheetCloseBtn.addEventListener('click', closeBottomSheet);
+      if (sheetBackdrop) sheetBackdrop.addEventListener('click', closeBottomSheet);
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && sheetPanel && sheetPanel.classList.contains('is-open')) {
+          closeBottomSheet();
+          if (mobilePillBtn) mobilePillBtn.focus();
+        }
+      });
+
+      function initTables() {
+        if (!articleEl) return;
+        var rawTables = Array.prototype.slice.call(articleEl.querySelectorAll('table'));
+        rawTables.forEach(function (tbl, idx) {
+          if (tbl.closest('[data-broadsheet-table]')) return;
+          tbl.classList.add('broadsheet-table');
+          var shell = document.createElement('div');
+          shell.className = 'broadsheet-table-shell';
+          shell.setAttribute('data-broadsheet-table', '');
+          shell.innerHTML =
+            '<div class="broadsheet-table-toolbar">' +
+              '<span class="font-mono-meta text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Table ' + (idx + 1) + '</span>' +
+              '<button type="button" class="utility-btn sm:hidden table-mode-toggle" aria-pressed="false">Stack Rows</button>' +
+            '</div>' +
+            '<div class="table-scroll-container"><div class="table-scroll-viewport"></div></div>';
+          tbl.parentNode.insertBefore(shell, tbl);
+          shell.querySelector('.table-scroll-viewport').appendChild(tbl);
+        });
+
+        var shells = Array.prototype.slice.call(document.querySelectorAll('[data-broadsheet-table]'));
+        shells.forEach(function (shell) {
+          var container = shell.querySelector('.table-scroll-container');
+          var viewport = shell.querySelector('.table-scroll-viewport');
+          var table = shell.querySelector('table');
+          var toggleBtn = shell.querySelector('.table-mode-toggle');
+
+          if (table) {
+            var headers = Array.prototype.slice.call(table.querySelectorAll('thead th')).map(function (th) {
+              return th.textContent.trim();
+            });
+            var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+            rows.forEach(function (tr) {
+              Array.prototype.slice.call(tr.children).forEach(function (td, colIdx) {
+                if (headers[colIdx]) td.setAttribute('data-label', headers[colIdx]);
+              });
+            });
+          }
+
+          function syncScrollShadows() {
+            if (!viewport || !container) return;
+            var maxScroll = viewport.scrollWidth - viewport.clientWidth;
+            container.classList.toggle('can-scroll-left', viewport.scrollLeft > 4);
+            container.classList.toggle('can-scroll-right', maxScroll > 4 && viewport.scrollLeft < maxScroll - 4);
+          }
+
+          if (viewport) {
+            viewport.addEventListener('scroll', syncScrollShadows, { passive: true });
+            window.addEventListener('resize', syncScrollShadows, { passive: true });
+            syncScrollShadows();
+          }
+
+          if (toggleBtn) {
+            toggleBtn.addEventListener('click', function () {
+              var stacked = shell.classList.toggle('is-stacked');
+              toggleBtn.setAttribute('aria-pressed', String(stacked));
+              toggleBtn.textContent = stacked ? 'Table View' : 'Stack Rows';
+              syncScrollShadows();
+            });
+          }
+        });
+      }
+
+      initTables();
+
+      function renderAllMath() {
+        if (typeof window.renderMathInElement === 'function') {
+          window.renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        renderAllMath();
+      } else {
+        window.addEventListener('load', renderAllMath);
+      }
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Food to Priced Food | WWSUTRU</title>
+  <meta name="description" content="The Universal Mechanism of Epistemic Enclosure">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('wwsutru_broadsheet_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root,
+    html[data-theme="dark"] {
+      --bg-paper: #111215;
+      --bg-surface: #181a1f;
+      --bg-elevated: #20232b;
+      --bg-topbar: rgba(17, 18, 21, 0.90);
+      --text-primary: #ede9df;
+      --text-secondary: #b4b8c2;
+      --text-muted: #828794;
+      --border-hairline: rgba(237, 233, 223, 0.13);
+      --border-strong: rgba(237, 233, 223, 0.30);
+      --accent-crimson: #e04f47;
+      --accent-amber: #e2a43b;
+      --accent-quote-bg: rgba(224, 79, 71, 0.08);
+      --table-stripe: rgba(237, 233, 223, 0.03);
+      --shadow-scroll-rgb: 17, 18, 21;
+      --sheet-backdrop: rgba(8, 9, 12, 0.72);
+      --pill-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    html[data-theme="light"] {
+      --bg-paper: #f4f1ea;
+      --bg-surface: #eae5da;
+      --bg-elevated: #fbf9f4;
+      --bg-topbar: rgba(244, 241, 234, 0.92);
+      --text-primary: #17181b;
+      --text-secondary: #40444e;
+      --text-muted: #646975;
+      --border-hairline: rgba(23, 24, 27, 0.14);
+      --border-strong: rgba(23, 24, 27, 0.34);
+      --accent-crimson: #a8241e;
+      --accent-amber: #9e6208;
+      --accent-quote-bg: rgba(168, 36, 30, 0.06);
+      --table-stripe: rgba(23, 24, 27, 0.035);
+      --shadow-scroll-rgb: 244, 241, 234;
+      --sheet-backdrop: rgba(23, 24, 27, 0.48);
+      --pill-shadow: 0 10px 28px rgba(23, 24, 27, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-editorial { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; }
+    .font-mono-meta { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--accent-crimson) 0%, var(--accent-amber) 100%);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    .broadsheet-topbar {
+      background-color: var(--bg-topbar);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .masthead-double-rule {
+      border-top: 3px solid var(--text-primary);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .masthead-bottom-rule {
+      border-bottom: 2px solid var(--text-primary);
+    }
+
+    .broadsheet-prose {
+      max-width: 68ch;
+      width: 100%;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(1.0625rem, 0.3vw + 0.98rem, 1.125rem);
+      line-height: 1.72;
+      color: var(--text-primary);
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .broadsheet-prose > :first-child { margin-top: 0; }
+
+    .broadsheet-prose p {
+      margin-top: 0;
+      margin-bottom: 1.35rem;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose strong { font-weight: 700; color: var(--text-primary); }
+    .broadsheet-prose em { font-style: italic; }
+
+    .broadsheet-prose a {
+      color: var(--accent-crimson);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      word-break: break-word;
+      transition: color 0.15s ease;
+    }
+    .broadsheet-prose a:hover { color: var(--accent-amber); }
+
+    .broadsheet-prose h1,
+    .broadsheet-prose h2,
+    .broadsheet-prose h3,
+    .broadsheet-prose h4 {
+      font-family: 'Newsreader', Georgia, serif;
+      color: var(--text-primary);
+      scroll-margin-top: 5.25rem;
+      letter-spacing: -0.015em;
+    }
+
+    .broadsheet-prose h2 {
+      font-size: clamp(1.45rem, 1.8vw + 1.0rem, 1.92rem);
+      font-weight: 600;
+      line-height: 1.22;
+      margin-top: 2.75rem;
+      margin-bottom: 1.05rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-strong);
+      position: relative;
+    }
+
+    .broadsheet-prose h2::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 3.25rem;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-crimson), var(--accent-amber));
+    }
+
+    .broadsheet-prose h3 {
+      font-size: clamp(1.2rem, 1vw + 0.92rem, 1.44rem);
+      font-weight: 600;
+      line-height: 1.28;
+      margin-top: 2.0rem;
+      margin-bottom: 0.72rem;
+    }
+
+    .broadsheet-prose h4 {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.35;
+      margin-top: 1.55rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent-amber);
+    }
+
+    #article-content > p:first-of-type::first-letter,
+    #article-content > h2:first-of-type + p::first-letter {
+      font-family: 'Newsreader', Georgia, serif;
+      float: left;
+      font-size: 3.75rem;
+      line-height: 0.82;
+      font-weight: 700;
+      padding-top: 0.25rem;
+      padding-right: 0.65rem;
+      padding-bottom: 0.1rem;
+      color: var(--accent-crimson);
+    }
+
+    .broadsheet-prose ul,
+    .broadsheet-prose ol {
+      margin-top: 0.25rem;
+      margin-bottom: 1.4rem;
+      padding-left: 1.45rem;
+    }
+
+    .broadsheet-prose ul { list-style: none; }
+
+    .broadsheet-prose ul > li {
+      position: relative;
+      margin-bottom: 0.68rem;
+      padding-left: 0.25rem;
+    }
+
+    .broadsheet-prose ul > li::before {
+      content: "";
+      position: absolute;
+      left: -1.15rem;
+      top: 0.68em;
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-crimson);
+      transform: rotate(45deg);
+    }
+
+    .broadsheet-prose ul ul { margin-top: 0.5rem; margin-bottom: 0.45rem; }
+    .broadsheet-prose ul ul > li::before {
+      background-color: transparent;
+      border: 1.5px solid var(--accent-amber);
+      width: 6px;
+      height: 6px;
+      transform: none;
+      border-radius: 9999px;
+    }
+
+    .broadsheet-prose ol { list-style-type: decimal; }
+    .broadsheet-prose ol > li { margin-bottom: 0.68rem; padding-left: 0.25rem; }
+    .broadsheet-prose ol > li::marker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose hr {
+      border: 0;
+      height: 1px;
+      background: var(--border-hairline);
+      margin: 2.3rem 0;
+      position: relative;
+      overflow: visible;
+    }
+
+    .broadsheet-prose hr::after {
+      content: "◆";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 0 0.75rem;
+      background-color: var(--bg-paper);
+      color: var(--accent-amber);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      transition: background-color 0.25s ease;
+    }
+
+    .broadsheet-prose blockquote {
+      margin: 1.9rem 0;
+      padding: 1.1rem 1.35rem;
+      background-color: var(--accent-quote-bg);
+      border-left: 4px solid var(--accent-crimson);
+      border-top: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.08rem, 0.6vw + 0.96rem, 1.25rem);
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose blockquote p:last-child { margin-bottom: 0; }
+
+    .broadsheet-prose code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.87em;
+      padding: 0.14em 0.38em;
+      border-radius: 3px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose pre {
+      margin: 1.65rem 0;
+      padding: 1rem 1.15rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-amber);
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-prose pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table-shell {
+      margin: 1.8rem 0;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .broadsheet-table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+    }
+
+    .table-scroll-container { position: relative; width: 100%; }
+    .table-scroll-viewport { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    .table-scroll-container::before,
+    .table-scroll-container::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 2;
+    }
+    .table-scroll-container::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container.can-scroll-left::before { opacity: 1; }
+    .table-scroll-container.can-scroll-right::after { opacity: 1; }
+
+    .broadsheet-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-table thead th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-amber);
+      background-color: var(--bg-elevated);
+      padding: 0.75rem 0.9rem;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .broadsheet-table tbody td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table tbody tr:nth-child(even) { background-color: var(--table-stripe); }
+    .broadsheet-table tbody tr:last-child td { border-bottom: none; }
+
+    @media (max-width: 639px) {
+      .broadsheet-table-shell.is-stacked .table-scroll-container::before,
+      .broadsheet-table-shell.is-stacked .table-scroll-container::after { display: none; }
+      .broadsheet-table-shell.is-stacked .table-scroll-viewport { overflow-x: visible; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table { min-width: 0; display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table thead { display: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody { display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody tr {
+        display: block;
+        padding: 0.75rem 0.9rem;
+        border-bottom: 1px solid var(--border-strong);
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td {
+        display: grid;
+        grid-template-columns: 7.5rem 1fr;
+        gap: 0.65rem;
+        padding: 0.35rem 0;
+        border-bottom: 1px dashed var(--border-hairline);
+        font-size: 0.9rem;
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td:last-child { border-bottom: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td::before {
+        content: attr(data-label);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--accent-amber);
+        padding-top: 0.15rem;
+      }
+    }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.5rem 0.25rem;
+      margin: 1rem 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 0.36rem 0 0.36rem 0.75rem;
+      border-left: 2px solid var(--border-hairline);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      line-height: 1.38;
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .toc-link:hover { color: var(--text-primary); border-left-color: var(--border-strong); }
+    .toc-link.is-sub { padding-left: 1.3rem; font-size: 0.79rem; }
+    .toc-link.is-active { color: var(--text-primary); font-weight: 600; border-left-color: var(--accent-crimson); }
+
+    .mobile-toc-pill {
+      position: fixed;
+      right: 1rem;
+      bottom: max(1.15rem, env(safe-area-inset-bottom));
+      z-index: 45;
+      min-height: 44px;
+      padding: 0.55rem 0.95rem;
+      border-radius: 9999px;
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--pill-shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    @media (min-width: 1024px) { .mobile-toc-pill { display: none; } }
+
+    .bottom-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: var(--sheet-backdrop);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .bottom-sheet-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+    .bottom-sheet-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 55;
+      max-height: 76vh;
+      background-color: var(--bg-elevated);
+      border-top: 2px solid var(--accent-crimson);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.45);
+      transform: translateY(105%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    .bottom-sheet-panel.is-open { transform: translateY(0); }
+
+    .utility-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+    .utility-btn:hover { border-color: var(--accent-amber); }
+
+    @media print {
+      .broadsheet-topbar, #reading-progress, .mobile-toc-pill, .bottom-sheet-backdrop, .bottom-sheet-panel, aside#desktop-toc-rail { display: none !important; }
+      html, body { background: #ffffff !important; color: #000000 !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <header class="broadsheet-topbar sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html"
+           class="font-mono-meta text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border transition-colors shrink-0"
+           style="border-color: var(--border-hairline); color: var(--text-primary); background-color: var(--bg-surface);">
+          <span aria-hidden="true">←</span>
+          <span>Core Tools</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle"
+                type="button"
+                class="utility-btn"
+                aria-label="Toggle daylight print or dark charcoal reading mode"
+                aria-pressed="false">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span id="theme-label">Daylight</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-24">
+    <section aria-label="Article Masthead" class="mb-10 sm:mb-12">
+      <div class="masthead-double-rule py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono-meta text-[11px] sm:text-xs uppercase tracking-[0.12em]">
+        <span style="color: var(--accent-crimson); font-weight: 600;">Core Tools</span>
+        <span class="flex items-center gap-2" style="color: var(--text-secondary);">
+          
+          <span id="meta-reading-time">— min read</span>
+          <span aria-hidden="true">·</span>
+          <span id="meta-word-count">— words</span>
+        </span>
+      </div>
+
+      <div class="py-6 sm:py-8 masthead-bottom-rule">
+        <h1 class="font-editorial font-bold tracking-tight"
+            style="font-size: clamp(1.9rem, 4vw + 0.75rem, 3.05rem); line-height: 1.12; color: var(--text-primary);">
+          Free Food to Priced Food
+        </h1>
+        <p class="font-editorial italic mt-4 max-w-[62ch]" style="font-size: clamp(1.08rem, 1.0vw + 0.85rem, 1.3rem); line-height: 1.48; color: var(--text-secondary);">The Universal Mechanism of Epistemic Enclosure</p>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-10 xl:gap-14 items-start">
+      <aside id="desktop-toc-rail"
+             aria-label="Table of Contents"
+             class="hidden lg:block sticky top-20 self-start max-h-[calc(100vh-6rem)] overflow-y-auto pr-2">
+        <div class="font-mono-meta text-[11px] uppercase tracking-[0.14em] mb-3 pb-2 border-b"
+             style="color: var(--accent-amber); border-color: var(--border-hairline);">
+          Contents
+        </div>
+        <nav id="desktop-toc" class="space-y-0.5"></nav>
+      </aside>
+
+      <main class="min-w-0">
+        <article id="article-content" class="broadsheet-prose">
+          <h2>The Observation</h2>
+<p>Free food exists.</p>
+<p>A fruit falls from a tree. A fish is in the river. A deer walks past. The observation is simple: abundance is the default state of a functioning ecology. Taking what is available costs only the energy of taking it.</p>
+<p>This is a Q3 fact. Physical. Present. Pre-theoretical. Unfalsifiable within the system of ecology because it describes the system's own behaviour. The fruit does not require a theory to fall. The fish does not require a market to swim. The deer does not require a labour analysis to exist.</p>
+<p>The person is hungry. The food is present. The distance between these two facts and a fed person is zero overhead.</p>
+<p>Every intellectual system examined in this document inserts overhead between them. The overhead is always recovered through price. The price is always declared to be the natural condition of the resource. The natural condition was always free.</p>
+<p>This document maps how each major system of thought performs this conversion — what plane it mis-assigns the food to, what solving class it generates, what price it produces, and what the operation looks like against the Hegemony Grid.</p>
+<hr />
+<h2>The General Law</h2>
+<p>Every system that converts free food into priced food runs the same four-step sequence regardless of its ideological content:</p>
+<p><strong>Step 1 — Isolate the observation from its system context.</strong>
+The fruit on the tree is not observed as part of a functioning ecology. It is observed as a discrete object. The system that produced it — the soil, the rain, the sun, the mycelium network, the evolutionary history of the tree — becomes invisible. Now you have an object with no origin and therefore no inherent claim on anyone.</p>
+<p><strong>Step 2 — Mis-plane the object.</strong>
+The fruit belongs at Q3 — physical, present, available. Each system drags it to a different wrong plane. Once mis-planed, the fruit cannot be addressed at Q3 anymore. It must be resolved at the plane it was moved to before it can return to Q3 as food. It never fully returns.</p>
+<p><strong>Step 3 — Generate a solving class.</strong>
+Once the fruit has been mis-planed, a class of people is required to resolve the question on the plane it was assigned to. The solving class sits between the hungry person and the fruit. None of them are hungry. All of them require payment for their resolution services.</p>
+<p><strong>Step 4 — Recover the overhead as price.</strong>
+The fruit is now priced. Not because it cost anything to produce — the ecology produced it at zero marginal cost to any human — but because the overhead of the solving class must be recovered. The price is the cost of the mis-planing plus the cost of maintaining the class that manages the mis-planing.</p>
+<p>The fruit was always free. The price is always the cost of the system that explained why it isn't.</p>
+<hr />
+<h2>The 7-Plane Structure of the Conversion</h2>
+<p>Before examining individual systems, the structural move maps cleanly through the planes:</p>
+<p><strong>Q1 — WHO (Metaphysical — Will and Direction)</strong>
+Who declared authority over the resource? Every conversion begins with a will-claim: the state, the market, the church, the theorist, the credentialing body. The will-claim precedes the price. The price enforces the will-claim.</p>
+<p><strong>Q2 — WHAT (Possible — Faith and Probability)</strong>
+What is the resource's possible state? Free food declares a possibility space where anyone can eat. Each enclosure system narrows this possibility space by attaching conditions to access. The conditions are the price.</p>
+<p><strong>Q3 — WHERE (Physical — Matter and Distance)</strong>
+The fruit is here. The person is here. This is the only plane that matters for feeding. Every system examined below moves the conversation away from Q3 before returning with a price attached.</p>
+<p><strong>Q4 — WHY (Lyrical — Meaning and Resonance)</strong>
+Theological and cultural systems mis-plane food here — it becomes symbolic before it becomes edible. The meaning must be resolved before the eating is permitted.</p>
+<p><strong>Q5 — HOW (Logical — Count and Consistency)</strong>
+Economic and methodological systems mis-plane food here — it must be counted, priced, and methodologically validated before it can be distributed. The counting mechanism becomes the gating function.</p>
+<p><strong>Q6 — CAUSE (Historical — Sequence and Causality)</strong>
+Marxist and post-colonial systems mis-plane food here — the causal history of who owns the land, who cleared it, who planted it, must be resolved before the fruit can be justly distributed. The resolution never completes. The fruit rots.</p>
+<p><strong>Q7 — EFFECT (Emotive — Passion and Consequence)</strong>
+Utilitarian and consequentialist systems mis-plane food here — the effect of distribution on incentive structures, social stability, and aggregate welfare must be modelled before distribution can proceed. The modelling generates the price.</p>
+<hr />
+<h2>Marxism</h2>
+<p><strong>Original Observation — Correct</strong>
+Marx correctly identified that labour was being extracted and that the surplus was being captured by a class that did not produce it. In a system where land has been enclosed, where common resources have been assigned to private owners, where people must sell their labour to access what was previously available freely — in that system, Marx's analysis is historically accurate, causally traceable, and structurally real. This is a genuine Q6 observation.</p>
+<p><strong>The Mis-Planing</strong>
+The error was using Q6 as the primary frame for Q3 reality.</p>
+<p>The fruit in a functioning commons does not require a theory of labour-time to be eaten. It requires a hand and a mouth. Marx spent his entire intellectual output explaining why the fruit costs labour-time — which it does, in a system where the commons has already been enclosed and the tree has already been assigned to an owner. He was correctly describing the enclosed system. He then mistook the enclosed system for the natural condition of all food production, and built a solution for the enclosed system rather than dissolving the enclosure.</p>
+<p>Marx's lens: the fruit is not a fruit. It is the materialised product of socially necessary labour-time, embedded in historical class relations, produced through means of production owned by a class that did not labour to produce it. Before you can discuss the fruit you must resolve the entire history of who owned the tree, who cleared the land, who watered the roots, who brought it to market, and what the rate of surplus value extraction was at each stage. The fruit becomes the terminal output of an infinite causal chain. You cannot touch it until the chain is resolved. The chain is never fully resolved. The fruit rots.</p>
+<p><strong>The Solving Class Generated</strong>
+Marxism requires the theorist of historical materialism, the party vanguard, the central planning committee, and the cadre of ideological enforcers who ensure the correct analysis of productive relations is applied to every resource decision. These people do not grow food. They analyse the conditions under which food is or should be grown and distributed. They require salaries, institutions, printing presses, and eventually secret police.</p>
+<p><strong>The Price Produced</strong>
+The solution Marx built — state ownership of the means of production — did not return the fruit to free. It transferred the enclosure from a private owner to a state apparatus. The solving class changed. The fruit remained priced. The price was now paid in political compliance rather than currency, but the overhead between the hungry person and the food remained and in most historical implementations increased.</p>
+<p>The deeper structural error: Marx treated the Q6 causal chain (who owns the tree) as the determinant of Q3 reality (is the fruit available). It is not. The fruit is available whether or not the ownership question is resolved. The ownership question is a legal fiction layered over a physical fact. Dissolving the legal fiction should return you to the physical fact. Marx dissolved it and rebuilt it at a higher level of abstraction — collective ownership administered by a state — which is still an ownership structure requiring an administrative class to manage it.</p>
+<p><strong>Hegemony Coordinate</strong>
+As designed: (υ: +0.8, ψ: +1.0) — Genuine intent toward greater good, high energy.
+As institutionally implemented: (υ: -1.2, ψ: +0.8) → Greatest Lie.
+The gap between designed intent and implemented outcome is the structural signature of a Q6 framework applied as a Q3 solution.</p>
+<hr />
+<h2>Classical and Neoclassical Economics</h2>
+<p><strong>Original Observation — Correct</strong>
+Price signals aggregate distributed information about scarcity, preference, and productive capacity in ways that no central planner can replicate. The price mechanism is a genuine information system. When resources are genuinely scarce and labour is genuinely required to produce them, prices coordinate production and distribution with remarkable efficiency. This is a sound Q5 observation about how counting and consistency functions can manage complex systems.</p>
+<p><strong>The Mis-Planing</strong>
+The error is treating the price mechanism as the source of value rather than as a signal about value. Classical economics declares that a resource has no economic value until a price is assigned to it by a market mechanism. Free food — food not yet priced — has, by definition, no economic value within this framework. The physical fact of the fruit's existence and edibility is Q3. Its economic value is Q5. Classical economics runs Q5 as Q2 — the economic valuation is treated as the actual existence of value, and Q3 facts without Q5 encoding are treated as economically non-existent.</p>
+<p>The consequence: the commons — forests, rivers, atmosphere, social trust, traditional knowledge — have no economic value because they have not been priced. They are therefore treated as free inputs to priced production, extractable without cost, until they collapse. The collapse is then an externality — a Q7 effect that the Q5 framework has no mechanism to prevent because it was structurally invisible until it became catastrophically large.</p>
+<p>The additional move: the labour theory is replaced with marginal utility, but the enclosure is preserved. Value is now declared to be subjective — whatever the buyer will pay — which sounds like freedom but functions as a permanent legitimation of whatever price structure already exists. The hungry person's unwillingness to pay for food because they cannot afford it is interpreted as low marginal utility for food, not as structural deprivation. The framework cannot distinguish between &quot;I don't want this&quot; and &quot;I cannot access this.&quot;</p>
+<p><strong>The Solving Class Generated</strong>
+Economists, financial analysts, actuaries, market designers, price-setters, central bankers, derivatives traders, and the entire apparatus of financial intermediation. None of them produce food. All of them manage the information system that determines who can access food. The system's overhead has grown to the point where in many economies the financial sector consumes a larger share of GDP than food production.</p>
+<p><strong>The Price Produced</strong>
+Every resource that passes through the price mechanism acquires the overhead of the mechanism itself. The food on a supermarket shelf costs: the farm input costs, plus the transport costs, plus the retail margin, plus the financial costs of the supply chain, plus the regulatory compliance costs, plus the marketing costs, plus the shareholder return requirements of every entity in the chain. The fruit that fell from the tree for free now costs four dollars. Three dollars and eighty cents of that is the overhead of the system that explained why it isn't free.</p>
+<p><strong>Hegemony Coordinate</strong>
+As designed: (υ: +0.5, ψ: +1.0) — efficiency-focused, reasonably broad benefit.
+As institutionally implemented: (υ: -1.4, ψ: +1.2) → Greatest Lie trending to Pure Extraction.
+High energy, high sophistication, beneficiary increasingly concentrated in the ownership and financial class.</p>
+<hr />
+<h2>Theology and Religious Institutional Systems</h2>
+<p><strong>Original Observation — Correct</strong>
+Food carries meaning. Eating together is a social act. Gratitude for abundance is a structurally healthy orientation toward one's environment. Sacred observance of harvest, of seasonal cycles, of the ecology that sustains life — these are Q4 observations with real Q3 consequences. Communities that maintain reverence for their food system tend to maintain their food system. The theological impulse at its root is correct: the fruit is not merely Q3. It participates in a larger order that should be acknowledged.</p>
+<p><strong>The Mis-Planing</strong>
+The institutional error is using Q4 (meaning) to gate Q3 (access). The fruit becomes a symbol before it becomes food. Its meaning must be ratified before it can be eaten. The institution that holds interpretive authority over meaning now sits between the hungry person and the fruit.</p>
+<p>The forms this takes:</p>
+<p>Dietary law — certain foods are declared clean or unclean, permissible or forbidden, requiring priestly determination or institutional certification before consumption is valid. The food is physically present. Its edibility is institutionally managed.</p>
+<p>Tithe and first-fruits — a portion of every harvest belongs to the institution before the grower can eat. This is presented as gratitude to the divine, administered by the clergy. The clergy eat. The institution grows. The divine's portion is institutionally managed.</p>
+<p>Sacred and profane division — some food belongs to ritual contexts and cannot be consumed outside them. Access to the ritual contexts requires institutional membership, initiation, doctrinal compliance. The food is gated by belonging.</p>
+<p>Fasting regimes — the institution regulates when the body can eat as a spiritual discipline, often extracting compliance as a signal of institutional loyalty. The hunger is managed as a tool of formation rather than addressed as a physical need.</p>
+<p><strong>The Solving Class Generated</strong>
+Priests, rabbis, imams, dietary certification boards, ritual slaughter specialists, church administrators, tithing collectors, and the institutional apparatus that manages the meaning-layer of food. These people do not produce food. They manage its symbolic status. Their authority is maintained by keeping the meaning-layer complex enough to require specialist interpretation.</p>
+<p><strong>The Price Produced</strong>
+The tithe is the most direct form — a percentage of all production extracted by the institution as the price of divine legitimacy over the food. Kosher and halal certification fees are the modern institutionalised form — a recurring charge on every unit of food that passes through the certification system. The price of the meaning-layer is embedded in every product that carries the seal.</p>
+<p>Beyond the direct financial price: the psychological and social cost of eating outside institutional sanction — guilt, excommunication, social exclusion — functions as a non-monetary price extracted in compliance and belonging.</p>
+<p><strong>Hegemony Coordinate</strong>
+As designed: (υ: +1.0, ψ: +0.5) — community cohesion, genuine gratitude function.
+As institutionally implemented: (υ: -0.8, ψ: -0.3) → Greater Evil trending passive.
+The institution suppresses direct Q3 access passively, extracting compliance as the price of legitimacy.</p>
+<hr />
+<h2>Popperian Epistemology and Scientific Credentialism</h2>
+<p><strong>Original Observation — Correct</strong>
+Some claims that present themselves as knowledge are structured in ways that make them immune to correction. A theory that absorbs all evidence as confirmation — regardless of outcome — is not learning from reality. It is a closed loop. Distinguishing systems that update on contact with reality from systems that don't is a genuine and important epistemic function. This is a sound Q5 and Q6 observation.</p>
+<p><strong>The Mis-Planing</strong>
+The falsifiability criterion was designed to demarcate empirical science from other discourse. Institutionally it became a validity gate for all knowledge. Any claim that cannot be expressed as a falsifiable hypothesis within an approved methodological framework is declared non-knowledge — not lower-resolution knowledge, not differently-encoded knowledge, but no knowledge at all.</p>
+<p>Applied to food: the claim that free food exists and that hungry people should eat it cannot be expressed as a falsifiable empirical hypothesis without significant methodological scaffolding. &quot;Free food is available&quot; is context-dependent, not universally reproducible on demand, not expressible as a controlled experiment. The Popperian gate does not falsify the claim. It declares the claim inadmissible to the knowledge system. The fruit rots while the methodology is debated.</p>
+<p>More concretely: traditional agricultural knowledge accumulated over centuries — which plants grow well together, which soil amendments improve yield, which weather patterns indicate harvest timing — is not expressed in the notation required by peer-reviewed agricultural science. It cannot be published. It cannot be funded. It cannot be transmitted through the credentialing system. When the knowledge holder dies, the knowledge dies with them. The solving class that replaced them produces credentialed knowledge that is frequently less accurate in the specific local conditions the traditional knowledge was optimised for.</p>
+<p><strong>The Solving Class Generated</strong>
+Credentialed researchers, peer reviewers, journal editors, ethics boards, grant committees, university departments, and the entire apparatus of institutional science. These people do not grow food. They produce knowledge about food in the approved encoding format. The knowledge is real and valuable. The overhead of producing it in that specific format is enormous, and the format gate ensures that enormous amounts of equally real and valuable knowledge remain outside the system.</p>
+<p><strong>The Price Produced</strong>
+Research costs money. Access to published research costs money. The translation of traditional knowledge into credentialed form costs money and time. The food systems designed by credentialed agronomists are capital-intensive by design — they require purchased inputs, proprietary seeds, chemical applications, and mechanisation because these are the systems that generate the data required for the credentialing system to function. Low-input, high-knowledge food systems cannot easily be studied by the methodology, so they cannot be funded, so they cannot be scaled, so they are replaced by high-input systems that can be studied, funded, and scaled.</p>
+<p>The price of the epistemological system is embedded in the food system it produces.</p>
+<p><strong>Hegemony Coordinate</strong>
+As designed: (υ: +0.7, ψ: +0.8) — genuine intent toward better knowledge, high energy.
+As institutionally implemented: (υ: -0.7, ψ: +0.6) → Greatest Lie.
+Stated beneficiary: truth and human welfare. Actual beneficiary: the credentialed knowledge class and the capital-intensive production systems it legitimises.</p>
+<hr />
+<h2>Utilitarianism and Consequentialist Welfare Economics</h2>
+<p><strong>Original Observation — Correct</strong>
+Outcomes matter. The aggregate effect of a distribution policy on human welfare is a legitimate consideration. A system that produces more food for more people is, all else equal, better than one that produces less. This is a genuine Q7 observation — effect is a real metric.</p>
+<p><strong>The Mis-Planing</strong>
+The error is using Q7 modelling as a gate on Q3 action. Before food can be distributed, the distributional consequences must be modelled. Will free food destroy agricultural incentives? Will it create dependency? Will it suppress the price signals that coordinate production? What is the deadweight loss of the redistribution mechanism? What is the optimal targeting to maximise aggregate utility?</p>
+<p>The modelling is presented as necessary precision. It is structurally a delay mechanism. The person is hungry now. The model will be complete in the next budget cycle. The policy will be implemented in the following fiscal year. The food exists now.</p>
+<p>The deeper move: aggregate utility functions erase the individual. A policy that feeds ninety people slightly better at the cost of ten people remaining hungry can be utility-optimal. The ten are not visible in the aggregate. The model produces the policy. The policy produces the price. The ten remain hungry because their hunger does not move the aggregate metric enough to trigger intervention.</p>
+<p>Welfare economics specifically converts food access into a commodity to be optimally allocated by a planner using preference data that the planner infers rather than observes directly. The hungry person's revealed preference for food is obvious. The revealed preference framework nonetheless requires that they express this preference through a market mechanism — because only market-expressed preferences carry valid information for the model. Direct hunger is data. It just isn't the right kind of data.</p>
+<p><strong>The Solving Class Generated</strong>
+Welfare economists, poverty researchers, development economists, NGO programme designers, impact evaluators, randomised control trial administrators, and the entire apparatus of international development. These people produce knowledge about hunger. Some of them have reduced hunger meaningfully. The overhead of the system they operate within — flights, conferences, institutions, salaries, reporting requirements — is substantial and is paid for by the same development budgets that fund the food.</p>
+<p><strong>The Price Produced</strong>
+The targeting cost — the overhead of identifying who qualifies for free food, administering the qualification process, verifying continued eligibility, and preventing fraud — frequently approaches or exceeds the value of the food being distributed. Studies of means-tested food assistance programmes in developed economies consistently find administrative overhead consuming 20–40% of programme budgets. The price of determining who deserves free food approaches the price of the food itself.</p>
+<p>The incentive modelling concern — that free food destroys productive incentives — has not been consistently supported by empirical evidence in the programmes that have tested it. But the concern persists as a gating condition because it is structurally necessary for the solving class to maintain relevance. If free food simply feeds people without destroying civilisation, the welfare economist's modelling function loses its mandate.</p>
+<p><strong>Hegemony Coordinate</strong>
+As designed: (υ: +1.2, ψ: +0.8) — broad benefit intent, high energy, genuine concern for aggregate welfare.
+As institutionally implemented: (υ: +0.2, ψ: +0.3) → drifting toward neutral, benefit concentration in the professional welfare class, energy declining as bureaucratic friction accumulates.</p>
+<hr />
+<h2>Libertarianism and Property Rights Theory</h2>
+<p><strong>Original Observation — Correct</strong>
+Secure property rights enable long-term investment. If you cannot keep what you produce, you will not produce it. The tragedy of the commons — where shared resources are overextracted because no individual bears the full cost of extraction — is a real phenomenon in certain resource configurations. These are genuine Q5 and Q6 observations about incentive structures and historical patterns of resource management.</p>
+<p><strong>The Mis-Planing</strong>
+The error is treating the property rights framework as the origin of value rather than as one possible management structure for certain resource types.</p>
+<p>Libertarian property theory declares that all legitimate resource access flows from prior acquisition through labour or voluntary exchange. Any resource not yet claimed by a prior appropriation is unowned — it can be claimed. Any resource already claimed must be purchased from the claimant. The free fruit on the tree is either unowned — and therefore up for claim by whoever gets there first — or already owned — and therefore priced.</p>
+<p>The first-appropriation principle (Locke's proviso) requires only that appropriation leave &quot;enough and as good&quot; for others. In a world of abundant land and sparse population this is a reasonable constraint. In a world of fully appropriated land it is meaningless — there is no &quot;enough and as good&quot; left, so the proviso cannot be satisfied, but the existing claims are still treated as legitimate because they derived from prior claims that were made when the proviso could theoretically have been satisfied.</p>
+<p>The result: every resource on Earth is either owned or ownable. Free food is a transitional state between unowned-and-claimable and owned-and-priced. The ecology that produces free food is either owned already (in which case the fruit belongs to the owner) or unowned (in which case it will be claimed). The commons is not a stable category. It is a waiting room for enclosure.</p>
+<p><strong>The Solving Class Generated</strong>
+Property lawyers, title registrars, contract enforcers, courts, police, and the entire apparatus of property rights administration. These people do not produce food. They administer the system of claims that determines who can access food. The system is presented as the precondition for production. It is also the mechanism of enclosure.</p>
+<p><strong>The Price Produced</strong>
+Land rent is the purest form — the ongoing price extracted from the user of a resource by the legal claimant of that resource, regardless of whether the claimant produced the resource or merely holds the claim. In urban food deserts, land rent on retail space is a primary driver of food prices. The fruit costs four dollars partly because the store costs thirty thousand dollars per month in rent paid to a property claimant who did not build the store and did not grow the fruit.</p>
+<p><strong>Hegemony Coordinate</strong>
+As designed: (υ: +0.4, ψ: +0.8) — genuine investment in individual freedom and productive incentive.
+As institutionally implemented: (υ: -1.5, ψ: +0.9) → Greatest Lie trending Pure Extraction.
+The freedom protected is the freedom of the claimant class. The freedom constrained is the freedom of everyone else to access what the ecology produced freely.</p>
+<hr />
+<h2>Post-Colonial and Identity-Based Redistributive Theory</h2>
+<p><strong>Original Observation — Correct</strong>
+Historical dispossession is real. Land taken by force from communities that managed it sustainably was not legitimately acquired. The communities that lived on that land, from that land, eating freely from that land — they were deprived of a real thing by a real force. The injustice is historical fact. Restitution is a legitimate structural demand. These are genuine Q6 observations.</p>
+<p><strong>The Mis-Planing</strong>
+The error is making restitution the precondition for eating rather than a parallel process.</p>
+<p>The framework: before the fruit can be justly distributed, the question of whose land the tree stands on must be resolved. Whose ancestors planted it, whose ancestors were dispossessed of it, what the correct mechanism of restitution is, which community holds legitimate claim, how diaspora communities are counted, what the correct weighting of mixed heritage is — all of this must be resolved before the distribution is legitimate.</p>
+<p>The resolution process generates an entire industry of identity adjudication, historical research, legal proceedings, and political negotiation. The process is real. The injustice it addresses is real. The hungry people are also real and they are hungry now, not after the restitution process concludes.</p>
+<p>The deeper structural problem: restitution frameworks frequently compete rather than coordinate — multiple dispossessed communities asserting claims to the same resource, generating conflict between groups who were each genuinely wronged by the same original dispossession event. The original dispossessor is frequently absent from the dispute. The resource sits contested while the injured parties litigate against each other.</p>
+<p><strong>The Solving Class Generated</strong>
+Human rights lawyers, indigenous title researchers, reparations economists, identity theorists, grievance adjudicators, and the institutional apparatus of transitional justice. These people address real injustices. The overhead of the process is real and is frequently paid from the same budgets that should address current material deprivation.</p>
+<p><strong>The Price Produced</strong>
+The price is paid in time, in contested access, and in the political cost of belonging to the wrong identity category to qualify for restitution. The fruit is physically present. Its accessibility is held in suspension by the adjudication process. The suspension is presented as justice. It is also hunger.</p>
+<p><strong>Hegemony Coordinate</strong>
+As designed: (υ: +1.3, ψ: +0.7) — genuine greater good intent, moderate-high energy.
+As institutionally implemented: (υ: +0.1, ψ: +0.2) → drifting toward neutral as process displaces outcome.
+The stated beneficiary remains correct. The actual delivery rate is suppressed by the overhead of the adjudication apparatus.</p>
+<hr />
+<h2>The Structural Signature Across All Systems</h2>
+<p>Every system examined performs the same operation on the same Q3 fact through a different mis-planing:</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Mis-Planed To</th>
+<th>Solving Class</th>
+<th>Price Form</th>
+<th>Grid (implemented)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Marxism</td>
+<td>Q6 — Historical cause</td>
+<td>Party vanguard, planners</td>
+<td>Political compliance</td>
+<td>(-1.2, +0.8)</td>
+</tr>
+<tr>
+<td>Classical economics</td>
+<td>Q5 — Price mechanism</td>
+<td>Market designers, financiers</td>
+<td>Currency, rent</td>
+<td>(-1.4, +1.2)</td>
+</tr>
+<tr>
+<td>Theology</td>
+<td>Q4 — Meaning, purity</td>
+<td>Priests, certifiers</td>
+<td>Tithe, compliance</td>
+<td>(-0.8, -0.3)</td>
+</tr>
+<tr>
+<td>Popperian credentialism</td>
+<td>Q5 — Methodology</td>
+<td>Credentialed researchers</td>
+<td>Research overhead, input cost</td>
+<td>(-0.7, +0.6)</td>
+</tr>
+<tr>
+<td>Utilitarianism</td>
+<td>Q7 — Modelled effect</td>
+<td>Welfare economists, NGOs</td>
+<td>Administrative overhead</td>
+<td>(+0.2, +0.3)</td>
+</tr>
+<tr>
+<td>Libertarianism</td>
+<td>Q2 — Property claim</td>
+<td>Lawyers, title registrars</td>
+<td>Land rent, purchase price</td>
+<td>(-1.5, +0.9)</td>
+</tr>
+<tr>
+<td>Post-colonial restitution</td>
+<td>Q6 — Historical justice</td>
+<td>Adjudicators, theorists</td>
+<td>Time, contested access</td>
+<td>(+0.1, +0.2)</td>
+</tr>
+</tbody>
+</table>
+<p>No system examined here is entirely wrong. Every one of them identified a real problem in a specific context. Every one of them generated a solving apparatus to address that problem. Every one of them recovered the cost of that apparatus through price. Every one of them then applied the apparatus universally — beyond the original context where it was appropriate — until the overhead between the hungry person and the food became the dominant cost of the food system.</p>
+<hr />
+<h2>The Hunt as the Pure Price Model</h2>
+<p>Before any abstraction layer existed — before currency, property, institution, or credential — the price of food was air.</p>
+<p>Not metaphorically. Literally. The metabolic cost of the hunt is measured in breath, in exertion, in stored energy expended to acquire new energy. The hunter pays in oxygen consumed and glucose burned. The price of the meat is exactly three variables and nothing else:</p>
+<ul>
+<li>Energy expenditure — the metabolic cost of the pursuit</li>
+<li>Scarcity gradient — how many options, how far, how fast</li>
+<li>Urgency — how hungry, how close to death</li>
+</ul>
+<p>No overhead. No solving class. The transaction closes the moment the animal is eaten. This is the price equation at zero abstraction. Everything examined in this document is overhead layered on top of it.</p>
+<p><strong>Scarcity of Options Determines Ferocity</strong></p>
+<p>When game is abundant, the hunt is casual. The scarcity gradient is shallow — options are everywhere, urgency is low, the hunter can be selective. The price of meat in air is minimal.</p>
+<p>When game is scarce, the hunt becomes ferocious. The gradient is steep — few options, high urgency, every failed attempt increases cost because air was spent and nothing was returned. The price climbs. If the gradient becomes steep enough the hunter spends more air pursuing the game than the game returns in calories. Starvation through unsuccessful hunting is paying more than the item is worth. This is the market crash in metabolic form — acquisition cost exceeds acquisition value, the system bankrupts itself.</p>
+<p>The same gradient drives every extraction economy: mining, logging, fishing, farming. The scarcity of available options determines the ferocity of the extraction. The ferocity of the extraction determines the rate of depletion. The rate of depletion steepens the scarcity gradient. The steepened gradient increases ferocity. The loop runs to collapse unless a stopping condition is built into the system.</p>
+<p>The metabolic model has a natural stopping condition built in: satiation. You stop hunting when you're fed. The loop terminates at sufficiency.</p>
+<p><strong>The Information Space Toggle</strong></p>
+<p>The structure changes the moment the hunt is for selling rather than eating. Two prices now exist simultaneously on the same meat.</p>
+<p>The first price is still air. The metabolic cost is unchanged. The deer doesn't care why you're hunting it.</p>
+<p>The second price is the information-space encoding of the first — what is this meat worth in the exchange medium? This second price is not determined by the hunt. It is determined by the scarcity of options available to the buyer, the urgency of the buyer's hunger, and the air cost the buyer would incur getting the meat themselves if they didn't buy it.</p>
+<p>The seller's price floor is their air cost. The buyer's price ceiling is their own air cost — what they would spend hunting it themselves. The transaction price lands somewhere between those two points. This is the complete price equation derived from first principles. No abstraction required.</p>
+<p><strong>The $+n Potential Value</strong></p>
+<p>When the hunt is for exchange rather than use, what accumulates is $+n — stored information-space value representing actual metabolic cost encoded into an exchangeable medium. It is not fictitious. It represents real air spent. But it has one critical property: it is potential rather than actual. It sits in the information space as a claim on future exchange. It is not food. It is the promise of food.</p>
+<p>The moment $+n becomes the goal of the hunt rather than the food, the hunt's optimisation target changes fundamentally.</p>
+<p>Optimising for calories: stop when you have enough food. The hunt ends at sufficiency. The natural stopping condition holds.</p>
+<p>Optimising for $+n: never stop. $+n has no satiation point. There is no such thing as enough $+n. The hunt continues past sufficiency, past sustainability, past the point where the game can reproduce faster than it is taken. The scarcity gradient steepens permanently. The price of air goes to infinity. The resource collapses.</p>
+<p>This is the structural origin of overhunting, overfishing, deforestation, and soil depletion — not greed as a moral failing but as the predictable output of switching the optimisation target from calories to $+n. The metabolic model terminates at sufficiency. The information-space model has no termination condition. It runs until the resource is gone.</p>
+<p><strong>The Tether</strong></p>
+<p>The correction is not to abolish $+n. Exchange enables specialisation. Specialisation produces more total output than every person hunting for themselves. $+n is the mechanism that makes this possible and it is a genuine good at the appropriate scale.</p>
+<p>The correction is to keep $+n tethered to the air price — to ensure the information-space price never fully decouples from the metabolic reality that produced it. When the tether holds, information-space prices track real scarcity, extraction rates self-regulate, and the resource persists. When the tether breaks — when $+n can be inflated independently of air cost through financialisation, speculation, or monopoly — extraction runs to collapse because the price signal no longer reflects the actual depletion of the underlying resource.</p>
+<p>Every financial instrument that separates the price of a resource from the cost of extracting it is a mechanism for breaking the tether. Every broken tether is a countdown to the collapse of the resource it was broken on.</p>
+<p>The hunt is the model because in the hunt the tether cannot break. The hunter cannot speculate on future game prices. The hunter cannot financialise their calorie deficit. The air price and the food price are the same price paid in the same currency at the same moment. The system is honest because it has no information layer thick enough to hide the truth of the gradient.</p>
+<hr />
+<h2>The Corrected Position</h2>
+<p>The fruit is Q3. The person is Q1. The hunger is Q7. The distance between these facts and a fed person is zero overhead in a functioning ecology.</p>
+<p>A functioning commons does not require a solving class. It requires:</p>
+<ul>
+<li>Physical access to the resource (Q3)</li>
+<li>Knowledge of how to use it (Q5, at Og's resolution — no overhead required)</li>
+<li>A community norm that use does not destroy future availability (Q6 — the only genuinely necessary overhead, and it is minimal)</li>
+</ul>
+<p>Every overhead beyond this is the cost of a system that explained why it isn't that simple.</p>
+<p>It is that simple. The explanation is the price.</p>
+<p>The corrected hegemony coordinate for a functioning commons food system:
+(υ: +1.8, ψ: +1.0) → Greater Good trending toward Systemic Justice.</p>
+<p>The gap between this coordinate and the implemented coordinate of every system examined above is the total overhead extracted from hungry people by the solving classes of each system, summed across all of human history since the first enclosure.</p>
+
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <button id="mobile-toc-pill"
+          type="button"
+          class="mobile-toc-pill"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="mobile-toc-sheet">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <line x1="4" y1="6" x2="20" y2="6"></line>
+      <line x1="4" y1="12" x2="15" y2="12"></line>
+      <line x1="4" y1="18" x2="18" y2="18"></line>
+    </svg>
+    <span>Sections</span>
+    <span id="mobile-toc-progress"
+          class="px-1.5 py-0.5 rounded text-[10px]"
+          style="background-color: var(--accent-quote-bg); color: var(--accent-amber);">
+      1/1
+    </span>
+  </button>
+
+  <div id="mobile-toc-backdrop" class="bottom-sheet-backdrop" aria-hidden="true"></div>
+  <div id="mobile-toc-sheet"
+       class="bottom-sheet-panel"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="mobile-toc-title"
+       aria-hidden="true">
+    <div class="flex justify-center pt-2.5 pb-1">
+      <span class="w-10 h-1 rounded-full" style="background-color: var(--border-strong);"></span>
+    </div>
+    <div class="px-5 py-3 flex items-center justify-between border-b"
+         style="border-color: var(--border-hairline);">
+      <div>
+        <h2 id="mobile-toc-title" class="font-mono-meta text-xs uppercase tracking-[0.12em] font-semibold"
+            style="color: var(--accent-amber);">
+          Contents
+        </h2>
+        <p id="mobile-sheet-meta" class="font-mono-meta text-[11px] mt-0.5" style="color: var(--text-muted);">
+          Jump to section
+        </p>
+      </div>
+      <button id="mobile-toc-close" type="button" class="utility-btn" aria-label="Close sections menu">Close ✕</button>
+    </div>
+    <nav id="mobile-toc-list" class="overflow-y-auto px-5 py-3 space-y-1"></nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      var themeLabel = document.getElementById('theme-label');
+
+      function applyThemeUI(theme) {
+        var isLight = theme === 'light';
+        htmlEl.setAttribute('data-theme', theme);
+        themeBtn.setAttribute('aria-pressed', String(isLight));
+        themeIcon.textContent = isLight ? '☾' : '☀';
+        themeLabel.textContent = isLight ? 'Charcoal' : 'Daylight';
+      }
+
+      applyThemeUI(htmlEl.getAttribute('data-theme') || 'dark');
+
+      themeBtn.addEventListener('click', function () {
+        var next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyThemeUI(next);
+        try { localStorage.setItem('wwsutru_broadsheet_theme', next); } catch (e) {}
+      });
+
+      var articleEl = document.getElementById('article-content');
+      var readingTimeEl = document.getElementById('meta-reading-time');
+      var wordCountEl = document.getElementById('meta-word-count');
+      var mobileSheetMeta = document.getElementById('mobile-sheet-meta');
+
+      if (articleEl) {
+        var rawText = (articleEl.innerText || articleEl.textContent || '').trim();
+        var words = rawText ? rawText.split(/\s+/).length : 0;
+        var minutes = Math.max(1, Math.ceil(words / 225));
+        var timeStr = minutes + ' min read';
+        var wordStr = words.toLocaleString() + ' words';
+        if (readingTimeEl) readingTimeEl.textContent = timeStr;
+        if (wordCountEl) wordCountEl.textContent = wordStr;
+        if (mobileSheetMeta) mobileSheetMeta.textContent = timeStr + ' · ' + wordStr;
+      }
+
+      var desktopToc = document.getElementById('desktop-toc');
+      var desktopRail = document.getElementById('desktop-toc-rail');
+      var mobileTocList = document.getElementById('mobile-toc-list');
+      var mobileProgressPill = document.getElementById('mobile-toc-progress');
+      var mobilePillBtn = document.getElementById('mobile-toc-pill');
+      var headings = articleEl ? Array.prototype.slice.call(articleEl.querySelectorAll('h2, h3')) : [];
+      var h2List = headings.filter(function (h) { return h.tagName === 'H2'; });
+
+      function slugify(text, idx) {
+        var base = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        return base || 'section-' + idx;
+      }
+
+      if (headings.length === 0) {
+        if (desktopRail) desktopRail.style.display = 'none';
+        if (mobilePillBtn) mobilePillBtn.style.display = 'none';
+      } else {
+        headings.forEach(function (heading, idx) {
+          if (!heading.id) heading.id = slugify(heading.textContent, idx + 1) + '-' + (idx + 1);
+          var isSub = heading.tagName === 'H3';
+
+          if (desktopToc) {
+            var dLink = document.createElement('a');
+            dLink.href = '#' + heading.id;
+            dLink.textContent = heading.textContent.trim();
+            dLink.className = 'toc-link' + (isSub ? ' is-sub' : '');
+            dLink.setAttribute('data-toc-target', heading.id);
+            desktopToc.appendChild(dLink);
+          }
+
+          if (mobileTocList) {
+            var mLink = document.createElement('a');
+            mLink.href = '#' + heading.id;
+            mLink.textContent = heading.textContent.trim();
+            mLink.className = 'block py-2.5 px-3 rounded text-sm transition-colors ' + (isSub ? 'pl-7 opacity-85' : 'font-semibold');
+            mLink.style.color = 'var(--text-primary)';
+            mLink.setAttribute('data-toc-target', heading.id);
+            mLink.addEventListener('click', function () { closeBottomSheet(); });
+            mobileTocList.appendChild(mLink);
+          }
+        });
+      }
+
+      var progressBar = document.getElementById('reading-progress');
+      var desktopLinks = desktopToc ? Array.prototype.slice.call(desktopToc.querySelectorAll('[data-toc-target]')) : [];
+
+      function updateScrollState() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(2) + '%';
+
+        var activeId = headings.length ? headings[0].id : null;
+        var offset = 120;
+        for (var i = 0; i < headings.length; i++) {
+          if (headings[i].getBoundingClientRect().top <= offset) {
+            activeId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+
+        desktopLinks.forEach(function (link) {
+          var isActive = link.getAttribute('data-toc-target') === activeId;
+          link.classList.toggle('is-active', isActive);
+          if (isActive && desktopRail && desktopRail.scrollHeight > desktopRail.clientHeight) {
+            var linkRect = link.getBoundingClientRect();
+            var railRect = desktopRail.getBoundingClientRect();
+            if (linkRect.top < railRect.top + 32 || linkRect.bottom > railRect.bottom - 32) {
+              link.scrollIntoView({ block: 'nearest' });
+            }
+          }
+        });
+
+        if (mobileProgressPill && h2List.length) {
+          var currentH2 = 1;
+          for (var j = 0; j < h2List.length; j++) {
+            if (h2List[j].getBoundingClientRect().top <= offset + 20) {
+              currentH2 = j + 1;
+            }
+          }
+          mobileProgressPill.textContent = currentH2 + '/' + h2List.length;
+        }
+      }
+
+      var scrollTicking = false;
+      window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(function () {
+            updateScrollState();
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      }, { passive: true });
+      updateScrollState();
+
+      var sheetBackdrop = document.getElementById('mobile-toc-backdrop');
+      var sheetPanel = document.getElementById('mobile-toc-sheet');
+      var sheetCloseBtn = document.getElementById('mobile-toc-close');
+
+      function openBottomSheet() {
+        sheetBackdrop.classList.add('is-open');
+        sheetPanel.classList.add('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'false');
+        sheetPanel.setAttribute('aria-hidden', 'false');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'true');
+        if (sheetCloseBtn) sheetCloseBtn.focus();
+      }
+
+      function closeBottomSheet() {
+        sheetBackdrop.classList.remove('is-open');
+        sheetPanel.classList.remove('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'true');
+        sheetPanel.setAttribute('aria-hidden', 'true');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (mobilePillBtn) mobilePillBtn.addEventListener('click', openBottomSheet);
+      if (sheetCloseBtn) sheetCloseBtn.addEventListener('click', closeBottomSheet);
+      if (sheetBackdrop) sheetBackdrop.addEventListener('click', closeBottomSheet);
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && sheetPanel && sheetPanel.classList.contains('is-open')) {
+          closeBottomSheet();
+          if (mobilePillBtn) mobilePillBtn.focus();
+        }
+      });
+
+      function initTables() {
+        if (!articleEl) return;
+        var rawTables = Array.prototype.slice.call(articleEl.querySelectorAll('table'));
+        rawTables.forEach(function (tbl, idx) {
+          if (tbl.closest('[data-broadsheet-table]')) return;
+          tbl.classList.add('broadsheet-table');
+          var shell = document.createElement('div');
+          shell.className = 'broadsheet-table-shell';
+          shell.setAttribute('data-broadsheet-table', '');
+          shell.innerHTML =
+            '<div class="broadsheet-table-toolbar">' +
+              '<span class="font-mono-meta text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Table ' + (idx + 1) + '</span>' +
+              '<button type="button" class="utility-btn sm:hidden table-mode-toggle" aria-pressed="false">Stack Rows</button>' +
+            '</div>' +
+            '<div class="table-scroll-container"><div class="table-scroll-viewport"></div></div>';
+          tbl.parentNode.insertBefore(shell, tbl);
+          shell.querySelector('.table-scroll-viewport').appendChild(tbl);
+        });
+
+        var shells = Array.prototype.slice.call(document.querySelectorAll('[data-broadsheet-table]'));
+        shells.forEach(function (shell) {
+          var container = shell.querySelector('.table-scroll-container');
+          var viewport = shell.querySelector('.table-scroll-viewport');
+          var table = shell.querySelector('table');
+          var toggleBtn = shell.querySelector('.table-mode-toggle');
+
+          if (table) {
+            var headers = Array.prototype.slice.call(table.querySelectorAll('thead th')).map(function (th) {
+              return th.textContent.trim();
+            });
+            var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+            rows.forEach(function (tr) {
+              Array.prototype.slice.call(tr.children).forEach(function (td, colIdx) {
+                if (headers[colIdx]) td.setAttribute('data-label', headers[colIdx]);
+              });
+            });
+          }
+
+          function syncScrollShadows() {
+            if (!viewport || !container) return;
+            var maxScroll = viewport.scrollWidth - viewport.clientWidth;
+            container.classList.toggle('can-scroll-left', viewport.scrollLeft > 4);
+            container.classList.toggle('can-scroll-right', maxScroll > 4 && viewport.scrollLeft < maxScroll - 4);
+          }
+
+          if (viewport) {
+            viewport.addEventListener('scroll', syncScrollShadows, { passive: true });
+            window.addEventListener('resize', syncScrollShadows, { passive: true });
+            syncScrollShadows();
+          }
+
+          if (toggleBtn) {
+            toggleBtn.addEventListener('click', function () {
+              var stacked = shell.classList.toggle('is-stacked');
+              toggleBtn.setAttribute('aria-pressed', String(stacked));
+              toggleBtn.textContent = stacked ? 'Table View' : 'Stack Rows';
+              syncScrollShadows();
+            });
+          }
+        });
+      }
+
+      initTables();
+
+      function renderAllMath() {
+        if (typeof window.renderMathInElement === 'function') {
+          window.renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        renderAllMath();
+      } else {
+        window.addEventListener('load', renderAllMath);
+      }
+    })();
+  </script>
+</body>
+
+</html>

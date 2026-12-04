@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vector Analysis of the d4vd/Hernandez Case: Psochic Hegemony, Narrative Warfare, and Institutional Trust | WWSUTRU</title>
+  <meta name="description" content="Vector Analysis of the d4vd/Hernandez Case: Psochic Hegemony, Narrative Warfare, and Institutional Trust">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('wwsutru_broadsheet_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root,
+    html[data-theme="dark"] {
+      --bg-paper: #111215;
+      --bg-surface: #181a1f;
+      --bg-elevated: #20232b;
+      --bg-topbar: rgba(17, 18, 21, 0.90);
+      --text-primary: #ede9df;
+      --text-secondary: #b4b8c2;
+      --text-muted: #828794;
+      --border-hairline: rgba(237, 233, 223, 0.13);
+      --border-strong: rgba(237, 233, 223, 0.30);
+      --accent-crimson: #e04f47;
+      --accent-amber: #e2a43b;
+      --accent-quote-bg: rgba(224, 79, 71, 0.08);
+      --table-stripe: rgba(237, 233, 223, 0.03);
+      --shadow-scroll-rgb: 17, 18, 21;
+      --sheet-backdrop: rgba(8, 9, 12, 0.72);
+      --pill-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    html[data-theme="light"] {
+      --bg-paper: #f4f1ea;
+      --bg-surface: #eae5da;
+      --bg-elevated: #fbf9f4;
+      --bg-topbar: rgba(244, 241, 234, 0.92);
+      --text-primary: #17181b;
+      --text-secondary: #40444e;
+      --text-muted: #646975;
+      --border-hairline: rgba(23, 24, 27, 0.14);
+      --border-strong: rgba(23, 24, 27, 0.34);
+      --accent-crimson: #a8241e;
+      --accent-amber: #9e6208;
+      --accent-quote-bg: rgba(168, 36, 30, 0.06);
+      --table-stripe: rgba(23, 24, 27, 0.035);
+      --shadow-scroll-rgb: 244, 241, 234;
+      --sheet-backdrop: rgba(23, 24, 27, 0.48);
+      --pill-shadow: 0 10px 28px rgba(23, 24, 27, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-editorial { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; }
+    .font-mono-meta { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--accent-crimson) 0%, var(--accent-amber) 100%);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    .broadsheet-topbar {
+      background-color: var(--bg-topbar);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .masthead-double-rule {
+      border-top: 3px solid var(--text-primary);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .masthead-bottom-rule {
+      border-bottom: 2px solid var(--text-primary);
+    }
+
+    .broadsheet-prose {
+      max-width: 68ch;
+      width: 100%;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(1.0625rem, 0.3vw + 0.98rem, 1.125rem);
+      line-height: 1.72;
+      color: var(--text-primary);
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .broadsheet-prose > :first-child { margin-top: 0; }
+
+    .broadsheet-prose p {
+      margin-top: 0;
+      margin-bottom: 1.35rem;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose strong { font-weight: 700; color: var(--text-primary); }
+    .broadsheet-prose em { font-style: italic; }
+
+    .broadsheet-prose a {
+      color: var(--accent-crimson);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      word-break: break-word;
+      transition: color 0.15s ease;
+    }
+    .broadsheet-prose a:hover { color: var(--accent-amber); }
+
+    .broadsheet-prose h1,
+    .broadsheet-prose h2,
+    .broadsheet-prose h3,
+    .broadsheet-prose h4 {
+      font-family: 'Newsreader', Georgia, serif;
+      color: var(--text-primary);
+      scroll-margin-top: 5.25rem;
+      letter-spacing: -0.015em;
+    }
+
+    .broadsheet-prose h2 {
+      font-size: clamp(1.45rem, 1.8vw + 1.0rem, 1.92rem);
+      font-weight: 600;
+      line-height: 1.22;
+      margin-top: 2.75rem;
+      margin-bottom: 1.05rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-strong);
+      position: relative;
+    }
+
+    .broadsheet-prose h2::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 3.25rem;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-crimson), var(--accent-amber));
+    }
+
+    .broadsheet-prose h3 {
+      font-size: clamp(1.2rem, 1vw + 0.92rem, 1.44rem);
+      font-weight: 600;
+      line-height: 1.28;
+      margin-top: 2.0rem;
+      margin-bottom: 0.72rem;
+    }
+
+    .broadsheet-prose h4 {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.35;
+      margin-top: 1.55rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent-amber);
+    }
+
+    #article-content > p:first-of-type::first-letter,
+    #article-content > h2:first-of-type + p::first-letter {
+      font-family: 'Newsreader', Georgia, serif;
+      float: left;
+      font-size: 3.75rem;
+      line-height: 0.82;
+      font-weight: 700;
+      padding-top: 0.25rem;
+      padding-right: 0.65rem;
+      padding-bottom: 0.1rem;
+      color: var(--accent-crimson);
+    }
+
+    .broadsheet-prose ul,
+    .broadsheet-prose ol {
+      margin-top: 0.25rem;
+      margin-bottom: 1.4rem;
+      padding-left: 1.45rem;
+    }
+
+    .broadsheet-prose ul { list-style: none; }
+
+    .broadsheet-prose ul > li {
+      position: relative;
+      margin-bottom: 0.68rem;
+      padding-left: 0.25rem;
+    }
+
+    .broadsheet-prose ul > li::before {
+      content: "";
+      position: absolute;
+      left: -1.15rem;
+      top: 0.68em;
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-crimson);
+      transform: rotate(45deg);
+    }
+
+    .broadsheet-prose ul ul { margin-top: 0.5rem; margin-bottom: 0.45rem; }
+    .broadsheet-prose ul ul > li::before {
+      background-color: transparent;
+      border: 1.5px solid var(--accent-amber);
+      width: 6px;
+      height: 6px;
+      transform: none;
+      border-radius: 9999px;
+    }
+
+    .broadsheet-prose ol { list-style-type: decimal; }
+    .broadsheet-prose ol > li { margin-bottom: 0.68rem; padding-left: 0.25rem; }
+    .broadsheet-prose ol > li::marker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose hr {
+      border: 0;
+      height: 1px;
+      background: var(--border-hairline);
+      margin: 2.3rem 0;
+      position: relative;
+      overflow: visible;
+    }
+
+    .broadsheet-prose hr::after {
+      content: "◆";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 0 0.75rem;
+      background-color: var(--bg-paper);
+      color: var(--accent-amber);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      transition: background-color 0.25s ease;
+    }
+
+    .broadsheet-prose blockquote {
+      margin: 1.9rem 0;
+      padding: 1.1rem 1.35rem;
+      background-color: var(--accent-quote-bg);
+      border-left: 4px solid var(--accent-crimson);
+      border-top: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.08rem, 0.6vw + 0.96rem, 1.25rem);
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose blockquote p:last-child { margin-bottom: 0; }
+
+    .broadsheet-prose code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.87em;
+      padding: 0.14em 0.38em;
+      border-radius: 3px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose pre {
+      margin: 1.65rem 0;
+      padding: 1rem 1.15rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-amber);
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-prose pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table-shell {
+      margin: 1.8rem 0;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .broadsheet-table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+    }
+
+    .table-scroll-container { position: relative; width: 100%; }
+    .table-scroll-viewport { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    .table-scroll-container::before,
+    .table-scroll-container::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 2;
+    }
+    .table-scroll-container::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container.can-scroll-left::before { opacity: 1; }
+    .table-scroll-container.can-scroll-right::after { opacity: 1; }
+
+    .broadsheet-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-table thead th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-amber);
+      background-color: var(--bg-elevated);
+      padding: 0.75rem 0.9rem;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .broadsheet-table tbody td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table tbody tr:nth-child(even) { background-color: var(--table-stripe); }
+    .broadsheet-table tbody tr:last-child td { border-bottom: none; }
+
+    @media (max-width: 639px) {
+      .broadsheet-table-shell.is-stacked .table-scroll-container::before,
+      .broadsheet-table-shell.is-stacked .table-scroll-container::after { display: none; }
+      .broadsheet-table-shell.is-stacked .table-scroll-viewport { overflow-x: visible; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table { min-width: 0; display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table thead { display: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody { display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody tr {
+        display: block;
+        padding: 0.75rem 0.9rem;
+        border-bottom: 1px solid var(--border-strong);
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td {
+        display: grid;
+        grid-template-columns: 7.5rem 1fr;
+        gap: 0.65rem;
+        padding: 0.35rem 0;
+        border-bottom: 1px dashed var(--border-hairline);
+        font-size: 0.9rem;
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td:last-child { border-bottom: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td::before {
+        content: attr(data-label);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--accent-amber);
+        padding-top: 0.15rem;
+      }
+    }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.5rem 0.25rem;
+      margin: 1rem 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 0.36rem 0 0.36rem 0.75rem;
+      border-left: 2px solid var(--border-hairline);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      line-height: 1.38;
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .toc-link:hover { color: var(--text-primary); border-left-color: var(--border-strong); }
+    .toc-link.is-sub { padding-left: 1.3rem; font-size: 0.79rem; }
+    .toc-link.is-active { color: var(--text-primary); font-weight: 600; border-left-color: var(--accent-crimson); }
+
+    .mobile-toc-pill {
+      position: fixed;
+      right: 1rem;
+      bottom: max(1.15rem, env(safe-area-inset-bottom));
+      z-index: 45;
+      min-height: 44px;
+      padding: 0.55rem 0.95rem;
+      border-radius: 9999px;
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--pill-shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    @media (min-width: 1024px) { .mobile-toc-pill { display: none; } }
+
+    .bottom-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: var(--sheet-backdrop);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .bottom-sheet-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+    .bottom-sheet-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 55;
+      max-height: 76vh;
+      background-color: var(--bg-elevated);
+      border-top: 2px solid var(--accent-crimson);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.45);
+      transform: translateY(105%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    .bottom-sheet-panel.is-open { transform: translateY(0); }
+
+    .utility-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+    .utility-btn:hover { border-color: var(--accent-amber); }
+
+    @media print {
+      .broadsheet-topbar, #reading-progress, .mobile-toc-pill, .bottom-sheet-backdrop, .bottom-sheet-panel, aside#desktop-toc-rail { display: none !important; }
+      html, body { background: #ffffff !important; color: #000000 !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <header class="broadsheet-topbar sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html"
+           class="font-mono-meta text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border transition-colors shrink-0"
+           style="border-color: var(--border-hairline); color: var(--text-primary); background-color: var(--bg-surface);">
+          <span aria-hidden="true">←</span>
+          <span>InfoWar &amp; PsyOps</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle"
+                type="button"
+                class="utility-btn"
+                aria-label="Toggle daylight print or dark charcoal reading mode"
+                aria-pressed="false">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span id="theme-label">Daylight</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-24">
+    <section aria-label="Article Masthead" class="mb-10 sm:mb-12">
+      <div class="masthead-double-rule py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono-meta text-[11px] sm:text-xs uppercase tracking-[0.12em]">
+        <span style="color: var(--accent-crimson); font-weight: 600;">InfoWar &amp; PsyOps</span>
+        <span class="flex items-center gap-2" style="color: var(--text-secondary);">
+          
+          <span id="meta-reading-time">— min read</span>
+          <span aria-hidden="true">·</span>
+          <span id="meta-word-count">— words</span>
+        </span>
+      </div>
+
+      <div class="py-6 sm:py-8 masthead-bottom-rule">
+        <h1 class="font-editorial font-bold tracking-tight"
+            style="font-size: clamp(1.9rem, 4vw + 0.75rem, 3.05rem); line-height: 1.12; color: var(--text-primary);">
+          Vector Analysis of the d4vd/Hernandez Case: Psochic Hegemony, Narrative Warfare, and Institutional Trust
+        </h1>
+        
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-10 xl:gap-14 items-start">
+      <aside id="desktop-toc-rail"
+             aria-label="Table of Contents"
+             class="hidden lg:block sticky top-20 self-start max-h-[calc(100vh-6rem)] overflow-y-auto pr-2">
+        <div class="font-mono-meta text-[11px] uppercase tracking-[0.14em] mb-3 pb-2 border-b"
+             style="color: var(--accent-amber); border-color: var(--border-hairline);">
+          Contents
+        </div>
+        <nav id="desktop-toc" class="space-y-0.5"></nav>
+      </aside>
+
+      <main class="min-w-0">
+        <article id="article-content" class="broadsheet-prose">
+          <h2>I. Factual Baseline: The Death of Celeste Rivas Hernandez and the Investigation of David Anthony Burke</h2>
+<p>To conduct a rigorous analysis of the competing narratives surrounding the death of Celeste Rivas Hernandez and the involvement of musician David Anthony Burke (d4vd), it is imperative to first establish an objective, evidence-based foundation. This factual baseline, constructed exclusively from official statements and verifiable chronological data, serves as the calibrated ground truth against which all subsequent interpretations, public narratives, and strategic analyses will be measured. It is a necessary bulwark against the speculation and emotional reasoning that have come to define the public discourse on this case.</p>
+<h3>1.1. Chronology of Events</h3>
+<p>The timeline of this case is critical, as it provides the structural framework for understanding the sequence of actions, discoveries, and official responses. A meticulous reconstruction reveals a series of key events that both inform and, in some cases, contradict popular narratives.</p>
+<p>The history of Celeste Rivas Hernandez's disappearances predates the discovery of her body by over a year. In April 2024, at the age of 13, she was reported missing from her family home in Lake Elsinore, California. She was subsequently located by police in Hollywood and returned to her family. This cycle repeated in May 2024, when she was reported missing again.<sup>1</sup> This established pattern is significant, indicating a pre-existing connection to the Hollywood area and a history of running away from home.</p>
+<p>The timeline of the vehicle central to the case begins in late August 2025. On August 27, a parking enforcement officer in the Hollywood Hills neighborhood marked the tires of a 2023 Tesla registered to David Anthony Burke, which was parked on Bluebird Avenue.<sup>4</sup> This action represents the first official interaction with the vehicle in its final location and establishes a crucial &quot;last known state&quot; of the car being stationary and untouched. The presence of a thick layer of dust on the vehicle at this time suggested it had already been parked for a considerable period.<sup>7</sup></p>
+<p>Following this initial marking, the Tesla was issued a citation on September 3 for violating the local 72-hour parking ordinance.<sup>4</sup> Two days later, on September 5, the vehicle was impounded and towed from the street to a Hollywood tow yard.<sup>4</sup></p>
+<p>The pivotal discovery occurred on September 8, 2025. Following reports from tow yard employees of a foul odor emanating from the vehicle, police were dispatched to investigate. Inside the front trunk of the Tesla, they discovered the decomposed remains of a female, later identified as Celeste Rivas Hernandez.<sup>8</sup> The discovery was made one day after what would have been her 15th birthday.<sup>2</sup></p>
+<p>The official investigation escalated rapidly. On September 17, detectives from the Los Angeles Police Department's (LAPD) elite Robbery-Homicide Division executed a search warrant at the $20,000-a-month Hollywood Hills home that Burke had been renting, located near where the Tesla had been abandoned. Investigators were seen seizing several bags of evidence, including electronics and a computer.<sup>4</sup> In the immediate aftermath, Burke's professional life was significantly impacted. On September 19, he officially canceled his &quot;Withered&quot; world tour.<sup>2</sup> By September 24, his management team had terminated the lease on the rental home, and movers were seen removing his belongings. On that same day, the body of Celeste Rivas Hernandez was released to her family for funeral arrangements.<sup>2</sup></p>
+<p><strong>Table 1: Comprehensive Case Timeline</strong></p>
+<hr />
+<p>Date(s)        Event Description                                                                                                       Key Actors/Agencies                         Factual Significance                                                                                                            Source(s)</p>
+<hr />
+<p>Apr-May 2024   Celeste Rivas Hernandez (13) is reported missing, found in Hollywood, returned home, and reported missing again.        Lake Elsinore authorities, LAPD             Establishes a pattern of running away and a connection to the Hollywood area.                                                   <sup>1</sup></p>
+<p>Aug 27, 2025   A parking enforcement officer marks the tires of d4vd's Tesla on Bluebird Ave, Hollywood Hills.                         Los Angeles Department of Transportation    First official interaction with the vehicle in its final location; establishes a baseline for how long the car was untouched.   <sup>4</sup></p>
+<p>Sep 3, 2025    The Tesla is issued a citation for violating the 72-hour parking limit.                                                 Los Angeles Department of Transportation    Confirms the vehicle remained unmoved for at least 72 hours prior to this date.                                                 <sup>2</sup></p>
+<p>Sep 5, 2025    The Tesla is impounded and towed to the Hollywood tow yard.                                                             Towing company, LAPD                        The vehicle is removed from public space and secured in an official lot.                                                        <sup>4</sup></p>
+<p>Sep 8, 2025    Decomposed remains of Celeste Rivas Hernandez are found in the front trunk of the Tesla after reports of a foul odor.   LAPD, Hollywood Tow                         The crime is discovered; the date is officially listed as her date of death for record-keeping purposes.                        <sup>2</sup></p>
+<p>Sep 17, 2025   LAPD's Robbery-Homicide Division serves a search warrant on d4vd's rented home, seizing evidence.                       LAPD Robbery-Homicide Division              The investigation formally targets d4vd's living space, indicating a focus on his potential connection to the death.            <sup>4</sup></p>
+<p>Sep 19, 2025   d4vd cancels the remainder of his &quot;Withered&quot; world tour.                                                                d4vd's management/label                     First major professional consequence of the investigation.                                                                      <sup>2</sup></p>
+<h2>Sep 24, 2025   Rivas Hernandez's body is released to her family. Movers are seen at d4vd's former rental home.                         L.A. County Medical Examiner, d4vd's team   The investigation progresses to a new phase; d4vd vacates the property associated with the case.                                <sup>2</sup></h2>
+<h3>1.2. Official Statements and Investigative Status</h3>
+<p>The language used by official bodies is precise and intentional, designed to convey necessary information without compromising an ongoing investigation. A close analysis of these statements reveals the official posture of the case and highlights areas of deliberate ambiguity.</p>
+<p>The investigation is being conducted by the LAPD's Robbery-Homicide Division, a detail that signifies the seriousness with which the department is treating the case.<sup>4</sup> The Los Angeles County Medical Examiner's Office has officially ruled the manner of death as a &quot;homicide&quot;.<sup>2</sup> This is a critical legal and investigative classification, as it formally defines the death as having been caused by another person, even if the specific mechanism of death remains unknown. It shifts the case from a simple death investigation to a murder inquiry.</p>
+<p>However, the specific cause of death remains officially &quot;deferred&quot; pending the results of laboratory tests and toxicology reports.<sup>4</sup> This standard procedure creates a temporary but significant information vacuum, which has become a fertile ground for public speculation about how Celeste Rivas Hernandez died. The death certificate did provide one crucial piece of information, confirming that she had not been pregnant in the past year, dispelling a prominent online rumor.<sup>4</sup></p>
+<p>Regarding the timeline, LAPD Captain Scot M. Williams has publicly stated that the Tesla had been parked at its location for &quot;several weeks&quot; before being towed. This leads to the official conclusion that &quot;it is very likely Celeste Rivas Hernandez had been dead for several weeks prior to her body being discovered&quot;.<sup>8</sup> This statement directly corroborates the timeline established by the parking citations and serves to counter speculation that her death was more recent. Captain Williams also stated unequivocally, &quot;we know for sure that Celeste Rivas Hernandez died and someone placed her body in the front trunk area of David Burke's Tesla,&quot; confirming the crime of body concealment.<sup>7</sup></p>
+<p>Despite the homicide classification and the direct link to his vehicle, the LAPD has been consistent and deliberate in its public statements regarding David Burke's status. He has not been officially named a suspect or a person of interest in the investigation.<sup>13</sup> While Burke's representatives have repeatedly told the media that he is &quot;fully cooperating with the authorities&quot; <sup>3</sup>, the LAPD has introduced a subtle but important element of ambiguity. Captain Williams, when asked directly, stated that he &quot;could not confirm&quot; if the musician was cooperating with the investigation.<sup>8</sup> This refusal to corroborate the claims of Burke's team is a strategic choice, maintaining pressure on the subject and preserving the LAPD's informational control over the investigation.</p>
+<p>This official posture creates a significant &quot;culpability gap&quot; in the public mind. On one hand, the authorities have confirmed a homicide and the concealment of a body in a car owned by David Burke. On the other, they have explicitly refrained from labeling him a suspect. This apparent contradiction is not necessarily one of fact—investigations require a high burden of proof before naming suspects—but it is a profound contradiction in terms of public narrative logic. The public operates on emotion and simple heuristics (&quot;girl's body in his car equals guilt&quot;), while the investigation proceeds at a slow, methodical, evidence-based pace. The gap between the public's demand for a swift, satisfying conclusion and the procedural requirements of the justice system creates a narrative vacuum. This vacuum has become the primary battlefield for the competing ideas of Burke as a &quot;monster&quot; or the victim of a &quot;frame job.&quot;</p>
+<h2>II. Narrative Deconstruction: The Public Trial of David Burke</h2>
+<p>While the official investigation proceeds according to legal and forensic protocols, a parallel trial has been conducted in the court of public opinion. This trial, fueled by social media and amplified by news outlets, has largely convicted David Burke based on a powerful narrative constructed from his artistic persona, the alleged details of his relationship with the victim, and the dynamics of online discourse. This section deconstructs the key components of this extra-judicial narrative to understand how it was formed and why it has proven so compelling.</p>
+<h3>2.1. The Artist as Evidence: &quot;Romantic Homicide&quot; and the Itami Alter Ego</h3>
+<p>A central pillar of the public's case against Burke is the retroactive weaponization of his creative output. His music and the persona surrounding it have been re-interpreted not as art, but as a literal confession and a window into a murderous psyche.</p>
+<p>The most prominent piece of &quot;evidence&quot; is his 2022 breakout hit, &quot;Romantic Homicide.&quot; The song, which features lyrics such as &quot;In the back of my mind, I killed you / And I didn't even regret it,&quot; has been widely presented as a direct confession or, at minimum, proof of a pre-existing violent mindset.<sup>15</sup> The fact that the song was created and released years before the death of Celeste Rivas Hernandez is often dismissed. Instead, online sleuths have focused on perceived synchronicities, such as the music video's release date coinciding with her birthday, as evidence of a long-planned, obsessive pathology.<sup>18</sup> The video's imagery, which includes a depiction of a dead young woman on a bed, has been described as disturbingly prescient and has been used to draw a direct visual line between his art and the crime.<sup>15</sup></p>
+<p>This interpretation is further bolstered by Burke's own explanation of his artistic process. In interviews, he detailed the creation of a murderous alter ego named &quot;Itami,&quot; a Japanese word for &quot;pain&quot;.<sup>21</sup> This character, central to a manga series he was developing, was described as a detective who solves the very murders he commits in a dissociative state, a concept he explicitly compared to the film</p>
+<p><em>Fight Club</em>.<sup>22</sup> While intended as an explanation of a creative backstory, this narrative has been seized upon as a confession of a split personality and a literal description of his own psychology. The Itami character is no longer seen as a fictional creation but as the &quot;evil version&quot; of David Burke himself.<sup>13</sup></p>
+<p>The public's search for artistic clues did not stop there. A leaked demo reportedly titled &quot;Celeste_Demounfin&quot; and other music videos containing violent imagery, such as the animated &quot;Rehab&quot; video where the Itami character dismembers a female figure, have been circulated as further proof of a long-standing, violent obsession with both murder and Celeste herself.<sup>22</sup> The public's immediate seizure upon this body of work as a confession represents a powerful cognitive shortcut. Faced with a complex and disturbing event, and an official investigation that offers few immediate answers, the narrative of &quot;confession via art&quot; provides a simple, complete, and emotionally satisfying explanation. It allows the public to bypass the cognitive dissonance of ambiguity by accepting a pre-packaged story, allegedly told by the perpetrator himself.</p>
+<h3>2.2. The Relationship Vector: Grooming, Deception, and Matching Tattoos</h3>
+<p>If Burke's art forms the psychological basis of the public's case, the alleged nature of his relationship with Celeste Rivas Hernandez forms its moral core. The details of their connection, largely sourced from family, friends, and former teachers, paint a picture that has led to his condemnation as a predator, a judgment that exists independently of the homicide investigation.</p>
+<p>Multiple sources, including Celeste's brother and a former teacher, allege that the relationship began online through platforms like Twitch when she was just 12 or 13 years old, while Burke was 17 or 18.<sup>1</sup> This age disparity immediately and irrevocably frames the relationship as predatory and likely illegal, establishing a foundation of moral culpability from which all other actions are judged. The homicide, in this narrative, is not a separate crime to be proven, but the logical and horrifying conclusion of a pre-existing pattern of predatory grooming.</p>
+<p>The narrative of predation is compounded by evidence of deception and concealment. Friends and associates of Burke have stated they were under the impression that Celeste was a 19-year-old student at the University of Southern California.<sup>6</sup> This belief was reportedly facilitated by Celeste's use of multiple fake IDs, which allowed her to gain access to age-restricted parties and venues.<sup>19</sup> Whether this deception was orchestrated by Burke, Celeste, or both, it suggests a deliberate and coordinated effort to hide her true age, further cementing the perception of a clandestine and illicit relationship.</p>
+<p>This connection is made visceral and undeniable in the public mind by a single, powerful symbol: the matching &quot;Shhh...&quot; tattoos on their right index fingers.<sup>1</sup> This shared mark serves as tangible proof of a deep and secretive bond, transforming abstract allegations into a concrete image of intimacy and shared secrets. It is a potent piece of visual evidence that has been widely circulated, solidifying the narrative of their relationship in a way that anecdotal accounts alone could not. The moral gravity of these allegations is so immense that it has effectively eclipsed the specific details of the homicide investigation. The public has largely convicted David Burke on the charge of being a groomer; his guilt for the murder is then inferred from this prior conviction.</p>
+<h3>2.3. The Digital Crucible: Social Media, Online Sleuths, and Narrative Acceleration</h3>
+<p>The narratives of &quot;confession via art&quot; and &quot;predatory grooming&quot; were forged and accelerated within the digital crucible of social media. In the vacuum of official information, online platforms became the primary venue for investigation, speculation, and judgment.</p>
+<p>This environment fostered rampant speculation and the development of elaborate conspiracy theories. Users meticulously connected song release dates to Celeste's birthday, analyzed lyrics for hidden meanings, and even developed theories about Burke using a &quot;body double&quot; girlfriend to conceal Celeste's disappearance.<sup>25</sup> These theories, regardless of their basis in fact, spread rapidly, creating a dense web of circumstantial &quot;evidence&quot; that solidified the presumption of guilt.</p>
+<p>The perception of Burke's guilt was further hardened by his own alleged actions online. He was widely accused of being the sole moderator of his own subreddit and actively deleting critical posts and comments related to the case.<sup>13</sup> This was interpreted not as an act of self-preservation or reputation management, but as a clear attempt to control the narrative and suppress the truth—an implicit admission of guilt.</p>
+<p>The sheer velocity and intensity of this public narrative produced tangible, real-world consequences that preceded any legal verdict. The public outcry led directly to the cancellation of his international tour, the termination of brand partnership deals with major companies like Crocs and Hollister, and a decision by his record labels, Darkroom and Interscope, to halt all promotion of his music.<sup>13</sup> This demonstrates the immense power of a decentralized, social media-driven narrative to enact its own form of punishment, effectively rendering the formal legal process secondary.</p>
+<h2>III. Psochic Hegemony Analysis: Mapping the Moral and Volitional Vectors</h2>
+<p>To move beyond the subjective and often emotional labels of &quot;monster&quot; or &quot;victim,&quot; the analytical framework of the Psochic Hegemony provides a tool for structural judgment.<sup>26</sup> By mapping the key actions and ideas of this case onto a two-dimensional space defined by a Moral Axis (\(υ\)) and a Volitional Axis (\(ψ\)), we can deconstruct their intrinsic nature. The vertical \(υ\)-axis measures who benefits, ranging from the Greater Good (\(+υ\)) to Extractive Evil (\(-υ\)). The horizontal \(ψ\)-axis measures the mode of action, ranging from Proactive Will (\(+ψ\)) to Suppressive Will (\(-ψ\)).</p>
+<h3>3.1. Vector of Action: David Burke's Relationship with Celeste Rivas Hernandez</h3>
+<p>The alleged relationship between an adult musician and a minor serves as the foundational action for this analysis.</p>
+<ul>
+<li>
+<p><strong>Moral Axis (\(υ\)): Extractive Evil (\(-υ\)).</strong> The primary beneficiary of this relationship, given the power dynamics and legal context, is David Burke (selfish interest, personal gratification). This benefit comes at the direct expense of Celeste Rivas Hernandez's well-being, legal status as a minor, and safety. The relationship's structure is therefore fundamentally parasitic and extractive.</p>
+</li>
+<li>
+<p><strong>Volitional Axis (\(ψ\)): Proactive Will (\(+ψ\)).</strong> The relationship was not a passive occurrence. It required active and assertive steps, including initial online communication, arranging in-person meetings, and integrating her into his social circles, however deceptively.<sup>1</sup> It was an act of &quot;doing,&quot; of building and manifesting a new reality.</p>
+</li>
+<li>
+<p><strong>Quadrant Placement:</strong> The vector for this action is located in the <strong>bottom-right quadrant: The Greater Lie / Lesser Evil</strong>. This quadrant is defined by proactive will being applied toward a selfish and extractive purpose. It is the quadrant of active, self-serving deception.</p>
+</li>
+</ul>
+<h3>3.2. Vector of Action: The Concealment of the Body</h3>
+<p>The act of placing and leaving the body of Celeste Rivas Hernandez in the trunk of the Tesla is a distinct action with its own moral and volitional signature.</p>
+<ul>
+<li>
+<p><strong>Moral Axis (\(υ\)): Extractive Evil (\(-υ\)).</strong> This action is an ultimate expression of selfish interest. Its sole purpose is self-preservation at the total expense of the victim's dignity, the family's right to grieve, and the entire legal process. The beneficiary is exclusively the person or persons seeking to evade accountability.</p>
+</li>
+<li>
+<p><strong>Volitional Axis (\(ψ\)): Suppressive Will (\(-ψ\)).</strong> The primary function of this act is negative and restrictive. It seeks to <em>prevent</em> discovery, <em>suppress</em> the truth of the death, and <em>stop</em> the initiation of a legal investigation. It is an act of &quot;doing not,&quot; of imposing a limitation on truth.</p>
+</li>
+<li>
+<p><strong>Quadrant Placement:</strong> This action's vector falls within the <strong>bottom-left quadrant: The Lesser Lie / Greater Evil</strong>. This quadrant represents acts of suppressive will used for a purely selfish, destructive, and immoral purpose.</p>
+</li>
+</ul>
+<p>The trajectory of these alleged actions, when viewed through the &quot;Meter of Progress and Regression,&quot; reveals a clear path of decay.<sup>26</sup> The initial action, the relationship, resides in the quadrant of proactive evil (\((-υ, +ψ)\)). The subsequent action, the concealment, moves further down the moral axis and across the volitional axis into the quadrant of suppressive evil (\((-υ, -ψ)\)). This shift from proactive selfishness to suppressive selfishness represents a &quot;Path to Nowhere,&quot; a regression that logically concludes in a state of destruction. This structural analysis provides a formal basis for the public's intuitive conclusion that these actions are those of a &quot;monster,&quot; not as a mere label, but as the logical endpoint of the observed trajectory.</p>
+<h3>3.3. Vector of Idea: The &quot;Romantic Homicide&quot; Artistic Narrative</h3>
+<p>The song itself can be analyzed as a distinct idea, with a significant gap between its presentation and its public interpretation.</p>
+<ul>
+<li>
+<p><strong>Framed Vector (The Cover):</strong> As presented by the artist and the music industry, the song is an act of creative expression. The intended beneficiary is the audience (providing art) and the artist (providing a career), which can be framed as a net positive (\(+υ\)). The mode of action is Proactive Will (\(+ψ\)), the creation of a new work. This places its framed vector in the <strong>top-right quadrant: The Greater Good</strong>.</p>
+</li>
+<li>
+<p><strong>True Intent Vector (The Public's Interpretation):</strong> The public, however, has re-interpreted the song as a personal confession or the indulgence of a violent fantasy. In this view, the sole beneficiary is Burke's own psyche and ego (\(-υ\)). The mode remains Proactive Will (\(+ψ\)), the expression of this internal state. This re-interpretation shifts the vector to the <strong>bottom-right quadrant: The Greater Lie</strong>.</p>
+</li>
+<li>
+<p><strong>Contradiction Analysis:</strong> The Euclidean distance between the framed vector (\(+υ, +ψ\)) and the perceived true intent vector (\(-υ, +ψ\)) is maximal along the moral axis. This significant contradiction score quantifies the idea's perceived deceptiveness. The gap between its artistic cover and its alleged sinister intent is what makes it such a powerful piece of evidence in the public trial.</p>
+</li>
+</ul>
+<h3>3.4. Vector of Idea: The &quot;d4vd is a Monster&quot; Public Narrative</h3>
+<p>Finally, the dominant public narrative demanding Burke's condemnation can itself be mapped.</p>
+<ul>
+<li>
+<p><strong>Moral Axis (\(υ\)): The Greater Good (\(+υ\)).</strong> The stated purpose of this narrative is to achieve justice for a victim, protect other potential victims, and hold a perceived predator accountable. These are goals framed as a benefit for the collective good of society.</p>
+</li>
+<li>
+<p><strong>Volitional Axis (\(ψ\)): Suppressive Will (\(-ψ\)).</strong> The primary mode of action for this narrative is suppressive. It calls for cancellation, de-platforming, and social and professional ostracization.<sup>13</sup> It seeks to
+<em>stop</em> his career and <em>prevent</em> him from having a public voice, all in advance of a formal legal process.</p>
+</li>
+<li>
+<p><strong>Quadrant Placement:</strong> This narrative is located in the <strong>top-left quadrant: The Lesser Good</strong>. This quadrant is characterized by well-intentioned ideas (seeking a positive outcome for all) that are pursued through passive or suppressive methods. The narrative seeks a just outcome but does so by undermining the constructive, proactive principles of due process and the presumption of innocence, which are themselves &quot;Greater Good&quot; concepts. This reveals a fundamental conflict not of facts, but of process. The public's &quot;Lesser Good&quot; approach is structurally incompatible with the legal system's &quot;Greater Good&quot; procedure, creating the friction and mistrust that defines the case's public dimension.</p>
+</li>
+</ul>
+<p><strong>Table 2: Psochic Hegemony Vector Mapping</strong></p>
+<hr />
+<p>Idea/Action Being Judged              Moral Axis (\(υ\)) Analysis &amp; Score   Volitional Axis (\(ψ\)) Analysis &amp; Score   Resulting Quadrant                  Rationale</p>
+<hr />
+<p>The d4vd/Hernandez Relationship       Extractive Evil (\(-υ\))              Proactive Will (\(+ψ\))                    <strong>The Greater Lie / Lesser Evil</strong>   An actively pursued relationship for selfish benefit at the direct expense of a minor's well-being.</p>
+<p>The Concealment of the Body           Extractive Evil (\(-υ\))              Suppressive Will (\(-ψ\))                  <strong>The Lesser Lie / Greater Evil</strong>   An act to prevent discovery and suppress truth, solely for the benefit of the concealer.</p>
+<p>&quot;Romantic Homicide&quot; (as Art)          The Greater Good (\(+υ\))             Proactive Will (\(+ψ\))                    <strong>The Greater Good</strong>                Framed as a creative act for the mutual benefit of the artist and the audience.</p>
+<p>&quot;Romantic Homicide&quot; (as Confession)   Extractive Evil (\(-υ\))              Proactive Will (\(+ψ\))                    <strong>The Greater Lie / Lesser Evil</strong>   Interpreted as a proactive expression of a violent, selfish internal state.</p>
+<p>The Public &quot;Monster&quot; Narrative        The Greater Good (\(+υ\))             Suppressive Will (\(-ψ\))                  <strong>The Lesser Good</strong>                 Aims for a just societal outcome (accountability) through suppressive means (cancellation without due process).</p>
+<h2>The LAPD's Official Investigation     The Greater Good (\(+υ\))             Proactive Will (\(+ψ\))                    <strong>The Greater Good</strong>                Upholds the principle of due process, a proactive structure that provides a net benefit to all of society.</h2>
+<h2>IV. The Helxis Tensor: Identifying Deception in Narrative and Action</h2>
+<p>Hostile or selfish ideas are rarely presented honestly; they are framed to appear attractive and morally righteous to bypass critical judgment. The Helxis Tensor is the analytical tool designed to identify this &quot;literal trick&quot; by deconstructing an idea's framing.<sup>26</sup> This section applies its models to dissect the manipulative potential of the narratives and actions within the d4vd case.</p>
+<h3>4.1. The &quot;Delusion&quot; Pattern in Artistic Framing</h3>
+<p>The public's interpretation of the &quot;Romantic Homicide&quot; song and its surrounding artistic persona aligns perfectly with the &quot;Delusion, the Path of Deception&quot; pattern. This model identifies a three-part structure used to disguise a selfish intent within a morally positive narrative.</p>
+<ul>
+<li>
+<p><strong>The Bait:</strong> The song itself is an emotionally resonant, melancholic indie-pop track about heartbreak. Its aesthetic is artistically credible and relatable to a wide audience, particularly Gen Z, making it an attractive and sympathetic hook.<sup>20</sup></p>
+</li>
+<li>
+<p><strong>The Cover:</strong> The idea is wrapped in the broad, universal cover of artistic metaphor. The lyrics are presented as being about the symbolic &quot;death&quot; of a romantic relationship, not the literal murder of a person. This cover of artistic expression provides plausible deniability and makes any literal interpretation seem unsophisticated or foolish.<sup>21</sup></p>
+</li>
+<li>
+<p><strong>The True Intent (Alleged):</strong> The public narrative alleges that the true, hidden purpose of the song was to serve as a public expression of a private, violent fantasy, or even a confession hidden in plain sight. This alleged intent benefits only the originator (Burke's psychological gratification) at the ultimate expense of the victim.<sup>13</sup></p>
+</li>
+</ul>
+<p>While the &quot;True Intent&quot; remains unproven, the structure of the artistic narrative fits the &quot;Delusion&quot; pattern so precisely that it becomes a potent vehicle for public suspicion. The framework of deception is present, whether that deception was consciously intended by the artist or projected onto the work by a public already convinced of his guilt. The public has essentially performed an <em>inverse Helxis Tensor</em>: instead of being deceived by a cover, they have actively pierced the cover of metaphor to &quot;reveal&quot; a hidden evil that aligns with their pre-existing suspicions. This demonstrates that the deception framework can also function as a framework for motivated reasoning, where the logic of deception is used to construct a narrative of guilt.</p>
+<h3>4.2. Beneficiary Analysis (\[who, who\] Matrix)</h3>
+<p>To bypass deceptive framing, the framework requires an analysis of the relationship between the stated beneficiary (&quot;You&quot;) and the actual beneficiary (&quot;Me&quot;).<sup>26</sup> This deconstruction reveals an idea's true nature.</p>
+<p>Applying this to <strong>David Burke's relationship with Celeste Rivas Hernandez</strong>, we see a clear example of &quot;The Fall.&quot; The relationship was presented to friends and peers as a normal romance between two young adults, a partnership of equals. The framing was &quot;For You and Me,&quot; implying mutual benefit. However, the underlying reality of the age difference, her status as a missing minor, and the inherent power imbalance reveals that the benefit was overwhelmingly skewed toward him. The actual structure was &quot;For You, but Only for Me.&quot; This maps directly to the definition of <strong>The Fall: &quot;You&quot;:\[me, me\]</strong>. It is a classic bait-and-switch, where the appearance of a partnership (&quot;You&quot;:\[me, you\]) masks a reality of selfish extraction.</p>
+<p>This same matrix can be applied to the <strong>public narrative's call for justice</strong>. The narrative is framed as being for the benefit of the victim: &quot;For You, Celeste.&quot; The stated goal is to achieve justice on her behalf. However, a critical analysis must question if the true beneficiary is the public's own sense of moral righteousness and the emotional gratification derived from collective outrage. The demand for immediate condemnation and cancellation, which bypasses the slow and often unsatisfying process of legal justice, serves an immediate emotional need for the public. If this is the case, the narrative's true structure becomes &quot;For You \[Celeste\], but Only for Me \[the public's emotional release\].&quot; This would also map it to <strong>The Fall</strong>, suggesting that the noble cover of seeking justice may be a disguise for a more selfish, emotionally driven impulse.</p>
+<h2>V. Systemic Impact Analysis: The d4vd Case as a Vector in the Minimisation Plan</h2>
+<p>The user query requires an analysis beyond the individual culpability of David Burke, extending to the event's potential utility as a strategic tool for eroding public trust in U.S. institutions. Applying the framework from &quot;The Minimisation Plan: An Investigative Primer,&quot; the case can be examined not just as a crime, but as an operation in a wider, rhizomatic information war.<sup>28</sup> The objective of this war is not conquest, but the creation of &quot;epistemic nihilism&quot; by making democratic institutions appear chaotic, corrupt, and unworkable.</p>
+<h3>5.1. Detecting the &quot;Hum&quot;: Disproportionate Reaction to Due Process</h3>
+<p>The Minimisation Plan is detected through a persistent &quot;hum&quot; of illogical and disproportionate reactions to &quot;Greater Good&quot; policies or actions.<sup>28</sup> In this context, the &quot;action&quot; is the LAPD's adherence to the principles of due process.</p>
+<ul>
+<li>
+<p><strong>The Action (Maximiser Vector):</strong> The LAPD, by conducting a methodical, evidence-based homicide investigation and adhering to the legal standard of &quot;innocent until proven guilty,&quot; is performing an action that moves society toward the &quot;Greater Good.&quot; A just, stable, and predictable legal system is a foundational pillar of a functional democracy.</p>
+</li>
+<li>
+<p><strong>The Reaction (Minimiser Vector):</strong> The public and media response has been one of intense impatience, outrage, and suspicion directed squarely at the LAPD. Narratives suggesting that a wealthy celebrity is receiving special treatment, that the police are incompetent for not making an immediate arrest, or that the entire investigation is a cover-up have been widely amplified.<sup>25</sup> This reaction is disproportionate to the normal, often lengthy, timeline of a complex homicide investigation that relies on forensic evidence like toxicology reports. This disproportionate, chaos-amplifying response is the &quot;hum&quot; that signals a potential Minimiser effect.</p>
+</li>
+</ul>
+<h3>5.2. &quot;Manufactured Justification&quot; for Institutional Mistrust</h3>
+<p>A core tactic of the Minimisation Plan is to create the very problems it claims to solve, a strategy of &quot;manufactured justification&quot;.<sup>28</sup> The narrative surrounding the LAPD's handling of the Burke case aligns perfectly with this tactic.</p>
+<p>The implicit Minimiser script being propagated is: &quot;Look how the corrupt American justice system fails to protect children and allows a rich celebrity to walk free.&quot; By demanding an immediate arrest and conviction—actions that would violate the foundational principles of due process—the narrative sets an impossible and illogical standard for the LAPD to meet. When the LAPD inevitably fails to meet this standard by continuing its methodical investigation, that &quot;failure&quot; is then presented as definitive &quot;proof&quot; of its incompetence, corruption, or subservience to celebrity influence. The narrative manufactures the justification for its own cynical conclusion, turning the institution's adherence to the rule of law into a weapon against it.</p>
+<h3>5.3. The Factions at Play</h3>
+<p>The social battlefield of this case can be analyzed through the three factions defined in the Minimisation Plan framework.<sup>28</sup></p>
+<ul>
+<li>
+<p><strong>Maximisers:</strong> The LAPD and the formal legal system, by attempting to uphold the &quot;Greater Good&quot; principle of due process, are acting as Maximisers. They are working to maintain a stable, cooperative system for resolving conflict.</p>
+</li>
+<li>
+<p><strong>Minimisers:</strong> This role is filled by any actor, witting or unwitting, who works to move society towards &quot;The Greater Lie&quot; by sowing division and promoting cynicism. In this case, media outlets that prioritize sensationalism and clicks over patient, factual reporting, and social media influencers who amplify outrage for engagement, function as Minimisers. They push the public discourse towards a state of low potentiality (there is only one answer: he is guilty) and high requirement (the system must act now), the definition of The Greater Lie.</p>
+</li>
+<li>
+<p><strong>The Compliant:</strong> This is the vast majority of the public, who are not legal experts and are understandably swayed by the emotionally compelling, simple narrative of guilt over the complex, slow, and less satisfying Maximiser process of a formal investigation. The entire conflict is a war for their allegiance and trust.</p>
+</li>
+</ul>
+<p>From the strategic perspective of the Minimisation Plan, the guilt or innocence of David Burke is almost entirely irrelevant. He and the tragic death of Celeste Rivas Hernandez are merely the catalyst—the emotionally charged event used to achieve a broader objective. The true target is the institution. The strategic goal is to use this high-profile case to inflict maximum damage on the public's trust in the LAPD and, by extension, the entire U.S. justice system. Every news cycle that frames the LAPD's procedural patience as a failure is a tactical victory. The ultimate outcome is a net loss of faith in a key democratic institution, which is a strategic win for the Minimisation Plan, regardless of the eventual legal resolution of the case.</p>
+<p><strong>Table 3: Minimisation Plan Narrative Analysis</strong></p>
+<hr />
+<p>Narrative/Claim About the Investigation                          Example from Media/Social Media                                                                                    Stated Public Intent                                              Actual Systemic Effect                                                                                                       Alignment with Minimiser Tactic</p>
+<hr />
+<p>&quot;The LAPD is moving too slowly / Why hasn't he been arrested?&quot;   Widespread social media speculation and news headlines questioning the lack of arrests.<sup>23</sup>                        To demand swift justice for the victim.                           Creates an impossible standard for a complex investigation, framing procedural correctness as failure.                       <strong>Manufactured Justification</strong>: Creates a &quot;failure&quot; to justify mistrust in the system.</p>
+<p>&quot;D4vd is getting special treatment because he's a celebrity.&quot;    Implicit in the outrage over the lack of a suspect being named, despite the evidence linking him to the car.<sup>25</sup>   To ensure equal application of the law.                           Erodes trust by suggesting the justice system is corrupt and biased towards the wealthy and famous.                          <strong>Narrative of Decay</strong>: Presents the system as inherently corrupt.</p>
+<p>&quot;The LAPD is incompetent or covering something up.&quot;              Fueled by the &quot;culpability gap&quot; and the LAPD's refusal to confirm d4vd's cooperation.<sup>8</sup>                           To demand transparency and accountability from law enforcement.   Sows deep cynicism and epistemic nihilism, making the public lose faith in the institution's ability to find truth.          <strong>Delusionism</strong>: Makes the concept of objective, institutional fact-finding seem irrelevant or impossible.</p>
+<h2>&quot;The system is failing to get justice for Celeste.&quot;              The overarching emotional theme of public commentary and vigils.<sup>13</sup>                                               To honor the victim and ensure her case is not forgotten.         Deflects attention from the external actors orchestrating chaos and turns the population against its own institutions.<sup>28</sup>   <strong>Internal Division</strong>: Fosters intense internal hatred and division, weakening the society from within.</h2>
+<h2>VI. Synthesis and Strategic Outlook</h2>
+<p>The culmination of this multi-faceted analysis provides a nuanced resolution to the user's query, moving beyond the simplistic binaries of &quot;monster versus frame job&quot; and &quot;guilt versus innocence.&quot; By integrating the findings from the Psochic Hegemony, the Helxis Tensor, and the Minimisation Plan frameworks, a holistic strategic assessment of the David Burke case emerges.</p>
+<h3>6.1. Final Judgment on the &quot;Monster vs. Frame Job&quot; Dichotomy</h3>
+<p>The investigation reveals that this binary is a false choice, a product of a public discourse that demands simple answers for complex events.</p>
+<p>The &quot;monster&quot; narrative is an understandable, if imprecise, public conclusion. The Psochic Hegemony mapping demonstrates that the alleged foundational actions of David Burke—the grooming of a minor and the subsequent concealment of her body—are located unequivocally in the quadrants of &quot;The Greater Lie&quot; and &quot;The Greater Evil.&quot; The trajectory of these actions is one of moral regression. Therefore, while &quot;monster&quot; is a colloquialism, it accurately captures the destructive and extractive nature of the actions as defined by the framework.</p>
+<p>Conversely, the &quot;frame job&quot; narrative, in the sense of Burke being a complete innocent targeted by a conspiracy, is unsupported by the available evidence. His ownership of the vehicle and his established relationship with the victim place him at the center of the investigation for logical, not malicious, reasons. However, it is accurate to state that the public narrative has <em>framed</em> him outside the established legal process. He has been subjected to a trial by media, where his art has been used as a confession and his character has been convicted on the morally unambiguous charge of grooming, with the homicide verdict following as an emotional corollary.</p>
+<p>The truth is not a binary. It is a complex map of morally condemnable actions that align with the &quot;monster&quot; archetype, occurring within a flawed public process that has indeed framed him in a court of opinion that operates independently of the court of law.</p>
+<h3>6.2. The Event as a Successful Minimiser Operation</h3>
+<p>Regardless of the eventual legal outcome for David Burke, the event has functioned as a highly successful operation in service of the Minimisation Plan's strategic objectives. The primary goal of the plan is to make democracy appear chaotic and its institutions untrustworthy. The public reaction to the d4vd case has achieved this with remarkable efficiency.</p>
+<p>The intense public scrutiny, the amplification of narratives portraying the LAPD as incompetent or corrupt, and the widespread impatience with the principles of due process have all contributed to a significant erosion of public trust in the justice system. The case became a perfect vehicle for Minimiser tactics: a high-profile, emotionally charged tragedy was used to turn the public's desire for justice against the very institutions designed to provide it. This represents a significant strategic victory for any external force seeking to weaken the social cohesion of the United States.</p>
+<h3>6.3. Worldview Integrity and the Path Forward</h3>
+<p>According to the &quot;Framework for the Judgment of Ideas,&quot; a primary cognitive task is to protect the integrity of one's worldview by rejecting lies and deceptive ideas.<sup>26</sup> A worldview polluted by such ideas becomes smaller, more brittle, and more susceptible to further manipulation.</p>
+<p>The acceptance of the simplistic &quot;monster&quot; narrative, while emotionally satisfying, comes at a cost to the collective worldview. By prioritizing immediate condemnation over due process, the narrative devalues a core principle that protects everyone from false accusation. This acceptance of a &quot;Lesser Good&quot; idea (justice via suppression) at the expense of a &quot;Greater Good&quot; idea (justice via a proactive, fair system) makes the collective worldview less coherent and resilient.</p>
+<p>The path to resolution, as described by the Harmonia Tensor, involves finding &quot;Common Ground&quot; and building from it towards the &quot;Greater Good&quot; quadrant.<sup>26</sup> In this case, the common ground is the universal desire for justice for Celeste Rivas Hernandez. The path to a healthy resolution requires channeling this desire through the constructive, &quot;Greater Good&quot; path of a rigorous, evidence-based legal process. It requires rejecting the suppressive, &quot;Lesser Good&quot; path of public condemnation and recognizing that true conflict arises when one party attempts to impose a flawed worldview through emotional manipulation. Resisting the Minimisation Plan begins with recognizing its existence and choosing to support the difficult, patient work of our institutions over the easy, satisfying allure of outrage.</p>
+<h4>Works cited</h4>
+<ol>
+<li>
+<p>D4vd Tesla shocker sees chilling twist: Celeste Rivas met the American singer online when she was just 12, accessed October 2, 2025, <a href="https://m.economictimes.com/news/international/global-trends/us-news-d4vd-tesla-shocker-sees-chilling-twist-celeste-rivas-met-the-american-singer-online-when-she-was-just-12/articleshow/124164484.cms">https://m.economictimes.com/news/international/global-trends/us-news-d4vd-tesla-shocker-sees-chilling-twist-celeste-rivas-met-the-american-singer-online-when-she-was-just-12/articleshow/124164484.cms</a></p>
+</li>
+<li>
+<p>Celeste Rivas death certificate reveals teen was not pregnant when found dead in D4vd's Tesla: report | FOX 11 Los Angeles, accessed October 2, 2025, <a href="https://www.foxla.com/news/celeste-rivas-not-pregnant-found-dead-d4vd-tesla-report">https://www.foxla.com/news/celeste-rivas-not-pregnant-found-dead-d4vd-tesla-report</a></p>
+</li>
+<li>
+<p>Who was Celeste Rivas, the missing teen found dead in singer d4vd's Tesla? - Al Jazeera, accessed October 2, 2025, <a href="https://www.aljazeera.com/news/2025/9/18/who-was-celeste-rivas-the-missing-teen-found-dead-in-singer-d4vds-tesla">https://www.aljazeera.com/news/2025/9/18/who-was-celeste-rivas-the-missing-teen-found-dead-in-singer-d4vds-tesla</a></p>
+</li>
+<li>
+<p>D4vd case: Celeste Rivas Hernandez’s death certificate shows she was not pregnant, cause of death still undetermined, accessed October 2, 2025, <a href="https://timesofindia.indiatimes.com/entertainment/english/hollywood/news/d4vd-case-celeste-rivas-hernandezs-death-certificate-shows-she-was-not-pregnant-cause-of-death-still-undetermined/articleshow/124243178.cms">https://timesofindia.indiatimes.com/entertainment/english/hollywood/news/d4vd-case-celeste-rivas-hernandezs-death-certificate-shows-she-was-not-pregnant-cause-of-death-still-undetermined/articleshow/124243178.cms</a></p>
+</li>
+<li>
+<p>Body of missing teen found in D4vd’s Tesla likely ‘dead for several weeks,’ say police, accessed October 2, 2025, <a href="https://www.theguardian.com/us-news/2025/sep/29/d4vd-tesla-teen-girl">https://www.theguardian.com/us-news/2025/sep/29/d4vd-tesla-teen-girl</a></p>
+</li>
+<li>
+<p>When was Celeste's body put inside D4vd's car? Shocking details about singer's Tesla revealed, accessed October 2, 2025, <a href="https://timesofindia.indiatimes.com/world/us/when-was-celestes-body-put-inside-d4vds-car-shocking-details-about-singers-tesla-revealed/articleshow/124187261.cms">https://timesofindia.indiatimes.com/world/us/when-was-celestes-body-put-inside-d4vds-car-shocking-details-about-singers-tesla-revealed/articleshow/124187261.cms</a></p>
+</li>
+<li>
+<p>New twist in D4vd case: Celeste Rivas was likely dead for 'several weeks', confirms police, accessed October 2, 2025, <a href="https://timesofindia.indiatimes.com/world/us/new-twist-in-d4vd-case-celeste-rivas-was-likely-dead-for-several-weeks-confirms-police/articleshow/124214505.cms">https://timesofindia.indiatimes.com/world/us/new-twist-in-d4vd-case-celeste-rivas-was-likely-dead-for-several-weeks-confirms-police/articleshow/124214505.cms</a></p>
+</li>
+<li>
+<p>D4vd Tesla scandal sees new twist: Celeste Rivas was dead 'for weeks' before being found in singer's car? Check details - The Economic Times, accessed October 2, 2025, <a href="https://m.economictimes.com/news/international/global-trends/us-news-d4vd-tesla-scandal-sees-new-twist-celeste-rivas-was-dead-for-weeks-before-being-found-in-singers-car-check-details/articleshow/124215409.cms">https://m.economictimes.com/news/international/global-trends/us-news-d4vd-tesla-scandal-sees-new-twist-celeste-rivas-was-dead-for-weeks-before-being-found-in-singers-car-check-details/articleshow/124215409.cms</a></p>
+</li>
+<li>
+<p>D4vd's Hollywood Hills house really raided by LAPD? Shocking details emerge about rented property | Hindustan Times, accessed October 2, 2025, <a href="https://www.hindustantimes.com/world-news/us-news/d4vds-hollywood-hills-house-really-raided-by-lapd-shocking-details-emerge-about-rented-property-101758709875398.html">https://www.hindustantimes.com/world-news/us-news/d4vds-hollywood-hills-house-really-raided-by-lapd-shocking-details-emerge-about-rented-property-101758709875398.html</a></p>
+</li>
+<li>
+<p>Singer d4vd cancels US, Europe tours amid investigation into teen's death - Al Jazeera, accessed October 2, 2025, <a href="https://www.aljazeera.com/news/2025/9/21/singer-d4vd-cancels-us-europe-tours-amid-investigation-into-teens-death">https://www.aljazeera.com/news/2025/9/21/singer-d4vd-cancels-us-europe-tours-amid-investigation-into-teens-death</a></p>
+</li>
+<li>
+<p>Celeste Rivas Case: Not Pregnant, Toxicology Pending as LAPD Probes D4vd Hollywood Hills Home - Kaohoon, accessed October 2, 2025, <a href="https://www.kaohoon.com/news/general/270702?sport-news-242972-2025-09-30-celeste-rivas-case-not-pregnant-toxicology-pending-lapd-probes-d4vd-hollywood-hills">https://www.kaohoon.com/news/general/270702?sport-news-242972-2025-09-30-celeste-rivas-case-not-pregnant-toxicology-pending-lapd-probes-d4vd-hollywood-hills</a></p>
+</li>
+<li>
+<p>Celeste Rivas Hernandez Was Likely 'Dead for Several Weeks' Before Being Found in d4vd's Tesla Trunk: Police (Exclusive) - People.com, accessed October 2, 2025, <a href="https://people.com/celeste-rivas-hernandez-likely-dead-for-several-weeks-before-being-found-in-d4vd-s-tesla-trunk-police-exclusive-11820235">https://people.com/celeste-rivas-hernandez-likely-dead-for-several-weeks-before-being-found-in-d4vd-s-tesla-trunk-police-exclusive-11820235</a></p>
+</li>
+<li>
+<p>Celeste Rivas: No suspects or persons of interest being pursued at this stage of investigation: report, accessed October 2, 2025, <a href="https://www.foxla.com/news/celeste-rivas-hernandez-d4vd-homicide-investigation">https://www.foxla.com/news/celeste-rivas-hernandez-d4vd-homicide-investigation</a></p>
+</li>
+<li>
+<p>Is D4vd a suspect? Latest update on Celeste Rivas Hernandez case - Hindustan Times, accessed October 2, 2025, <a href="https://www.hindustantimes.com/world-news/us-news/is-d4vd-a-suspect-latest-update-on-celeste-rivas-hernandez-case-101759261188830.html">https://www.hindustantimes.com/world-news/us-news/is-d4vd-a-suspect-latest-update-on-celeste-rivas-hernandez-case-101759261188830.html</a></p>
+</li>
+<li>
+<p>D4vd Explained Origin Of Killer Alter Ego From 'Romantic Homicide' Video | iHeart, accessed October 2, 2025, <a href="https://www.iheart.com/content/2025-09-25-d4vd-explained-origin-of-killer-alter-ego-from-romantic-homicide-video/">https://www.iheart.com/content/2025-09-25-d4vd-explained-origin-of-killer-alter-ego-from-romantic-homicide-video/</a></p>
+</li>
+<li>
+<p>The full lyrics of Romantic Homicide by D4vd, and what the song and music video are actually about - Reddit, accessed October 2, 2025, <a href="https://www.reddit.com/r/Music/comments/1nkcmwl/the_full_lyrics_of_romantic_homicide_by_d4vd_and/">https://www.reddit.com/r/Music/comments/1nkcmwl/the_full_lyrics_of_romantic_homicide_by_d4vd_and/</a></p>
+</li>
+<li>
+<p>Death Case: 'Romantic Homicide' singer D4vd's car found with 'dismembered' body in trunk; LAPD launches investigation - Times of India, accessed October 2, 2025, <a href="https://timesofindia.indiatimes.com/entertainment/english/music/news/singer-d4vds-car-found-with-dismembered-body-in-trunk-lapd-launches-death-investigation/articleshow/123798844.cms">https://timesofindia.indiatimes.com/entertainment/english/music/news/singer-d4vds-car-found-with-dismembered-body-in-trunk-lapd-launches-death-investigation/articleshow/123798844.cms</a></p>
+</li>
+<li>
+<p>My interpretation of Romantic Homicide. - Music - Reddit, accessed October 2, 2025, <a href="https://www.reddit.com/r/Music/comments/1nlvq44/my_interpretation_of_romantic_homicide/">https://www.reddit.com/r/Music/comments/1nlvq44/my_interpretation_of_romantic_homicide/</a></p>
+</li>
+<li>
+<p>Celeste Rivas ex-boyfriend says she had 'troubled home life': report | FOX 11 Los Angeles, accessed October 2, 2025, <a href="https://www.foxla.com/news/celeste-rivas-ex-boyfriend">https://www.foxla.com/news/celeste-rivas-ex-boyfriend</a></p>
+</li>
+<li>
+<p>Romantic Homicide - Wikipedia, accessed October 2, 2025, <a href="https://en.wikipedia.org/wiki/Romantic_Homicide">https://en.wikipedia.org/wiki/Romantic_Homicide</a></p>
+</li>
+<li>
+<p>D4vd explains idea for his music's murderous alter ego in resurfaced clip, accessed October 2, 2025, <a href="https://www.foxla.com/news/d4vd-romantic-homicide-alter-ego-resurfaced-video">https://www.foxla.com/news/d4vd-romantic-homicide-alter-ego-resurfaced-video</a></p>
+</li>
+<li>
+<p>Tesla owned by D4vd ticketed 11 days before body of Celeste Rivas was discovered, accessed October 2, 2025, <a href="https://www.foxla.com/news/d4vd-tesla-ticketed-celeste-rivas">https://www.foxla.com/news/d4vd-tesla-ticketed-celeste-rivas</a></p>
+</li>
+<li>
+<p>Celeste Rivas had fake IDs, D4vd's friends thought his 'girlfriend' was 19 because, accessed October 2, 2025, <a href="https://timesofindia.indiatimes.com/world/us/celeste-rivas-had-fake-ids-d4vds-friends-thought-his-girlfriend-was-19-because-/articleshow/124131800.cms">https://timesofindia.indiatimes.com/world/us/celeste-rivas-had-fake-ids-d4vds-friends-thought-his-girlfriend-was-19-because-/articleshow/124131800.cms</a></p>
+</li>
+<li>
+<p>Celeste Rivas believed to be 19-year-old USC student, D4vd's friends say: report, accessed October 2, 2025, <a href="https://www.foxla.com/news/d4vd-friends-celeste-19-year-old-girlfriend-report">https://www.foxla.com/news/d4vd-friends-celeste-19-year-old-girlfriend-report</a></p>
+</li>
+<li>
+<p>D4vd Tesla scandal turns mysterious: Celeste Rivas linked to fake IDs and underage parties? New revelations emerge, accessed October 2, 2025, <a href="https://m.economictimes.com/news/international/global-trends/d4vd-tesla-scandal-gets-mysterious-celeste-rivas-linked-to-fake-ids-and-underage-parties-new-revelations-emerge/articleshow/124182474.cms">https://m.economictimes.com/news/international/global-trends/d4vd-tesla-scandal-gets-mysterious-celeste-rivas-linked-to-fake-ids-and-underage-parties-new-revelations-emerge/articleshow/124182474.cms</a></p>
+</li>
+<li>
+<p>A Framework for the Judgment of Ideas</p>
+</li>
+<li>
+<p>Teen girl's body found in impounded car registered to the singer d4vd - Newsday, accessed October 2, 2025, <a href="https://www.newsday.com/news/nation/celeste-rivas-missing-body-found-d4vd-k25993">https://www.newsday.com/news/nation/celeste-rivas-missing-body-found-d4vd-k25993</a></p>
+</li>
+<li>
+<p>The Minimisation Plan: An Investigative Primer</p>
+</li>
+<li>
+<p>Standard Operating Procedures for Investigating the Minimisation Plan</p>
+</li>
+</ol>
+
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <button id="mobile-toc-pill"
+          type="button"
+          class="mobile-toc-pill"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="mobile-toc-sheet">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <line x1="4" y1="6" x2="20" y2="6"></line>
+      <line x1="4" y1="12" x2="15" y2="12"></line>
+      <line x1="4" y1="18" x2="18" y2="18"></line>
+    </svg>
+    <span>Sections</span>
+    <span id="mobile-toc-progress"
+          class="px-1.5 py-0.5 rounded text-[10px]"
+          style="background-color: var(--accent-quote-bg); color: var(--accent-amber);">
+      1/1
+    </span>
+  </button>
+
+  <div id="mobile-toc-backdrop" class="bottom-sheet-backdrop" aria-hidden="true"></div>
+  <div id="mobile-toc-sheet"
+       class="bottom-sheet-panel"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="mobile-toc-title"
+       aria-hidden="true">
+    <div class="flex justify-center pt-2.5 pb-1">
+      <span class="w-10 h-1 rounded-full" style="background-color: var(--border-strong);"></span>
+    </div>
+    <div class="px-5 py-3 flex items-center justify-between border-b"
+         style="border-color: var(--border-hairline);">
+      <div>
+        <h2 id="mobile-toc-title" class="font-mono-meta text-xs uppercase tracking-[0.12em] font-semibold"
+            style="color: var(--accent-amber);">
+          Contents
+        </h2>
+        <p id="mobile-sheet-meta" class="font-mono-meta text-[11px] mt-0.5" style="color: var(--text-muted);">
+          Jump to section
+        </p>
+      </div>
+      <button id="mobile-toc-close" type="button" class="utility-btn" aria-label="Close sections menu">Close ✕</button>
+    </div>
+    <nav id="mobile-toc-list" class="overflow-y-auto px-5 py-3 space-y-1"></nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      var themeLabel = document.getElementById('theme-label');
+
+      function applyThemeUI(theme) {
+        var isLight = theme === 'light';
+        htmlEl.setAttribute('data-theme', theme);
+        themeBtn.setAttribute('aria-pressed', String(isLight));
+        themeIcon.textContent = isLight ? '☾' : '☀';
+        themeLabel.textContent = isLight ? 'Charcoal' : 'Daylight';
+      }
+
+      applyThemeUI(htmlEl.getAttribute('data-theme') || 'dark');
+
+      themeBtn.addEventListener('click', function () {
+        var next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyThemeUI(next);
+        try { localStorage.setItem('wwsutru_broadsheet_theme', next); } catch (e) {}
+      });
+
+      var articleEl = document.getElementById('article-content');
+      var readingTimeEl = document.getElementById('meta-reading-time');
+      var wordCountEl = document.getElementById('meta-word-count');
+      var mobileSheetMeta = document.getElementById('mobile-sheet-meta');
+
+      if (articleEl) {
+        var rawText = (articleEl.innerText || articleEl.textContent || '').trim();
+        var words = rawText ? rawText.split(/\s+/).length : 0;
+        var minutes = Math.max(1, Math.ceil(words / 225));
+        var timeStr = minutes + ' min read';
+        var wordStr = words.toLocaleString() + ' words';
+        if (readingTimeEl) readingTimeEl.textContent = timeStr;
+        if (wordCountEl) wordCountEl.textContent = wordStr;
+        if (mobileSheetMeta) mobileSheetMeta.textContent = timeStr + ' · ' + wordStr;
+      }
+
+      var desktopToc = document.getElementById('desktop-toc');
+      var desktopRail = document.getElementById('desktop-toc-rail');
+      var mobileTocList = document.getElementById('mobile-toc-list');
+      var mobileProgressPill = document.getElementById('mobile-toc-progress');
+      var mobilePillBtn = document.getElementById('mobile-toc-pill');
+      var headings = articleEl ? Array.prototype.slice.call(articleEl.querySelectorAll('h2, h3')) : [];
+      var h2List = headings.filter(function (h) { return h.tagName === 'H2'; });
+
+      function slugify(text, idx) {
+        var base = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        return base || 'section-' + idx;
+      }
+
+      if (headings.length === 0) {
+        if (desktopRail) desktopRail.style.display = 'none';
+        if (mobilePillBtn) mobilePillBtn.style.display = 'none';
+      } else {
+        headings.forEach(function (heading, idx) {
+          if (!heading.id) heading.id = slugify(heading.textContent, idx + 1) + '-' + (idx + 1);
+          var isSub = heading.tagName === 'H3';
+
+          if (desktopToc) {
+            var dLink = document.createElement('a');
+            dLink.href = '#' + heading.id;
+            dLink.textContent = heading.textContent.trim();
+            dLink.className = 'toc-link' + (isSub ? ' is-sub' : '');
+            dLink.setAttribute('data-toc-target', heading.id);
+            desktopToc.appendChild(dLink);
+          }
+
+          if (mobileTocList) {
+            var mLink = document.createElement('a');
+            mLink.href = '#' + heading.id;
+            mLink.textContent = heading.textContent.trim();
+            mLink.className = 'block py-2.5 px-3 rounded text-sm transition-colors ' + (isSub ? 'pl-7 opacity-85' : 'font-semibold');
+            mLink.style.color = 'var(--text-primary)';
+            mLink.setAttribute('data-toc-target', heading.id);
+            mLink.addEventListener('click', function () { closeBottomSheet(); });
+            mobileTocList.appendChild(mLink);
+          }
+        });
+      }
+
+      var progressBar = document.getElementById('reading-progress');
+      var desktopLinks = desktopToc ? Array.prototype.slice.call(desktopToc.querySelectorAll('[data-toc-target]')) : [];
+
+      function updateScrollState() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(2) + '%';
+
+        var activeId = headings.length ? headings[0].id : null;
+        var offset = 120;
+        for (var i = 0; i < headings.length; i++) {
+          if (headings[i].getBoundingClientRect().top <= offset) {
+            activeId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+
+        desktopLinks.forEach(function (link) {
+          var isActive = link.getAttribute('data-toc-target') === activeId;
+          link.classList.toggle('is-active', isActive);
+          if (isActive && desktopRail && desktopRail.scrollHeight > desktopRail.clientHeight) {
+            var linkRect = link.getBoundingClientRect();
+            var railRect = desktopRail.getBoundingClientRect();
+            if (linkRect.top < railRect.top + 32 || linkRect.bottom > railRect.bottom - 32) {
+              link.scrollIntoView({ block: 'nearest' });
+            }
+          }
+        });
+
+        if (mobileProgressPill && h2List.length) {
+          var currentH2 = 1;
+          for (var j = 0; j < h2List.length; j++) {
+            if (h2List[j].getBoundingClientRect().top <= offset + 20) {
+              currentH2 = j + 1;
+            }
+          }
+          mobileProgressPill.textContent = currentH2 + '/' + h2List.length;
+        }
+      }
+
+      var scrollTicking = false;
+      window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(function () {
+            updateScrollState();
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      }, { passive: true });
+      updateScrollState();
+
+      var sheetBackdrop = document.getElementById('mobile-toc-backdrop');
+      var sheetPanel = document.getElementById('mobile-toc-sheet');
+      var sheetCloseBtn = document.getElementById('mobile-toc-close');
+
+      function openBottomSheet() {
+        sheetBackdrop.classList.add('is-open');
+        sheetPanel.classList.add('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'false');
+        sheetPanel.setAttribute('aria-hidden', 'false');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'true');
+        if (sheetCloseBtn) sheetCloseBtn.focus();
+      }
+
+      function closeBottomSheet() {
+        sheetBackdrop.classList.remove('is-open');
+        sheetPanel.classList.remove('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'true');
+        sheetPanel.setAttribute('aria-hidden', 'true');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (mobilePillBtn) mobilePillBtn.addEventListener('click', openBottomSheet);
+      if (sheetCloseBtn) sheetCloseBtn.addEventListener('click', closeBottomSheet);
+      if (sheetBackdrop) sheetBackdrop.addEventListener('click', closeBottomSheet);
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && sheetPanel && sheetPanel.classList.contains('is-open')) {
+          closeBottomSheet();
+          if (mobilePillBtn) mobilePillBtn.focus();
+        }
+      });
+
+      function initTables() {
+        if (!articleEl) return;
+        var rawTables = Array.prototype.slice.call(articleEl.querySelectorAll('table'));
+        rawTables.forEach(function (tbl, idx) {
+          if (tbl.closest('[data-broadsheet-table]')) return;
+          tbl.classList.add('broadsheet-table');
+          var shell = document.createElement('div');
+          shell.className = 'broadsheet-table-shell';
+          shell.setAttribute('data-broadsheet-table', '');
+          shell.innerHTML =
+            '<div class="broadsheet-table-toolbar">' +
+              '<span class="font-mono-meta text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Table ' + (idx + 1) + '</span>' +
+              '<button type="button" class="utility-btn sm:hidden table-mode-toggle" aria-pressed="false">Stack Rows</button>' +
+            '</div>' +
+            '<div class="table-scroll-container"><div class="table-scroll-viewport"></div></div>';
+          tbl.parentNode.insertBefore(shell, tbl);
+          shell.querySelector('.table-scroll-viewport').appendChild(tbl);
+        });
+
+        var shells = Array.prototype.slice.call(document.querySelectorAll('[data-broadsheet-table]'));
+        shells.forEach(function (shell) {
+          var container = shell.querySelector('.table-scroll-container');
+          var viewport = shell.querySelector('.table-scroll-viewport');
+          var table = shell.querySelector('table');
+          var toggleBtn = shell.querySelector('.table-mode-toggle');
+
+          if (table) {
+            var headers = Array.prototype.slice.call(table.querySelectorAll('thead th')).map(function (th) {
+              return th.textContent.trim();
+            });
+            var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+            rows.forEach(function (tr) {
+              Array.prototype.slice.call(tr.children).forEach(function (td, colIdx) {
+                if (headers[colIdx]) td.setAttribute('data-label', headers[colIdx]);
+              });
+            });
+          }
+
+          function syncScrollShadows() {
+            if (!viewport || !container) return;
+            var maxScroll = viewport.scrollWidth - viewport.clientWidth;
+            container.classList.toggle('can-scroll-left', viewport.scrollLeft > 4);
+            container.classList.toggle('can-scroll-right', maxScroll > 4 && viewport.scrollLeft < maxScroll - 4);
+          }
+
+          if (viewport) {
+            viewport.addEventListener('scroll', syncScrollShadows, { passive: true });
+            window.addEventListener('resize', syncScrollShadows, { passive: true });
+            syncScrollShadows();
+          }
+
+          if (toggleBtn) {
+            toggleBtn.addEventListener('click', function () {
+              var stacked = shell.classList.toggle('is-stacked');
+              toggleBtn.setAttribute('aria-pressed', String(stacked));
+              toggleBtn.textContent = stacked ? 'Table View' : 'Stack Rows';
+              syncScrollShadows();
+            });
+          }
+        });
+      }
+
+      initTables();
+
+      function renderAllMath() {
+        if (typeof window.renderMathInElement === 'function') {
+          window.renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        renderAllMath();
+      } else {
+        window.addEventListener('load', renderAllMath);
+      }
+    })();
+  </script>
+</body>
+
+</html>

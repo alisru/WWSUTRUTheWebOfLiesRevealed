@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geopolitics, Value Physics, and the Modern Debt Jubilee Protocol | WWSUTRU</title>
+  <meta name="description" content="Geopolitics, Value Physics, and the Modern Debt Jubilee Protocol">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('wwsutru_broadsheet_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root,
+    html[data-theme="dark"] {
+      --bg-paper: #111215;
+      --bg-surface: #181a1f;
+      --bg-elevated: #20232b;
+      --bg-topbar: rgba(17, 18, 21, 0.90);
+      --text-primary: #ede9df;
+      --text-secondary: #b4b8c2;
+      --text-muted: #828794;
+      --border-hairline: rgba(237, 233, 223, 0.13);
+      --border-strong: rgba(237, 233, 223, 0.30);
+      --accent-crimson: #e04f47;
+      --accent-amber: #e2a43b;
+      --accent-quote-bg: rgba(224, 79, 71, 0.08);
+      --table-stripe: rgba(237, 233, 223, 0.03);
+      --shadow-scroll-rgb: 17, 18, 21;
+      --sheet-backdrop: rgba(8, 9, 12, 0.72);
+      --pill-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    html[data-theme="light"] {
+      --bg-paper: #f4f1ea;
+      --bg-surface: #eae5da;
+      --bg-elevated: #fbf9f4;
+      --bg-topbar: rgba(244, 241, 234, 0.92);
+      --text-primary: #17181b;
+      --text-secondary: #40444e;
+      --text-muted: #646975;
+      --border-hairline: rgba(23, 24, 27, 0.14);
+      --border-strong: rgba(23, 24, 27, 0.34);
+      --accent-crimson: #a8241e;
+      --accent-amber: #9e6208;
+      --accent-quote-bg: rgba(168, 36, 30, 0.06);
+      --table-stripe: rgba(23, 24, 27, 0.035);
+      --shadow-scroll-rgb: 244, 241, 234;
+      --sheet-backdrop: rgba(23, 24, 27, 0.48);
+      --pill-shadow: 0 10px 28px rgba(23, 24, 27, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-editorial { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; }
+    .font-mono-meta { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--accent-crimson) 0%, var(--accent-amber) 100%);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    .broadsheet-topbar {
+      background-color: var(--bg-topbar);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .masthead-double-rule {
+      border-top: 3px solid var(--text-primary);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .masthead-bottom-rule {
+      border-bottom: 2px solid var(--text-primary);
+    }
+
+    .broadsheet-prose {
+      max-width: 68ch;
+      width: 100%;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(1.0625rem, 0.3vw + 0.98rem, 1.125rem);
+      line-height: 1.72;
+      color: var(--text-primary);
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .broadsheet-prose > :first-child { margin-top: 0; }
+
+    .broadsheet-prose p {
+      margin-top: 0;
+      margin-bottom: 1.35rem;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose strong { font-weight: 700; color: var(--text-primary); }
+    .broadsheet-prose em { font-style: italic; }
+
+    .broadsheet-prose a {
+      color: var(--accent-crimson);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      word-break: break-word;
+      transition: color 0.15s ease;
+    }
+    .broadsheet-prose a:hover { color: var(--accent-amber); }
+
+    .broadsheet-prose h1,
+    .broadsheet-prose h2,
+    .broadsheet-prose h3,
+    .broadsheet-prose h4 {
+      font-family: 'Newsreader', Georgia, serif;
+      color: var(--text-primary);
+      scroll-margin-top: 5.25rem;
+      letter-spacing: -0.015em;
+    }
+
+    .broadsheet-prose h2 {
+      font-size: clamp(1.45rem, 1.8vw + 1.0rem, 1.92rem);
+      font-weight: 600;
+      line-height: 1.22;
+      margin-top: 2.75rem;
+      margin-bottom: 1.05rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-strong);
+      position: relative;
+    }
+
+    .broadsheet-prose h2::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 3.25rem;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-crimson), var(--accent-amber));
+    }
+
+    .broadsheet-prose h3 {
+      font-size: clamp(1.2rem, 1vw + 0.92rem, 1.44rem);
+      font-weight: 600;
+      line-height: 1.28;
+      margin-top: 2.0rem;
+      margin-bottom: 0.72rem;
+    }
+
+    .broadsheet-prose h4 {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.35;
+      margin-top: 1.55rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent-amber);
+    }
+
+    #article-content > p:first-of-type::first-letter,
+    #article-content > h2:first-of-type + p::first-letter {
+      font-family: 'Newsreader', Georgia, serif;
+      float: left;
+      font-size: 3.75rem;
+      line-height: 0.82;
+      font-weight: 700;
+      padding-top: 0.25rem;
+      padding-right: 0.65rem;
+      padding-bottom: 0.1rem;
+      color: var(--accent-crimson);
+    }
+
+    .broadsheet-prose ul,
+    .broadsheet-prose ol {
+      margin-top: 0.25rem;
+      margin-bottom: 1.4rem;
+      padding-left: 1.45rem;
+    }
+
+    .broadsheet-prose ul { list-style: none; }
+
+    .broadsheet-prose ul > li {
+      position: relative;
+      margin-bottom: 0.68rem;
+      padding-left: 0.25rem;
+    }
+
+    .broadsheet-prose ul > li::before {
+      content: "";
+      position: absolute;
+      left: -1.15rem;
+      top: 0.68em;
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-crimson);
+      transform: rotate(45deg);
+    }
+
+    .broadsheet-prose ul ul { margin-top: 0.5rem; margin-bottom: 0.45rem; }
+    .broadsheet-prose ul ul > li::before {
+      background-color: transparent;
+      border: 1.5px solid var(--accent-amber);
+      width: 6px;
+      height: 6px;
+      transform: none;
+      border-radius: 9999px;
+    }
+
+    .broadsheet-prose ol { list-style-type: decimal; }
+    .broadsheet-prose ol > li { margin-bottom: 0.68rem; padding-left: 0.25rem; }
+    .broadsheet-prose ol > li::marker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose hr {
+      border: 0;
+      height: 1px;
+      background: var(--border-hairline);
+      margin: 2.3rem 0;
+      position: relative;
+      overflow: visible;
+    }
+
+    .broadsheet-prose hr::after {
+      content: "◆";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 0 0.75rem;
+      background-color: var(--bg-paper);
+      color: var(--accent-amber);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      transition: background-color 0.25s ease;
+    }
+
+    .broadsheet-prose blockquote {
+      margin: 1.9rem 0;
+      padding: 1.1rem 1.35rem;
+      background-color: var(--accent-quote-bg);
+      border-left: 4px solid var(--accent-crimson);
+      border-top: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.08rem, 0.6vw + 0.96rem, 1.25rem);
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose blockquote p:last-child { margin-bottom: 0; }
+
+    .broadsheet-prose code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.87em;
+      padding: 0.14em 0.38em;
+      border-radius: 3px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose pre {
+      margin: 1.65rem 0;
+      padding: 1rem 1.15rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-amber);
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-prose pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table-shell {
+      margin: 1.8rem 0;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .broadsheet-table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+    }
+
+    .table-scroll-container { position: relative; width: 100%; }
+    .table-scroll-viewport { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    .table-scroll-container::before,
+    .table-scroll-container::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 2;
+    }
+    .table-scroll-container::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container.can-scroll-left::before { opacity: 1; }
+    .table-scroll-container.can-scroll-right::after { opacity: 1; }
+
+    .broadsheet-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-table thead th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-amber);
+      background-color: var(--bg-elevated);
+      padding: 0.75rem 0.9rem;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .broadsheet-table tbody td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table tbody tr:nth-child(even) { background-color: var(--table-stripe); }
+    .broadsheet-table tbody tr:last-child td { border-bottom: none; }
+
+    @media (max-width: 639px) {
+      .broadsheet-table-shell.is-stacked .table-scroll-container::before,
+      .broadsheet-table-shell.is-stacked .table-scroll-container::after { display: none; }
+      .broadsheet-table-shell.is-stacked .table-scroll-viewport { overflow-x: visible; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table { min-width: 0; display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table thead { display: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody { display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody tr {
+        display: block;
+        padding: 0.75rem 0.9rem;
+        border-bottom: 1px solid var(--border-strong);
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td {
+        display: grid;
+        grid-template-columns: 7.5rem 1fr;
+        gap: 0.65rem;
+        padding: 0.35rem 0;
+        border-bottom: 1px dashed var(--border-hairline);
+        font-size: 0.9rem;
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td:last-child { border-bottom: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td::before {
+        content: attr(data-label);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--accent-amber);
+        padding-top: 0.15rem;
+      }
+    }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.5rem 0.25rem;
+      margin: 1rem 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 0.36rem 0 0.36rem 0.75rem;
+      border-left: 2px solid var(--border-hairline);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      line-height: 1.38;
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .toc-link:hover { color: var(--text-primary); border-left-color: var(--border-strong); }
+    .toc-link.is-sub { padding-left: 1.3rem; font-size: 0.79rem; }
+    .toc-link.is-active { color: var(--text-primary); font-weight: 600; border-left-color: var(--accent-crimson); }
+
+    .mobile-toc-pill {
+      position: fixed;
+      right: 1rem;
+      bottom: max(1.15rem, env(safe-area-inset-bottom));
+      z-index: 45;
+      min-height: 44px;
+      padding: 0.55rem 0.95rem;
+      border-radius: 9999px;
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--pill-shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    @media (min-width: 1024px) { .mobile-toc-pill { display: none; } }
+
+    .bottom-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: var(--sheet-backdrop);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .bottom-sheet-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+    .bottom-sheet-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 55;
+      max-height: 76vh;
+      background-color: var(--bg-elevated);
+      border-top: 2px solid var(--accent-crimson);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.45);
+      transform: translateY(105%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    .bottom-sheet-panel.is-open { transform: translateY(0); }
+
+    .utility-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+    .utility-btn:hover { border-color: var(--accent-amber); }
+
+    @media print {
+      .broadsheet-topbar, #reading-progress, .mobile-toc-pill, .bottom-sheet-backdrop, .bottom-sheet-panel, aside#desktop-toc-rail { display: none !important; }
+      html, body { background: #ffffff !important; color: #000000 !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <header class="broadsheet-topbar sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html"
+           class="font-mono-meta text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border transition-colors shrink-0"
+           style="border-color: var(--border-hairline); color: var(--text-primary); background-color: var(--bg-surface);">
+          <span aria-hidden="true">←</span>
+          <span>Economic Warfare</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle"
+                type="button"
+                class="utility-btn"
+                aria-label="Toggle daylight print or dark charcoal reading mode"
+                aria-pressed="false">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span id="theme-label">Daylight</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-24">
+    <section aria-label="Article Masthead" class="mb-10 sm:mb-12">
+      <div class="masthead-double-rule py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono-meta text-[11px] sm:text-xs uppercase tracking-[0.12em]">
+        <span style="color: var(--accent-crimson); font-weight: 600;">Economic Warfare</span>
+        <span class="flex items-center gap-2" style="color: var(--text-secondary);">
+          
+          <span id="meta-reading-time">— min read</span>
+          <span aria-hidden="true">·</span>
+          <span id="meta-word-count">— words</span>
+        </span>
+      </div>
+
+      <div class="py-6 sm:py-8 masthead-bottom-rule">
+        <h1 class="font-editorial font-bold tracking-tight"
+            style="font-size: clamp(1.9rem, 4vw + 0.75rem, 3.05rem); line-height: 1.12; color: var(--text-primary);">
+          Geopolitics, Value Physics, and the Modern Debt Jubilee Protocol
+        </h1>
+        
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-10 xl:gap-14 items-start">
+      <aside id="desktop-toc-rail"
+             aria-label="Table of Contents"
+             class="hidden lg:block sticky top-20 self-start max-h-[calc(100vh-6rem)] overflow-y-auto pr-2">
+        <div class="font-mono-meta text-[11px] uppercase tracking-[0.14em] mb-3 pb-2 border-b"
+             style="color: var(--accent-amber); border-color: var(--border-hairline);">
+          Contents
+        </div>
+        <nav id="desktop-toc" class="space-y-0.5"></nav>
+      </aside>
+
+      <main class="min-w-0">
+        <article id="article-content" class="broadsheet-prose">
+          <h2>Executive Summary</h2>
+<p>Modern Western economies face a dual-front vulnerability: external <strong>grey-zone attrition</strong> timed around strategic windows (such as the Davidson Window) and an internal <strong>compounding debt overhang</strong> driven by the financialization of basic human survival needs.</p>
+<p>When profiteering inflates the price of essential goods beyond the wages paid to produce them, a structural purchasing-power deficit—or <strong>capacity gap</strong>—emerges. Bridging this gap with compound interest-bearing debt creates an exponential burden that eventually outstrips the thermodynamic and metabolic output of the workforce. Historically, civilizations that refuse to enact a structured debt reset (<strong>Jubilee</strong>) suffer institutional collapse, asset deflation, or hyperinflationary devaluation. Applying a <strong>Value Physics</strong> lens allows policymakers to separate productive physical capital (&quot;the wheat&quot;) from extractive, fictitious debt claims (&quot;the chaff&quot;) without destroying the real economy.</p>
+<h2>1. Geopolitical Strategy and Grey-Zone Attrition</h2>
+<h3>Asymmetric Warfare Below the Kinetic Threshold</h3>
+<p>In modern strategic doctrine (including <em>Unrestricted Warfare</em> and cognitive warfare frameworks), adversaries avoid direct kinetic confrontation with superior conventional coalitions. Instead, they operate in the <strong>grey zone</strong>—applying calibrated pressure across non-military domains that remains just below the legal and political threshold required to trigger formal mutual defense treaties (such as NATO Article 5 or ANZUS Article IV).</p>
+<ul>
+<li><strong>Cognitive Domain Saturation:</strong> Leveraging algorithmic amplification to inflame cultural fault lines, erode trust in democratic institutions, and induce domestic political paralysis.</li>
+<li><strong>Infrastructure &amp; Commons Probing:</strong> Plausibly deniable disruptions to undersea fiber-optic cables, GPS corridors, and maritime chokepoints.</li>
+<li><strong>Supply Chain Leverage:</strong> Controlling critical minerals, refining capacity, and dual-use components to constrain Western industrial readiness.</li>
+</ul>
+<h3>Trajectory Weighting and Elite Capture</h3>
+<p>Foreign interference rarely requires direct covert command when commercial dependencies align domestic incentives with foreign strategic goals:</p>
+<ol>
+<li><strong>Commercial Hostage Dynamics:</strong> When major domestic export sectors (mining, agriculture, higher education) rely heavily on a single foreign buyer, domestic industry lobbies voluntarily advocate against strategic decoupling or security restrictions.</li>
+<li><strong>The Revolving Door:</strong> Former ministers, diplomats, and strategists transition into corporate advisory roles, framing commercial appeasement as &quot;pragmatic realism.&quot;</li>
+<li><strong>Cumulative Drift:</strong> Over multi-decade windows, short-term export windfalls are prioritized over domestic manufacturing resilience and sovereign autonomy, leaving target nations financially and industrially overextended when geopolitical crises peak.</li>
+</ol>
+<h2>2. The Anatomy of Profiteering and Value Physics</h2>
+<h3>The Capacity Gap</h3>
+<p>In a physical economy, the true baseline cost of production is governed by tangible inputs and energy expenditure:</p>
+<p>$$
+\text{True Physical Baseline} = \text{Raw Materials} + \text{Thermodynamic Exergy} + \text{Depreciation} + \text{Metabolic Labor}
+$$</p>
+<p><strong>Profiteering</strong> occurs when monopolies, land cartels, or artificial regulatory scarcity insert an unearned surcharge above this baseline:</p>
+<p>$$
+\text{Market Retail Price} = \text{True Physical Baseline} + \text{Extractive Markup}
+$$</p>
+<p>Because workers are paid wages corresponding only to a fraction of the physical baseline—and never the extractive markup—aggregate wages are strictly insufficient to buy back total economic output. Commercial banks step in to bridge this <strong>capacity gap</strong> by issuing private debt. Because that debt carries compound interest into every subsequent transaction cycle, the gap widens exponentially until debt servicing consumes disposable income and stalls the real economy.</p>
+<h3>Value Physics and the Universal Price Equation (UPE)</h3>
+<p>Under <strong>Value Physics</strong> and the <strong>Universal Price Equation (UPE)</strong>, economic value is anchored to real thermodynamic work, exergy dissipation, and human metabolic labor rather than arbitrary ledger entries.</p>
+<ul>
+<li><strong>The Creation Asymmetry:</strong> Commercial banks do not lend pre-existing vaults of savings; they create new deposit money via accounting entries at near-zero physical cost.</li>
+<li><strong>Exponential vs. Arithmetic Growth:</strong> Real physical output grows arithmetically within resource and energy limits ( \(Q(t)\) ), whereas compound debt grows exponentially:</li>
+</ul>
+<p>$$
+D(t) = D_0 (1 + r)^t
+$$</p>
+<ul>
+<li><strong>Extractive Drag:</strong> Compound interest represents synthetic overhead—pure extractive drag—that demands ongoing real metabolic labor to service a digital ledger entry that required negligible physical work to generate.</li>
+</ul>
+<h3>Weaponizing Survival Needs (Inelastic Demand)</h3>
+<p>When a financial system underwrites its banking sector by financializing non-negotiable survival needs (shelter, energy, food), borrowers act under biological duress. Because price elasticity of demand approaches zero as survival is threatened ( \(\lim \epsilon_d \to 0\) ), financial cartels can extract maximum lifetime labor:</p>
+<ul>
+<li><strong>The Food Analogy vs. Housing Reality:</strong> Food carries rapid thermodynamic entropy ( \(dS > 0\) ); it rots, resisting permanent financial hoarding. Land titles, however, are non-decaying legal monopolies over coordinates on the Earth's surface. Coupling finite land with tax incentives (negative gearing, capital gains tax discounts) and unlimited mortgage credit turns shelter into a captive yield-extraction engine.</li>
+</ul>
+<h2>3. Historical Case Studies: Jubilees vs. Systemic Collapse</h2>
+<p>When debt claims exceed the carrying capacity of the real economy, history demonstrates that unpayable debts are always erased—either through a <strong>managed reset</strong> or an <strong>uncontrolled collapse</strong>. Below are the full institutional mechanics and outcomes of six defining historical cases.</p>
+<h3>Case 1: Ancient Mesopotamia (Bronze Age Clean-Slate Proclamations)</h3>
+<p>In ancient Sumer, Akkad, and Babylon (circa 2400–1600 BCE), rulers regularly issued royal clean-slate decrees—known as <em>amargi</em> in Sumerian and <em>andurarum</em> or <em>misharum</em> in Akkadian—for over a millennium without destabilizing trade.</p>
+<ul>
+<li><strong>The Crisis:</strong> Smallholder farmers took barley or silver loans to survive droughts, floods, or military conscription. High compound interest rates (often  $20%$  on silver and  $33.3%$  on grain) quickly exceeded crop yields, forcing families to forfeit their land and enter debt bondage.</li>
+<li><strong>The Mechanism:</strong> Upon the coronation of a new king, or during severe economic crises, the monarch smashed the clay debt tablets and proclaimed a clean slate:</li>
+<li><strong>Agrarian vs. Commercial Separation:</strong> Royal decrees canceled non-commercial consumer and agrarian debts owed by peasants, freed debt-bonded citizens, and returned foreclosed subsistence land. Crucially, they <strong>exempted commercial trade credit</strong> (<em>mercantile silver loans</em>) and business partnerships between merchants, keeping commerce intact.</li>
+<li><strong>State Balance-Sheet Absorption:</strong> Because the palace and temple complexes were the largest creditors, the crown absorbed the write-down directly on its own books.</li>
+<li><strong>The Outcome:</strong> Rulers did not cancel debts out of charity; they acted for <strong>fiscal and military survival</strong>. If private oligarchs reduced the peasantry to debt slavery, the crown lost its free tax-paying base and its royal infantry. Predictable cyclical resets preserved state stability for centuries.</li>
+</ul>
+<h3>Case 2: The Hebrew Jubilee (Leviticus 25)</h3>
+<p>Codified in the Hebrew Bible (Leviticus 25), the Jubilee institutionalised debt and land reset into a fixed, predictable 50-year calendar cycle following seven seven-year sabbatical cycles (<em>Shmita</em>).</p>
+<ul>
+<li><strong>The Crisis:</strong> Economic shocks, illness, or poor harvests threatened to permanently dispossess families of their ancestral land allotments, concentrating all territory into the hands of a wealthy creditor class.</li>
+<li><strong>The Mechanism:</strong> Every 50th year, at the sounding of the <em>shofar</em> on the Day of Atonement, all personal debts were remitted, indentured citizens were emancipated, and alienated ancestral rural land reverted automatically to its original family lineage (walled urban houses were exempted after a one-year redemption window).</li>
+<li><strong>How Asset Holders Were Kept Whole:</strong> Because the 50-year reset date was fixed in advance, land was never sold in perpetuity. Property transfers were legally priced and structured as <strong>leases</strong> based on the exact number of harvests remaining until the next Jubilee. A plot transferred 40 years prior to the Jubilee commanded a high price; a plot transferred 5 years prior cost proportionally less. Creditors could not claim unfair confiscation because the amortization clock was embedded in the initial contract.</li>
+</ul>
+<h3>Case 3: Solon’s Athens (<em>Seisachtheia</em>, 594 BCE)</h3>
+<p>By the early sixth century BCE, Attica stood on the brink of a violent peasant revolution. Smallholder farmers (<em>hektemoroi</em>, or &quot;sixth-parters&quot;) had pledged their land and their physical freedom as collateral to the aristocratic creditor class (<em>Eupatridae</em>). Thousands of Athenians had been enslaved domestically or sold abroad for unpaid debts.</p>
+<ul>
+<li><strong>The Crisis:</strong> The dispossessed majority demanded total debt cancellation alongside the confiscation and redistribution of all aristocratic estates. Facing mutual annihilation in civil war, both factions appointed Solon as sole archon with extraordinary emergency powers.</li>
+<li><strong>The Mechanism:</strong> Solon enacted the <strong>Seisachtheia</strong> (&quot;the shaking off of burdens&quot;), executing a calculated political compromise:</li>
+<li><strong>Total Debt Wipeout:</strong> He canceled all existing agricultural debts, tore down the stone mortgage markers (<em>horoi</em>) planted on peasant farms, banned securing loans with the debtor's physical body, and used state funds to buy back Athenians sold into slavery overseas.</li>
+<li><strong>Preserving Elite Land and Office:</strong> To prevent an aristocratic counter-revolt, Solon flatly refused the peasants' demand to break up and redistribute elite estates. Furthermore, he replaced birth-based aristocracy with four wealth classes (<em>Pentakosiomedimnoi</em>, <em>Hippeis</em>, <em>Zeugitai</em>, and <em>Thetes</em>), allowing the wealthy elite to retain exclusive access to top executive and military offices.</li>
+<li><strong>Redirecting Capital to Productive Trade:</strong> Solon aligned Athenian currency and weights with the Euboeic standard and banned all agricultural exports except olive oil—forcing wealthy landowners to pivot from predatory domestic usury to productive export agriculture and maritime trade.</li>
+<li><strong>The Outcome:</strong> Creditors accepted the wipeout of their paper claims as the price of physical survival and retained property. By preserving an independent class of free, debt-free smallholder citizens, Solon created the civic foundation that enabled Cleisthenes to establish participatory democracy in 508 BCE.</li>
+</ul>
+<h3>Case 4: The Late Roman Republic (133–31 BCE)</h3>
+<p>Unlike Athens, the Roman Republic steadfastly refused systemic agrarian debt relief or land reform, demonstrating how creditor entrenchment destroys constitutional governance from within.</p>
+<ul>
+<li><strong>The Crisis:</strong> Following the Punic Wars, overseas plunder and enslaved captives flooded Italy. Senatorial elites bought up vast tracts of land to form massive slave-worked estates (<em>latifundia</em>). Small Roman family farmers—who had been away fighting Rome's wars—could not compete, sank into unpayable debt, and were foreclosed upon.</li>
+<li><strong>The Mechanism (Oligarchic Resistance):</strong> Roman law treated private debt contracts and property titles as absolute. The Senate violently blocked all attempts at debt cancellation (<em>novae tabulae</em>) or public land redistribution:</li>
+<li>When tribunes <strong>Tiberius Gracchus</strong> (133 BCE) and <strong>Gaius Gracchus</strong> (121 BCE) attempted constitutional land and debt relief for dispossessed citizens, senatorial factions murdered them and thousands of their supporters in the streets.</li>
+<li>Later reformers and populist leaders (such as Catiline in 63 BCE) who campaigned on debt cancellation were crushed by military force.</li>
+<li><strong>The Outcome:</strong> Because traditional Roman military service required land ownership, dispossessing the peasantry collapsed the Republic's enlistment pool. The <strong>Marian Reforms (107 BCE)</strong> were forced to recruit the landless urban poor. Having no stake in the Republic's soil, these professional soldiers transferred their loyalty to private warlords (Marius, Sulla, Pompey, Julius Caesar) who promised them war booty and retirement land grants. Refusing a debt Jubilee directly militarized domestic politics, triggered decades of civil war, and replaced the constitutional Republic with autocratic imperial rule.</li>
+</ul>
+<h3>Case 5: Ancien Régime France (1789)</h3>
+<p>Pre-revolutionary France suffered from a fiscal and debt gridlock structurally similar to late Republican Rome, where a privileged rentier class blocked systemic restructuring until violent revolution dismantled the state.</p>
+<ul>
+<li><strong>The Crisis:</strong> Decades of continental wars—culminating in massive loans to finance the American Revolutionary War—left the French crown functionally bankrupt. By 1788, interest payments alone consumed roughly half of all royal tax revenues.</li>
+<li><strong>The Mechanism (Tax-Exempt Creditor Gridlock):</strong> The First Estate (clergy) and Second Estate (nobility) owned the majority of France's productive land and collected feudal dues, yet held near-total exemptions from direct taxation. Rather than restructuring royal debt or taxing aristocratic rentiers, the monarchy squeezed the peasant and merchant Third Estate through regressive taxes and indirect levies.</li>
+<li><strong>The Outcome:</strong> When King Louis XVI was forced to convene the Estates-General in 1789, the Third Estate revolted, storming debt registries, abolishing feudal dues, and seizing church lands. The revolutionary government issued paper currency (<em>assignats</em>) backed by confiscated land, but over-issuance triggered hyperinflation by 1796, followed by the &quot;Two-Thirds Bankruptcy&quot; of 1797 (repudiating two-thirds of the national debt). Refusing an orderly fiscal and debt reset culminated in regicide, the Reign of Terror, and twenty years of European warfare.</li>
+</ul>
+<h3>Case 6: West Germany (1948 Currency Reform &amp; 1952 <em>Lastenausgleich</em>)</h3>
+<p>The most successful large-scale debt reset in modern industrial history occurred in post-war West Germany, proving that unpayable nominal debt can be wiped out rapidly while compensating savers and sparking industrial recovery.</p>
+<ul>
+<li><strong>The Crisis:</strong> By 1948, Germany was paralyzed by a massive monetary and debt overhang left over from Nazi wartime deficit financing. Nominal Reichsmark balances and debt claims vastly exceeded physical goods, causing farmers and manufacturers to hoard supplies rather than accept worthless paper currency.</li>
+<li><strong>The Mechanism:</strong> In June 1948, Allied authorities and German economic director Ludwig Erhard executed a coordinated currency and balance-sheet reset:</li>
+<li><strong>93% Nominal Debt &amp; Cash Wipeout:</strong> Reichsmarks were replaced by the new <strong>Deutsche Mark (DM)</strong> at a conversion rate that wiped out roughly  $93%$  of nominal cash savings and private/public debt obligations overnight (with a small per-capita subsistence allowance converted at 1:1).</li>
+<li><strong>The Equalization of Burdens Act (<em><strong><strong>Lastenausgleich</strong></strong></em>, 1952):</strong> To address the unfairness that owners of physical real estate and factories kept their tangible assets while cash savers lost everything, West Germany enacted a  $50%$  capital levy on all surviving physical property (valued as of June 1948), payable in quarterly installments over 30 years. The proceeds funded a state equalization pool that paid restitution to bombed-out citizens, refugees, and wiped-out savers.</li>
+<li><strong>The Outcome:</strong> Overnight, black markets vanished, hoarded goods flooded store shelves, and businesses were liberated from paralyzing debt service. Combined with Marshall Plan industrial inputs, the debt reset launched the <em>Wirtschaftswunder</em> (German economic miracle).</li>
+</ul>
+<h2>4. The &quot;Wheat from the Chaff&quot; Protocol</h2>
+<p>Addressing the double-entry accounting reality—that one person's debt is another institution's asset (banks, superannuation funds, savers)—requires separating tangible productive capital from extractive paper claims.</p>
+<h3>Step 1: Forensic Fairness Audit</h3>
+<ul>
+<li><strong>Preserve Physical Assets (The Wheat):</strong> Houses, farms, factories, tools, and infrastructure remain intact in the hands of their operators and residents.</li>
+<li><strong>Isolate Fictitious Overhead (The Chaff):</strong> Distinguish between self-liquidating credit that funded tangible production and speculative credit layered onto pre-existing assets or synthetic derivatives.</li>
+</ul>
+<h3>Step 2: Extinguish Compound Interest</h3>
+<ul>
+<li>Tally total payments already made against original principal plus a modest, one-off administrative fee reflecting the true computational/labor cost of loan issuance.</li>
+<li>Where cumulative payments equal or exceed original principal plus servicing costs, extinguish the remaining compound interest balance immediately.</li>
+<li>Freeze unretired principal at  $0%$  interest, amortizing it linearly against the asset's useful physical life.</li>
+</ul>
+<h3>Step 3: Balance Sheet Swaps (Protecting Solvency &amp; Superannuation)</h3>
+<p>Using central bank balance-sheet mechanics (such as economist Steve Keen’s <strong>Modern Debt Jubilee</strong>):</p>
+<ul>
+<li><strong>Debtors</strong> receive a targeted sovereign credit grant mandated strictly for principal extinguishment.</li>
+<li><strong>Commercial Banks</strong> swap risky private loan assets dollar-for-dollar for safe central bank reserves or sovereign bonds, preserving institutional solvency.</li>
+<li><strong>Savers &amp; Super Funds</strong> receive matching allocations directed into productive corporate equities and sovereign infrastructure bonds, eliminating moral hazard while transitioning retirement funds out of speculative real estate debt.</li>
+</ul>
+<h3>Step 4: Sovereign Public Credit for Infrastructure</h3>
+<p>Reclaim credit issuance as a constitutional public utility (modeled on the original 1912 Commonwealth Bank of Australia under Sir Denison Miller). Instead of allowing private cartels to manufacture debt for housing speculation, issue at-cost, non-compounding public credit directly for self-liquidating nation-building projects: high-speed rail, water security, power grids, and domestic manufacturing.</p>
+<h2>5. Case Study: Australian LNG Exports, Domestic Inflation, and RBA Rate Hikes</h2>
+<p>The interaction between resource policy, corporate profiteering, and central bank interest rate hikes is illustrated by Australia's east coast gas market:</p>
+<ol>
+<li><strong>Absence of Domestic Reservation:</strong> Unlike Western Australia (which mandated a  $15%$  domestic gas reservation in 2006, keeping local gas around  $$5\text{--}$8/\text{GJ}$ ), east coast LNG export terminals at Gladstone were approved without domestic supply protections.</li>
+<li><strong>Export Parity Pricing:</strong> Linking domestic pipelines to international shipping terminals forced Australian households and manufacturers to pay global spot prices ( $$30\text{--}$40+/\text{GJ}$  during global shocks) for domestic gas.</li>
+<li><strong>Electricity Market Multiplier:</strong> Under National Electricity Market (NEM) marginal pricing rules, expensive gas-peaking generators frequently set the wholesale electricity clearing price for the entire eastern grid.</li>
+<li><strong>The RBA Rate-Hike Trap:</strong> As high energy costs cascaded into food, freight, and manufacturing prices, headline CPI surged. Lacking tools to fix supply-side energy policy, the Reserve Bank of Australia (RBA) raised the cash rate from  $0.10%$  to  $4.35%$ —crushing household mortgage cash flow to suppress inflation originally triggered by unhedged resource exports and corporate windfalls.</li>
+</ol>
+
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <button id="mobile-toc-pill"
+          type="button"
+          class="mobile-toc-pill"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="mobile-toc-sheet">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <line x1="4" y1="6" x2="20" y2="6"></line>
+      <line x1="4" y1="12" x2="15" y2="12"></line>
+      <line x1="4" y1="18" x2="18" y2="18"></line>
+    </svg>
+    <span>Sections</span>
+    <span id="mobile-toc-progress"
+          class="px-1.5 py-0.5 rounded text-[10px]"
+          style="background-color: var(--accent-quote-bg); color: var(--accent-amber);">
+      1/1
+    </span>
+  </button>
+
+  <div id="mobile-toc-backdrop" class="bottom-sheet-backdrop" aria-hidden="true"></div>
+  <div id="mobile-toc-sheet"
+       class="bottom-sheet-panel"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="mobile-toc-title"
+       aria-hidden="true">
+    <div class="flex justify-center pt-2.5 pb-1">
+      <span class="w-10 h-1 rounded-full" style="background-color: var(--border-strong);"></span>
+    </div>
+    <div class="px-5 py-3 flex items-center justify-between border-b"
+         style="border-color: var(--border-hairline);">
+      <div>
+        <h2 id="mobile-toc-title" class="font-mono-meta text-xs uppercase tracking-[0.12em] font-semibold"
+            style="color: var(--accent-amber);">
+          Contents
+        </h2>
+        <p id="mobile-sheet-meta" class="font-mono-meta text-[11px] mt-0.5" style="color: var(--text-muted);">
+          Jump to section
+        </p>
+      </div>
+      <button id="mobile-toc-close" type="button" class="utility-btn" aria-label="Close sections menu">Close ✕</button>
+    </div>
+    <nav id="mobile-toc-list" class="overflow-y-auto px-5 py-3 space-y-1"></nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      var themeLabel = document.getElementById('theme-label');
+
+      function applyThemeUI(theme) {
+        var isLight = theme === 'light';
+        htmlEl.setAttribute('data-theme', theme);
+        themeBtn.setAttribute('aria-pressed', String(isLight));
+        themeIcon.textContent = isLight ? '☾' : '☀';
+        themeLabel.textContent = isLight ? 'Charcoal' : 'Daylight';
+      }
+
+      applyThemeUI(htmlEl.getAttribute('data-theme') || 'dark');
+
+      themeBtn.addEventListener('click', function () {
+        var next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyThemeUI(next);
+        try { localStorage.setItem('wwsutru_broadsheet_theme', next); } catch (e) {}
+      });
+
+      var articleEl = document.getElementById('article-content');
+      var readingTimeEl = document.getElementById('meta-reading-time');
+      var wordCountEl = document.getElementById('meta-word-count');
+      var mobileSheetMeta = document.getElementById('mobile-sheet-meta');
+
+      if (articleEl) {
+        var rawText = (articleEl.innerText || articleEl.textContent || '').trim();
+        var words = rawText ? rawText.split(/\s+/).length : 0;
+        var minutes = Math.max(1, Math.ceil(words / 225));
+        var timeStr = minutes + ' min read';
+        var wordStr = words.toLocaleString() + ' words';
+        if (readingTimeEl) readingTimeEl.textContent = timeStr;
+        if (wordCountEl) wordCountEl.textContent = wordStr;
+        if (mobileSheetMeta) mobileSheetMeta.textContent = timeStr + ' · ' + wordStr;
+      }
+
+      var desktopToc = document.getElementById('desktop-toc');
+      var desktopRail = document.getElementById('desktop-toc-rail');
+      var mobileTocList = document.getElementById('mobile-toc-list');
+      var mobileProgressPill = document.getElementById('mobile-toc-progress');
+      var mobilePillBtn = document.getElementById('mobile-toc-pill');
+      var headings = articleEl ? Array.prototype.slice.call(articleEl.querySelectorAll('h2, h3')) : [];
+      var h2List = headings.filter(function (h) { return h.tagName === 'H2'; });
+
+      function slugify(text, idx) {
+        var base = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        return base || 'section-' + idx;
+      }
+
+      if (headings.length === 0) {
+        if (desktopRail) desktopRail.style.display = 'none';
+        if (mobilePillBtn) mobilePillBtn.style.display = 'none';
+      } else {
+        headings.forEach(function (heading, idx) {
+          if (!heading.id) heading.id = slugify(heading.textContent, idx + 1) + '-' + (idx + 1);
+          var isSub = heading.tagName === 'H3';
+
+          if (desktopToc) {
+            var dLink = document.createElement('a');
+            dLink.href = '#' + heading.id;
+            dLink.textContent = heading.textContent.trim();
+            dLink.className = 'toc-link' + (isSub ? ' is-sub' : '');
+            dLink.setAttribute('data-toc-target', heading.id);
+            desktopToc.appendChild(dLink);
+          }
+
+          if (mobileTocList) {
+            var mLink = document.createElement('a');
+            mLink.href = '#' + heading.id;
+            mLink.textContent = heading.textContent.trim();
+            mLink.className = 'block py-2.5 px-3 rounded text-sm transition-colors ' + (isSub ? 'pl-7 opacity-85' : 'font-semibold');
+            mLink.style.color = 'var(--text-primary)';
+            mLink.setAttribute('data-toc-target', heading.id);
+            mLink.addEventListener('click', function () { closeBottomSheet(); });
+            mobileTocList.appendChild(mLink);
+          }
+        });
+      }
+
+      var progressBar = document.getElementById('reading-progress');
+      var desktopLinks = desktopToc ? Array.prototype.slice.call(desktopToc.querySelectorAll('[data-toc-target]')) : [];
+
+      function updateScrollState() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(2) + '%';
+
+        var activeId = headings.length ? headings[0].id : null;
+        var offset = 120;
+        for (var i = 0; i < headings.length; i++) {
+          if (headings[i].getBoundingClientRect().top <= offset) {
+            activeId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+
+        desktopLinks.forEach(function (link) {
+          var isActive = link.getAttribute('data-toc-target') === activeId;
+          link.classList.toggle('is-active', isActive);
+          if (isActive && desktopRail && desktopRail.scrollHeight > desktopRail.clientHeight) {
+            var linkRect = link.getBoundingClientRect();
+            var railRect = desktopRail.getBoundingClientRect();
+            if (linkRect.top < railRect.top + 32 || linkRect.bottom > railRect.bottom - 32) {
+              link.scrollIntoView({ block: 'nearest' });
+            }
+          }
+        });
+
+        if (mobileProgressPill && h2List.length) {
+          var currentH2 = 1;
+          for (var j = 0; j < h2List.length; j++) {
+            if (h2List[j].getBoundingClientRect().top <= offset + 20) {
+              currentH2 = j + 1;
+            }
+          }
+          mobileProgressPill.textContent = currentH2 + '/' + h2List.length;
+        }
+      }
+
+      var scrollTicking = false;
+      window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(function () {
+            updateScrollState();
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      }, { passive: true });
+      updateScrollState();
+
+      var sheetBackdrop = document.getElementById('mobile-toc-backdrop');
+      var sheetPanel = document.getElementById('mobile-toc-sheet');
+      var sheetCloseBtn = document.getElementById('mobile-toc-close');
+
+      function openBottomSheet() {
+        sheetBackdrop.classList.add('is-open');
+        sheetPanel.classList.add('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'false');
+        sheetPanel.setAttribute('aria-hidden', 'false');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'true');
+        if (sheetCloseBtn) sheetCloseBtn.focus();
+      }
+
+      function closeBottomSheet() {
+        sheetBackdrop.classList.remove('is-open');
+        sheetPanel.classList.remove('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'true');
+        sheetPanel.setAttribute('aria-hidden', 'true');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (mobilePillBtn) mobilePillBtn.addEventListener('click', openBottomSheet);
+      if (sheetCloseBtn) sheetCloseBtn.addEventListener('click', closeBottomSheet);
+      if (sheetBackdrop) sheetBackdrop.addEventListener('click', closeBottomSheet);
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && sheetPanel && sheetPanel.classList.contains('is-open')) {
+          closeBottomSheet();
+          if (mobilePillBtn) mobilePillBtn.focus();
+        }
+      });
+
+      function initTables() {
+        if (!articleEl) return;
+        var rawTables = Array.prototype.slice.call(articleEl.querySelectorAll('table'));
+        rawTables.forEach(function (tbl, idx) {
+          if (tbl.closest('[data-broadsheet-table]')) return;
+          tbl.classList.add('broadsheet-table');
+          var shell = document.createElement('div');
+          shell.className = 'broadsheet-table-shell';
+          shell.setAttribute('data-broadsheet-table', '');
+          shell.innerHTML =
+            '<div class="broadsheet-table-toolbar">' +
+              '<span class="font-mono-meta text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Table ' + (idx + 1) + '</span>' +
+              '<button type="button" class="utility-btn sm:hidden table-mode-toggle" aria-pressed="false">Stack Rows</button>' +
+            '</div>' +
+            '<div class="table-scroll-container"><div class="table-scroll-viewport"></div></div>';
+          tbl.parentNode.insertBefore(shell, tbl);
+          shell.querySelector('.table-scroll-viewport').appendChild(tbl);
+        });
+
+        var shells = Array.prototype.slice.call(document.querySelectorAll('[data-broadsheet-table]'));
+        shells.forEach(function (shell) {
+          var container = shell.querySelector('.table-scroll-container');
+          var viewport = shell.querySelector('.table-scroll-viewport');
+          var table = shell.querySelector('table');
+          var toggleBtn = shell.querySelector('.table-mode-toggle');
+
+          if (table) {
+            var headers = Array.prototype.slice.call(table.querySelectorAll('thead th')).map(function (th) {
+              return th.textContent.trim();
+            });
+            var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+            rows.forEach(function (tr) {
+              Array.prototype.slice.call(tr.children).forEach(function (td, colIdx) {
+                if (headers[colIdx]) td.setAttribute('data-label', headers[colIdx]);
+              });
+            });
+          }
+
+          function syncScrollShadows() {
+            if (!viewport || !container) return;
+            var maxScroll = viewport.scrollWidth - viewport.clientWidth;
+            container.classList.toggle('can-scroll-left', viewport.scrollLeft > 4);
+            container.classList.toggle('can-scroll-right', maxScroll > 4 && viewport.scrollLeft < maxScroll - 4);
+          }
+
+          if (viewport) {
+            viewport.addEventListener('scroll', syncScrollShadows, { passive: true });
+            window.addEventListener('resize', syncScrollShadows, { passive: true });
+            syncScrollShadows();
+          }
+
+          if (toggleBtn) {
+            toggleBtn.addEventListener('click', function () {
+              var stacked = shell.classList.toggle('is-stacked');
+              toggleBtn.setAttribute('aria-pressed', String(stacked));
+              toggleBtn.textContent = stacked ? 'Table View' : 'Stack Rows';
+              syncScrollShadows();
+            });
+          }
+        });
+      }
+
+      initTables();
+
+      function renderAllMath() {
+        if (typeof window.renderMathInElement === 'function') {
+          window.renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        renderAllMath();
+      } else {
+        window.addEventListener('load', renderAllMath);
+      }
+    })();
+  </script>
+</body>
+
+</html>

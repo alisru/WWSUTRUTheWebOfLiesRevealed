@@ -1,0 +1,3228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Australian Housing Loan — Value Physics Challenge</title>
+  <meta name="description" content="Step-by-step application of the Universal Force Equation of Price to Australian housing loans, with an interactive Value Physics loan calculator, Lorentz urgency divergence visualizer, and legal challenge template." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg-base: #090d14;
+      --bg-surface: #101724;
+      --bg-elevated: #162033;
+      --bg-card-hover: #1b2840;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.30);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-teal: #2dd4bf;
+      --accent-teal-dim: rgba(45, 212, 191, 0.14);
+      --accent-amber: #f59e0b;
+      --accent-amber-dim: rgba(245, 158, 11, 0.14);
+      --accent-rose: #fb7185;
+      --accent-rose-dim: rgba(251, 113, 133, 0.14);
+      --accent-indigo: #818cf8;
+      --accent-indigo-dim: rgba(129, 140, 248, 0.14);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Space Grotesk', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% -10%, rgba(45, 212, 191, 0.08), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 88% 5%, rgba(251, 113, 133, 0.07), transparent 55%);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.68;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Reading progress bar */
+    #reading-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(15, 23, 42, 0.8);
+      z-index: 120;
+    }
+
+    #reading-progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-indigo), var(--accent-rose));
+      transition: width 0.1s linear;
+    }
+
+    /* Top Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(9, 13, 20, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .top-bar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 56px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 8px 12px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .back-link:hover, .back-link:focus-visible {
+      color: var(--accent-teal);
+      border-color: rgba(45, 212, 191, 0.45);
+      background: var(--accent-teal-dim);
+      outline: none;
+    }
+
+    .top-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .top-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .top-pill-btn:hover, .top-pill-btn:focus-visible {
+      border-color: var(--accent-teal);
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .top-pill-btn.primary {
+      background: var(--accent-teal-dim);
+      border-color: rgba(45, 212, 191, 0.4);
+      color: var(--accent-teal);
+    }
+
+    /* Container & Main Grid */
+    .page-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 16px 104px;
+    }
+
+    @media (min-width: 1024px) {
+      .page-shell {
+        padding: 32px 28px 80px;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(155deg, rgba(16, 23, 36, 0.95), rgba(11, 16, 27, 0.98));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 36px 36px 32px;
+      }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+      background: var(--accent-teal-dim);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3.6vw, 2.6rem);
+      line-height: 1.16;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .hero-sub {
+      font-family: var(--font-display);
+      font-size: clamp(1.02rem, 1.8vw, 1.25rem);
+      color: var(--text-secondary);
+      margin: 0 0 6px;
+      font-weight: 500;
+    }
+
+    .hero-template-note {
+      font-style: italic;
+      color: var(--accent-amber);
+      font-size: 0.94rem;
+      margin: 0 0 24px;
+    }
+
+    /* Case Particulars Dossier */
+    .case-particulars-card {
+      background: rgba(9, 13, 20, 0.72);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-indigo);
+      border-radius: var(--radius-md);
+      padding: 18px 18px;
+    }
+
+    .particulars-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .particulars-header h2 {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-indigo);
+    }
+
+    .particulars-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px 20px;
+    }
+
+    @media (min-width: 700px) {
+      .particulars-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .particular-item {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.14);
+      padding-bottom: 8px;
+    }
+
+    .particular-item strong {
+      color: var(--text-primary);
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .particular-claim {
+      grid-column: 1 / -1;
+      margin-top: 4px;
+      padding: 12px 14px;
+      background: rgba(129, 140, 248, 0.08);
+      border: 1px solid rgba(129, 140, 248, 0.25);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    /* Workspace Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .workspace-grid {
+        grid-template-columns: 270px minmax(0, 1fr);
+      }
+    }
+
+    /* Desktop Sticky ToC */
+    .toc-sidebar {
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .toc-sidebar {
+        display: block;
+        position: sticky;
+        top: 74px;
+        max-height: calc(100vh - 96px);
+        overflow-y: auto;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 16px 14px;
+        scrollbar-width: thin;
+      }
+    }
+
+    .toc-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0 0 10px 8px;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.84rem;
+      line-height: 1.35;
+      border-left: 2px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .toc-link.sub {
+      padding-left: 20px;
+      font-size: 0.8rem;
+    }
+
+    .toc-link:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .toc-link.active {
+      color: var(--accent-teal);
+      background: var(--accent-teal-dim);
+      border-left-color: var(--accent-teal);
+      font-weight: 600;
+    }
+
+    .toc-meta-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding-left: 8px;
+    }
+
+    /* Main Column */
+    .main-content {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Calculator Module */
+    .calc-panel {
+      background: linear-gradient(180deg, var(--bg-surface), #0d1320);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 20px 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (min-width: 768px) {
+      .calc-panel {
+        padding: 28px;
+      }
+    }
+
+    .calc-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .calc-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .calc-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      margin: 0 0 4px;
+      color: #fff;
+    }
+
+    .calc-header p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      padding: 8px 12px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--accent-teal);
+      background: var(--accent-teal-dim);
+      color: var(--accent-teal);
+    }
+
+    .calc-inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 820px) {
+      .calc-inputs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .calc-group {
+      background: rgba(9, 13, 20, 0.58);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .calc-group-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-teal);
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .calc-group-title.amber {
+      color: var(--accent-amber);
+    }
+
+    .control-row {
+      margin-bottom: 13px;
+    }
+
+    .control-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-label-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.86rem;
+      margin-bottom: 5px;
+    }
+
+    .control-label-line label {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .control-val {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #233047;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+      border: 2px solid #090d14;
+      cursor: pointer;
+      box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.35);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+      border: 2px solid #090d14;
+      cursor: pointer;
+    }
+
+    .num-input, .text-input, .select-input {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      min-height: 38px;
+    }
+
+    .num-input {
+      width: 96px;
+      text-align: right;
+    }
+
+    .select-input {
+      width: 100%;
+      font-family: var(--font-sans);
+      min-height: 44px;
+    }
+
+    .text-input {
+      width: 100%;
+      font-family: var(--font-sans);
+      min-height: 44px;
+    }
+
+    /* KPI Output Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 540px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-card.teal {
+      border-color: rgba(45, 212, 191, 0.38);
+      background: linear-gradient(145deg, rgba(45, 212, 191, 0.11), var(--bg-elevated));
+    }
+
+    .kpi-card.rose {
+      border-color: rgba(251, 113, 133, 0.44);
+      background: linear-gradient(145deg, rgba(251, 113, 133, 0.12), var(--bg-elevated));
+    }
+
+    .kpi-card.amber {
+      border-color: rgba(245, 158, 11, 0.40);
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.10), var(--bg-elevated));
+    }
+
+    .kpi-label {
+      font-size: 0.77rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* Visuals inside calculator */
+    .viz-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 860px) {
+      .viz-grid {
+        grid-template-columns: 1.6fr 1fr;
+      }
+    }
+
+    .viz-card {
+      background: rgba(9, 13, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .viz-card h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      color: #fff;
+    }
+
+    .viz-caption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+
+    .chart-svg-wrap {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .chart-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 4px;
+      border-radius: 2px;
+    }
+
+    .scrubber-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-subtle);
+      font-size: 0.84rem;
+    }
+
+    .scrubber-readout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .calc-note {
+      background: rgba(129, 140, 248, 0.08);
+      border: 1px solid rgba(129, 140, 248, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* Stepper Toolbar */
+    .stepper-toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .part-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .part-tab {
+      padding: 8px 12px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .part-tab:hover, .part-tab.active {
+      background: var(--accent-indigo-dim);
+      border-color: var(--accent-indigo);
+      color: #fff;
+    }
+
+    .stepper-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 10px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      padding: 7px 12px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+    }
+
+    /* Document Sections */
+    .part-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (min-width: 768px) {
+      .part-section {
+        padding: 28px 30px;
+      }
+    }
+
+    .part-section.hidden-by-filter {
+      display: none;
+    }
+
+    .part-header {
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .part-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .part-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.3vw, 1.7rem);
+      margin: 0 0 6px;
+      color: #ffffff;
+    }
+
+    .part-intro {
+      margin: 0;
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Accordions */
+    .step-accordion {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: rgba(9, 13, 20, 0.55);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .step-accordion:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-trigger {
+      width: 100%;
+      background: rgba(22, 32, 51, 0.65);
+      border: none;
+      padding: 14px 16px;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      font-weight: 600;
+      transition: background 0.16s ease;
+    }
+
+    .step-trigger:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .step-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .step-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--accent-teal-dim);
+      color: var(--accent-teal);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      letter-spacing: 0.05em;
+    }
+
+    .step-badge.indigo {
+      background: var(--accent-indigo-dim);
+      color: var(--accent-indigo);
+      border-color: rgba(129, 140, 248, 0.35);
+    }
+
+    .step-badge.amber {
+      background: var(--accent-amber-dim);
+      color: var(--accent-amber);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .step-chevron {
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .step-accordion.collapsed .step-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .step-body {
+      padding: 18px 16px 20px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 768px) {
+      .step-body {
+        padding: 20px 22px 24px;
+      }
+    }
+
+    .step-accordion.collapsed .step-body {
+      display: none;
+    }
+
+    .step-body p {
+      margin: 0 0 13px;
+      color: var(--text-secondary);
+    }
+
+    .step-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-body strong {
+      color: var(--text-primary);
+    }
+
+    .step-body ul {
+      margin: 8px 0 14px;
+      padding-left: 22px;
+      color: var(--text-secondary);
+    }
+
+    .step-body li {
+      margin-bottom: 6px;
+    }
+
+    .math-block {
+      background: rgba(16, 23, 36, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin: 12px 0 14px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .callout-claim {
+      border-left: 3px solid var(--accent-rose);
+      background: var(--accent-rose-dim);
+      padding: 11px 14px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 12px 0;
+      color: var(--text-primary);
+    }
+
+    .callout-law {
+      border-left: 3px solid var(--accent-indigo);
+      background: var(--accent-indigo-dim);
+      padding: 12px 15px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 12px 0;
+      color: var(--text-primary);
+    }
+
+    .callout-true {
+      border-left: 3px solid var(--accent-teal);
+      background: var(--accent-teal-dim);
+      padding: 12px 15px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 12px 0;
+      color: var(--text-primary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 14px 0 16px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+      min-width: 520px;
+    }
+
+    table.data-table th {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      text-align: left;
+      padding: 11px 13px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    table.data-table td {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    @media (max-width: 639px) {
+      table.data-table.responsive-cards {
+        min-width: 0;
+      }
+      table.data-table.responsive-cards thead {
+        display: none;
+      }
+      table.data-table.responsive-cards,
+      table.data-table.responsive-cards tbody,
+      table.data-table.responsive-cards tr,
+      table.data-table.responsive-cards td {
+        display: block;
+        width: 100%;
+      }
+      table.data-table.responsive-cards tr {
+        border-bottom: 1px solid var(--border-strong);
+        padding: 10px 12px;
+        background: rgba(16, 23, 36, 0.45);
+      }
+      table.data-table.responsive-cards tr:last-child {
+        border-bottom: none;
+      }
+      table.data-table.responsive-cards td {
+        border: none;
+        padding: 4px 0;
+      }
+      table.data-table.responsive-cards td::before {
+        content: attr(data-label) ": ";
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        color: var(--accent-teal);
+        display: inline-block;
+        margin-right: 6px;
+      }
+    }
+
+    /* Template Substitution Controls */
+    .template-bar {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.30);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .template-bar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .template-fields-drawer {
+      display: none;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(245, 158, 11, 0.25);
+    }
+
+    .template-fields-drawer.open {
+      display: grid;
+    }
+
+    @media (min-width: 680px) {
+      .template-fields-drawer {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .field-mini label {
+      display: block;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .tpl-token {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.28);
+    }
+
+    .tpl-token.live {
+      background: rgba(45, 212, 191, 0.16);
+      color: #5eead4;
+      border-color: rgba(45, 212, 191, 0.4);
+    }
+
+    /* Relief list */
+    .relief-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .relief-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: rgba(9, 13, 20, 0.62);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+    }
+
+    .relief-num {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent-indigo-dim);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      color: var(--accent-indigo);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    /* Evidence Checklist */
+    .checklist-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .checklist-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      min-height: 44px;
+      background: rgba(9, 13, 20, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .check-item:hover {
+      border-color: rgba(45, 212, 191, 0.4);
+    }
+
+    .check-item.checked {
+      border-color: rgba(45, 212, 191, 0.45);
+      background: rgba(45, 212, 191, 0.07);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--accent-teal);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item span {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .check-item.checked span {
+      color: var(--text-primary);
+    }
+
+    /* Footer */
+    .doc-footer {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .doc-footer p {
+      margin: 0 0 10px;
+      font-style: italic;
+    }
+
+    .doc-footer p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Mobile Bottom Pill & Sheet */
+    .mobile-bottom-pill {
+      position: fixed;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      background: rgba(16, 23, 36, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (min-width: 1024px) {
+      .mobile-bottom-pill {
+        display: none;
+      }
+    }
+
+    .pill-action {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0 14px;
+      min-height: 44px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pill-action.accent {
+      background: var(--accent-teal-dim);
+      color: var(--accent-teal);
+    }
+
+    .mobile-drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 105;
+      display: none;
+    }
+
+    .mobile-drawer-overlay.open {
+      display: block;
+    }
+
+    .mobile-toc-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-height: 75vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-strong);
+      border-radius: 18px 18px 0 0;
+      padding: 18px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+      z-index: 110;
+      transform: translateY(100%);
+      transition: transform 0.22s ease;
+    }
+
+    .mobile-toc-sheet.open {
+      transform: translateY(0);
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 76px;
+      right: 16px;
+      background: #0f172a;
+      color: var(--accent-teal);
+      border: 1px solid var(--accent-teal);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      z-index: 130;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+    }
+
+    @media print {
+      .top-bar, .toc-sidebar, .mobile-bottom-pill, #reading-progress-wrap, .stepper-toolbar, .preset-row {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        color: #111;
+      }
+      .part-section, .step-accordion, .hero {
+        background: #fff;
+        color: #111;
+        border-color: #ccc;
+        box-shadow: none;
+      }
+      .step-accordion.collapsed .step-body {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="reading-progress-wrap" aria-hidden="true">
+    <div id="reading-progress"></div>
+  </div>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="./index.html" class="back-link">← Back to Australia</a>
+      <div class="top-bar-actions">
+        <a href="#calculator" class="top-pill-btn primary">⚡ Loan Calculator</a>
+        <a href="#appendix-b" class="top-pill-btn">Checklist (<span id="top-check-count">0/10</span>)</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <!-- HERO & CASE PARTICULARS -->
+    <section class="hero" id="case-particulars">
+      <div class="hero-eyebrow">Case Script · Universal Force Equation of Price v3</div>
+      <h1>Australian Housing Loan — Value Physics Challenge</h1>
+      <p class="hero-sub">Step-by-Step Application of the Universal Force Equation of Price</p>
+      <p class="hero-template-note">Template for Legal Proceedings — Arbitrary Values for Demonstration</p>
+
+      <div class="case-particulars-card">
+        <div class="particulars-header">
+          <h2>Case Particulars</h2>
+          <button type="button" class="ctrl-btn" id="btn-toggle-particulars-editor" style="min-height:36px;padding:4px 10px;font-size:0.78rem;">Fill Case Details</button>
+        </div>
+        <div class="particulars-grid">
+          <div class="particular-item"><strong>Borrower:</strong> <span class="tpl-token" data-tpl="BORROWER">[RESPONDENT]</span></div>
+          <div class="particular-item"><strong>Lender:</strong> <span class="tpl-token" data-tpl="LENDER">[APPLICANT BANK]</span></div>
+          <div class="particular-item"><strong>Property:</strong> <span class="tpl-token" data-tpl="PROPERTY">[ADDRESS], [SUBURB], [STATE]</span></div>
+          <div class="particular-item"><strong>Date of Loan Origination:</strong> <span class="tpl-token" data-tpl="DATE">[DATE]</span></div>
+          <div class="particular-item"><strong>Jurisdiction:</strong> <span class="tpl-token" data-tpl="JURISDICTION">[FEDERAL COURT / STATE SUPREME COURT]</span></div>
+          <div class="particular-claim">
+            <strong>Claim:</strong> That the nominal price of the debt exceeds the true price as calculated by the Universal Force Equation of Price, and that the excess constitutes an extraction premium with no Reality Tensor basis, not a legitimate debt obligation.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <!-- DESKTOP STICKY TOC -->
+      <aside class="toc-sidebar" aria-label="Document Navigation">
+        <p class="toc-title">Case Navigation</p>
+        <ul class="toc-list" id="desktop-toc-list">
+          <li><a class="toc-link" href="#case-particulars">Case Particulars</a></li>
+          <li><a class="toc-link" href="#calculator">Interactive Value Physics Calculator</a></li>
+          <li><a class="toc-link" href="#part-1">Part 1: Arbitrary Example</a></li>
+          <li><a class="toc-link sub" href="#p1-step1">Step 1 — Nominal Debt</a></li>
+          <li><a class="toc-link sub" href="#p1-step2">Step 2 — Universal Force Eq.</a></li>
+          <li><a class="toc-link sub" href="#p1-step3">Step 3 — Selfish Price &amp; Lorentz</a></li>
+          <li><a class="toc-link sub" href="#p1-step4">Step 4 — True Price</a></li>
+          <li><a class="toc-link sub" href="#p1-step5">Step 5 — Interest &amp; Decay</a></li>
+          <li><a class="toc-link" href="#part-2">Part 2: The Actual Case</a></li>
+          <li><a class="toc-link sub" href="#p2-step1">Step 1 — Nominal Debt (Actual)</a></li>
+          <li><a class="toc-link sub" href="#p2-step2">Step 2 — Reality Tensor Inputs</a></li>
+          <li><a class="toc-link sub" href="#p2-step3">Step 3 — Lorentz Factor</a></li>
+          <li><a class="toc-link sub" href="#p2-step4">Step 4 — True Price (Actual)</a></li>
+          <li><a class="toc-link sub" href="#p2-step5">Step 5 — Decaying Obligation</a></li>
+          <li><a class="toc-link" href="#part-3">Part 3: The Legal Argument</a></li>
+          <li><a class="toc-link sub" href="#p3-ground1">Ground 1 — Unanchored Interest</a></li>
+          <li><a class="toc-link sub" href="#p3-ground2">Ground 2 — Lorentz Asymmetry</a></li>
+          <li><a class="toc-link sub" href="#p3-ground3">Ground 3 — Status Quo Defence</a></li>
+          <li><a class="toc-link sub" href="#p3-ground4">Ground 4 — Jubilee Principle</a></li>
+          <li><a class="toc-link" href="#part-4">Part 4: Relief Sought</a></li>
+          <li><a class="toc-link" href="#appendix-a">Appendix A — Formula Ref.</a></li>
+          <li><a class="toc-link" href="#appendix-b">Appendix B — Evidence Checklist</a></li>
+        </ul>
+        <div class="toc-meta-box">
+          Evidence Ready: <strong id="sidebar-check-count" style="color:var(--accent-teal);">0 / 10</strong>
+        </div>
+      </aside>
+
+      <!-- MAIN COLUMN -->
+      <main class="main-content">
+        <!-- INTERACTIVE CALCULATOR -->
+        <section class="calc-panel" id="calculator" aria-label="Interactive Value Physics Loan Calculator">
+          <div class="calc-header">
+            <div>
+              <h2>Interactive Value Physics Loan Calculator</h2>
+              <p>Test real mortgage terms, Reality Tensor inputs, and Lorentz urgency asymmetry alongside the Part One worked example.</p>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="preset-btn active" data-preset="baseline">Case Script Baseline ($600k @ 6%)</button>
+              <button type="button" class="preset-btn" data-preset="metro">Metro Peak ($950k @ 6.5%)</button>
+              <button type="button" class="preset-btn" data-preset="parity">Need-Parity Fair Test</button>
+            </div>
+          </div>
+
+          <div class="calc-inputs-grid">
+            <!-- Nominal Terms -->
+            <div class="calc-group">
+              <h3 class="calc-group-title">
+                <span>A. Nominal Loan Terms</span>
+                <span>Bank Ledger</span>
+              </h3>
+
+              <div class="control-row">
+                <div class="control-label-line">
+                  <label for="in-principal">Stated Loan Principal (\(P\))</label>
+                  <span class="control-val" id="out-principal">$600,000</span>
+                </div>
+                <div class="slider-wrap">
+                  <input type="range" id="in-principal" min="100000" max="2500000" step="10000" value="600000" />
+                  <input type="number" class="num-input" id="num-principal" min="50000" max="5000000" step="10000" value="600000" aria-label="Loan principal amount" />
+                </div>
+              </div>
+
+              <div class="control-row">
+                <div class="control-label-line">
+                  <label for="in-rate">Annual Interest Rate (% p.a.)</label>
+                  <span class="control-val" id="out-rate">6.0%</span>
+                </div>
+                <div class="slider-wrap">
+                  <input type="range" id="in-rate" min="1.0" max="12.0" step="0.1" value="6.0" />
+                  <input type="number" class="num-input" id="num-rate" min="0" max="20" step="0.1" value="6.0" aria-label="Annual interest rate percent" />
+                </div>
+              </div>
+
+              <div class="control-row">
+                <div class="control-label-line">
+                  <label for="in-term">Loan Term (Years)</label>
+                  <span class="control-val" id="out-term">30 yrs</span>
+                </div>
+                <div class="slider-wrap">
+                  <input type="range" id="in-term" min="5" max="40" step="1" value="30" />
+                  <input type="number" class="num-input" id="num-term" min="1" max="50" step="1" value="30" aria-label="Loan term in years" />
+                </div>
+              </div>
+
+              <div class="control-row">
+                <div class="control-label-line">
+                  <label for="in-freq">Compounding Schedule</label>
+                </div>
+                <select id="in-freq" class="select-input">
+                  <option value="12" selected>Monthly (12 periods / year)</option>
+                  <option value="26">Fortnightly (26 periods / year)</option>
+                </select>
+              </div>
+
+              <div class="control-row" style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border-subtle);">
+                <div class="control-label-line">
+                  <label for="in-lambda">Decay Rate \(\lambda = f(\text{H-Score})\) p.a.</label>
+                  <span class="control-val" id="out-lambda">0.050</span>
+                </div>
+                <div class="slider-wrap">
+                  <input type="range" id="in-lambda" min="0.01" max="0.10" step="0.005" value="0.05" />
+                  <input type="number" class="num-input" id="num-lambda" min="0.005" max="0.20" step="0.005" value="0.05" aria-label="Decay rate lambda" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Reality Tensor & Lorentz -->
+            <div class="calc-group">
+              <h3 class="calc-group-title amber">
+                <span>B. Reality Tensor &amp; Lorentz Inputs</span>
+                <span>Value Physics</span>
+              </h3>
+
+              <div class="control-row">
+                <div class="control-label-line">
+                  <label for="in-pyou">Borrower Need Ratio (\(P_{you}/P_{soc}\))</label>
+                  <span class="control-val" id="out-pyou">1.40</span>
+                </div>
+                <div class="slider-wrap">
+                  <input type="range" id="in-pyou" min="0.50" max="2.50" step="0.05" value="1.40" />
+                </div>
+              </div>
+
+              <div class="control-row">
+                <div class="control-label-line">
+                  <label for="in-s">Scarcity (\(S\)) &amp; Urgency (\(U\))</label>
+                  <span class="control-val"><span id="out-s">0.85</span> / <span id="out-u">0.80</span></span>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <input type="range" id="in-s" min="0.05" max="0.99" step="0.01" value="0.85" aria-label="Scarcity S" />
+                  <input type="range" id="in-u" min="0.05" max="0.99" step="0.01" value="0.80" aria-label="Urgency U" />
+                </div>
+              </div>
+
+              <div class="control-row">
+                <div class="control-label-line">
+                  <label for="in-rn">Renewability (\(Rn\)) &amp; Rarity (\(Ra\))</label>
+                  <span class="control-val"><span id="out-rn">0.15</span> / <span id="out-ra">0.30</span></span>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <input type="range" id="in-rn" min="0.05" max="0.95" step="0.01" value="0.15" aria-label="Renewability Rn" />
+                  <input type="range" id="in-ra" min="0.00" max="0.90" step="0.01" value="0.30" aria-label="Rarity Ra" />
+                </div>
+              </div>
+
+              <div class="control-row">
+                <div class="control-label-line">
+                  <label for="in-pother">Lender Genuine Need (\(P_{other}/P_{soc}\))</label>
+                  <span class="control-val" id="out-pother">0.10</span>
+                </div>
+                <div class="slider-wrap">
+                  <input type="range" id="in-pother" min="0.01" max="1.00" step="0.01" value="0.10" />
+                </div>
+              </div>
+
+              <div class="control-row" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--border-subtle);">
+                <div class="control-label-line">
+                  <label for="in-ub">Lorentz Urgency: \(U_{borrower}\) vs \(U_{lender}\)</label>
+                  <span class="control-val"><span id="out-ub">0.85</span> vs <span id="out-ul">0.00</span></span>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <input type="range" id="in-ub" min="0.05" max="0.98" step="0.01" value="0.85" aria-label="Borrower urgency score" />
+                  <input type="range" id="in-ul" min="0.00" max="0.90" step="0.01" value="0.00" aria-label="Lender urgency score" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI CARDS -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Nominal Total Obligation</span>
+              <span class="kpi-value" id="kpi-nominal-total">$1,295,029</span>
+              <span class="kpi-sub" id="kpi-periodic-pay">$3,597 / month (360 periods)</span>
+            </div>
+            <div class="kpi-card amber">
+              <span class="kpi-label">Nominal Interest (Never Lent)</span>
+              <span class="kpi-value" id="kpi-nominal-interest">$695,029</span>
+              <span class="kpi-sub" id="kpi-interest-share">53.7% of total claim is compounding</span>
+            </div>
+            <div class="kpi-card teal">
+              <span class="kpi-label">True Price Ratio (\(Price_{true}\))</span>
+              <span class="kpi-value" id="kpi-true-price">0.907</span>
+              <span class="kpi-sub" id="kpi-reality-tensor">Reality Tensor: 6.476 · Lender factor: 0.10</span>
+            </div>
+            <div class="kpi-card amber">
+              <span class="kpi-label">Lorentz Urgency Factor (\(\gamma\))</span>
+              <span class="kpi-value" id="kpi-gamma">1.90×</span>
+              <span class="kpi-sub" id="kpi-vrel">Relative urgency velocity v_rel = 0.85</span>
+            </div>
+            <div class="kpi-card teal">
+              <span class="kpi-label">Decaying Obligation \(Obligation(T)\)</span>
+              <span class="kpi-value" id="kpi-decay-obligation">$133,878</span>
+              <span class="kpi-sub" id="kpi-decay-factor">Decay factor e^(−λT) = 0.2231</span>
+            </div>
+            <div class="kpi-card rose">
+              <span class="kpi-label">Extraction Premium (The Claim)</span>
+              <span class="kpi-value" id="kpi-extraction-premium">$1,161,151</span>
+              <span class="kpi-sub" id="kpi-extraction-sub">Nominal Claim minus True Residual</span>
+            </div>
+          </div>
+
+          <!-- TRAJECTORY & LORENTZ VISUALS -->
+          <div class="viz-grid">
+            <div class="viz-card">
+              <h3>Compounding Claim vs. Decaying Reality Tensor Obligation</h3>
+              <p class="viz-caption">Cumulative nominal payments claimed by the lender vs. the Value Physics decaying obligation \(L_0 e^{-\lambda t}\) across the loan term.</p>
+              <div class="chart-svg-wrap">
+                <svg id="trajectory-svg" viewBox="0 0 640 280" role="img" aria-label="Chart comparing cumulative nominal loan payments against decaying value physics obligation"></svg>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:#fb7185;"></span>Cumulative Nominal Claim</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#64748b;"></span>Principal Lent (\(L_0\))</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#2dd4bf;"></span>Decaying Obligation \(L_0 e^{-\lambda t}\)</span>
+              </div>
+              <div class="scrubber-box">
+                <div class="control-label-line" style="margin-bottom:4px;">
+                  <label for="in-scrub-year">Inspect Year \(t\) Along Trajectory</label>
+                  <span class="control-val" id="out-scrub-year">Year 30</span>
+                </div>
+                <input type="range" id="in-scrub-year" min="0" max="30" step="1" value="30" />
+                <div class="scrubber-readout" id="scrub-readout">
+                  <span>Cumulative Claim: <strong style="color:#fb7185;">$1,295,029</strong></span>
+                  <span>True Obligation: <strong style="color:#2dd4bf;">$133,878</strong></span>
+                  <span>Gap at Year <span id="scrub-yr-num">30</span>: <strong style="color:#fcd34d;">$1,161,151</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="viz-card">
+              <h3>Lorentz Frame Divergence Gauge</h3>
+              <p class="viz-caption">Urgency asymmetry between borrower survival need and lender surplus capital deployment.</p>
+              <div class="chart-svg-wrap">
+                <svg id="lorentz-svg" viewBox="0 0 360 245" role="img" aria-label="Gauge showing relative urgency velocity and Lorentz frame divergence factor"></svg>
+              </div>
+              <div style="margin-top:8px;font-size:0.83rem;color:var(--text-secondary);" id="lorentz-interpretation">
+                At \(\gamma = 1.90\), the lender's perceived justification for the price is 1.90 times larger than the Reality Tensor supports.
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-note">
+            <strong>Forensic Calculation Note:</strong> The live calculator computes exact periodic amortization \(P \cdot \frac{r(1+r)^n}{(1+r)^n - 1} \cdot n\) and continuous exponential decay \(L_0 e^{-\lambda T}\). At the baseline inputs ($600,000, 6.0% p.a., 30 years, monthly), exact compounding totals <strong>$1,295,029</strong> ($695,029 interest) and \(e^{-1.5}=0.22313\) gives <strong>$133,878</strong>. <strong>Part One below</strong> preserves the Case Script's original illustrative worked figures ($1,079,191 nominal; $479,191 interest; $133,800 via 3-decimal 0.223; $945,391 extraction premium) verbatim.
+          </div>
+        </section>
+
+        <!-- STEPPER & VIEW TOOLBAR -->
+        <div class="stepper-toolbar" role="region" aria-label="Case Stepper Controls">
+          <div class="part-tabs" role="tablist">
+            <button type="button" class="part-tab active" data-part-filter="all">All Sections</button>
+            <button type="button" class="part-tab" data-part-filter="part-1">Part 1: Arbitrary Example</button>
+            <button type="button" class="part-tab" data-part-filter="part-2">Part 2: Actual Case</button>
+            <button type="button" class="part-tab" data-part-filter="part-3">Part 3: Legal Argument</button>
+            <button type="button" class="part-tab" data-part-filter="part-4">Part 4: Relief</button>
+            <button type="button" class="part-tab" data-part-filter="appendices">Appendices A &amp; B</button>
+          </div>
+          <div class="stepper-controls">
+            <div class="btn-group">
+              <button type="button" class="ctrl-btn" id="btn-expand-all">Expand All Steps</button>
+              <button type="button" class="ctrl-btn" id="btn-collapse-all">Collapse All Steps</button>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="ctrl-btn" id="btn-prev-part">← Prev Part</button>
+              <button type="button" class="ctrl-btn" id="btn-next-part">Next Part →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PART ONE -->
+        <section class="part-section" id="part-1" data-part-group="part-1">
+          <div class="part-header">
+            <span class="part-tag">Part One</span>
+            <h2>PART ONE: ESTABLISHING THE ARBITRARY EXAMPLE</h2>
+            <p class="part-intro">This section uses clean round numbers to establish the formula before the actual case values are substituted in Part Two.</p>
+          </div>
+
+          <!-- P1 STEP 1 -->
+          <article class="step-accordion" id="p1-step1">
+            <button type="button" class="step-trigger" aria-expanded="true">
+              <span class="step-trigger-left">
+                <span class="step-badge">STEP 1</span>
+                <span>THE NOMINAL DEBT (WHAT THE BANK CLAIMS)</span>
+              </span>
+              <span class="step-chevron">▾</span>
+            </button>
+            <div class="step-body">
+              <p><strong>Stated loan principal:</strong> $600,000 AUD</p>
+              <p><strong>Stated interest rate:</strong> 6.0% per annum, compounding monthly</p>
+              <p><strong>Loan term:</strong> 30 years</p>
+              <p><strong>Total nominal repayment obligation:</strong></p>
+              <div class="math-block">
+                $$Total_{nominal} = P \times \frac{r(1+r)^n}{(1+r)^n - 1} \times n_{months}$$
+              </div>
+              <p>Where \(P = 600,000\), \(r = 0.005\) (monthly rate), \(n = 360\) months:</p>
+              <div class="math-block">
+                $$Total_{nominal} = \$1,079,191$$
+              </div>
+              <p><strong>This is what the bank claims the borrower owes in total.</strong></p>
+              <p>The court is invited to note: $479,191 of this total — 44.4% — was never lent to the borrower. It was created by the compounding mechanism applied to the principal over time. The borrower received $600,000. They are being asked to return $1,079,191.</p>
+              <div class="callout-claim">
+                The question this case presents: <strong>what is the true price of this debt?</strong>
+              </div>
+            </div>
+          </article>
+
+          <!-- P1 STEP 2 -->
+          <article class="step-accordion" id="p1-step2">
+            <button type="button" class="step-trigger" aria-expanded="true">
+              <span class="step-trigger-left">
+                <span class="step-badge">STEP 2</span>
+                <span>THE UNIVERSAL FORCE EQUATION OF PRICE</span>
+              </span>
+              <span class="step-chevron">▾</span>
+            </button>
+            <div class="step-body">
+              <p>The true price of any transaction is determined by:</p>
+              <div class="math-block">
+                $$\boxed{Price = \frac{P_{you}}{P_{soc}} \cdot \frac{S \cdot U}{Rn \cdot (1-Ra)} \cdot \frac{P_{other}}{P_{soc}}}$$
+              </div>
+              <p>Where:</p>
+              <div class="table-wrap">
+                <table class="data-table responsive-cards">
+                  <thead>
+                    <tr>
+                      <th>Symbol</th>
+                      <th>Meaning</th>
+                      <th>Plain Language</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="Symbol">\(P_{you}\)</td>
+                      <td data-label="Meaning">\(\alpha N_{you} + \beta W_{you}\)</td>
+                      <td data-label="Plain Language">Your genuine need weighted above your want</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Symbol">\(P_{soc}\)</td>
+                      <td data-label="Meaning">\(\alpha N_{soc} + \beta W_{soc}\)</td>
+                      <td data-label="Plain Language">Society's baseline need for this resource</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Symbol">\(S\)</td>
+                      <td data-label="Meaning">Scarcity</td>
+                      <td data-label="Plain Language">How scarce is this resource in this market</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Symbol">\(U\)</td>
+                      <td data-label="Meaning">Urgency</td>
+                      <td data-label="Plain Language">How urgently does the borrower need it</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Symbol">\(Rn\)</td>
+                      <td data-label="Meaning">Renewability</td>
+                      <td data-label="Plain Language">Can this resource be replenished</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Symbol">\(Ra\)</td>
+                      <td data-label="Meaning">Rarity</td>
+                      <td data-label="Plain Language">How difficult is it to acquire</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Symbol">\(P_{other}\)</td>
+                      <td data-label="Meaning">\(\alpha N_{other} + \beta W_{other}\)</td>
+                      <td data-label="Plain Language">The lender's genuine need from this transaction</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Symbol">\(\alpha \gg \beta\)</td>
+                      <td data-label="Meaning">Weighting</td>
+                      <td data-label="Plain Language">Need dominates want in all calculations</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>The equation has three terms:</strong></p>
+              <p><strong>Term 1</strong> — The borrower's genuine need relative to society's baseline need for housing.</p>
+              <p><strong>Term 2</strong> — The Reality Tensor: the objective physical constraints on this resource. This term does not negotiate. Scarcity is observable. Renewability is measurable. These are not opinions.</p>
+              <p><strong>Term 3</strong> — The lender's genuine need from this transaction relative to society's baseline.</p>
+            </div>
+          </article>
+
+          <!-- P1 STEP 3 -->
+          <article class="step-accordion" id="p1-step3">
+            <button type="button" class="step-trigger" aria-expanded="true">
+              <span class="step-trigger-left">
+                <span class="step-badge">STEP 3</span>
+                <span>THE SELFISH PRICE AND THE LORENTZ FACTOR</span>
+              </span>
+              <span class="step-chevron">▾</span>
+            </button>
+            <div class="step-body">
+              <p>The current system operates on the Selfish Price — the price extracted when one party has urgency leverage over another:</p>
+              <div class="math-block">
+                $$Price_{selfish} = \frac{P_{you}}{P_{soc}} \cdot \frac{S \cdot U}{Rn \cdot (1-Ra)} \cdot \left(1 + \lambda\frac{P_{soc}}{P_{other}}\right) \cdot e^{-pC} \cdot e^{-\delta F}$$
+              </div>
+              <p>When the lender's empathy coefficient \(\lambda \to 0\) — when the lender has no genuine stake in whether the borrower's need is met — the selfish price diverges from the true price.</p>
+              <p>The degree of divergence is measured by the Lorentz Urgency Factor:</p>
+              <div class="math-block">
+                $$\gamma = \frac{1}{\sqrt{1 - v_{rel}^2}}$$
+              </div>
+              <p>Where relative urgency velocity:</p>
+              <div class="math-block">
+                $$v_{rel} = \frac{U_{borrower} - U_{lender}}{U_{max}}$$
+              </div>
+              <p>Housing is a survival need. The borrower has no alternative shelter in a market with low vacancy rates. The lender has no corresponding urgency — they are deploying capital from a position of zero existential pressure.</p>
+              <p>\(v_{rel}\) in Australian housing approaches 0.8–0.95 in major metropolitan markets, producing:</p>
+              <div class="math-block">
+                $$\gamma = \frac{1}{\sqrt{1 - 0.85^2}} \approx 1.90$$
+              </div>
+              <p><strong>A Lorentz factor of 1.9 means the lender's perceived justification for the price is 1.9 times larger than the Reality Tensor supports.</strong> The divergence between what the lender believes is fair and what the equation produces is not bad faith. It is frame divergence under urgency asymmetry. The parties cannot see the same price from their respective positions.</p>
+              <div class="callout-true">
+                The equation corrects for this. The correction is the claim.
+              </div>
+            </div>
+          </article>
+
+          <!-- P1 STEP 4 -->
+          <article class="step-accordion" id="p1-step4">
+            <button type="button" class="step-trigger" aria-expanded="true">
+              <span class="step-trigger-left">
+                <span class="step-badge">STEP 4</span>
+                <span>THE TRUE PRICE (ARBITRARY EXAMPLE)</span>
+              </span>
+              <span class="step-chevron">▾</span>
+            </button>
+            <div class="step-body">
+              <p>Using clean demonstration values:</p>
+              <div class="table-wrap">
+                <table class="data-table responsive-cards">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Arbitrary Value</th>
+                      <th>Reasoning</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="Variable">\(P_{you}/P_{soc}\)</td>
+                      <td data-label="Arbitrary Value">1.4</td>
+                      <td data-label="Reasoning">Borrower's housing need exceeds the social baseline — they are a working family, not an investor</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Variable">\(S\) (Scarcity)</td>
+                      <td data-label="Arbitrary Value">0.85</td>
+                      <td data-label="Reasoning">High scarcity — 85th percentile shortage in this postcode</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Variable">\(U\) (Urgency)</td>
+                      <td data-label="Arbitrary Value">0.80</td>
+                      <td data-label="Reasoning">High urgency — rental market vacancy 0.8%, no realistic alternative</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Variable">\(Rn\) (Renewability)</td>
+                      <td data-label="Arbitrary Value">0.15</td>
+                      <td data-label="Reasoning">Low renewability — new housing supply growing at 1.5% per year against demand growth of 3%</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Variable">\(Ra\) (Rarity)</td>
+                      <td data-label="Arbitrary Value">0.30</td>
+                      <td data-label="Reasoning">Moderate rarity — property acquisition is difficult and high-impact</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Variable">\(P_{other}/P_{soc}\)</td>
+                      <td data-label="Arbitrary Value">0.10</td>
+                      <td data-label="Reasoning"><strong>The critical term.</strong> The lender's genuine need from this transaction is 10% of the social baseline. The bank does not need this loan to survive. It is deploying surplus capital. Its genuine need-mass is near zero.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>Substituting into the equation:</strong></p>
+              <div class="math-block">
+                $$Price_{true} = 1.4 \times \frac{0.85 \times 0.80}{0.15 \times (1 - 0.30)} \times 0.10$$
+                $$= 1.4 \times \frac{0.68}{0.105} \times 0.10$$
+                $$= 1.4 \times 6.476 \times 0.10$$
+                $$= 0.907$$
+              </div>
+              <div class="callout-true">
+                <strong>Interpretation:</strong> The true price ratio is 0.907 — the transaction is near-fair at principal level. The loan of $600,000 against a genuine-need property purchase is a legitimate transaction. The Reality Tensor supports it. The borrower has genuine need. The property has genuine scarcity and urgency terms. The principal is not the claim.
+              </div>
+              <p><strong>The claim is the interest.</strong></p>
+            </div>
+          </article>
+
+          <!-- P1 STEP 5 -->
+          <article class="step-accordion" id="p1-step5">
+            <button type="button" class="step-trigger" aria-expanded="true">
+              <span class="step-trigger-left">
+                <span class="step-badge">STEP 5</span>
+                <span>THE INTEREST TERM HAS NO REALITY TENSOR MAPPING</span>
+              </span>
+              <span class="step-chevron">▾</span>
+            </button>
+            <div class="step-body">
+              <p>The interest calculation — the $479,191 the borrower owes above principal — is produced by:</p>
+              <div class="math-block">
+                $$Interest = P \times \left[\left(1 + r\right)^n - 1\right] - \text{adjustments}$$
+              </div>
+              <p>This term contains:</p>
+              <ul>
+                <li>No scarcity variable</li>
+                <li>No urgency variable</li>
+                <li>No renewability variable</li>
+                <li>No rarity variable</li>
+                <li>No assessment of the lender's genuine need-mass</li>
+                <li>No Lorentz correction for frame divergence at origination</li>
+              </ul>
+              <p><strong>The interest term is a pure Strong Force extraction.</strong> It is the rate the lender can charge multiplied by the time the borrower must hold the debt multiplied by the compounding mechanism. None of these inputs are anchored to the Reality Tensor. The interest rate is set by the Reserve Bank Cash Rate — itself set with no Weak Force data, no H-Score calculation, and no assessment of the specific borrower's urgency terms.</p>
+              <p>The $479,191 interest charge exists in the nominal ledger. It does not exist in the Reality Tensor. It was never created. It was never provided to the borrower. It is a claim on future value production by the borrower that has no corresponding past value provision by the lender.</p>
+              <p><strong>The decaying loan equivalent:</strong></p>
+              <p>Under the value physics framework, the true obligation structure is:</p>
+              <div class="math-block">
+                $$Obligation(t) = L_0 \cdot e^{-\lambda t}$$
+              </div>
+              <p>Where \(\lambda\) is set by the H-Score of the transaction — the genuine need-mass, Reality Tensor conditions, and lender's genuine \(P_{other}/P_{soc}\) ratio.</p>
+              <p>With \(P_{other}/P_{soc} = 0.10\) (low lender genuine need-mass, high borrower genuine need-mass):</p>
+              <div class="math-block">
+                $$\lambda = f(H\text{-Score}) \approx 0.04\text{–}0.06 \text{ per annum}$$
+              </div>
+              <p>At \(\lambda = 0.05\):</p>
+              <div class="math-block">
+                $$Obligation(30) = 600,000 \times e^{-0.05 \times 30} = 600,000 \times 0.223 = \$133,800$$
+              </div>
+              <div class="callout-claim">
+                <strong>The total obligation under the true price equation for a 30-year $600,000 loan is $133,800 in residual — not $1,079,191.</strong>
+              </div>
+              <p>The difference — $945,391 — is the extraction premium. It is the product of the compounding interest mechanism applied without Reality Tensor mapping.</p>
+              <p>The borrower does not owe $945,391. The $945,391 was never lent. It was generated by the compounding mechanism acting on the principal. The lender's genuine need-mass from this transaction does not support a claim of this magnitude.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- PART TWO -->
+        <section class="part-section" id="part-2" data-part-group="part-2">
+          <div class="part-header">
+            <span class="part-tag">Part Two</span>
+            <h2>PART TWO: THE ACTUAL CASE</h2>
+            <p class="part-intro">Substitute real values here. The formula structure is identical.</p>
+          </div>
+
+          <!-- Template Substitution Bar -->
+          <div class="template-bar">
+            <div class="template-bar-top">
+              <div>
+                <strong style="color:#fcd34d;font-size:0.92rem;">Legal Brief Template Mode</strong>
+                <div style="font-size:0.82rem;color:var(--text-secondary);">Toggle between the verbatim bracketed template and a live preview populated from the calculator &amp; case particulars.</div>
+              </div>
+              <div class="btn-group">
+                <button type="button" class="preset-btn active" id="btn-tpl-verbatim">Verbatim Placeholders</button>
+                <button type="button" class="preset-btn" id="btn-tpl-live">Populate from Calculator</button>
+                <button type="button" class="ctrl-btn" id="btn-copy-brief" style="min-height:40px;">Copy Populated Brief</button>
+              </div>
+            </div>
+
+            <div class="template-fields-drawer" id="particulars-editor">
+              <div class="field-mini">
+                <label for="meta-borrower">Borrower [RESPONDENT]</label>
+                <input type="text" id="meta-borrower" class="text-input" placeholder="[RESPONDENT]" />
+              </div>
+              <div class="field-mini">
+                <label for="meta-lender">Lender [APPLICANT BANK]</label>
+                <input type="text" id="meta-lender" class="text-input" placeholder="[APPLICANT BANK]" />
+              </div>
+              <div class="field-mini">
+                <label for="meta-property">Property [ADDRESS, SUBURB, STATE]</label>
+                <input type="text" id="meta-property" class="text-input" placeholder="[ADDRESS], [SUBURB], [STATE]" />
+              </div>
+              <div class="field-mini">
+                <label for="meta-suburb">Suburb [SUBURB]</label>
+                <input type="text" id="meta-suburb" class="text-input" placeholder="[SUBURB]" />
+              </div>
+              <div class="field-mini">
+                <label for="meta-state">State [STATE]</label>
+                <input type="text" id="meta-state" class="text-input" placeholder="[STATE]" />
+              </div>
+              <div class="field-mini">
+                <label for="meta-date">Origination Date [DATE]</label>
+                <input type="text" id="meta-date" class="text-input" placeholder="[DATE]" />
+              </div>
+              <div class="field-mini">
+                <label for="meta-jurisdiction">Jurisdiction</label>
+                <input type="text" id="meta-jurisdiction" class="text-input" placeholder="[FEDERAL COURT / STATE SUPREME COURT]" />
+              </div>
+              <div class="field-mini">
+                <label for="meta-vacancy">Rental Vacancy % [X]</label>
+                <input type="text" id="meta-vacancy" class="text-input" placeholder="[X]" />
+              </div>
+              <div class="field-mini">
+                <label for="meta-alts">Alt. Options [Y / Records]</label>
+                <input type="text" id="meta-alts" class="text-input" placeholder="[DOCUMENTED FROM RECORDS]" />
+              </div>
+              <div class="field-mini">
+                <label for="meta-car">Bank Capital Adequacy Ratio %</label>
+                <input type="text" id="meta-car" class="text-input" placeholder="[capital adequacy ratio]" />
+              </div>
+            </div>
+          </div>
+
+          <!-- P2 STEP 1 -->
+          <article class="step-accordion" id="p2-step1">
+            <button type="button" class="step-trigger" aria-expanded="true">
+              <span class="step-trigger-left">
+                <span class="step-badge amber">STEP 1</span>
+                <span>THE NOMINAL DEBT (ACTUAL)</span>
+              </span>
+              <span class="step-chevron">▾</span>
+            </button>
+            <div class="step-body">
+              <p><strong>Stated loan principal:</strong> $<span class="tpl-token" data-tpl="ACTUAL_PRINCIPAL">[ACTUAL PRINCIPAL]</span> AUD</p>
+              <p><strong>Stated interest rate:</strong> <span class="tpl-token" data-tpl="ACTUAL_RATE">[ACTUAL RATE]</span>% per annum, compounding <span class="tpl-token" data-tpl="COMPOUNDING">[MONTHLY/FORTNIGHTLY]</span></p>
+              <p><strong>Loan term:</strong> <span class="tpl-token" data-tpl="ACTUAL_TERM">[ACTUAL TERM]</span> years</p>
+              <p><strong>Date of origination:</strong> <span class="tpl-token" data-tpl="DATE">[DATE]</span></p>
+              <p><strong>Total nominal repayment obligation:</strong></p>
+              <div class="math-block" id="math-p2-total-nominal">
+                $$Total_{nominal} = \$[CALCULATE\ FROM\ ACTUAL\ TERMS]$$
+              </div>
+              <p><strong>Amount above principal (the claim):</strong> $<span class="tpl-token" data-tpl="TOTAL_MINUS_PRINCIPAL">[TOTAL − PRINCIPAL]</span></p>
+            </div>
+          </article>
+
+          <!-- P2 STEP 2 -->
+          <article class="step-accordion" id="p2-step2">
+            <button type="button" class="step-trigger" aria-expanded="true">
+              <span class="step-trigger-left">
+                <span class="step-badge amber">STEP 2</span>
+                <span>REALITY TENSOR INPUTS (ACTUAL, EVIDENCED)</span>
+              </span>
+              <span class="step-chevron">▾</span>
+            </button>
+            <div class="step-body">
+              <p><em>Each input below must be supported by evidence submitted to the court.</em></p>
+              <div class="table-wrap">
+                <table class="data-table responsive-cards">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Value</th>
+                      <th>Evidence Source</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="Variable">\(P_{you}/P_{soc}\) — Borrower need ratio</td>
+                      <td data-label="Value"><span class="tpl-token" data-tpl="VAL_PYOU">[VALUE]</span></td>
+                      <td data-label="Evidence Source">ABS Housing Need Survey, Centrelink records, rental market data at origination date</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Variable">\(S\) — Scarcity at origination</td>
+                      <td data-label="Value"><span class="tpl-token" data-tpl="VAL_S">[VALUE]</span></td>
+                      <td data-label="Evidence Source">CoreLogic vacancy rate data, <span class="tpl-token" data-tpl="SUBURB">[SUBURB]</span> postcode, <span class="tpl-token" data-tpl="DATE">[DATE]</span></td>
+                    </tr>
+                    <tr>
+                      <td data-label="Variable">\(U\) — Urgency at origination</td>
+                      <td data-label="Value"><span class="tpl-token" data-tpl="VAL_U">[VALUE]</span></td>
+                      <td data-label="Evidence Source">Rental vacancy rate, alternative housing options documented, time pressure of origination</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Variable">\(Rn\) — Renewability</td>
+                      <td data-label="Value"><span class="tpl-token" data-tpl="VAL_RN">[VALUE]</span></td>
+                      <td data-label="Evidence Source">ABS new dwelling construction data vs population growth, <span class="tpl-token" data-tpl="STATE">[STATE]</span>, <span class="tpl-token" data-tpl="YEAR">[YEAR]</span></td>
+                    </tr>
+                    <tr>
+                      <td data-label="Variable">\(Ra\) — Rarity</td>
+                      <td data-label="Value"><span class="tpl-token" data-tpl="VAL_RA">[VALUE]</span></td>
+                      <td data-label="Evidence Source">Median time on market, auction clearance rate, <span class="tpl-token" data-tpl="SUBURB">[SUBURB]</span>, <span class="tpl-token" data-tpl="DATE">[DATE]</span></td>
+                    </tr>
+                    <tr>
+                      <td data-label="Variable">\(P_{other}/P_{soc}\) — Lender genuine need</td>
+                      <td data-label="Value"><span class="tpl-token" data-tpl="VAL_POTHER">[VALUE]</span></td>
+                      <td data-label="Evidence Source">Bank's published capital adequacy ratio, profit margin on mortgage book, executive compensation at origination year</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>Note on \(P_{other}/P_{soc}\):</strong></p>
+              <p>The lender's genuine need-mass from this specific transaction is near zero. The evidence for this is the bank's own published financial statements. A bank with capital adequacy ratios above regulatory minimums, operating at sustained profit margins, paying executive bonuses, and distributing dividends to shareholders has demonstrably low genuine need from any individual mortgage transaction. Its \(P_{other}\) is investor return. Its \(P_{soc}\) is the social baseline for capital deployment. The ratio is substantially less than 1 in all documented cases for the major Australian banks.</p>
+            </div>
+          </article>
+
+          <!-- P2 STEP 3 -->
+          <article class="step-accordion" id="p2-step3">
+            <button type="button" class="step-trigger" aria-expanded="true">
+              <span class="step-trigger-left">
+                <span class="step-badge amber">STEP 3</span>
+                <span>LORENTZ FACTOR (ACTUAL)</span>
+              </span>
+              <span class="step-chevron">▾</span>
+            </button>
+            <div class="step-body">
+              <p><strong>Rental vacancy rate at origination in <span class="tpl-token" data-tpl="SUBURB">[SUBURB]</span>:</strong> <span class="tpl-token" data-tpl="VACANCY_X">[X]</span>%</p>
+              <p><strong>Alternative housing options available to borrower at origination:</strong> <span class="tpl-token" data-tpl="ALT_OPTIONS">[DOCUMENTED FROM RECORDS]</span></p>
+              <p><strong>Borrower urgency score \(U_{borrower}\):</strong> <span class="tpl-token" data-tpl="VAL_UB">[CALCULATE]</span></p>
+              <p><strong>Lender urgency score \(U_{lender}\):</strong> <span class="tpl-token" data-tpl="VAL_UL">[NEAR ZERO — evidenced by capital adequacy and profit margin]</span></p>
+              <div class="math-block" id="math-p2-vrel">
+                $$v_{rel} = \frac{U_{borrower} - U_{lender}}{U_{max}} = [CALCULATE]$$
+              </div>
+              <div class="math-block" id="math-p2-gamma">
+                $$\gamma = \frac{1}{\sqrt{1 - v_{rel}^2}} = [CALCULATE]$$
+              </div>
+              <div class="callout-claim">
+                <strong>The Lorentz factor of <span class="tpl-token" data-tpl="GAMMA">[γ]</span> demonstrates the frame divergence between borrower and lender at origination. At this level of frame divergence, the borrower's ability to freely negotiate the interest rate was structurally compromised. The interest rate was not a product of free exchange. It was a product of urgency asymmetry.</strong>
+              </div>
+            </div>
+          </article>
+
+          <!-- P2 STEP 4 -->
+          <article class="step-accordion" id="p2-step4">
+            <button type="button" class="step-trigger" aria-expanded="true">
+              <span class="step-trigger-left">
+                <span class="step-badge amber">STEP 4</span>
+                <span>TRUE PRICE CALCULATION (ACTUAL)</span>
+              </span>
+              <span class="step-chevron">▾</span>
+            </button>
+            <div class="step-body">
+              <div class="math-block" id="math-p2-true-price">
+                $$Price_{true} = \frac{P_{you}}{P_{soc}} \times \frac{S \times U}{Rn \times (1-Ra)} \times \frac{P_{other}}{P_{soc}}$$
+                $$= [TERM\ 1] \times \frac{[S] \times [U]}{[Rn] \times (1-[Ra])} \times [TERM\ 3]$$
+                $$= [RESULT]$$
+              </div>
+            </div>
+          </article>
+
+          <!-- P2 STEP 5 -->
+          <article class="step-accordion" id="p2-step5">
+            <button type="button" class="step-trigger" aria-expanded="true">
+              <span class="step-trigger-left">
+                <span class="step-badge amber">STEP 5</span>
+                <span>DECAYING OBLIGATION (ACTUAL)</span>
+              </span>
+              <span class="step-chevron">▾</span>
+            </button>
+            <div class="step-body">
+              <div class="math-block" id="math-p2-decay">
+                $$\lambda = f(H\text{-Score}_{transaction}) = [CALCULATE\ FROM\ ACTUAL\ INPUTS]$$
+                $$Obligation(t) = [PRINCIPAL] \times e^{-\lambda \times [TERM]}$$
+                $$= \$[RESULT]$$
+              </div>
+              <p><strong>True total obligation:</strong> $<span class="tpl-token" data-tpl="DECAY_RESULT">[DECAYING OBLIGATION RESULT]</span></p>
+              <p><strong>Nominal total obligation:</strong> $<span class="tpl-token" data-tpl="BANK_CLAIM">[BANK'S CLAIM]</span></p>
+              <p><strong>Extraction premium (the claim):</strong> $<span class="tpl-token" data-tpl="DIFFERENCE">[DIFFERENCE]</span></p>
+            </div>
+          </article>
+        </section>
+
+        <!-- PART THREE -->
+        <section class="part-section" id="part-3" data-part-group="part-3">
+          <div class="part-header">
+            <span class="part-tag">Part Three</span>
+            <h2>PART THREE: THE LEGAL ARGUMENT</h2>
+            <p class="part-intro">Four structured grounds establishing the unanchored nature of compounding interest, Lorentz urgency asymmetry, failure of the status quo defence, and statutory unconscionability under Australian law.</p>
+          </div>
+
+          <article class="step-accordion" id="p3-ground1">
+            <button type="button" class="step-trigger" aria-expanded="true">
+              <span class="step-trigger-left">
+                <span class="step-badge indigo">GROUND 1</span>
+                <span>THE INTEREST TERM IS UNANCHORED TO VALUE PROVIDED</span>
+              </span>
+              <span class="step-chevron">▾</span>
+            </button>
+            <div class="step-body">
+              <p>The lender provided $<span class="tpl-token" data-tpl="ACTUAL_PRINCIPAL">[PRINCIPAL]</span> to the borrower. The lender is claiming $<span class="tpl-token" data-tpl="BANK_CLAIM">[TOTAL]</span>. The difference — $<span class="tpl-token" data-tpl="TOTAL_MINUS_PRINCIPAL">[INTEREST TOTAL]</span> — was not provided to the borrower. It was generated by the compounding mechanism.</p>
+              <p>The lender cannot claim value it did not provide. The compounding mechanism is not value provision. It is a mathematical function applied to the principal that produces a number. The number is not a debt unless it corresponds to genuine value the lender provided and the borrower received.</p>
+              <p>The Universal Force Equation demonstrates that the genuine value of the lender's provision is calculable from first principles. The calculation produces $<span class="tpl-token" data-tpl="DECAY_RESULT">[TRUE OBLIGATION]</span>. The lender is entitled to $<span class="tpl-token" data-tpl="DECAY_RESULT">[TRUE OBLIGATION]</span>. The remainder is not debt. It is a compounding artifact with no underlying value provision.</p>
+            </div>
+          </article>
+
+          <article class="step-accordion" id="p3-ground2">
+            <button type="button" class="step-trigger" aria-expanded="true">
+              <span class="step-trigger-left">
+                <span class="step-badge indigo">GROUND 2</span>
+                <span>THE INTEREST RATE WAS SET UNDER CONDITIONS OF LORENTZ URGENCY ASYMMETRY</span>
+              </span>
+              <span class="step-chevron">▾</span>
+            </button>
+            <div class="step-body">
+              <p>At origination, the borrower was operating at urgency \(U_{borrower} =\) <span class="tpl-token" data-tpl="VAL_UB">[VALUE]</span> in a market with <span class="tpl-token" data-tpl="VACANCY_X">[X]</span>% rental vacancy and <span class="tpl-token" data-tpl="ALT_Y">[Y]</span> documented alternative options. The lender was operating at urgency \(U_{lender} \approx 0\) from a position of <span class="tpl-token" data-tpl="CAR">[capital adequacy ratio]</span>% capital adequacy.</p>
+              <p>The frame divergence at origination — \(\gamma =\) <span class="tpl-token" data-tpl="GAMMA_VAL">[VALUE]</span> — means the borrower and lender could not perceive the same price. The borrower's perceived fair price was Lorentz-shifted by a factor of <span class="tpl-token" data-tpl="GAMMA">[γ]</span> above the Reality Tensor price. The lender's perceived fair price was <span class="tpl-token" data-tpl="GAMMA">[γ]</span> times the true price in their favour.</p>
+              <p>This is not bad faith. It is a structural condition of urgency asymmetry. The interest rate that emerged from negotiation under these conditions is not a product of free exchange. It is a product of maximum frame divergence. The court is asked to correct the Lorentz factor and apply the Reality Tensor price.</p>
+            </div>
+          </article>
+
+          <article class="step-accordion" id="p3-ground3">
+            <button type="button" class="step-trigger" aria-expanded="true">
+              <span class="step-trigger-left">
+                <span class="step-badge indigo">GROUND 3</span>
+                <span>THE ONLY DEFENCE IS THE STATUS QUO</span>
+              </span>
+              <span class="step-chevron">▾</span>
+            </button>
+            <div class="step-body">
+              <p>The respondent bank will argue that the interest rate is standard, that the borrower signed the contract, and that this is how mortgage lending works.</p>
+              <p>These arguments have one thing in common: they are all statements about the current system's operation, not about the legitimacy of the extraction they describe.</p>
+              <p>"This is how it works" is not a defence of why it works this way. "The borrower signed" is not a defence of whether the borrower had genuine free choice under \(\gamma =\) <span class="tpl-token" data-tpl="GAMMA_VAL">[VALUE]</span> frame conditions. "The rate is standard" is not a defence of whether the standard rate has any Reality Tensor basis.</p>
+              <p>The applicant does not dispute that the current system operates this way. The applicant asserts that the way the current system operates produces a nominal debt that exceeds the true debt by $<span class="tpl-token" data-tpl="DIFFERENCE">[EXTRACTION PREMIUM]</span>, and that the excess has no value provision behind it.</p>
+              <p>The respondent is invited to provide a counter-calculation using the same formula, demonstrating that the interest total corresponds to genuine value provided. If the respondent cannot provide this calculation — if the only defence available is "this is the way it is" — the court is asked to find in favour of the true price.</p>
+            </div>
+          </article>
+
+          <article class="step-accordion" id="p3-ground4">
+            <button type="button" class="step-trigger" aria-expanded="true">
+              <span class="step-trigger-left">
+                <span class="step-badge indigo">GROUND 4</span>
+                <span>THE JUBILEE PRINCIPLE IN AUSTRALIAN LAW</span>
+              </span>
+              <span class="step-chevron">▾</span>
+            </button>
+            <div class="step-body">
+              <div class="callout-law">
+                Australian law already contains provisions limiting unconscionable conduct in financial transactions (<strong>ASIC Act s12CB</strong>, <strong>NCCP Act s76</strong>). These provisions exist precisely because the legislature recognised that urgency asymmetry between borrower and lender produces outcomes that courts should be able to correct.
+              </div>
+              <p>The value physics framework does not require new law. It provides the <strong>quantification tool</strong> that existing unconscionability provisions have always lacked. Prior cases failed not because the law was insufficient but because there was no method to calculate the precise extraction premium.</p>
+              <p>The equation provides that method. The inputs are observable. The calculation is reproducible. The result is auditable. The court now has a ruler where before it had only a sense that something was too long.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- PART FOUR -->
+        <section class="part-section" id="part-4" data-part-group="part-4">
+          <div class="part-header">
+            <span class="part-tag">Part Four</span>
+            <h2>PART FOUR: RELIEF SOUGHT</h2>
+            <p class="part-intro">Orders requested upon application of the Universal Force Equation of Price to the evidenced inputs.</p>
+          </div>
+
+          <ol class="relief-list">
+            <li class="relief-item">
+              <span class="relief-num">1</span>
+              <div>A finding that the true price of the debt is $<span class="tpl-token" data-tpl="DECAY_RESULT">[DECAYING OBLIGATION RESULT]</span> as calculated by the Universal Force Equation of Price applied to the actual inputs documented in Part Two.</div>
+            </li>
+            <li class="relief-item">
+              <span class="relief-num">2</span>
+              <div>A declaration that the extraction premium of $<span class="tpl-token" data-tpl="DIFFERENCE">[DIFFERENCE]</span> has no Reality Tensor basis and does not constitute a legitimate debt obligation.</div>
+            </li>
+            <li class="relief-item">
+              <span class="relief-num">3</span>
+              <div>An order restructuring the loan obligation to $<span class="tpl-token" data-tpl="DECAY_RESULT">[TRUE OBLIGATION]</span> with a decay schedule of \(\lambda =\) <span class="tpl-token" data-tpl="LAMBDA_VAL">[VALUE]</span> per annum in place of the current compounding interest schedule.</div>
+            </li>
+            <li class="relief-item">
+              <span class="relief-num">4</span>
+              <div>In the alternative: a finding that the interest terms of the original contract are void for unconscionability under ASIC Act s12CB, with damages assessed at the extraction premium value.</div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- APPENDIX A -->
+        <section class="part-section" id="appendix-a" data-part-group="appendices">
+          <div class="part-header">
+            <span class="part-tag">Appendix A</span>
+            <h2>APPENDIX A — FORMULA REFERENCE</h2>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table responsive-cards">
+              <thead>
+                <tr>
+                  <th>Formula</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Formula">\(Price = \frac{P_{you}}{P_{soc}} \cdot \frac{S \cdot U}{Rn \cdot (1-Ra)} \cdot \frac{P_{other}}{P_{soc}}\)</td>
+                  <td data-label="Purpose">True price of any transaction</td>
+                </tr>
+                <tr>
+                  <td data-label="Formula">\(P_x = \alpha N_x + \beta W_x\)</td>
+                  <td data-label="Purpose">Need/want composition, \(\alpha \gg \beta\)</td>
+                </tr>
+                <tr>
+                  <td data-label="Formula">\(U = \frac{Q_{need}}{Q_{have}} \cdot \frac{1}{t_{deadline}}\)</td>
+                  <td data-label="Purpose">Urgency term</td>
+                </tr>
+                <tr>
+                  <td data-label="Formula">\(v_{rel} = \frac{U_{you} - U_{other}}{U_{max}}\)</td>
+                  <td data-label="Purpose">Relative urgency velocity</td>
+                </tr>
+                <tr>
+                  <td data-label="Formula">\(\gamma = \frac{1}{\sqrt{1-v_{rel}^2}}\)</td>
+                  <td data-label="Purpose">Lorentz urgency factor</td>
+                </tr>
+                <tr>
+                  <td data-label="Formula">\(Obligation(t) = L_0 \cdot e^{-\lambda t}\)</td>
+                  <td data-label="Purpose">True obligation decay</td>
+                </tr>
+                <tr>
+                  <td data-label="Formula">\(H\text{-Score} = f(P_{you}/P_{soc}, S, U, Rn, Ra, P_{other}/P_{soc}, \lambda)\)</td>
+                  <td data-label="Purpose">Full transaction moral vector</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- APPENDIX B -->
+        <section class="part-section" id="appendix-b" data-part-group="appendices">
+          <div class="part-header">
+            <span class="part-tag">Appendix B</span>
+            <h2>APPENDIX B — EVIDENCE CHECKLIST</h2>
+            <p class="part-intro">To run the formula for any specific case the following evidence is required:</p>
+          </div>
+
+          <div class="checklist-meta">
+            <div>Evidentiary Readiness: <strong id="checklist-status" style="color:var(--accent-teal);">0 of 10 items gathered</strong></div>
+            <button type="button" class="ctrl-btn" id="btn-reset-checklist" style="min-height:36px;padding:4px 10px;">Reset Checklist</button>
+          </div>
+
+          <div class="checklist-items" id="evidence-checklist">
+            <label class="check-item"><input type="checkbox" data-check-id="ev-1" /><span>Original loan contract and disclosure statements</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="ev-2" /><span>Borrower financial records at origination — income, savings, existing obligations</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="ev-3" /><span>Rental vacancy rate in subject postcode at origination date (CoreLogic / SQM Research)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="ev-4" /><span>Alternative housing options available to borrower at origination — documented</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="ev-5" /><span>New dwelling construction rate vs population growth, state level, origination year (ABS)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="ev-6" /><span>Median time on market, subject postcode, origination date (CoreLogic)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="ev-7" /><span>Auction clearance rate, subject postcode quarter, origination date</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="ev-8" /><span>Lender's published annual report for origination year — capital adequacy, profit margin, executive compensation, dividends</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="ev-9" /><span>RBA cash rate history — rate at origination, spread between cash rate and loan rate</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="ev-10" /><span>ABS Housing Need Survey data for borrower demographic, origination year</span></label>
+          </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="doc-footer">
+          <p>Prepared under the Universal Force Equation of Price v3. All formula inputs are observable, all calculations are reproducible, all results are auditable.</p>
+          <p>This is a template document. Substitute actual values in all bracketed fields for any specific case. The formula structure is identical regardless of the specific inputs.</p>
+          <div style="margin-top:14px;">
+            <a href="./index.html" class="back-link">← Back to Australia</a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM PILL & TOC SHEET -->
+  <nav class="mobile-bottom-pill" aria-label="Mobile Quick Navigation">
+    <a href="#calculator" class="pill-action accent">⚡ Calc</a>
+    <button type="button" class="pill-action" id="btn-mobile-toc">Contents</button>
+    <button type="button" class="pill-action" id="btn-mobile-prev">← Prev</button>
+    <button type="button" class="pill-action" id="btn-mobile-next">Next →</button>
+  </nav>
+
+  <div class="mobile-drawer-overlay" id="mobile-drawer-overlay"></div>
+  <div class="mobile-toc-sheet" id="mobile-toc-sheet" aria-label="Mobile Table of Contents">
+    <div class="sheet-header">
+      <strong style="font-family:var(--font-display);font-size:1rem;">Case Contents</strong>
+      <button type="button" class="ctrl-btn" id="btn-close-mobile-toc" style="min-height:38px;padding:4px 12px;">Close</button>
+    </div>
+    <ul class="toc-list" id="mobile-toc-list"></ul>
+  </div>
+
+  <div class="toast-msg" id="toast-msg" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- KaTeX Render Helper (Strictly $$...$$, \[...\], \(...\) — NEVER bare $) ---
+      function renderMathSafe(targetEl) {
+        if (typeof window.renderMathInElement !== 'function') return;
+        window.renderMathInElement(targetEl || document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '\\(', right: '\\)', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        renderMathSafe(document.body);
+      });
+      window.addEventListener('load', function () {
+        renderMathSafe(document.body);
+      });
+
+      // --- Formatting Helpers ---
+      const audFmt = new Intl.NumberFormat('en-AU', {
+        style: 'currency',
+        currency: 'AUD',
+        maximumFractionDigits: 0
+      });
+
+      function fmtAUD(n) {
+        if (!Number.isFinite(n)) return '$0';
+        return audFmt.format(Math.round(n));
+      }
+
+      function fmtNum(n, digits) {
+        if (!Number.isFinite(n)) return '0';
+        return Number(n).toFixed(digits);
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast-msg');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2600);
+      }
+
+      // --- Calculator State & DOM Elements ---
+      const state = {
+        principal: 600000,
+        ratePct: 6.0,
+        termYears: 30,
+        freq: 12,
+        lambda: 0.05,
+        pyou: 1.40,
+        s: 0.85,
+        u: 0.80,
+        rn: 0.15,
+        ra: 0.30,
+        pother: 0.10,
+        ub: 0.85,
+        ul: 0.00,
+        scrubYear: 30,
+        liveTemplate: false
+      };
+
+      const presets = {
+        baseline: {
+          principal: 600000, ratePct: 6.0, termYears: 30, freq: 12, lambda: 0.05,
+          pyou: 1.40, s: 0.85, u: 0.80, rn: 0.15, ra: 0.30, pother: 0.10, ub: 0.85, ul: 0.00
+        },
+        metro: {
+          principal: 950000, ratePct: 6.5, termYears: 30, freq: 12, lambda: 0.055,
+          pyou: 1.65, s: 0.92, u: 0.90, rn: 0.10, ra: 0.45, pother: 0.05, ub: 0.92, ul: 0.00
+        },
+        parity: {
+          principal: 500000, ratePct: 3.5, termYears: 20, freq: 12, lambda: 0.02,
+          pyou: 1.00, s: 0.45, u: 0.40, rn: 0.60, ra: 0.20, pother: 0.85, ub: 0.40, ul: 0.30
+        }
+      };
+
+      const el = {
+        inPrincipal: document.getElementById('in-principal'),
+        numPrincipal: document.getElementById('num-principal'),
+        inRate: document.getElementById('in-rate'),
+        numRate: document.getElementById('num-rate'),
+        inTerm: document.getElementById('in-term'),
+        numTerm: document.getElementById('num-term'),
+        inFreq: document.getElementById('in-freq'),
+        inLambda: document.getElementById('in-lambda'),
+        numLambda: document.getElementById('num-lambda'),
+        inPyou: document.getElementById('in-pyou'),
+        inS: document.getElementById('in-s'),
+        inU: document.getElementById('in-u'),
+        inRn: document.getElementById('in-rn'),
+        inRa: document.getElementById('in-ra'),
+        inPother: document.getElementById('in-pother'),
+        inUb: document.getElementById('in-ub'),
+        inUl: document.getElementById('in-ul'),
+        inScrubYear: document.getElementById('in-scrub-year')
+      };
+
+      function computePhysics() {
+        const P = Math.max(1000, state.principal);
+        const annualRate = Math.max(0, state.ratePct) / 100;
+        const years = Math.max(1, state.termYears);
+        const freq = state.freq === 26 ? 26 : 12;
+        const n = years * freq;
+        const r = annualRate / freq;
+
+        let periodicPay = 0;
+        if (r === 0) {
+          periodicPay = P / n;
+        } else {
+          const pow = Math.pow(1 + r, n);
+          periodicPay = P * (r * pow) / (pow - 1);
+        }
+        const totalNominal = periodicPay * n;
+        const totalInterest = totalNominal - P;
+        const interestSharePct = totalNominal > 0 ? (totalInterest / totalNominal) * 100 : 0;
+
+        // Reality Tensor & True Price
+        const denom = Math.max(0.005, state.rn * (1 - state.ra));
+        const realityTensor = (state.s * state.u) / denom;
+        const truePrice = state.pyou * realityTensor * state.pother;
+
+        // Lorentz Urgency Factor
+        const rawVrel = state.ub - state.ul;
+        const clampedVrel = Math.max(-0.985, Math.min(0.985, rawVrel));
+        const gamma = 1 / Math.sqrt(1 - clampedVrel * clampedVrel);
+
+        // Decaying Obligation
+        const decayFactor = Math.exp(-state.lambda * years);
+        const decayObligation = P * decayFactor;
+        const extractionPremium = totalNominal - decayObligation;
+
+        return {
+          P, annualRate, years, freq, n, r,
+          periodicPay, totalNominal, totalInterest, interestSharePct,
+          realityTensor, truePrice,
+          rawVrel, clampedVrel, gamma,
+          decayFactor, decayObligation, extractionPremium
+        };
+      }
+
+      // --- SVG Trajectory Chart ---
+      function renderTrajectoryChart(res) {
+        const svg = document.getElementById('trajectory-svg');
+        if (!svg) return;
+
+        const W = 640, H = 280;
+        const pad = { top: 20, right: 24, bottom: 38, left: 74 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const T = res.years;
+        const maxVal = Math.max(res.totalNominal, res.P * 1.15, 10000);
+
+        function xFor(yr) {
+          return pad.left + (yr / T) * plotW;
+        }
+        function yFor(val) {
+          return pad.top + plotH - (val / maxVal) * plotH;
+        }
+
+        const nominalPts = [];
+        const decayPts = [];
+        for (let t = 0; t <= T; t++) {
+          const cumNominal = (res.totalNominal / T) * t;
+          const decayVal = res.P * Math.exp(-state.lambda * t);
+          nominalPts.push([xFor(t), yFor(cumNominal)]);
+          decayPts.push([xFor(t), yFor(decayVal)]);
+        }
+
+        const nomPath = nominalPts.map(function (pt, idx) {
+          return (idx === 0 ? 'M' : 'L') + pt[0].toFixed(1) + ',' + pt[1].toFixed(1);
+        }).join(' ');
+
+        const decPath = decayPts.map(function (pt, idx) {
+          return (idx === 0 ? 'M' : 'L') + pt[0].toFixed(1) + ',' + pt[1].toFixed(1);
+        }).join(' ');
+
+        // Polygon shading the gap between Cumulative Nominal and Decaying Obligation
+        const areaPts = nominalPts.concat(decayPts.slice().reverse());
+        const areaPath = areaPts.map(function (pt, idx) {
+          return (idx === 0 ? 'M' : 'L') + pt[0].toFixed(1) + ',' + pt[1].toFixed(1);
+        }).join(' ') + ' Z';
+
+        // Grid ticks
+        const yTicks = [0, 0.25, 0.5, 0.75, 1];
+        let gridSvg = '';
+        yTicks.forEach(function (frac) {
+          const val = maxVal * frac;
+          const y = yFor(val);
+          const label = val >= 1000000
+            ? '$' + (val / 1000000).toFixed(2) + 'M'
+            : '$' + Math.round(val / 1000) + 'k';
+          gridSvg += '<line x1="' + pad.left + '" y1="' + y.toFixed(1) + '" x2="' + (W - pad.right) + '" y2="' + y.toFixed(1) + '" stroke="rgba(148,163,184,0.14)" stroke-width="1" />';
+          gridSvg += '<text x="' + (pad.left - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10.5">' + label + '</text>';
+        });
+
+        const xSteps = [0, Math.round(T * 0.25), Math.round(T * 0.5), Math.round(T * 0.75), T];
+        xSteps.forEach(function (yr) {
+          const x = xFor(yr);
+          gridSvg += '<text x="' + x.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10.5">Yr ' + yr + '</text>';
+        });
+
+        // Principal horizontal dashed line
+        const yP = yFor(res.P);
+        const principalLine = '<line x1="' + pad.left + '" y1="' + yP.toFixed(1) + '" x2="' + (W - pad.right) + '" y2="' + yP.toFixed(1) + '" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,5" />';
+
+        // Scrub marker
+        const scrubT = Math.min(T, Math.max(0, state.scrubYear));
+        const sx = xFor(scrubT);
+        const sNom = (res.totalNominal / T) * scrubT;
+        const sDec = res.P * Math.exp(-state.lambda * scrubT);
+        const syNom = yFor(sNom);
+        const syDec = yFor(sDec);
+
+        const scrubSvg =
+          '<line x1="' + sx.toFixed(1) + '" y1="' + pad.top + '" x2="' + sx.toFixed(1) + '" y2="' + (H - pad.bottom) + '" stroke="rgba(255,255,255,0.35)" stroke-width="1" stroke-dasharray="3,3" />' +
+          '<circle cx="' + sx.toFixed(1) + '" cy="' + syNom.toFixed(1) + '" r="5" fill="#fb7185" stroke="#090d14" stroke-width="2" />' +
+          '<circle cx="' + sx.toFixed(1) + '" cy="' + syDec.toFixed(1) + '" r="5" fill="#2dd4bf" stroke="#090d14" stroke-width="2" />';
+
+        svg.innerHTML =
+          '<defs><linearGradient id="gapGrad" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#fb7185" stop-opacity="0.22" />' +
+          '<stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.06" />' +
+          '</linearGradient></defs>' +
+          gridSvg +
+          '<path d="' + areaPath + '" fill="url(#gapGrad)" />' +
+          principalLine +
+          '<path d="' + nomPath + '" fill="none" stroke="#fb7185" stroke-width="2.6" stroke-linecap="round" />' +
+          '<path d="' + decPath + '" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" />' +
+          scrubSvg;
+
+        // Update scrubber readout
+        document.getElementById('out-scrub-year').textContent = 'Year ' + scrubT;
+        document.getElementById('scrub-readout').innerHTML =
+          '<span>Cumulative Claim: <strong style="color:#fb7185;">' + fmtAUD(sNom) + '</strong></span>' +
+          '<span>True Obligation: <strong style="color:#2dd4bf;">' + fmtAUD(sDec) + '</strong></span>' +
+          '<span>Gap at Year ' + scrubT + ': <strong style="color:#fcd34d;">' + fmtAUD(sNom - sDec) + '</strong></span>';
+      }
+
+      // --- SVG Lorentz Gauge ---
+      function renderLorentzGauge(res) {
+        const svg = document.getElementById('lorentz-svg');
+        if (!svg) return;
+
+        const cx = 180, cy = 155, r = 112;
+        const ratio = Math.min(1, Math.abs(res.clampedVrel));
+        const angleRad = Math.PI - ratio * Math.PI;
+        const nx = cx + (r - 12) * Math.cos(angleRad);
+        const ny = cy - (r - 12) * Math.sin(angleRad);
+
+        const arcStartX = cx - r, arcStartY = cy;
+        const arcEndX = cx + r, arcEndY = cy;
+
+        const activeX = cx + r * Math.cos(angleRad);
+        const activeY = cy - r * Math.sin(angleRad);
+
+        const gammaStr = fmtNum(res.gamma, 2);
+        const vStr = fmtNum(res.rawVrel, 2);
+
+        svg.innerHTML =
+          '<defs><linearGradient id="lorentzArc" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0%" stop-color="#2dd4bf" />' +
+          '<stop offset="55%" stop-color="#f59e0b" />' +
+          '<stop offset="100%" stop-color="#fb7185" />' +
+          '</linearGradient></defs>' +
+          '<path d="M ' + arcStartX + ' ' + arcStartY + ' A ' + r + ' ' + r + ' 0 0 1 ' + arcEndX + ' ' + arcEndY + '" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="14" stroke-linecap="round" />' +
+          '<path d="M ' + arcStartX + ' ' + arcStartY + ' A ' + r + ' ' + r + ' 0 0 1 ' + activeX.toFixed(1) + ' ' + activeY.toFixed(1) + '" fill="none" stroke="url(#lorentzArc)" stroke-width="14" stroke-linecap="round" />' +
+          '<line x1="' + cx + '" y1="' + cy + '" x2="' + nx.toFixed(1) + '" y2="' + ny.toFixed(1) + '" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="7" fill="#ffffff" />' +
+          '<text x="' + cx + '" y="' + (cy - 34) + '" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700">γ = ' + gammaStr + '×</text>' +
+          '<text x="' + cx + '" y="' + (cy - 14) + '" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11.5">v_rel = ' + vStr + '</text>' +
+          '<text x="48" y="182" text-anchor="middle" fill="#2dd4bf" font-family="JetBrains Mono, monospace" font-size="10.5">0.0 (Parity)</text>' +
+          '<text x="312" y="182" text-anchor="middle" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="10.5">1.0 (Max Gap)</text>' +
+          '<rect x="30" y="198" width="300" height="34" rx="8" fill="rgba(22,32,51,0.9)" stroke="rgba(148,163,184,0.2)" />' +
+          '<text x="180" y="219" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">Urgency Asymmetry: U_b (' + fmtNum(state.ub, 2) + ') − U_l (' + fmtNum(state.ul, 2) + ')</text>';
+
+        const interpEl = document.getElementById('lorentz-interpretation');
+        if (interpEl) {
+          interpEl.innerHTML = 'At <strong>γ = ' + gammaStr + '</strong>, the lender\'s perceived justification for the price is <strong>' + gammaStr + ' times larger</strong> than the Reality Tensor supports.';
+        }
+      }
+
+      // --- Template Substitution Engine ---
+      function getMetaValues(res) {
+        const valOr = function (id, fallback) {
+          const inp = document.getElementById(id);
+          return (inp && inp.value.trim()) ? inp.value.trim() : fallback;
+        };
+        const freqLabel = res.freq === 26 ? 'FORTNIGHTLY' : 'MONTHLY';
+        return {
+          BORROWER: valOr('meta-borrower', '[RESPONDENT]'),
+          LENDER: valOr('meta-lender', '[APPLICANT BANK]'),
+          PROPERTY: valOr('meta-property', '[ADDRESS], [SUBURB], [STATE]'),
+          SUBURB: valOr('meta-suburb', '[SUBURB]'),
+          STATE: valOr('meta-state', '[STATE]'),
+          DATE: valOr('meta-date', '[DATE]'),
+          YEAR: valOr('meta-date', '[YEAR]'),
+          JURISDICTION: valOr('meta-jurisdiction', '[FEDERAL COURT / STATE SUPREME COURT]'),
+          VACANCY_X: valOr('meta-vacancy', '[X]'),
+          ALT_OPTIONS: valOr('meta-alts', '[DOCUMENTED FROM RECORDS]'),
+          ALT_Y: valOr('meta-alts', '[Y]'),
+          CAR: valOr('meta-car', '[capital adequacy ratio]'),
+          ACTUAL_PRINCIPAL: state.liveTemplate ? fmtAUD(res.P).replace('$', '') : '[ACTUAL PRINCIPAL]',
+          ACTUAL_RATE: state.liveTemplate ? fmtNum(state.ratePct, 1) : '[ACTUAL RATE]',
+          COMPOUNDING: state.liveTemplate ? freqLabel : '[MONTHLY/FORTNIGHTLY]',
+          ACTUAL_TERM: state.liveTemplate ? String(res.years) : '[ACTUAL TERM]',
+          TOTAL_MINUS_PRINCIPAL: state.liveTemplate ? fmtAUD(res.totalInterest).replace('$', '') : '[TOTAL − PRINCIPAL]',
+          VAL_PYOU: state.liveTemplate ? fmtNum(state.pyou, 2) : '[VALUE]',
+          VAL_S: state.liveTemplate ? fmtNum(state.s, 2) : '[VALUE]',
+          VAL_U: state.liveTemplate ? fmtNum(state.u, 2) : '[VALUE]',
+          VAL_RN: state.liveTemplate ? fmtNum(state.rn, 2) : '[VALUE]',
+          VAL_RA: state.liveTemplate ? fmtNum(state.ra, 2) : '[VALUE]',
+          VAL_POTHER: state.liveTemplate ? fmtNum(state.pother, 2) : '[VALUE]',
+          VAL_UB: state.liveTemplate ? fmtNum(state.ub, 2) : '[CALCULATE]',
+          VAL_UL: state.liveTemplate ? fmtNum(state.ul, 2) : '[NEAR ZERO — evidenced by capital adequacy and profit margin]',
+          GAMMA: state.liveTemplate ? fmtNum(res.gamma, 2) : '[γ]',
+          GAMMA_VAL: state.liveTemplate ? fmtNum(res.gamma, 2) : '[VALUE]',
+          DECAY_RESULT: state.liveTemplate ? fmtAUD(res.decayObligation).replace('$', '') : '[DECAYING OBLIGATION RESULT]',
+          BANK_CLAIM: state.liveTemplate ? fmtAUD(res.totalNominal).replace('$', '') : '[BANK\'S CLAIM]',
+          DIFFERENCE: state.liveTemplate ? fmtAUD(res.extractionPremium).replace('$', '') : '[DIFFERENCE]',
+          LAMBDA_VAL: state.liveTemplate ? fmtNum(state.lambda, 3) : '[VALUE]'
+        };
+      }
+
+      const defaultLabels = {
+        BORROWER: '[RESPONDENT]',
+        LENDER: '[APPLICANT BANK]',
+        PROPERTY: '[ADDRESS], [SUBURB], [STATE]',
+        SUBURB: '[SUBURB]',
+        STATE: '[STATE]',
+        DATE: '[DATE]',
+        YEAR: '[YEAR]',
+        JURISDICTION: '[FEDERAL COURT / STATE SUPREME COURT]',
+        VACANCY_X: '[X]',
+        ALT_OPTIONS: '[DOCUMENTED FROM RECORDS]',
+        ALT_Y: '[Y]',
+        CAR: '[capital adequacy ratio]',
+        ACTUAL_PRINCIPAL: '[ACTUAL PRINCIPAL]',
+        ACTUAL_RATE: '[ACTUAL RATE]',
+        COMPOUNDING: '[MONTHLY/FORTNIGHTLY]',
+        ACTUAL_TERM: '[ACTUAL TERM]',
+        TOTAL_MINUS_PRINCIPAL: '[TOTAL − PRINCIPAL]',
+        VAL_PYOU: '[VALUE]',
+        VAL_S: '[VALUE]',
+        VAL_U: '[VALUE]',
+        VAL_RN: '[VALUE]',
+        VAL_RA: '[VALUE]',
+        VAL_POTHER: '[VALUE]',
+        VAL_UB: '[CALCULATE]',
+        VAL_UL: '[NEAR ZERO — evidenced by capital adequacy and profit margin]',
+        GAMMA: '[γ]',
+        GAMMA_VAL: '[VALUE]',
+        DECAY_RESULT: '[DECAYING OBLIGATION RESULT]',
+        BANK_CLAIM: '[BANK\'S CLAIM]',
+        DIFFERENCE: '[DIFFERENCE]',
+        LAMBDA_VAL: '[VALUE]'
+      };
+
+      function updateTemplateBlocks(res) {
+        const map = getMetaValues(res);
+        document.querySelectorAll('.tpl-token[data-tpl]').forEach(function (span) {
+          const key = span.getAttribute('data-tpl');
+          const nextText = map[key] !== undefined ? map[key] : (defaultLabels[key] || '');
+          span.textContent = nextText;
+          const isPopulated = state.liveTemplate || (nextText !== defaultLabels[key]);
+          span.classList.toggle('live', isPopulated);
+        });
+
+        // Update Part Two Math Blocks
+        const mTotal = document.getElementById('math-p2-total-nominal');
+        const mVrel = document.getElementById('math-p2-vrel');
+        const mGamma = document.getElementById('math-p2-gamma');
+        const mTrue = document.getElementById('math-p2-true-price');
+        const mDecay = document.getElementById('math-p2-decay');
+
+        if (state.liveTemplate) {
+          if (mTotal) mTotal.innerHTML = '$$Total_{nominal} = \\$' + fmtAUD(res.totalNominal).replace('$', '') + '$$';
+          if (mVrel) mVrel.innerHTML = '$$v_{rel} = \\frac{' + fmtNum(state.ub, 2) + ' - ' + fmtNum(state.ul, 2) + '}{1.00} = ' + fmtNum(res.rawVrel, 2) + '$$';
+          if (mGamma) mGamma.innerHTML = '$$\\gamma = \\frac{1}{\\sqrt{1 - (' + fmtNum(res.clampedVrel, 2) + ')^2}} = ' + fmtNum(res.gamma, 2) + '$$';
+          if (mTrue) {
+            mTrue.innerHTML =
+              '$$Price_{true} = \\frac{P_{you}}{P_{soc}} \\times \\frac{S \\times U}{Rn \\times (1-Ra)} \\times \\frac{P_{other}}{P_{soc}}$$' +
+              '$$= ' + fmtNum(state.pyou, 2) + ' \\times \\frac{' + fmtNum(state.s, 2) + ' \\times ' + fmtNum(state.u, 2) + '}{' + fmtNum(state.rn, 2) + ' \\times (1-' + fmtNum(state.ra, 2) + ')} \\times ' + fmtNum(state.pother, 2) + '$$' +
+              '$$= ' + fmtNum(res.truePrice, 3) + '$$';
+          }
+          if (mDecay) {
+            mDecay.innerHTML =
+              '$$\\lambda = f(H\\text{-Score}_{transaction}) = ' + fmtNum(state.lambda, 3) + '$$' +
+              '$$Obligation(' + res.years + ') = ' + fmtAUD(res.P).replace('$', '') + ' \\times e^{-' + fmtNum(state.lambda, 3) + ' \\times ' + res.years + '}$$' +
+              '$$= \\$' + fmtAUD(res.decayObligation).replace('$', '') + '$$';
+          }
+        } else {
+          if (mTotal) mTotal.innerHTML = '$$Total_{nominal} = \\$[CALCULATE\\ FROM\\ ACTUAL\\ TERMS]$$';
+          if (mVrel) mVrel.innerHTML = '$$v_{rel} = \\frac{U_{borrower} - U_{lender}}{U_{max}} = [CALCULATE]$$';
+          if (mGamma) mGamma.innerHTML = '$$\\gamma = \\frac{1}{\\sqrt{1 - v_{rel}^2}} = [CALCULATE]$$';
+          if (mTrue) {
+            mTrue.innerHTML =
+              '$$Price_{true} = \\frac{P_{you}}{P_{soc}} \\times \\frac{S \\times U}{Rn \\times (1-Ra)} \\times \\frac{P_{other}}{P_{soc}}$$' +
+              '$$= [TERM\\ 1] \\times \\frac{[S] \\times [U]}{[Rn] \\times (1-[Ra])} \\times [TERM\\ 3]$$' +
+              '$$= [RESULT]$$';
+          }
+          if (mDecay) {
+            mDecay.innerHTML =
+              '$$\\lambda = f(H\\text{-Score}_{transaction}) = [CALCULATE\\ FROM\\ ACTUAL\\ INPUTS]$$' +
+              '$$Obligation(t) = [PRINCIPAL] \\times e^{-\\lambda \\times [TERM]}$$' +
+              '$$= \\$[RESULT]$$';
+          }
+        }
+
+        [mTotal, mVrel, mGamma, mTrue, mDecay].forEach(function (node) {
+          if (node) renderMathSafe(node);
+        });
+      }
+
+      // --- Master UI Update ---
+      function updateAll() {
+        // Keep scrub slider bounds synced with loan term
+        if (el.inScrubYear) {
+          el.inScrubYear.max = String(state.termYears);
+          if (state.scrubYear > state.termYears) {
+            state.scrubYear = state.termYears;
+            el.inScrubYear.value = String(state.termYears);
+          }
+        }
+
+        const res = computePhysics();
+
+        // Update input readouts
+        document.getElementById('out-principal').textContent = fmtAUD(state.principal);
+        document.getElementById('out-rate').textContent = fmtNum(state.ratePct, 1) + '%';
+        document.getElementById('out-term').textContent = state.termYears + ' yrs';
+        document.getElementById('out-lambda').textContent = fmtNum(state.lambda, 3);
+        document.getElementById('out-pyou').textContent = fmtNum(state.pyou, 2);
+        document.getElementById('out-s').textContent = fmtNum(state.s, 2);
+        document.getElementById('out-u').textContent = fmtNum(state.u, 2);
+        document.getElementById('out-rn').textContent = fmtNum(state.rn, 2);
+        document.getElementById('out-ra').textContent = fmtNum(state.ra, 2);
+        document.getElementById('out-pother').textContent = fmtNum(state.pother, 2);
+        document.getElementById('out-ub').textContent = fmtNum(state.ub, 2);
+        document.getElementById('out-ul').textContent = fmtNum(state.ul, 2);
+
+        // Update KPIs
+        document.getElementById('kpi-nominal-total').textContent = fmtAUD(res.totalNominal);
+        document.getElementById('kpi-periodic-pay').textContent =
+          fmtAUD(res.periodicPay) + ' / ' + (res.freq === 26 ? 'fortnight' : 'month') + ' (' + res.n + ' periods)';
+        document.getElementById('kpi-nominal-interest').textContent = fmtAUD(res.totalInterest);
+        document.getElementById('kpi-interest-share').textContent =
+          fmtNum(res.interestSharePct, 1) + '% of total claim is compounding';
+        document.getElementById('kpi-true-price').textContent = fmtNum(res.truePrice, 3);
+        document.getElementById('kpi-reality-tensor').textContent =
+          'Reality Tensor: ' + fmtNum(res.realityTensor, 3) + ' · Lender factor: ' + fmtNum(state.pother, 2);
+        document.getElementById('kpi-gamma').textContent = fmtNum(res.gamma, 2) + '×';
+        document.getElementById('kpi-vrel').textContent =
+          'Relative urgency velocity v_rel = ' + fmtNum(res.rawVrel, 2);
+        document.getElementById('kpi-decay-obligation').textContent = fmtAUD(res.decayObligation);
+        document.getElementById('kpi-decay-factor').textContent =
+          'Decay factor e^(−λT) = ' + fmtNum(res.decayFactor, 4);
+        document.getElementById('kpi-extraction-premium').textContent = fmtAUD(res.extractionPremium);
+
+        renderTrajectoryChart(res);
+        renderLorentzGauge(res);
+        updateTemplateBlocks(res);
+      }
+
+      // --- Bind Calculator Inputs ---
+      function bindPair(rangeEl, numEl, key, parseFn) {
+        if (rangeEl) {
+          rangeEl.addEventListener('input', function () {
+            state[key] = parseFn(rangeEl.value);
+            if (numEl) numEl.value = rangeEl.value;
+            clearPresetActive();
+            updateAll();
+          });
+        }
+        if (numEl) {
+          numEl.addEventListener('input', function () {
+            const v = parseFn(numEl.value);
+            if (Number.isFinite(v)) {
+              state[key] = v;
+              if (rangeEl) rangeEl.value = String(v);
+              clearPresetActive();
+              updateAll();
+            }
+          });
+        }
+      }
+
+      function clearPresetActive() {
+        document.querySelectorAll('.preset-btn[data-preset]').forEach(function (b) {
+          b.classList.remove('active');
+        });
+      }
+
+      bindPair(el.inPrincipal, el.numPrincipal, 'principal', Number);
+      bindPair(el.inRate, el.numRate, 'ratePct', Number);
+      bindPair(el.inTerm, el.numTerm, 'termYears', function (v) { return Math.max(1, Math.round(Number(v))); });
+      bindPair(el.inLambda, el.numLambda, 'lambda', Number);
+      bindPair(el.inPyou, null, 'pyou', Number);
+      bindPair(el.inS, null, 's', Number);
+      bindPair(el.inU, null, 'u', Number);
+      bindPair(el.inRn, null, 'rn', Number);
+      bindPair(el.inRa, null, 'ra', Number);
+      bindPair(el.inPother, null, 'pother', Number);
+      bindPair(el.inUb, null, 'ub', Number);
+      bindPair(el.inUl, null, 'ul', Number);
+
+      if (el.inFreq) {
+        el.inFreq.addEventListener('change', function () {
+          state.freq = Number(el.inFreq.value);
+          clearPresetActive();
+          updateAll();
+        });
+      }
+
+      if (el.inScrubYear) {
+        el.inScrubYear.addEventListener('input', function () {
+          state.scrubYear = Number(el.inScrubYear.value);
+          updateAll();
+        });
+      }
+
+      // Presets
+      document.querySelectorAll('.preset-btn[data-preset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const p = presets[btn.getAttribute('data-preset')];
+          if (!p) return;
+          Object.assign(state, p);
+          state.scrubYear = p.termYears;
+
+          el.inPrincipal.value = el.numPrincipal.value = String(p.principal);
+          el.inRate.value = el.numRate.value = String(p.ratePct);
+          el.inTerm.value = el.numTerm.value = String(p.termYears);
+          el.inFreq.value = String(p.freq);
+          el.inLambda.value = el.numLambda.value = String(p.lambda);
+          el.inPyou.value = String(p.pyou);
+          el.inS.value = String(p.s);
+          el.inU.value = String(p.u);
+          el.inRn.value = String(p.rn);
+          el.inRa.value = String(p.ra);
+          el.inPother.value = String(p.pother);
+          el.inUb.value = String(p.ub);
+          el.inUl.value = String(p.ul);
+          el.inScrubYear.value = String(p.termYears);
+
+          clearPresetActive();
+          btn.classList.add('active');
+          updateAll();
+        });
+      });
+
+      // --- Template Mode & Particulars Drawer ---
+      const btnTplVerbatim = document.getElementById('btn-tpl-verbatim');
+      const btnTplLive = document.getElementById('btn-tpl-live');
+      const btnToggleEditor = document.getElementById('btn-toggle-particulars-editor');
+      const editorDrawer = document.getElementById('particulars-editor');
+
+      if (btnTplVerbatim && btnTplLive) {
+        btnTplVerbatim.addEventListener('click', function () {
+          state.liveTemplate = false;
+          btnTplVerbatim.classList.add('active');
+          btnTplLive.classList.remove('active');
+          updateAll();
+        });
+        btnTplLive.addEventListener('click', function () {
+          state.liveTemplate = true;
+          btnTplLive.classList.add('active');
+          btnTplVerbatim.classList.remove('active');
+          updateAll();
+          showToast('Part 2, 3 & 4 populated from calculator values');
+        });
+      }
+
+      if (btnToggleEditor && editorDrawer) {
+        btnToggleEditor.addEventListener('click', function () {
+          editorDrawer.classList.toggle('open');
+          if (editorDrawer.classList.contains('open')) {
+            editorDrawer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+      }
+
+      document.querySelectorAll('#particulars-editor input').forEach(function (inp) {
+        inp.addEventListener('input', function () {
+          updateAll();
+        });
+      });
+
+      // Copy Populated Brief
+      const btnCopyBrief = document.getElementById('btn-copy-brief');
+      if (btnCopyBrief) {
+        btnCopyBrief.addEventListener('click', function () {
+          const res = computePhysics();
+          const m = getMetaValues(res);
+          const brief = [
+            'CASE PARTICULARS',
+            'Borrower: ' + m.BORROWER,
+            'Lender: ' + m.LENDER,
+            'Property: ' + m.PROPERTY,
+            'Date of Origination: ' + m.DATE,
+            'Jurisdiction: ' + m.JURISDICTION,
+            '',
+            'ACTUAL CASE SUMMARY (Universal Force Equation of Price v3)',
+            'Principal: ' + fmtAUD(res.P) + ' AUD | Rate: ' + fmtNum(state.ratePct, 1) + '% p.a. (' + (res.freq === 26 ? 'Fortnightly' : 'Monthly') + ') | Term: ' + res.years + ' yrs',
+            'Nominal Total Obligation: ' + fmtAUD(res.totalNominal) + ' (Interest: ' + fmtAUD(res.totalInterest) + ')',
+            'True Price Ratio: ' + fmtNum(res.truePrice, 3) + ' (Reality Tensor: ' + fmtNum(res.realityTensor, 3) + ', P_other/P_soc: ' + fmtNum(state.pother, 2) + ')',
+            'Lorentz Factor: gamma = ' + fmtNum(res.gamma, 2) + ' (v_rel = ' + fmtNum(res.rawVrel, 2) + ')',
+            'Decaying True Obligation (lambda = ' + fmtNum(state.lambda, 3) + '): ' + fmtAUD(res.decayObligation),
+            'Extraction Premium (Claim): ' + fmtAUD(res.extractionPremium)
+          ].join('\n');
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(brief).then(function () {
+              showToast('Brief summary copied to clipboard');
+            });
+          } else {
+            showToast('Clipboard unavailable in this browser');
+          }
+        });
+      }
+
+      // --- Accordion Controls ---
+      document.querySelectorAll('.step-trigger').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          const card = trigger.closest('.step-accordion');
+          if (!card) return;
+          const isCollapsed = card.classList.toggle('collapsed');
+          trigger.setAttribute('aria-expanded', String(!isCollapsed));
+        });
+      });
+
+      document.getElementById('btn-expand-all').addEventListener('click', function () {
+        document.querySelectorAll('.step-accordion').forEach(function (c) {
+          c.classList.remove('collapsed');
+          const tr = c.querySelector('.step-trigger');
+          if (tr) tr.setAttribute('aria-expanded', 'true');
+        });
+      });
+
+      document.getElementById('btn-collapse-all').addEventListener('click', function () {
+        document.querySelectorAll('.step-accordion').forEach(function (c) {
+          c.classList.add('collapsed');
+          const tr = c.querySelector('.step-trigger');
+          if (tr) tr.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // --- Part Filter Tabs & Stepper ---
+      const partOrder = ['all', 'part-1', 'part-2', 'part-3', 'part-4', 'appendices'];
+      let currentPartIdx = 0;
+
+      function applyPartFilter(filterVal) {
+        currentPartIdx = Math.max(0, partOrder.indexOf(filterVal));
+        document.querySelectorAll('.part-tab').forEach(function (t) {
+          t.classList.toggle('active', t.getAttribute('data-part-filter') === filterVal);
+        });
+        document.querySelectorAll('.part-section[data-part-group]').forEach(function (sec) {
+          const grp = sec.getAttribute('data-part-group');
+          const show = filterVal === 'all' || grp === filterVal;
+          sec.classList.toggle('hidden-by-filter', !show);
+        });
+      }
+
+      document.querySelectorAll('.part-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          applyPartFilter(tab.getAttribute('data-part-filter'));
+        });
+      });
+
+      function stepPart(delta) {
+        const ordered = ['part-1', 'part-2', 'part-3', 'part-4', 'appendices'];
+        let cur = partOrder[currentPartIdx];
+        let idx = ordered.indexOf(cur);
+        if (idx === -1) idx = delta > 0 ? 0 : ordered.length - 1;
+        else idx = Math.max(0, Math.min(ordered.length - 1, idx + delta));
+
+        const targetGroup = ordered[idx];
+        applyPartFilter(targetGroup);
+        const targetEl = document.querySelector('.part-section[data-part-group="' + targetGroup + '"]');
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      document.getElementById('btn-prev-part').addEventListener('click', function () { stepPart(-1); });
+      document.getElementById('btn-next-part').addEventListener('click', function () { stepPart(1); });
+      document.getElementById('btn-mobile-prev').addEventListener('click', function () { stepPart(-1); });
+      document.getElementById('btn-mobile-next').addEventListener('click', function () { stepPart(1); });
+
+      // --- Evidence Checklist ---
+      const checkStorageKey = 'wwsutru_housing_debt_checklist_v1';
+      function updateChecklistCounts() {
+        const boxes = document.querySelectorAll('#evidence-checklist input[type="checkbox"]');
+        let checked = 0;
+        const saved = {};
+        boxes.forEach(function (box) {
+          const row = box.closest('.check-item');
+          if (box.checked) {
+            checked++;
+            if (row) row.classList.add('checked');
+          } else if (row) {
+            row.classList.remove('checked');
+          }
+          saved[box.getAttribute('data-check-id')] = box.checked;
+        });
+        document.getElementById('checklist-status').textContent = checked + ' of ' + boxes.length + ' items gathered';
+        document.getElementById('sidebar-check-count').textContent = checked + ' / ' + boxes.length;
+        document.getElementById('top-check-count').textContent = checked + '/' + boxes.length;
+        try {
+          localStorage.setItem(checkStorageKey, JSON.stringify(saved));
+        } catch (e) { /* ignore storage errors */ }
+      }
+
+      try {
+        const raw = localStorage.getItem(checkStorageKey);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          document.querySelectorAll('#evidence-checklist input[type="checkbox"]').forEach(function (box) {
+            const id = box.getAttribute('data-check-id');
+            if (parsed && parsed[id]) box.checked = true;
+          });
+        }
+      } catch (e) { /* ignore */ }
+
+      document.querySelectorAll('#evidence-checklist input[type="checkbox"]').forEach(function (box) {
+        box.addEventListener('change', updateChecklistCounts);
+      });
+
+      document.getElementById('btn-reset-checklist').addEventListener('click', function () {
+        document.querySelectorAll('#evidence-checklist input[type="checkbox"]').forEach(function (box) {
+          box.checked = false;
+        });
+        updateChecklistCounts();
+        showToast('Evidence checklist reset');
+      });
+
+      // --- Mobile ToC Sheet & Sync ---
+      const desktopList = document.getElementById('desktop-toc-list');
+      const mobileList = document.getElementById('mobile-toc-list');
+      const mobileSheet = document.getElementById('mobile-toc-sheet');
+      const mobileOverlay = document.getElementById('mobile-drawer-overlay');
+
+      if (desktopList && mobileList) {
+        mobileList.innerHTML = desktopList.innerHTML;
+      }
+
+      function closeMobileToc() {
+        mobileSheet.classList.remove('open');
+        mobileOverlay.classList.remove('open');
+      }
+
+      document.getElementById('btn-mobile-toc').addEventListener('click', function () {
+        mobileSheet.classList.add('open');
+        mobileOverlay.classList.add('open');
+      });
+      document.getElementById('btn-close-mobile-toc').addEventListener('click', closeMobileToc);
+      mobileOverlay.addEventListener('click', closeMobileToc);
+
+      document.querySelectorAll('.toc-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          // Ensure all parts are visible if user clicks a ToC link while filtered
+          applyPartFilter('all');
+          closeMobileToc();
+        });
+      });
+
+      // --- Reading Progress & Active ToC Highlight ---
+      function updateReadingProgress() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        document.getElementById('reading-progress').style.width = pct.toFixed(1) + '%';
+      }
+
+      window.addEventListener('scroll', updateReadingProgress, { passive: true });
+
+      if ('IntersectionObserver' in window) {
+        const tocLinks = document.querySelectorAll('#desktop-toc-list .toc-link');
+        const observedIds = Array.from(tocLinks).map(function (a) {
+          return a.getAttribute('href').slice(1);
+        });
+        const obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              tocLinks.forEach(function (a) {
+                a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+              });
+            }
+          });
+        }, { rootMargin: '-18% 0px -70% 0px', threshold: 0.05 });
+
+        observedIds.forEach(function (id) {
+          const node = document.getElementById(id);
+          if (node) obs.observe(node);
+        });
+      }
+
+      // Initial render
+      updateChecklistCounts();
+      updateAll();
+      updateReadingProgress();
+    })();
+  </script>
+</body>
+</html>

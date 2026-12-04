@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Shattered Equilibrium: Western Disruption &amp; The Window of Vulnerability | WWSUTRU</title>
+  <meta name="description" content="The Shattered Equilibrium: Western Disruption & The Window of Vulnerability — Opportunistic Convergence, Disruption Matrix, Ring-Fencing Mechanics, and Crisis Trigger Architecture.">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('wwsutru_broadsheet_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root,
+    html[data-theme="dark"] {
+      --bg-paper: #111215;
+      --bg-surface: #181a1f;
+      --bg-elevated: #20232b;
+      --bg-topbar: rgba(17, 18, 21, 0.92);
+      --text-primary: #ede9df;
+      --text-secondary: #b4b8c2;
+      --text-muted: #828794;
+      --border-hairline: rgba(237, 233, 223, 0.13);
+      --border-strong: rgba(237, 233, 223, 0.30);
+      --accent-crimson: #e04f47;
+      --accent-amber: #e2a43b;
+      --accent-cyan: #58b8d0;
+      --accent-emerald: #52b788;
+      --accent-quote-bg: rgba(224, 79, 71, 0.08);
+      --table-stripe: rgba(237, 233, 223, 0.03);
+      --shadow-scroll-rgb: 17, 18, 21;
+      --sheet-backdrop: rgba(8, 9, 12, 0.72);
+      --pill-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      --svg-bg: #14161b;
+      --svg-card: #1d2028;
+      --svg-grid: rgba(237, 233, 223, 0.08);
+    }
+
+    html[data-theme="light"] {
+      --bg-paper: #f4f1ea;
+      --bg-surface: #eae5da;
+      --bg-elevated: #fbf9f4;
+      --bg-topbar: rgba(244, 241, 234, 0.94);
+      --text-primary: #17181b;
+      --text-secondary: #40444e;
+      --text-muted: #646975;
+      --border-hairline: rgba(23, 24, 27, 0.14);
+      --border-strong: rgba(23, 24, 27, 0.34);
+      --accent-crimson: #a8241e;
+      --accent-amber: #9e6208;
+      --accent-cyan: #0e6f88;
+      --accent-emerald: #1e734e;
+      --accent-quote-bg: rgba(168, 36, 30, 0.06);
+      --table-stripe: rgba(23, 24, 27, 0.035);
+      --shadow-scroll-rgb: 244, 241, 234;
+      --sheet-backdrop: rgba(23, 24, 27, 0.48);
+      --pill-shadow: 0 10px 28px rgba(23, 24, 27, 0.22);
+      --svg-bg: #efeae0;
+      --svg-card: #fbf9f4;
+      --svg-grid: rgba(23, 24, 27, 0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-editorial { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; }
+    .font-mono-meta { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--accent-crimson) 0%, var(--accent-amber) 100%);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    .broadsheet-topbar {
+      background-color: var(--bg-topbar);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .masthead-double-rule {
+      border-top: 3px solid var(--text-primary);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .masthead-bottom-rule {
+      border-bottom: 2px solid var(--text-primary);
+    }
+
+    .broadsheet-prose {
+      max-width: 72ch;
+      width: 100%;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(1.04rem, 0.28vw + 0.98rem, 1.125rem);
+      line-height: 1.72;
+      color: var(--text-primary);
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .broadsheet-prose > :first-child { margin-top: 0; }
+
+    .broadsheet-prose p {
+      margin-top: 0;
+      margin-bottom: 1.25rem;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose strong { font-weight: 700; color: var(--text-primary); }
+    .broadsheet-prose em { font-style: italic; }
+
+    .broadsheet-prose a {
+      color: var(--accent-crimson);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      word-break: break-word;
+      transition: color 0.15s ease;
+    }
+    .broadsheet-prose a:hover { color: var(--accent-amber); }
+
+    .broadsheet-prose h2,
+    .broadsheet-prose h3,
+    .broadsheet-prose h4 {
+      font-family: 'Newsreader', Georgia, serif;
+      color: var(--text-primary);
+      scroll-margin-top: 5.25rem;
+      letter-spacing: -0.015em;
+    }
+
+    .broadsheet-prose h2 {
+      font-size: clamp(1.45rem, 1.8vw + 1.0rem, 1.92rem);
+      font-weight: 600;
+      line-height: 1.22;
+      margin-top: 2.85rem;
+      margin-bottom: 1.05rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-strong);
+      position: relative;
+    }
+
+    .broadsheet-prose h2::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 3.5rem;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-crimson), var(--accent-amber));
+    }
+
+    .broadsheet-prose h3 {
+      font-size: clamp(1.18rem, 1vw + 0.92rem, 1.42rem);
+      font-weight: 600;
+      line-height: 1.28;
+      margin-top: 2.0rem;
+      margin-bottom: 0.72rem;
+    }
+
+    .broadsheet-prose ul,
+    .broadsheet-prose ol {
+      margin-top: 0.25rem;
+      margin-bottom: 1.4rem;
+      padding-left: 1.45rem;
+    }
+
+    .broadsheet-prose ul { list-style: none; }
+    .broadsheet-prose ul > li {
+      position: relative;
+      margin-bottom: 0.68rem;
+      padding-left: 0.25rem;
+    }
+    .broadsheet-prose ul > li::before {
+      content: "";
+      position: absolute;
+      left: -1.15rem;
+      top: 0.68em;
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-crimson);
+      transform: rotate(45deg);
+    }
+
+    .broadsheet-prose ul ul { margin-top: 0.5rem; margin-bottom: 0.45rem; }
+    .broadsheet-prose ul ul > li::before {
+      background-color: transparent;
+      border: 1.5px solid var(--accent-amber);
+      width: 6px;
+      height: 6px;
+      transform: none;
+      border-radius: 9999px;
+    }
+
+    .broadsheet-prose ol { list-style-type: decimal; }
+    .broadsheet-prose ol > li { margin-bottom: 0.68rem; padding-left: 0.25rem; }
+    .broadsheet-prose ol > li::marker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      color: var(--accent-amber);
+    }
+
+    .epigraph-quote {
+      margin: 0 0 2rem 0;
+      padding: 1.25rem 1.4rem;
+      background-color: var(--accent-quote-bg);
+      border-left: 4px solid var(--accent-crimson);
+      border-top: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.06rem, 0.55vw + 0.96rem, 1.24rem);
+      line-height: 1.58;
+      color: var(--text-primary);
+    }
+
+    .dossier-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 1.6rem 0 2rem 0;
+    }
+
+    .dossier-panel-head {
+      background-color: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .vector-card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 5px;
+      padding: 0.95rem 1.05rem;
+      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .vector-card.is-selected,
+    .vector-card:hover {
+      border-color: var(--accent-amber);
+    }
+
+    .vector-card.is-selected {
+      box-shadow: inset 3px 0 0 var(--accent-crimson);
+    }
+
+    .interactive-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .interactive-btn:hover {
+      border-color: var(--accent-amber);
+      color: var(--text-primary);
+    }
+    .interactive-btn.is-active,
+    .interactive-btn[aria-pressed="true"] {
+      background-color: var(--accent-quote-bg);
+      border-color: var(--accent-crimson);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .utility-btn {
+      min-height: 44px;
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+    .utility-btn:hover { border-color: var(--accent-amber); }
+
+    /* Responsive Tables & Mobile Stacked Cards */
+    .broadsheet-table-shell {
+      margin: 1.5rem 0;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .broadsheet-table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+    }
+
+    .table-scroll-container { position: relative; width: 100%; }
+    .table-scroll-viewport { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    .broadsheet-table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .broadsheet-table thead th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.71rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-amber);
+      background-color: var(--bg-elevated);
+      padding: 0.75rem 0.8rem;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .broadsheet-table thead th button {
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font: inherit;
+      text-transform: inherit;
+      letter-spacing: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0;
+      min-height: 36px;
+    }
+    .broadsheet-table thead th button:hover {
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table tbody tr {
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .broadsheet-table tbody tr:nth-child(even) { background-color: var(--table-stripe); }
+    .broadsheet-table tbody tr:hover { background-color: var(--accent-quote-bg); }
+    .broadsheet-table tbody tr.is-row-selected {
+      background-color: var(--accent-quote-bg);
+      outline: 1px solid var(--accent-crimson);
+      outline-offset: -1px;
+    }
+
+    .broadsheet-table tbody td {
+      padding: 0.75rem 0.8rem;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--text-primary);
+    }
+    .broadsheet-table tbody tr:last-child td { border-bottom: none; }
+
+    @media (max-width: 639px) {
+      .broadsheet-table-shell.is-stacked .table-scroll-viewport { overflow-x: visible; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table { min-width: 0; display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table thead { display: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody { display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody tr {
+        display: block;
+        padding: 0.85rem 0.95rem;
+        border-bottom: 1px solid var(--border-strong);
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td {
+        display: grid;
+        grid-template-columns: 8.5rem 1fr;
+        gap: 0.55rem;
+        padding: 0.38rem 0;
+        border-bottom: 1px dashed var(--border-hairline);
+        font-size: 0.89rem;
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td:last-child { border-bottom: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td::before {
+        content: attr(data-label);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.68rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--accent-amber);
+        padding-top: 0.12rem;
+      }
+    }
+
+    .score-pill {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.14rem 0.42rem;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .score-crit { background: rgba(224, 79, 71, 0.18); color: var(--accent-crimson); border: 1px solid rgba(224, 79, 71, 0.42); }
+    .score-high { background: rgba(226, 164, 59, 0.16); color: var(--accent-amber); border: 1px solid rgba(226, 164, 59, 0.40); }
+    .score-mod  { background: rgba(88, 184, 208, 0.14); color: var(--accent-cyan); border: 1px solid rgba(88, 184, 208, 0.36); }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.55rem 0.25rem;
+      margin: 1rem 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Desktop ToC */
+    .toc-link {
+      display: block;
+      padding: 0.36rem 0 0.36rem 0.75rem;
+      border-left: 2px solid var(--border-hairline);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      line-height: 1.38;
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .toc-link:hover { color: var(--text-primary); border-left-color: var(--border-strong); }
+    .toc-link.is-sub { padding-left: 1.3rem; font-size: 0.79rem; }
+    .toc-link.is-active { color: var(--text-primary); font-weight: 600; border-left-color: var(--accent-crimson); }
+
+    /* Mobile Section Pill & Bottom Sheet */
+    .mobile-toc-pill {
+      position: fixed;
+      right: 1rem;
+      bottom: max(1.15rem, env(safe-area-inset-bottom));
+      z-index: 45;
+      min-height: 44px;
+      padding: 0.55rem 0.95rem;
+      border-radius: 9999px;
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--pill-shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    @media (min-width: 1024px) { .mobile-toc-pill { display: none; } }
+
+    .bottom-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: var(--sheet-backdrop);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .bottom-sheet-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+    .bottom-sheet-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 55;
+      max-height: 76vh;
+      background-color: var(--bg-elevated);
+      border-top: 2px solid var(--accent-crimson);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.45);
+      transform: translateY(105%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    .bottom-sheet-panel.is-open { transform: translateY(0); }
+
+    svg.dossier-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      background-color: var(--svg-bg);
+    }
+
+    .svg-node-interactive {
+      cursor: pointer;
+      transition: opacity 0.18s ease;
+    }
+
+    @media print {
+      .broadsheet-topbar, #reading-progress, .mobile-toc-pill, .bottom-sheet-backdrop, .bottom-sheet-panel, aside#desktop-toc-rail { display: none !important; }
+      html, body { background: #ffffff !important; color: #000000 !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <header class="broadsheet-topbar sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html"
+           class="font-mono-meta text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 px-3 py-2 rounded border transition-colors shrink-0 min-h-[44px]"
+           style="border-color: var(--border-hairline); color: var(--text-primary); background-color: var(--bg-surface);">
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Grand Strategy</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle"
+                type="button"
+                class="utility-btn"
+                aria-label="Toggle daylight print or dark charcoal reading mode"
+                aria-pressed="false">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span id="theme-label">Daylight</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-24">
+    <section aria-label="Article Masthead" class="mb-8 sm:mb-10">
+      <div class="masthead-double-rule py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono-meta text-[11px] sm:text-xs uppercase tracking-[0.12em]">
+        <span style="color: var(--accent-crimson); font-weight: 600;">Grand Strategy &middot; Visual Dossier #8</span>
+        <span class="flex items-center gap-2" style="color: var(--text-secondary);">
+          <span id="meta-reading-time">&mdash; min read</span>
+          <span aria-hidden="true">&middot;</span>
+          <span id="meta-word-count">&mdash; words</span>
+        </span>
+      </div>
+
+      <div class="py-6 sm:py-8 masthead-bottom-rule">
+        <h1 class="font-editorial font-bold tracking-tight"
+            style="font-size: clamp(1.85rem, 4vw + 0.7rem, 3.0rem); line-height: 1.12; color: var(--text-primary);">
+          The Shattered Equilibrium: Western Disruption &amp; The Window of Vulnerability
+        </h1>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+          <div class="vector-card">
+            <div class="font-mono-meta text-[10px] uppercase tracking-wider" style="color: var(--text-muted);">Shipyard Ratio (ONI)</div>
+            <div class="font-mono-meta text-lg sm:text-xl font-semibold mt-0.5" style="color: var(--accent-crimson);">232 : 1</div>
+            <div class="text-xs mt-0.5" style="color: var(--text-secondary);">&gt;23M vs &lt;100k gross tons/yr</div>
+          </div>
+          <div class="vector-card">
+            <div class="font-mono-meta text-[10px] uppercase tracking-wider" style="color: var(--text-muted);">Cordon Density</div>
+            <div class="font-mono-meta text-lg sm:text-xl font-semibold mt-0.5" style="color: var(--accent-amber);">12.5 km</div>
+            <div class="text-xs mt-0.5" style="color: var(--text-secondary);">120 hulls / 1,500 km perimeter</div>
+          </div>
+          <div class="vector-card">
+            <div class="font-mono-meta text-[10px] uppercase tracking-wider" style="color: var(--text-muted);">Sensor Fence</div>
+            <div class="font-mono-meta text-lg sm:text-xl font-semibold mt-0.5" style="color: var(--accent-cyan);">300%</div>
+            <div class="text-xs mt-0.5" style="color: var(--text-secondary);">Overlapping radar &amp; optical lock</div>
+          </div>
+          <div class="vector-card">
+            <div class="font-mono-meta text-[10px] uppercase tracking-wider" style="color: var(--text-muted);">Decision Latency</div>
+            <div class="font-mono-meta text-lg sm:text-xl font-semibold mt-0.5" style="color: var(--accent-crimson);">&gt; 72 hrs</div>
+            <div class="text-xs mt-0.5" style="color: var(--text-secondary);">Compounding crisis threshold</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[235px_minmax(0,1fr)] gap-10 xl:gap-14 items-start">
+      <aside id="desktop-toc-rail"
+             aria-label="Table of Contents"
+             class="hidden lg:block sticky top-20 self-start max-h-[calc(100vh-6rem)] overflow-y-auto pr-2">
+        <div class="font-mono-meta text-[11px] uppercase tracking-[0.14em] mb-3 pb-2 border-b"
+             style="color: var(--accent-amber); border-color: var(--border-hairline);">
+          Dossier Sections
+        </div>
+        <nav id="desktop-toc" class="space-y-0.5"></nav>
+      </aside>
+
+      <main class="min-w-0">
+        <article id="article-content" class="broadsheet-prose">
+
+          <blockquote class="epigraph-quote">
+            <p><em>&ldquo;Supreme excellence consists in breaking the enemy's resistance without fighting... Move not unless you see an advantage; use not your troops unless there is something to be gained; fight not unless the position is critical.&rdquo;</em></p>
+            <footer class="font-mono-meta text-xs uppercase tracking-wider mt-3" style="color: var(--accent-amber);">
+              &mdash; Sun Tzu, <em>The Art of War</em>
+            </footer>
+          </blockquote>
+
+          <!-- SECTION 1 -->
+          <h2 id="sec-1-thesis">1. Thesis: The Opportunistic Convergence</h2>
+
+          <p>Beijing&rsquo;s operational calculus regarding Taiwan does not revolve around a static calendar date. Instead, it operates on a <strong>dynamic opportunity matrix</strong>. The decisive condition for a cross-strait campaign is <strong>Western strategic paralysis</strong>&mdash;the simultaneous saturation of Western decision-making bandwidth, industrial capacity, fiscal elasticity, and domestic political consensus.</p>
+
+          <p>A decade ago (circa 2014&ndash;2016), Western policy rested on five &ldquo;peacetime ideals&rdquo;:</p>
+
+          <ol>
+            <li><strong>Frictionless Globalization:</strong> Supply chains optimized for cost rather than survivability.</li>
+            <li><strong>Deficit-Neutral Security:</strong> Minimal defense burdens (&lt;2% GDP) underwritten by the U.S. nuclear umbrella.</li>
+            <li><strong>Institutional Trust &amp; Cohesion:</strong> Centrist political stability without systemic internal delegitimization.</li>
+            <li><strong>Energy Interdependence:</strong> Reliance on cheap Russian hydrocarbons and globalized shipping lanes without security premiums.</li>
+            <li><strong>Deterrence by Dominance:</strong> The assumption that Western technological and financial hegemony made revisionism suicidal.</li>
+          </ol>
+
+          <p>Today, those spinning plates are wobbling simultaneously.</p>
+
+          <!-- Interactive Baseline Comparison Widget -->
+          <div class="dossier-panel" aria-label="2014-2016 Baseline vs Present Fracture">
+            <div class="dossier-panel-head">
+              <div>
+                <span class="font-mono-meta text-[11px] uppercase tracking-wider font-semibold" style="color: var(--accent-amber);">Vector Comparison &middot; 2014&ndash;2016 vs. Present</span>
+                <div class="text-xs" style="color: var(--text-secondary);">Inspect how each peacetime ideal degraded into a structural vulnerability vector</div>
+              </div>
+              <div class="flex gap-1.5" role="group" aria-label="Baseline regime toggle">
+                <button type="button" class="interactive-btn is-active" data-ideal-mode="compare">Side-by-Side</button>
+                <button type="button" class="interactive-btn" data-ideal-mode="fracture">Fracture Focus</button>
+              </div>
+            </div>
+            <div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="ideals-grid">
+              <div class="vector-card" data-ideal-card>
+                <div class="font-mono-meta text-[10px] uppercase tracking-wider" style="color: var(--accent-amber);">Ideal 01 &rarr; Plate 5</div>
+                <div class="font-semibold text-sm mt-1">Frictionless Globalization</div>
+                <p class="text-xs mt-1.5 mb-0 ideal-baseline" style="color: var(--text-secondary);">2014&ndash;2016: Supply chains optimized for cost rather than survivability.</p>
+                <p class="text-xs mt-1.5 mb-0 ideal-fracture" style="color: var(--accent-crimson);">Present: Processing monopolies in heavy rare earths, battery materials, and APIs expose economies to 48&ndash;72h inflation shock.</p>
+              </div>
+              <div class="vector-card" data-ideal-card>
+                <div class="font-mono-meta text-[10px] uppercase tracking-wider" style="color: var(--accent-amber);">Ideal 02 &rarr; Plate 4</div>
+                <div class="font-semibold text-sm mt-1">Deficit-Neutral Security</div>
+                <p class="text-xs mt-1.5 mb-0 ideal-baseline" style="color: var(--text-secondary);">2014&ndash;2016: Minimal defense burdens (&lt;2% GDP) underwritten by the U.S. nuclear umbrella.</p>
+                <p class="text-xs mt-1.5 mb-0 ideal-fracture" style="color: var(--accent-crimson);">Present: U.S. debt &gt;$35T &amp; $1T+/yr servicing squeeze; raising NATO defense to 3.5&ndash;5% forces cuts to welfare and pensions.</p>
+              </div>
+              <div class="vector-card" data-ideal-card>
+                <div class="font-mono-meta text-[10px] uppercase tracking-wider" style="color: var(--accent-amber);">Ideal 03 &rarr; Plate 3</div>
+                <div class="font-semibold text-sm mt-1">Institutional Trust &amp; Cohesion</div>
+                <p class="text-xs mt-1.5 mb-0 ideal-baseline" style="color: var(--text-secondary);">2014&ndash;2016: Centrist political stability without systemic internal delegitimization.</p>
+                <p class="text-xs mt-1.5 mb-0 ideal-fracture" style="color: var(--accent-crimson);">Present: Zero-sum polarization in U.S. and collapse of centrist coalitions in Europe block expeditionary consensus.</p>
+              </div>
+              <div class="vector-card" data-ideal-card>
+                <div class="font-mono-meta text-[10px] uppercase tracking-wider" style="color: var(--accent-amber);">Ideal 04 &rarr; EV Vector</div>
+                <div class="font-semibold text-sm mt-1">Energy Interdependence</div>
+                <p class="text-xs mt-1.5 mb-0 ideal-baseline" style="color: var(--text-secondary);">2014&ndash;2016: Reliance on cheap Russian hydrocarbons and globalized shipping lanes without security premiums.</p>
+                <p class="text-xs mt-1.5 mb-0 ideal-fracture" style="color: var(--accent-crimson);">Present: Energy cost shocks (DE 85, JP 84 EV scores) and contested maritime choke points erase cheap transport.</p>
+              </div>
+              <div class="vector-card sm:col-span-2 lg:col-span-2" data-ideal-card>
+                <div class="font-mono-meta text-[10px] uppercase tracking-wider" style="color: var(--accent-amber);">Ideal 05 &rarr; Plates 1 &amp; 2</div>
+                <div class="font-semibold text-sm mt-1">Deterrence by Dominance</div>
+                <p class="text-xs mt-1.5 mb-0 ideal-baseline" style="color: var(--text-secondary);">2014&ndash;2016: The assumption that Western technological and financial hegemony made revisionism suicidal.</p>
+                <p class="text-xs mt-1.5 mb-0 ideal-fracture" style="color: var(--accent-crimson);">Present: Two-front myth abandoned; munitions stockpiles cannibalized; 232:1 shipbuilding gap prevents 30-day attrition recovery.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 2 -->
+          <h2 id="sec-2-matrix">2. Western Disruption Matrix: Decade Comparison (2016 vs. Present)</h2>
+
+          <p>Disruption is scored on a scale of <strong>0 to 100</strong> across five critical vectors:</p>
+
+          <ul>
+            <li><strong>Internal Cohesion (IC):</strong> Polarization, institutional paralysis, civil friction, governance breakdown.</li>
+            <li><strong>Fiscal &amp; Debt Stress (FS):</strong> Debt-to-GDP, sovereign borrowing costs, inflation sticky points, welfare-vs-defense friction.</li>
+            <li><strong>Military Bandwidth &amp; Replenishment (MB):</strong> Depleted stockpiles, munitions burn rates, recruitment shortfalls, multi-theater overstretch.</li>
+            <li><strong>Energy &amp; Resource Vulnerability (EV):</strong> Critical mineral dependence, grid transformation shocks, transport choke point exposure.</li>
+            <li><strong>Strategic Bandwidth Saturation (SB):</strong> Active crisis distractions (Eastern Europe, Middle East, domestic elections, civil unrest).</li>
+          </ul>
+
+          <!-- Interactive Disruption Matrix Dashboard & SVG -->
+          <div class="dossier-panel" aria-label="Interactive Western Disruption Matrix">
+            <div class="dossier-panel-head">
+              <div>
+                <span class="font-mono-meta text-[11px] uppercase tracking-wider font-semibold" style="color: var(--accent-amber);">Interactive Disruption Matrix &middot; 7-Nation Telemetry</span>
+                <div class="text-xs" style="color: var(--text-secondary);">Select any nation row or button below to inspect its 5-vector profile and primary failure vector</div>
+              </div>
+              <div class="flex flex-wrap gap-1.5" id="nation-selector-pills"></div>
+            </div>
+
+            <div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-4 items-center border-b" style="border-color: var(--border-hairline);">
+              <div>
+                <svg id="svg-disruption-radar" class="dossier-svg rounded border" style="border-color: var(--border-hairline);" viewBox="0 0 380 310" role="img" aria-label="5-Vector Disruption Radar Chart"></svg>
+              </div>
+              <div id="nation-spotlight-card" class="space-y-3"></div>
+            </div>
+
+            <div class="p-4">
+              <div class="font-mono-meta text-[11px] uppercase tracking-wider mb-2" style="color: var(--text-muted);">Composite Disruption Index Ranking (0&ndash;100)</div>
+              <svg id="svg-composite-bars" class="dossier-svg rounded border" style="border-color: var(--border-hairline);" viewBox="0 0 680 235" role="img" aria-label="Composite Disruption Index Bar Chart across 7 Western Nations"></svg>
+            </div>
+          </div>
+
+          <!-- Sortable & Filterable Verbatim Data Table -->
+          <div class="broadsheet-table-shell" data-broadsheet-table id="disruption-table-shell">
+            <div class="broadsheet-table-toolbar">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono-meta text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Table 1 &middot; Disruption Matrix (Click column headers to sort)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="matrix-search"
+                       type="search"
+                       placeholder="Filter nation or failure..."
+                       aria-label="Filter disruption matrix table"
+                       class="font-mono-meta text-xs px-2.5 py-1.5 rounded border min-h-[38px]"
+                       style="background-color: var(--bg-surface); border-color: var(--border-hairline); color: var(--text-primary); width: 11.5rem;">
+                <button type="button" class="utility-btn sm:hidden table-mode-toggle" aria-pressed="false">Stack Rows</button>
+              </div>
+            </div>
+            <div class="table-scroll-container">
+              <div class="table-scroll-viewport">
+                <table class="broadsheet-table" id="disruption-table">
+                  <thead>
+                    <tr>
+                      <th><button type="button" data-sort="nation">Nation / Bloc <span class="sort-ind"></span></button></th>
+                      <th><button type="button" data-sort="ic">Internal Cohesion (IC) <span class="sort-ind"></span></button></th>
+                      <th><button type="button" data-sort="fs">Fiscal Stress (FS) <span class="sort-ind"></span></button></th>
+                      <th><button type="button" data-sort="mb">Military Overstretch (MB) <span class="sort-ind"></span></button></th>
+                      <th><button type="button" data-sort="ev">Energy/Supply Exposure (EV) <span class="sort-ind"></span></button></th>
+                      <th><button type="button" data-sort="sb">Bandwidth Saturation (SB) <span class="sort-ind"></span></button></th>
+                      <th><button type="button" data-sort="composite">Composite Disruption Index (0&ndash;100) <span class="sort-ind">&darr;</span></button></th>
+                      <th>Primary Failure Vector</th>
+                    </tr>
+                  </thead>
+                  <tbody id="disruption-tbody">
+                    <tr data-nation="United States">
+                      <td data-label="Nation / Bloc"><strong>United States</strong></td>
+                      <td data-label="Internal Cohesion (IC)"><span class="score-pill score-crit">84</span></td>
+                      <td data-label="Fiscal Stress (FS)"><span class="score-pill score-high">78</span></td>
+                      <td data-label="Military Overstretch (MB)"><span class="score-pill score-crit">82</span></td>
+                      <td data-label="Energy/Supply Exposure (EV)"><span class="score-pill score-mod">42</span></td>
+                      <td data-label="Bandwidth Saturation (SB)"><span class="score-pill score-crit">88</span></td>
+                      <td data-label="Composite Disruption Index"><strong>74.8</strong></td>
+                      <td data-label="Primary Failure Vector">Political polarization, naval capacity bottleneck, 3-front commitment</td>
+                    </tr>
+                    <tr data-nation="Germany">
+                      <td data-label="Nation / Bloc"><strong>Germany</strong></td>
+                      <td data-label="Internal Cohesion (IC)"><span class="score-pill score-high">72</span></td>
+                      <td data-label="Fiscal Stress (FS)"><span class="score-pill score-high">64</span></td>
+                      <td data-label="Military Overstretch (MB)"><span class="score-pill score-crit">86</span></td>
+                      <td data-label="Energy/Supply Exposure (EV)"><span class="score-pill score-crit">85</span></td>
+                      <td data-label="Bandwidth Saturation (SB)"><span class="score-pill score-high">68</span></td>
+                      <td data-label="Composite Disruption Index"><strong>75.0</strong></td>
+                      <td data-label="Primary Failure Vector">Industrial deindustrialization, military under-readiness, energy cost shock</td>
+                    </tr>
+                    <tr data-nation="United Kingdom">
+                      <td data-label="Nation / Bloc"><strong>United Kingdom</strong></td>
+                      <td data-label="Internal Cohesion (IC)"><span class="score-pill score-high">70</span></td>
+                      <td data-label="Fiscal Stress (FS)"><span class="score-pill score-crit">82</span></td>
+                      <td data-label="Military Overstretch (MB)"><span class="score-pill score-crit">84</span></td>
+                      <td data-label="Energy/Supply Exposure (EV)"><span class="score-pill score-high">60</span></td>
+                      <td data-label="Bandwidth Saturation (SB)"><span class="score-pill score-high">72</span></td>
+                      <td data-label="Composite Disruption Index"><strong>73.6</strong></td>
+                      <td data-label="Primary Failure Vector">Exhausted standing forces, sovereign fiscal squeeze, infrastructure decay</td>
+                    </tr>
+                    <tr data-nation="France">
+                      <td data-label="Nation / Bloc"><strong>France</strong></td>
+                      <td data-label="Internal Cohesion (IC)"><span class="score-pill score-crit">88</span></td>
+                      <td data-label="Fiscal Stress (FS)"><span class="score-pill score-crit">85</span></td>
+                      <td data-label="Military Overstretch (MB)"><span class="score-pill score-high">70</span></td>
+                      <td data-label="Energy/Supply Exposure (EV)"><span class="score-pill score-mod">55</span></td>
+                      <td data-label="Bandwidth Saturation (SB)"><span class="score-pill score-high">76</span></td>
+                      <td data-label="Composite Disruption Index"><strong>74.8</strong></td>
+                      <td data-label="Primary Failure Vector">Ungovernable parliament, debt-ceiling crisis, loss of African sphere</td>
+                    </tr>
+                    <tr data-nation="Canada">
+                      <td data-label="Nation / Bloc"><strong>Canada</strong></td>
+                      <td data-label="Internal Cohesion (IC)"><span class="score-pill score-high">65</span></td>
+                      <td data-label="Fiscal Stress (FS)"><span class="score-pill score-high">68</span></td>
+                      <td data-label="Military Overstretch (MB)"><span class="score-pill score-crit">88</span></td>
+                      <td data-label="Energy/Supply Exposure (EV)"><span class="score-pill score-mod">45</span></td>
+                      <td data-label="Bandwidth Saturation (SB)"><span class="score-pill score-high">62</span></td>
+                      <td data-label="Composite Disruption Index"><strong>65.6</strong></td>
+                      <td data-label="Primary Failure Vector">Severe military underinvestment, housing/social strain, Arctic exposure</td>
+                    </tr>
+                    <tr data-nation="Australia">
+                      <td data-label="Nation / Bloc"><strong>Australia</strong></td>
+                      <td data-label="Internal Cohesion (IC)"><span class="score-pill score-mod">42</span></td>
+                      <td data-label="Fiscal Stress (FS)"><span class="score-pill score-mod">54</span></td>
+                      <td data-label="Military Overstretch (MB)"><span class="score-pill score-high">76</span></td>
+                      <td data-label="Energy/Supply Exposure (EV)"><span class="score-pill score-high">68</span></td>
+                      <td data-label="Bandwidth Saturation (SB)"><span class="score-pill score-high">78</span></td>
+                      <td data-label="Composite Disruption Index"><strong>63.6</strong></td>
+                      <td data-label="Primary Failure Vector">High trade-link vulnerability, massive geographical footprint, delayed subs</td>
+                    </tr>
+                    <tr data-nation="Japan">
+                      <td data-label="Nation / Bloc"><strong>Japan</strong></td>
+                      <td data-label="Internal Cohesion (IC)"><span class="score-pill score-mod">35</span></td>
+                      <td data-label="Fiscal Stress (FS)"><span class="score-pill score-crit">82</span></td>
+                      <td data-label="Military Overstretch (MB)"><span class="score-pill score-high">62</span></td>
+                      <td data-label="Energy/Supply Exposure (EV)"><span class="score-pill score-crit">84</span></td>
+                      <td data-label="Bandwidth Saturation (SB)"><span class="score-pill score-high">74</span></td>
+                      <td data-label="Composite Disruption Index"><strong>67.4</strong></td>
+                      <td data-label="Primary Failure Vector">Demographic collapse, 100% sea-lane import dependence, missile defense limits</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 3 -->
+          <h2 id="sec-3-ringfencing">3. The Mechanics of Ring-Fencing: Geometry, Ship Density, and Drones</h2>
+
+          <p>The common misconception is that ring-fencing Taiwan requires a continuous, ship-to-ship physical wall of steel across the ocean. In modern anti-access/area-denial ( \(A2/AD\) ) maritime warfare, cordon operations are governed by <strong>sensor horizons, weapon engagement zones ( \(WEZ\) ), and cheap autonomous attrition</strong>, not by placing a hull every few kilometers.</p>
+
+          <!-- Interactive SVG Diagram #1 (Replaces Fenced ASCII Diagram #1) -->
+          <div class="dossier-panel" aria-label="Interactive A2/AD Ring-Fencing Cordon Schematic">
+            <div class="dossier-panel-head">
+              <div>
+                <span class="font-mono-meta text-[11px] uppercase tracking-wider font-semibold" style="color: var(--accent-crimson);">Tactical Schematic 01 &middot; Layered Maritime Cordon</span>
+                <div class="text-xs" style="color: var(--text-secondary);">Click any defense ring or asset layer to isolate its engagement geometry and enforcement role</div>
+              </div>
+              <div class="flex flex-wrap gap-1.5" id="ring-filter-btns">
+                <button type="button" class="interactive-btn is-active" data-ring="all">All Layers</button>
+                <button type="button" class="interactive-btn" data-ring="umbrella">A2/AD Umbrella</button>
+                <button type="button" class="interactive-btn" data-ring="outer">Outer Ring</button>
+                <button type="button" class="interactive-btn" data-ring="middle">Middle Ring</button>
+                <button type="button" class="interactive-btn" data-ring="inner">Inner Ring</button>
+                <button type="button" class="interactive-btn" data-ring="drones">Drone Swarms</button>
+              </div>
+            </div>
+
+            <div class="p-3 sm:p-4">
+              <svg id="svg-ring-fencing" class="dossier-svg rounded border" style="border-color: var(--border-hairline);" viewBox="0 0 820 430" role="img" aria-label="Mainland China A2/AD Umbrella and Three-Ring Maritime Cordon around Taiwan">
+                <defs>
+                  <pattern id="grid-pattern-1" width="32" height="32" patternUnits="userSpaceOnUse">
+                    <path d="M 32 0 L 0 0 0 32" fill="none" stroke="var(--svg-grid)" stroke-width="1"/>
+                  </pattern>
+                  <radialGradient id="a2ad-grad" cx="12%" cy="50%" r="85%">
+                    <stop offset="0%" stop-color="#e04f47" stop-opacity="0.34"/>
+                    <stop offset="55%" stop-color="#e04f47" stop-opacity="0.11"/>
+                    <stop offset="100%" stop-color="#e04f47" stop-opacity="0.02"/>
+                  </radialGradient>
+                  <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#e04f47"/>
+                  </marker>
+                  <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#e2a43b"/>
+                  </marker>
+                  <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#58b8d0"/>
+                  </marker>
+                </defs>
+
+                <rect width="820" height="430" fill="url(#grid-pattern-1)"/>
+
+                <!-- Mainland China A2/AD Umbrella -->
+                <g class="svg-node-interactive" data-ring-layer="umbrella">
+                  <path d="M 22,20 L 798,20 L 798,395 C 620,395 250,395 22,395 Z" fill="url(#a2ad-grad)"/>
+                  <path d="M 155,30 C 460,50 710,120 775,235 C 710,350 460,395 155,405" fill="none" stroke="#e04f47" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.65"/>
+                  <path d="M 155,65 C 400,85 615,140 680,235 C 615,330 400,375 155,385" fill="none" stroke="#e04f47" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45"/>
+
+                  <rect x="24" y="24" width="230" height="360" rx="6" fill="var(--svg-card)" stroke="#e04f47" stroke-width="1.75"/>
+                  <text x="40" y="54" fill="#e04f47" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">MAINLAND CHINA</text>
+                  <text x="40" y="76" fill="var(--text-primary)" font-family="Newsreader, serif" font-size="18" font-weight="700">A2/AD Umbrella</text>
+                  <line x1="40" y1="88" x2="234" y2="88" stroke="var(--border-hairline)" stroke-width="1"/>
+                  <text x="40" y="112" fill="var(--text-secondary)" font-family="Source Sans 3, sans-serif" font-size="13">Land-based Battery Coverage:</text>
+                  <text x="40" y="134" fill="var(--text-primary)" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">&bull; DF-21D / DF-26 ASBMs</text>
+                  <text x="40" y="156" fill="var(--text-primary)" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">&bull; S-400 &amp; HQ-9 SAMs</text>
+                  <text x="40" y="186" fill="var(--text-muted)" font-family="Source Sans 3, sans-serif" font-size="12">Overlapping WEZ casts</text>
+                  <text x="40" y="203" fill="var(--text-muted)" font-family="Source Sans 3, sans-serif" font-size="12">sensor &amp; missile canopy</text>
+                  <text x="40" y="220" fill="var(--text-muted)" font-family="Source Sans 3, sans-serif" font-size="12">across entire Strait &amp; East Coast</text>
+
+                  <!-- Missile trajectory vectors -->
+                  <path d="M 254,135 Q 380,85 525,112" fill="none" stroke="#e04f47" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow-crimson)"/>
+                  <path d="M 254,235 Q 405,215 505,232" fill="none" stroke="#e04f47" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow-crimson)"/>
+                  <text x="278" y="110" fill="#e04f47" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">OVERLAPPING COVERAGE</text>
+                </g>
+
+                <!-- Outer Ring: AUVs / Surface Pickets -->
+                <g class="svg-node-interactive" data-ring-layer="outer">
+                  <ellipse cx="535" cy="235" rx="238" ry="165" fill="none" stroke="#58b8d0" stroke-width="2.5" stroke-dasharray="8 5"/>
+                  <rect x="330" y="34" width="292" height="44" rx="5" fill="var(--svg-card)" stroke="#58b8d0" stroke-width="1.5"/>
+                  <text x="476" y="53" text-anchor="middle" fill="#58b8d0" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">OUTER RING: AUVs / SURFACE PICKETS</text>
+                  <text x="476" y="70" text-anchor="middle" fill="var(--text-secondary)" font-family="Source Sans 3, sans-serif" font-size="12">200&ndash;300 km Buffer &middot; Interdiction Zone &amp; UUV Screen</text>
+                  <!-- Picket nodes -->
+                  <circle cx="315" cy="175" r="5" fill="#58b8d0"/>
+                  <circle cx="755" cy="180" r="5" fill="#58b8d0"/>
+                  <circle cx="752" cy="295" r="5" fill="#58b8d0"/>
+                  <circle cx="535" cy="400" r="5" fill="#58b8d0"/>
+                  <circle cx="322" cy="310" r="5" fill="#58b8d0"/>
+                </g>
+
+                <!-- Middle Ring: CCG & Maritime Militia -->
+                <g class="svg-node-interactive" data-ring-layer="middle">
+                  <ellipse cx="535" cy="235" rx="164" ry="112" fill="none" stroke="#e2a43b" stroke-width="2.5" stroke-dasharray="4 4"/>
+                  <rect x="572" y="338" width="224" height="50" rx="5" fill="var(--svg-card)" stroke="#e2a43b" stroke-width="1.5"/>
+                  <text x="684" y="357" text-anchor="middle" fill="#e2a43b" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">MIDDLE RING: CCG &amp; MILITIA</text>
+                  <text x="684" y="375" text-anchor="middle" fill="var(--text-secondary)" font-family="Source Sans 3, sans-serif" font-size="12">Customs Enforcement / Boarding</text>
+                  <path d="M 650,338 L 620,315" fill="none" stroke="#e2a43b" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+                  <!-- Vessel dots on middle ring -->
+                  <rect x="370" y="218" width="8" height="8" rx="1.5" fill="#e2a43b"/>
+                  <rect x="440" y="132" width="8" height="8" rx="1.5" fill="#e2a43b"/>
+                  <rect x="615" y="132" width="8" height="8" rx="1.5" fill="#e2a43b"/>
+                  <rect x="692" y="232" width="8" height="8" rx="1.5" fill="#e2a43b"/>
+                  <rect x="530" y="343" width="8" height="8" rx="1.5" fill="#e2a43b"/>
+                </g>
+
+                <!-- Inner Ring: Taiwan Coastline -->
+                <g class="svg-node-interactive" data-ring-layer="inner">
+                  <ellipse cx="535" cy="235" rx="92" ry="64" fill="rgba(82, 183, 136, 0.08)" stroke="#52b788" stroke-width="2"/>
+                  <!-- Stylized Taiwan silhouette -->
+                  <path d="M 548,186 C 558,195 562,216 557,236 C 552,258 542,276 531,284 C 524,282 520,270 519,254 C 518,236 523,214 532,197 C 538,189 544,185 548,186 Z"
+                        fill="#52b788" fill-opacity="0.28" stroke="#52b788" stroke-width="2"/>
+                  <text x="538" y="238" text-anchor="middle" fill="var(--text-primary)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">TAIWAN</text>
+                  <text x="535" y="314" text-anchor="middle" fill="#52b788" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">INNER RING: 12&ndash;24 NM WATERS</text>
+                </g>
+
+                <!-- Overhead Drone Swarms -->
+                <g class="svg-node-interactive" data-ring-layer="drones">
+                  <rect x="274" y="338" width="246" height="50" rx="5" fill="var(--svg-card)" stroke="#e04f47" stroke-width="1.5"/>
+                  <text x="397" y="357" text-anchor="middle" fill="#e04f47" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">OVERHEAD DRONE SWARMS</text>
+                  <text x="397" y="375" text-anchor="middle" fill="var(--text-secondary)" font-family="Source Sans 3, sans-serif" font-size="12">24/7 Reconnaissance + FPV Strike</text>
+                  <!-- Drone triangles & flight paths -->
+                  <path d="M 410,338 Q 445,275 495,248" fill="none" stroke="#e04f47" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#arrow-crimson)"/>
+                  <path d="M 650,155 Q 600,190 562,212" fill="none" stroke="#e04f47" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#arrow-crimson)"/>
+                  <polygon points="462,258 470,252 468,262" fill="#e04f47"/>
+                  <polygon points="620,168 628,162 626,172" fill="#e04f47"/>
+                  <polygon points="485,180 493,174 491,184" fill="#e04f47"/>
+                </g>
+              </svg>
+
+              <!-- Structured Layer Vector Cards -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 mt-3" id="ring-vector-cards">
+                <div class="vector-card cursor-pointer" data-ring-card="umbrella">
+                  <div class="font-mono-meta text-[10px] uppercase tracking-wider" style="color: var(--accent-crimson);">Layer 01 &middot; Mainland</div>
+                  <div class="font-semibold text-xs mt-0.5">A2/AD Umbrella</div>
+                  <p class="text-[11px] mt-1 mb-0" style="color: var(--text-secondary);">Land-based DF-21D/26, S-400, HQ-9 providing overlapping missile &amp; air cover.</p>
+                </div>
+                <div class="vector-card cursor-pointer" data-ring-card="outer">
+                  <div class="font-mono-meta text-[10px] uppercase tracking-wider" style="color: var(--accent-cyan);">Layer 02 &middot; 200&ndash;300 km</div>
+                  <div class="font-semibold text-xs mt-0.5">Outer Ring: AUVs &amp; Pickets</div>
+                  <p class="text-[11px] mt-1 mb-0" style="color: var(--text-secondary);">Interdiction zone pickets, PLAN combatants, UUVs &amp; smart naval sea mines.</p>
+                </div>
+                <div class="vector-card cursor-pointer" data-ring-card="middle">
+                  <div class="font-mono-meta text-[10px] uppercase tracking-wider" style="color: var(--accent-amber);">Layer 03 &middot; Cordon</div>
+                  <div class="font-semibold text-xs mt-0.5">Middle Ring: CCG &amp; Militia</div>
+                  <p class="text-[11px] mt-1 mb-0" style="color: var(--text-secondary);">Customs enforcement, boarding, water cannons &amp; Zhaotou cutters.</p>
+                </div>
+                <div class="vector-card cursor-pointer" data-ring-card="inner">
+                  <div class="font-mono-meta text-[10px] uppercase tracking-wider" style="color: var(--accent-emerald);">Layer 04 &middot; 12&ndash;24 NM</div>
+                  <div class="font-semibold text-xs mt-0.5">Inner Ring: Coastline</div>
+                  <p class="text-[11px] mt-1 mb-0" style="color: var(--text-secondary);">Territorial waters enclosing 6 primary ports &amp; 80k&ndash;100k km&sup2; zone.</p>
+                </div>
+                <div class="vector-card cursor-pointer" data-ring-card="drones">
+                  <div class="font-mono-meta text-[10px] uppercase tracking-wider" style="color: var(--accent-crimson);">Layer 05 &middot; Persistent</div>
+                  <div class="font-semibold text-xs mt-0.5">Overhead Drone Swarms</div>
+                  <p class="text-[11px] mt-1 mb-0" style="color: var(--text-secondary);">TB-001, WZ-7, BZK-005 24/7 recon + containerized FPV/loitering strikes.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="sec-3-1-geography">The Spatial Geography &amp; Ship Density Mathematics</h3>
+
+          <ul>
+            <li><strong>Taiwan&rsquo;s Geographic Footprint:</strong>
+              <ul>
+                <li>Coastline: Approximately \(1,200\text{ km}\).</li>
+                <li>Taiwan Strait width: \(130\text{ km}\) to \(180\text{ km}\).</li>
+                <li>Immediate contiguous maritime zone ( \(24\text{ NM}\) buffer): Encloses roughly \(80,000\text{ km}^2\) to \(100,000\text{ km}^2\).</li>
+              </ul>
+            </li>
+            <li><strong>Force Numbers Available to China:</strong>
+              <ul>
+                <li><strong>PLAN (Navy):</strong> \(\sim 370+\) combatants (expanding toward 430+), including destroyers, frigates, and corvettes.</li>
+                <li><strong>China Coast Guard (CCG):</strong> \(\sim 150+\) ocean-going patrol cutters ( \(>1,000\text{ tons}\) ), including the massive \(12,000\text{ ton}\) Zhaotou-class cutters armed with 76mm naval guns.</li>
+                <li><strong>PAFMM (People&rsquo;s Armed Forces Maritime Militia):</strong> Thousands of reinforced, state-subsidized commercial fishing trawlers equipped with satellite communications and water cannons.</li>
+              </ul>
+            </li>
+            <li><strong>Surface Hull Density:</strong>
+              <ul>
+                <li>To monitor and enforce the six primary maritime approaches to Taiwan&rsquo;s major ports (Kaohsiung, Keelung, Taichung, Mailiao, Hualien, Su&rsquo;ao), China does not need ships evenly dispersed at 1 ship per \(\text{km}^2\).</li>
+                <li>Allocating <strong>120 primary vessels</strong> (40 PLAN combatants + 40 CCG cutters + 40 Maritime Militia flagships) around the perimeter gives:</li>
+              </ul>
+            </li>
+          </ul>
+
+          <div class="my-4 p-4 rounded border" style="background-color: var(--bg-surface); border-color: var(--border-strong);">
+            $$\text{Average Spacing} = \frac{\text{Perimeter of Cordon Area } (\approx 1,500\text{ km})}{120\text{ vessels}} \approx 12.5\text{ km between ships}$$
+          </div>
+
+          <ul>
+            <li>An optical, radar, and acoustic spacing of \(12.5\text{ km}\) ( \(6.7\text{ NM}\) ) is <strong>overlapping line-of-sight</strong>. Even small shipboard navigation radars cover a \(15\text{--}25\text{ NM}\) radius, creating a solid, unbroken radar and electro-optical fence with \(300\%\text{ redundant coverage}\).</li>
+          </ul>
+
+          <!-- Interactive Cordon Spacing & Radar Overlap Explorer -->
+          <div class="dossier-panel" aria-label="Cordon Spacing and Radar Overlap Explorer">
+            <div class="dossier-panel-head">
+              <div>
+                <span class="font-mono-meta text-[11px] uppercase tracking-wider font-semibold" style="color: var(--accent-cyan);">Interactive Geometry Explorer &middot; Radar Fence Overlap</span>
+                <div class="text-xs" style="color: var(--text-secondary);">Explore how 120 primary vessels (40 PLAN + 40 CCG + 40 Militia) achieve 300% overlapping coverage</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <label for="vessel-slider" class="font-mono-meta text-xs" style="color: var(--text-primary);">Vessels: <strong id="vessel-count-val">120</strong></label>
+                <input id="vessel-slider" type="range" min="60" max="240" step="10" value="120" class="accent-amber-500 cursor-pointer" style="width: 120px;">
+              </div>
+            </div>
+            <div class="p-4">
+              <svg id="svg-radar-fence" class="dossier-svg rounded border" style="border-color: var(--border-hairline);" viewBox="0 0 680 185" role="img" aria-label="Shipboard Radar Overlap Fence Diagram"></svg>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3 text-center">
+                <div class="vector-card py-2">
+                  <div class="font-mono-meta text-[10px] uppercase" style="color: var(--text-muted);">Perimeter</div>
+                  <div class="font-mono-meta text-sm font-semibold">1,500 km</div>
+                </div>
+                <div class="vector-card py-2">
+                  <div class="font-mono-meta text-[10px] uppercase" style="color: var(--text-muted);">Hull Spacing</div>
+                  <div class="font-mono-meta text-sm font-semibold" id="calc-spacing-km" style="color: var(--accent-amber);">12.5 km</div>
+                </div>
+                <div class="vector-card py-2">
+                  <div class="font-mono-meta text-[10px] uppercase" style="color: var(--text-muted);">Nautical Miles</div>
+                  <div class="font-mono-meta text-sm font-semibold" id="calc-spacing-nm" style="color: var(--accent-cyan);">6.7 NM</div>
+                </div>
+                <div class="vector-card py-2">
+                  <div class="font-mono-meta text-[10px] uppercase" style="color: var(--text-muted);">Radar Coverage</div>
+                  <div class="font-mono-meta text-sm font-semibold" id="calc-radar-cov" style="color: var(--accent-emerald);">300% Fence</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="sec-3-2-production">The Production Asymmetry</h3>
+
+          <ul>
+            <li>According to unclassified U.S. Office of Naval Intelligence (ONI) assessments, Chinese commercial and naval shipyard capacity is <strong>exceeding 23 million gross tons annually</strong>, compared to less than <strong>100,000 tons</strong> in the United States&mdash;a capacity ratio of roughly \(232:1\).</li>
+            <li>China builds more naval tonnage in a single year than the entire Royal Navy&rsquo;s active displacement.</li>
+            <li>In terms of mass commercial conversions: China commands the world&rsquo;s largest roll-on/roll-off (Ro-Ro) ferry fleet and civilian container shipping lines, which are pre-engineered to national defense standards with reinforced ramps and satellite integration.</li>
+          </ul>
+
+          <!-- Inline SVG: 232:1 Shipyard Capacity Ratio & Cost-Exchange Ratio -->
+          <div class="dossier-panel" aria-label="Production and Cost-Exchange Asymmetry Charts">
+            <div class="dossier-panel-head">
+              <span class="font-mono-meta text-[11px] uppercase tracking-wider font-semibold" style="color: var(--accent-amber);">Quantitative Asymmetry &middot; Shipbuilding &amp; Munitions Cost-Exchange</span>
+            </div>
+            <div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <div class="font-mono-meta text-[11px] uppercase mb-2" style="color: var(--text-secondary);">Annual Shipyard Capacity (ONI Assessment)</div>
+                <svg class="dossier-svg rounded border" style="border-color: var(--border-hairline);" viewBox="0 0 340 165" role="img" aria-label="232 to 1 Shipyard Capacity Ratio Chart">
+                  <rect width="340" height="165" fill="var(--svg-bg)"/>
+                  <text x="16" y="30" fill="var(--text-primary)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">China Commercial + Naval</text>
+                  <rect x="16" y="38" width="296" height="24" rx="3" fill="#e04f47"/>
+                  <text x="24" y="54" fill="#ffffff" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">&gt; 23,000,000 gross tons / yr</text>
+
+                  <text x="16" y="88" fill="var(--text-primary)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">United States Shipyard Capacity</text>
+                  <rect x="16" y="96" width="3" height="24" rx="1" fill="#58b8d0"/>
+                  <text x="28" y="112" fill="#58b8d0" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">&lt; 100,000 tons / yr (0.43%)</text>
+
+                  <line x1="16" y1="134" x2="324" y2="134" stroke="var(--border-hairline)"/>
+                  <text x="16" y="152" fill="#e2a43b" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">Ratio: ~232 : 1 &middot; 5&ndash;7 yrs per Western SSN/DDG</text>
+                </svg>
+              </div>
+              <div>
+                <div class="font-mono-meta text-[11px] uppercase mb-2" style="color: var(--text-secondary);">Missile vs. Drone Cost-Exchange Ratio</div>
+                <svg class="dossier-svg rounded border" style="border-color: var(--border-hairline);" viewBox="0 0 340 165" role="img" aria-label="Drone vs Western Interceptor Cost Exchange Ratio Chart">
+                  <rect width="340" height="165" fill="var(--svg-bg)"/>
+                  <text x="16" y="30" fill="var(--text-primary)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">Western SAM (Aster-30 / SM-2 / SM-6)</text>
+                  <rect x="16" y="38" width="296" height="24" rx="3" fill="#e2a43b"/>
+                  <text x="24" y="54" fill="#111215" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">$2.5M &ndash; $4.0M per interceptor</text>
+
+                  <text x="16" y="88" fill="var(--text-primary)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">Loitering Munition Drone</text>
+                  <rect x="16" y="96" width="4" height="24" rx="1" fill="#e04f47"/>
+                  <text x="28" y="112" fill="#e04f47" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">$30,000 per airframe</text>
+
+                  <line x1="16" y1="134" x2="324" y2="134" stroke="var(--border-hairline)"/>
+                  <text x="16" y="152" fill="#58b8d0" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">Magazine Exhaustion: 2&ndash;3 weeks continuous barrage</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="sec-3-3-drones">The Drone Dynamic: Asymmetric Low-Cost Suffocation</h3>
+
+          <p>As observed in the Black Sea and the Red Sea, the economics of sea-lane control have flipped. A cordon does not require firing \(\$3\text{M}\) anti-ship cruise missiles at every merchant ship:</p>
+
+          <ol>
+            <li><strong>Commercial Insurance Weaponization:</strong> Beijing does not need to sink dozens of container ships. By declaring an exclusionary &ldquo;Customs Inspection Zone&rdquo; and enforcing it with loitering drones, marine insurers (e.g., Lloyd&rsquo;s of London) immediately cancel war-risk insurance for Taiwan-bound vessels. Without insurance, commercial shipping stops voluntarily within 48 hours.</li>
+            <li><strong>Persistent Autonomous Swarms:</strong>
+              <ul>
+                <li>Land-based and ship-launched medium-altitude reconnaissance drones (TB-001, WZ-7, BZK-005) provide persistent \(24/7\) optical tracking over every square kilometer of the Taiwan Strait.</li>
+                <li>Containerized drone launchers (deployable on civilian cargo hulls and militia barges) can launch hundreds of low-cost loitering munitions (analogous to the Shahed/Geran or Harpy families).</li>
+                <li><strong>The Cost Exchange Ratio:</strong> Intercepting a \(\$30,000\) drone with a \(\$2.5\text{M}\) to \(\$4\text{M}\) Western interceptor (such as an Aster-30 or SM-2/SM-6) quickly exhausts allied magazine depth. Taiwan and any defending Western task force would run out of surface-to-air missiles within two to three weeks of continuous drone barrage.</li>
+              </ul>
+            </li>
+            <li><strong>Subsurface Unmanned Screen:</strong> Large uncrewed underwater vehicles (UUVs) and smart naval sea mines (which China possesses in tens of thousands) can close Taiwan&rsquo;s deep-water eastern approaches (e.g., Su&rsquo;ao and Hualien ports), cutting off liquefied natural gas (LNG) tankers.</li>
+          </ol>
+
+          <!-- SECTION 4 -->
+          <h2 id="sec-4-plates">4. Dissecting the 5 Spinning Plates of Western Vulnerability</h2>
+
+          <!-- Quick Plate Navigator Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 my-5" aria-label="5 Spinning Plates Quick Navigator">
+            <a href="#plate-1" class="vector-card no-underline block" style="text-decoration: none;">
+              <div class="font-mono-meta text-[10px] uppercase" style="color: var(--accent-crimson);">Plate 01</div>
+              <div class="text-xs font-semibold mt-0.5" style="color: var(--text-primary);">Bandwidth Exhaustion</div>
+              <div class="mt-2 h-1.5 rounded-full overflow-hidden" style="background: var(--bg-surface);">
+                <div class="h-full" style="width: 88%; background: var(--accent-crimson);"></div>
+              </div>
+            </a>
+            <a href="#plate-2" class="vector-card no-underline block" style="text-decoration: none;">
+              <div class="font-mono-meta text-[10px] uppercase" style="color: var(--accent-crimson);">Plate 02</div>
+              <div class="text-xs font-semibold mt-0.5" style="color: var(--text-primary);">Industrial Atrophy</div>
+              <div class="mt-2 h-1.5 rounded-full overflow-hidden" style="background: var(--bg-surface);">
+                <div class="h-full" style="width: 86%; background: var(--accent-crimson);"></div>
+              </div>
+            </a>
+            <a href="#plate-3" class="vector-card no-underline block" style="text-decoration: none;">
+              <div class="font-mono-meta text-[10px] uppercase" style="color: var(--accent-amber);">Plate 03</div>
+              <div class="text-xs font-semibold mt-0.5" style="color: var(--text-primary);">Political Polarization</div>
+              <div class="mt-2 h-1.5 rounded-full overflow-hidden" style="background: var(--bg-surface);">
+                <div class="h-full" style="width: 84%; background: var(--accent-amber);"></div>
+              </div>
+            </a>
+            <a href="#plate-4" class="vector-card no-underline block" style="text-decoration: none;">
+              <div class="font-mono-meta text-[10px] uppercase" style="color: var(--accent-amber);">Plate 04</div>
+              <div class="text-xs font-semibold mt-0.5" style="color: var(--text-primary);">Sovereign Debt Walls</div>
+              <div class="mt-2 h-1.5 rounded-full overflow-hidden" style="background: var(--bg-surface);">
+                <div class="h-full" style="width: 82%; background: var(--accent-amber);"></div>
+              </div>
+            </a>
+            <a href="#plate-5" class="vector-card no-underline block" style="text-decoration: none;">
+              <div class="font-mono-meta text-[10px] uppercase" style="color: var(--accent-cyan);">Plate 05</div>
+              <div class="text-xs font-semibold mt-0.5" style="color: var(--text-primary);">Critical Chokepoints</div>
+              <div class="mt-2 h-1.5 rounded-full overflow-hidden" style="background: var(--bg-surface);">
+                <div class="h-full" style="width: 84%; background: var(--accent-cyan);"></div>
+              </div>
+            </a>
+          </div>
+
+          <h3 id="plate-1">Plate 1: Strategic Bandwidth Exhaustion (The Multi-Front Dilemma)</h3>
+
+          <p>In 2016, the United States operated under the assumption that it could dictate pacing. Today:</p>
+
+          <ul>
+            <li><strong>The Two-Front Myth:</strong> The Pentagon has abandoned the realistic expectation that it can fight two peer/near-peer conflicts simultaneously while deterring a third.</li>
+            <li><strong>Stockpile Cannibalization:</strong> Years of continuous materiel transfers to Ukraine and defensive expenditure in the Red Sea and Levant (expending millions of dollars per missile to down cheap suicide drones) have severely depleted 155mm shells, PAC-3 Patriot interceptors, SM-6s, and Tomahawk inventories.</li>
+            <li><strong>The &ldquo;Grey Zone&rdquo; Divergence:</strong> Beijing does not need the U.S. to lose in Europe or the Middle East; it only needs U.S. national security advisors sleeping four hours a night managing ongoing ceasefires, strikes, and political fallout.</li>
+          </ul>
+
+          <h3 id="plate-2">Plate 2: Industrial Base Atrophy vs. Massive Shipyard Disparity</h3>
+
+          <ul>
+            <li><strong>The 232:1 Shipbuilding Ratio:</strong> While the West excels at design and high-end software, the physical capacity to replace lost hulls, airframes, and missile racks in a protracted conflict has degraded to peacetime minima.</li>
+            <li>In a 30-day high-intensity Pacific exchange, Western combat attrition cannot be reconstituted on any relevant operational timeline. Replacing a single sunk nuclear attack submarine ( \(SSN\) ) or guided-missile destroyer ( \(DDG\) ) takes 5 to 7 years in modern Western dry docks.</li>
+          </ul>
+
+          <h3 id="plate-3">Plate 3: Domestic Political Legitimacy and Polarization</h3>
+
+          <p>A country cannot fight an expeditionary conflict over an island 7,000 miles away if its own population believes its governing institutions are illegitimate:</p>
+
+          <ul>
+            <li><strong>United States:</strong> Deep partisan polarization turns foreign policy commitments into zero-sum domestic culture wars. Passing emergency defense authorizations or deploying carrier strike groups into direct kinetic danger risks nationwide political paralysis.</li>
+            <li><strong>Europe:</strong> The collapse of traditional center-left and center-right coalitions has given rise to populist, nationalist, and anti-interventionist blocs demanding resources stay within domestic borders rather than funding foreign security architectures.</li>
+          </ul>
+
+          <h3 id="plate-4">Plate 4: Sovereign Debt Walls &amp; The Cost-of-Living Crisis</h3>
+
+          <p>A decade ago, central banks held interest rates near zero, allowing Western states to finance defense, welfare, and debt service concurrently.</p>
+
+          <ul>
+            <li><strong>The Interest Squeeze:</strong> Today, with U.S. federal debt exceeding $35 trillion and annual debt servicing costs surpassing the entire defense budget ($1+ trillion/year), fiscal space has evaporated.</li>
+            <li><strong>Guns vs. Butter Redux:</strong> Increasing defense outlays from 2% to 3.5% or 5% of GDP across NATO requires explicit, politically explosive cuts to pensions, healthcare, and infrastructure.</li>
+          </ul>
+
+          <h3 id="plate-5">Plate 5: Critical Chokepoint &amp; Resource Decoupling</h3>
+
+          <p>While the West has attempted &ldquo;de-risking&rdquo;, the reality remains stark:</p>
+
+          <ul>
+            <li><strong>Processing Dominance:</strong> China retains an effective monopoly over the refining of heavy rare earths (dysprosium, terbium, neodymium), battery materials (graphite, lithium refining), and key pharmaceuticals/active pharmaceutical ingredients (APIs).</li>
+            <li>A simultaneous embargo on key critical materials combined with a naval blockade around Taiwan would impose catastrophic economic inflation on Western economies within 48 to 72 hours&mdash;long before any amphibious force touched the sands of Taoyuan.</li>
+          </ul>
+
+          <!-- SECTION 5 -->
+          <h2 id="sec-5-trigger">5. The Trigger Architecture: What the &ldquo;Weakest Moment&rdquo; Looks Like</h2>
+
+          <p>When Beijing looks for the alignment of forces, it looks for the <strong>Compounding Crisis Scenario</strong>:</p>
+
+          <!-- Interactive SVG Diagram #2 (Replaces Fenced ASCII Diagram #2) -->
+          <div class="dossier-panel" aria-label="Compounding Crisis Scenario Interactive Flowchart">
+            <div class="dossier-panel-head">
+              <div>
+                <span class="font-mono-meta text-[11px] uppercase tracking-wider font-semibold" style="color: var(--accent-crimson);">Tactical Schematic 02 &middot; The Trigger Architecture</span>
+                <div class="text-xs" style="color: var(--text-secondary);">Toggle crisis triggers to observe how simultaneous shocks open the &gt;72-hour decision-latency window</div>
+              </div>
+              <div class="flex flex-wrap gap-1.5" id="trigger-toggle-btns">
+                <button type="button" class="interactive-btn is-active" data-trigger="domestic" aria-pressed="true">Domestic Trigger</button>
+                <button type="button" class="interactive-btn is-active" data-trigger="diversion" aria-pressed="true">Geopolitical Diversion</button>
+                <button type="button" class="interactive-btn is-active" data-trigger="economic" aria-pressed="true">Economic Shock</button>
+              </div>
+            </div>
+
+            <div class="p-3 sm:p-4">
+              <svg id="svg-trigger-arch" class="dossier-svg rounded border" style="border-color: var(--border-hairline);" viewBox="0 0 820 445" role="img" aria-label="Compounding Crisis Scenario Flowchart">
+                <defs>
+                  <pattern id="grid-pattern-2" width="32" height="32" patternUnits="userSpaceOnUse">
+                    <path d="M 32 0 L 0 0 0 32" fill="none" stroke="var(--svg-grid)" stroke-width="1"/>
+                  </pattern>
+                  <marker id="trig-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#e04f47"/>
+                  </marker>
+                  <marker id="trig-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#e2a43b"/>
+                  </marker>
+                </defs>
+
+                <rect width="820" height="445" fill="url(#grid-pattern-2)"/>
+
+                <!-- Trigger 1: Domestic Trigger -->
+                <g id="trig-node-domestic" class="svg-node-interactive">
+                  <rect x="24" y="24" width="236" height="92" rx="6" fill="var(--svg-card)" stroke="#e04f47" stroke-width="2"/>
+                  <text x="40" y="48" fill="#e04f47" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">[DOMESTIC TRIGGER]</text>
+                  <text x="40" y="72" fill="var(--text-primary)" font-family="Newsreader, serif" font-size="15" font-weight="600">U.S. Disputed Election /</text>
+                  <text x="40" y="92" fill="var(--text-primary)" font-family="Newsreader, serif" font-size="15" font-weight="600">Constitutional Deadlock</text>
+                  <path id="trig-path-domestic" d="M 142,116 L 270,170" fill="none" stroke="#e04f47" stroke-width="2.5" marker-end="url(#trig-arrow-red)"/>
+                </g>
+
+                <!-- Trigger 2: Geopolitical Diversion -->
+                <g id="trig-node-diversion" class="svg-node-interactive">
+                  <rect x="292" y="24" width="236" height="92" rx="6" fill="var(--svg-card)" stroke="#e2a43b" stroke-width="2"/>
+                  <text x="308" y="48" fill="#e2a43b" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">[GEOPOLITICAL DIVERSION]</text>
+                  <text x="308" y="72" fill="var(--text-primary)" font-family="Newsreader, serif" font-size="15" font-weight="600">Simultaneous Escalation in</text>
+                  <text x="308" y="92" fill="var(--text-primary)" font-family="Newsreader, serif" font-size="15" font-weight="600">Europe / Persian Gulf War</text>
+                  <path id="trig-path-diversion" d="M 410,116 L 410,168" fill="none" stroke="#e2a43b" stroke-width="2.5" marker-end="url(#trig-arrow-amber)"/>
+                </g>
+
+                <!-- Trigger 3: Economic Shock -->
+                <g id="trig-node-economic" class="svg-node-interactive">
+                  <rect x="560" y="24" width="236" height="92" rx="6" fill="var(--svg-card)" stroke="#58b8d0" stroke-width="2"/>
+                  <text x="576" y="48" fill="#58b8d0" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">[ECONOMIC SHOCK]</text>
+                  <text x="576" y="72" fill="var(--text-primary)" font-family="Newsreader, serif" font-size="15" font-weight="600">Global Stagflation /</text>
+                  <text x="576" y="92" fill="var(--text-primary)" font-family="Newsreader, serif" font-size="15" font-weight="600">Sovereign Debt Crisis</text>
+                  <path id="trig-path-economic" d="M 678,116 L 550,170" fill="none" stroke="#58b8d0" stroke-width="2.5" marker-end="url(#trig-arrow-red)"/>
+                </g>
+
+                <!-- THE WINDOW -->
+                <g id="trig-window-bar">
+                  <rect x="70" y="176" width="680" height="58" rx="6" fill="#e04f47" fill-opacity="0.16" stroke="#e04f47" stroke-width="2.5"/>
+                  <text x="410" y="201" text-anchor="middle" fill="#e04f47" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" letter-spacing="1.5">CONVERGENCE THRESHOLD REACHED</text>
+                  <text id="trig-window-text" x="410" y="222" text-anchor="middle" fill="var(--text-primary)" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700">THE WINDOW: Strategic Decision-Making Latency &gt; 72 Hours</text>
+                </g>
+
+                <!-- Downward Execution Arrow -->
+                <path d="M 410,234 L 410,272" fill="none" stroke="#e04f47" stroke-width="3" marker-end="url(#trig-arrow-red)"/>
+
+                <!-- Action Block -->
+                <g id="trig-action-box">
+                  <rect x="110" y="280" width="600" height="142" rx="6" fill="var(--svg-card)" stroke="#e2a43b" stroke-width="2"/>
+                  <text x="132" y="306" fill="#e2a43b" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700">[ACTION: QUARANTINE / AIR-MARITIME ISOLATION OF TAIWAN]</text>
+                  <line x1="132" y1="316" x2="688" y2="316" stroke="var(--border-hairline)"/>
+                  <text x="132" y="339" fill="var(--text-primary)" font-family="Source Sans 3, sans-serif" font-size="14">&bull; Framed as internal customs enforcement, not invasion</text>
+                  <text x="132" y="361" fill="var(--text-primary)" font-family="Source Sans 3, sans-serif" font-size="14">&bull; Enforced via Coast Guard, Maritime Militia, and Drones</text>
+                  <text x="132" y="383" fill="var(--text-primary)" font-family="Source Sans 3, sans-serif" font-size="14">&bull; Marine insurance voided; energy imports halted within 7 days</text>
+                  <text x="132" y="405" fill="var(--text-primary)" font-family="Source Sans 3, sans-serif" font-size="14">&bull; Western allies split on kinetic intervention vs. risk of WWIII</text>
+                </g>
+              </svg>
+
+              <div id="trigger-status-banner" class="mt-3 p-3 rounded border font-mono-meta text-xs flex flex-wrap items-center justify-between gap-2"
+                   style="background-color: var(--bg-elevated); border-color: var(--border-strong); color: var(--text-primary);">
+                <span>Active Convergence: <strong id="trig-active-count" style="color: var(--accent-crimson);">3 / 3 Triggers Active</strong></span>
+                <span id="trig-latency-readout" style="color: var(--accent-amber);">Status: FULL WINDOW OPEN (&gt;72h Decision Paralysis)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 6 -->
+          <h2 id="sec-6-takeaways">6. Strategic Takeaways</h2>
+
+          <ol class="space-y-4">
+            <li class="vector-card">
+              <strong>Ring-Fencing is an Information &amp; Attrition Problem, Not a Hull-per-Kilometer Problem:</strong> Spreading 120&ndash;150 ships across key corridors creates an overlapping sensor net. Armed with thousands of loitering drones and backed by mainland ballistic missile cover, China can choke the island&rsquo;s commercial lifeline without firing a single torpedo.
+            </li>
+            <li class="vector-card">
+              <strong>The Peacetime Dividend is Gone:</strong> The baseline assumptions that allowed Western nations to thrive from 1991 to 2016 have closed permanently.
+            </li>
+            <li class="vector-card">
+              <strong>The Window of Maximum Danger:</strong> The danger zone opens whenever an acute domestic crisis in the U.S. coincides with a secondary regional escalation and Western munition exhaustion, leaving no bandwidth to run an escalation cycle in the Western Pacific.
+            </li>
+          </ol>
+
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Floating Section Pill -->
+  <button id="mobile-toc-pill"
+          type="button"
+          class="mobile-toc-pill"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="mobile-toc-sheet">
+    <span>Sections</span>
+    <span id="mobile-toc-progress" style="color: var(--accent-amber);">1/6</span>
+  </button>
+
+  <div id="mobile-toc-backdrop" class="bottom-sheet-backdrop" aria-hidden="true"></div>
+  <div id="mobile-toc-sheet"
+       class="bottom-sheet-panel"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="mobile-toc-heading"
+       aria-hidden="true">
+    <div class="px-5 py-3.5 border-b flex items-center justify-between gap-3" style="border-color: var(--border-hairline);">
+      <div>
+        <div id="mobile-toc-heading" class="font-mono-meta text-xs uppercase tracking-wider font-semibold" style="color: var(--accent-amber);">
+          Dossier Sections
+        </div>
+        <div id="mobile-sheet-meta" class="font-mono-meta text-[11px]" style="color: var(--text-muted);">&mdash;</div>
+      </div>
+      <button id="mobile-toc-close"
+              type="button"
+              class="utility-btn"
+              aria-label="Close sections menu">Close</button>
+    </div>
+    <nav id="mobile-toc-list" class="p-3 overflow-y-auto space-y-1"></nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- 1. Theme Toggle ---
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      var themeLabel = document.getElementById('theme-label');
+
+      function applyThemeUI(theme) {
+        var isLight = theme === 'light';
+        htmlEl.setAttribute('data-theme', theme);
+        if (themeBtn) themeBtn.setAttribute('aria-pressed', String(isLight));
+        if (themeIcon) themeIcon.textContent = isLight ? '☾' : '☀';
+        if (themeLabel) themeLabel.textContent = isLight ? 'Charcoal' : 'Daylight';
+      }
+
+      applyThemeUI(htmlEl.getAttribute('data-theme') || 'dark');
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          applyThemeUI(next);
+          try { localStorage.setItem('wwsutru_broadsheet_theme', next); } catch (e) {}
+        });
+      }
+
+      // --- 2. Reading Time & Word Count ---
+      var articleEl = document.getElementById('article-content');
+      var readingTimeEl = document.getElementById('meta-reading-time');
+      var wordCountEl = document.getElementById('meta-word-count');
+      var mobileSheetMeta = document.getElementById('mobile-sheet-meta');
+
+      if (articleEl) {
+        var rawText = (articleEl.innerText || articleEl.textContent || '').trim();
+        var words = rawText ? rawText.split(/\s+/).length : 0;
+        var minutes = Math.max(1, Math.ceil(words / 225));
+        var timeStr = minutes + ' min read';
+        var wordStr = words.toLocaleString() + ' words';
+        if (readingTimeEl) readingTimeEl.textContent = timeStr;
+        if (wordCountEl) wordCountEl.textContent = wordStr;
+        if (mobileSheetMeta) mobileSheetMeta.textContent = timeStr + ' · ' + wordStr;
+      }
+
+      // --- 3. Desktop ToC & Mobile Bottom Sheet ---
+      var desktopToc = document.getElementById('desktop-toc');
+      var desktopRail = document.getElementById('desktop-toc-rail');
+      var mobileTocList = document.getElementById('mobile-toc-list');
+      var mobileProgressPill = document.getElementById('mobile-toc-progress');
+      var mobilePillBtn = document.getElementById('mobile-toc-pill');
+      var headings = articleEl ? Array.prototype.slice.call(articleEl.querySelectorAll('h2, h3')) : [];
+      var h2List = headings.filter(function (h) { return h.tagName === 'H2'; });
+
+      function slugify(text, idx) {
+        var base = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        return base || 'section-' + idx;
+      }
+
+      var sheetBackdrop = document.getElementById('mobile-toc-backdrop');
+      var sheetPanel = document.getElementById('mobile-toc-sheet');
+      var sheetCloseBtn = document.getElementById('mobile-toc-close');
+
+      function openBottomSheet() {
+        if (!sheetBackdrop || !sheetPanel) return;
+        sheetBackdrop.classList.add('is-open');
+        sheetPanel.classList.add('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'false');
+        sheetPanel.setAttribute('aria-hidden', 'false');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'true');
+        if (sheetCloseBtn) sheetCloseBtn.focus();
+      }
+
+      function closeBottomSheet() {
+        if (!sheetBackdrop || !sheetPanel) return;
+        sheetBackdrop.classList.remove('is-open');
+        sheetPanel.classList.remove('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'true');
+        sheetPanel.setAttribute('aria-hidden', 'true');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (headings.length === 0) {
+        if (desktopRail) desktopRail.style.display = 'none';
+        if (mobilePillBtn) mobilePillBtn.style.display = 'none';
+      } else {
+        headings.forEach(function (heading, idx) {
+          if (!heading.id) heading.id = slugify(heading.textContent, idx + 1) + '-' + (idx + 1);
+          var isSub = heading.tagName === 'H3';
+
+          if (desktopToc) {
+            var dLink = document.createElement('a');
+            dLink.href = '#' + heading.id;
+            dLink.textContent = heading.textContent.trim();
+            dLink.className = 'toc-link' + (isSub ? ' is-sub' : '');
+            dLink.setAttribute('data-toc-target', heading.id);
+            desktopToc.appendChild(dLink);
+          }
+
+          if (mobileTocList) {
+            var mLink = document.createElement('a');
+            mLink.href = '#' + heading.id;
+            mLink.textContent = heading.textContent.trim();
+            mLink.className = 'block py-2.5 px-3 rounded text-sm transition-colors ' + (isSub ? 'pl-7 opacity-85' : 'font-semibold');
+            mLink.style.color = 'var(--text-primary)';
+            mLink.setAttribute('data-toc-target', heading.id);
+            mLink.addEventListener('click', function () { closeBottomSheet(); });
+            mobileTocList.appendChild(mLink);
+          }
+        });
+      }
+
+      var progressBar = document.getElementById('reading-progress');
+      var desktopLinks = desktopToc ? Array.prototype.slice.call(desktopToc.querySelectorAll('[data-toc-target]')) : [];
+
+      function updateScrollState() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(2) + '%';
+
+        var activeId = headings.length ? headings[0].id : null;
+        var offset = 120;
+        for (var i = 0; i < headings.length; i++) {
+          if (headings[i].getBoundingClientRect().top <= offset) {
+            activeId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+
+        desktopLinks.forEach(function (link) {
+          var isActive = link.getAttribute('data-toc-target') === activeId;
+          link.classList.toggle('is-active', isActive);
+        });
+
+        if (mobileProgressPill && h2List.length) {
+          var currentH2 = 1;
+          for (var j = 0; j < h2List.length; j++) {
+            if (h2List[j].getBoundingClientRect().top <= offset + 20) {
+              currentH2 = j + 1;
+            }
+          }
+          mobileProgressPill.textContent = currentH2 + '/' + h2List.length;
+        }
+      }
+
+      var scrollTicking = false;
+      window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(function () {
+            updateScrollState();
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      }, { passive: true });
+      updateScrollState();
+
+      if (mobilePillBtn) mobilePillBtn.addEventListener('click', openBottomSheet);
+      if (sheetCloseBtn) sheetCloseBtn.addEventListener('click', closeBottomSheet);
+      if (sheetBackdrop) sheetBackdrop.addEventListener('click', closeBottomSheet);
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && sheetPanel && sheetPanel.classList.contains('is-open')) {
+          closeBottomSheet();
+          if (mobilePillBtn) mobilePillBtn.focus();
+        }
+      });
+
+      // --- 4. Peacetime Ideals Comparison Toggle ---
+      var idealModeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-ideal-mode]'));
+      var idealBaselineEls = Array.prototype.slice.call(document.querySelectorAll('.ideal-baseline'));
+      idealModeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-ideal-mode');
+          idealModeBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          idealBaselineEls.forEach(function (el) {
+            el.style.display = mode === 'fracture' ? 'none' : 'block';
+          });
+        });
+      });
+
+      // --- 5. Interactive Disruption Matrix Data, SVG Radar & Sortable Table ---
+      var nationsData = [
+        { nation: 'United States', ic: 84, fs: 78, mb: 82, ev: 42, sb: 88, composite: 74.8, failure: 'Political polarization, naval capacity bottleneck, 3-front commitment' },
+        { nation: 'Germany', ic: 72, fs: 64, mb: 86, ev: 85, sb: 68, composite: 75.0, failure: 'Industrial deindustrialization, military under-readiness, energy cost shock' },
+        { nation: 'United Kingdom', ic: 70, fs: 82, mb: 84, ev: 60, sb: 72, composite: 73.6, failure: 'Exhausted standing forces, sovereign fiscal squeeze, infrastructure decay' },
+        { nation: 'France', ic: 88, fs: 85, mb: 70, ev: 55, sb: 76, composite: 74.8, failure: 'Ungovernable parliament, debt-ceiling crisis, loss of African sphere' },
+        { nation: 'Canada', ic: 65, fs: 68, mb: 88, ev: 45, sb: 62, composite: 65.6, failure: 'Severe military underinvestment, housing/social strain, Arctic exposure' },
+        { nation: 'Australia', ic: 42, fs: 54, mb: 76, ev: 68, sb: 78, composite: 63.6, failure: 'High trade-link vulnerability, massive geographical footprint, delayed subs' },
+        { nation: 'Japan', ic: 35, fs: 82, mb: 62, ev: 84, sb: 74, composite: 67.4, failure: 'Demographic collapse, 100% sea-lane import dependence, missile defense limits' }
+      ];
+
+      var selectedNation = 'United States';
+      var nationPillsContainer = document.getElementById('nation-selector-pills');
+      var radarSvg = document.getElementById('svg-disruption-radar');
+      var barsSvg = document.getElementById('svg-composite-bars');
+      var spotlightEl = document.getElementById('nation-spotlight-card');
+
+      function renderNationPills() {
+        if (!nationPillsContainer) return;
+        nationPillsContainer.innerHTML = '';
+        nationsData.forEach(function (d) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'interactive-btn' + (d.nation === selectedNation ? ' is-active' : '');
+          btn.textContent = d.nation === 'United States' ? 'USA' : (d.nation === 'United Kingdom' ? 'UK' : d.nation);
+          btn.setAttribute('aria-pressed', String(d.nation === selectedNation));
+          btn.addEventListener('click', function () {
+            selectedNation = d.nation;
+            updateMatrixVisuals();
+          });
+          nationPillsContainer.appendChild(btn);
+        });
+      }
+
+      function renderRadar(entry) {
+        if (!radarSvg || !entry) return;
+        var cx = 190, cy = 158, r = 104;
+        var keys = [
+          { key: 'ic', label: 'IC (Cohesion)' },
+          { key: 'fs', label: 'FS (Fiscal)' },
+          { key: 'mb', label: 'MB (Military)' },
+          { key: 'ev', label: 'EV (Energy)' },
+          { key: 'sb', label: 'SB (Bandwidth)' }
+        ];
+        var svgParts = [];
+        [25, 50, 75, 100].forEach(function (ring) {
+          var rr = (r * ring) / 100;
+          var pts = keys.map(function (_, i) {
+            var ang = (-Math.PI / 2) + (i * 2 * Math.PI / 5);
+            return (cx + rr * Math.cos(ang)).toFixed(1) + ',' + (cy + rr * Math.sin(ang)).toFixed(1);
+          }).join(' ');
+          svgParts.push('<polygon points="' + pts + '" fill="none" stroke="var(--border-hairline)" stroke-width="1"/>');
+          svgParts.push('<text x="' + (cx + 4) + '" y="' + (cy - rr + 10) + '" fill="var(--text-muted)" font-family="IBM Plex Mono, monospace" font-size="9">' + ring + '</text>');
+        });
+
+        keys.forEach(function (k, i) {
+          var ang = (-Math.PI / 2) + (i * 2 * Math.PI / 5);
+          var x2 = cx + r * Math.cos(ang);
+          var y2 = cy + r * Math.sin(ang);
+          var lx = cx + (r + 24) * Math.cos(ang);
+          var ly = cy + (r + 18) * Math.sin(ang);
+          var anchor = Math.cos(ang) > 0.25 ? 'start' : (Math.cos(ang) < -0.25 ? 'end' : 'middle');
+          svgParts.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="var(--border-hairline)" stroke-width="1"/>');
+          svgParts.push('<text x="' + lx.toFixed(1) + '" y="' + (ly + 3).toFixed(1) + '" text-anchor="' + anchor + '" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">' + k.label + '</text>');
+        });
+
+        var valPts = keys.map(function (k, i) {
+          var val = entry[k.key];
+          var rr = (r * val) / 100;
+          var ang = (-Math.PI / 2) + (i * 2 * Math.PI / 5);
+          return (cx + rr * Math.cos(ang)).toFixed(1) + ',' + (cy + rr * Math.sin(ang)).toFixed(1);
+        }).join(' ');
+
+        svgParts.push('<polygon points="' + valPts + '" fill="rgba(224, 79, 71, 0.24)" stroke="#e04f47" stroke-width="2.2"/>');
+
+        keys.forEach(function (k, i) {
+          var val = entry[k.key];
+          var rr = (r * val) / 100;
+          var ang = (-Math.PI / 2) + (i * 2 * Math.PI / 5);
+          var px = cx + rr * Math.cos(ang);
+          var py = cy + rr * Math.sin(ang);
+          svgParts.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="4" fill="#e2a43b" stroke="#111215" stroke-width="1"/>');
+        });
+
+        svgParts.push('<text x="16" y="24" fill="var(--text-primary)" font-family="Newsreader, serif" font-size="16" font-weight="700">' + entry.nation + '</text>');
+        svgParts.push('<text x="364" y="24" text-anchor="end" fill="#e04f47" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700">Index: ' + entry.composite.toFixed(1) + ' / 100</text>');
+        radarSvg.innerHTML = svgParts.join('');
+      }
+
+      function renderSpotlight(entry) {
+        if (!spotlightEl || !entry) return;
+        var rows = [
+          { name: 'Internal Cohesion (IC)', val: entry.ic },
+          { name: 'Fiscal & Debt Stress (FS)', val: entry.fs },
+          { name: 'Military Overstretch (MB)', val: entry.mb },
+          { name: 'Energy & Supply (EV)', val: entry.ev },
+          { name: 'Bandwidth Saturation (SB)', val: entry.sb }
+        ];
+        var barsHtml = rows.map(function (r) {
+          var col = r.val >= 80 ? 'var(--accent-crimson)' : (r.val >= 60 ? 'var(--accent-amber)' : 'var(--accent-cyan)');
+          return (
+            '<div>' +
+              '<div class="flex justify-between font-mono-meta text-[11px] mb-1">' +
+                '<span style="color: var(--text-secondary);">' + r.name + '</span>' +
+                '<span style="color: ' + col + '; font-weight: 600;">' + r.val + '</span>' +
+              '</div>' +
+              '<div class="h-2 rounded-full overflow-hidden" style="background-color: var(--bg-paper); border: 1px solid var(--border-hairline);">' +
+                '<div class="h-full" style="width: ' + r.val + '%; background-color: ' + col + ';"></div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        spotlightEl.innerHTML =
+          '<div class="flex items-baseline justify-between gap-2">' +
+            '<h4 class="font-editorial text-xl font-bold m-0">' + entry.nation + '</h4>' +
+            '<span class="score-pill score-crit">Composite ' + entry.composite.toFixed(1) + '</span>' +
+          '</div>' +
+          '<div class="space-y-2">' + barsHtml + '</div>' +
+          '<div class="p-2.5 rounded border text-xs" style="background-color: var(--bg-elevated); border-color: var(--border-hairline);">' +
+            '<span class="font-mono-meta text-[10px] uppercase tracking-wider block mb-0.5" style="color: var(--accent-amber);">Primary Failure Vector</span>' +
+            '<span style="color: var(--text-primary);">' + entry.failure + '</span>' +
+          '</div>';
+      }
+
+      function renderCompositeBars() {
+        if (!barsSvg) return;
+        var sorted = nationsData.slice().sort(function (a, b) { return b.composite - a.composite; });
+        var parts = [];
+        sorted.forEach(function (d, idx) {
+          var y = 16 + idx * 30;
+          var isSel = d.nation === selectedNation;
+          var w = (d.composite / 100) * 430;
+          var fill = isSel ? '#e04f47' : '#e2a43b';
+          parts.push('<g class="svg-node-interactive" data-bar-nation="' + d.nation + '">');
+          parts.push('<text x="14" y="' + (y + 15) + '" fill="' + (isSel ? 'var(--text-primary)' : 'var(--text-secondary)') + '" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="' + (isSel ? '700' : '500') + '">' + d.nation + '</text>');
+          parts.push('<rect x="148" y="' + y + '" width="430" height="20" rx="3" fill="var(--bg-elevated)" stroke="var(--border-hairline)"/>');
+          parts.push('<rect x="148" y="' + y + '" width="' + w.toFixed(1) + '" height="20" rx="3" fill="' + fill + '" opacity="' + (isSel ? '1' : '0.68') + '"/>');
+          parts.push('<text x="' + (156 + w).toFixed(1) + '" y="' + (y + 14) + '" fill="var(--text-primary)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">' + d.composite.toFixed(1) + '</text>');
+          parts.push('</g>');
+        });
+        barsSvg.innerHTML = parts.join('');
+        Array.prototype.slice.call(barsSvg.querySelectorAll('[data-bar-nation]')).forEach(function (g) {
+          g.addEventListener('click', function () {
+            selectedNation = g.getAttribute('data-bar-nation');
+            updateMatrixVisuals();
+          });
+        });
+      }
+
+      function syncTableSelection() {
+        var tbody = document.getElementById('disruption-tbody');
+        if (!tbody) return;
+        Array.prototype.slice.call(tbody.querySelectorAll('tr')).forEach(function (tr) {
+          tr.classList.toggle('is-row-selected', tr.getAttribute('data-nation') === selectedNation);
+        });
+      }
+
+      function updateMatrixVisuals() {
+        var entry = nationsData.filter(function (d) { return d.nation === selectedNation; })[0] || nationsData[0];
+        renderNationPills();
+        renderRadar(entry);
+        renderSpotlight(entry);
+        renderCompositeBars();
+        syncTableSelection();
+      }
+
+      // Table Sorting & Filtering & Row Click
+      var tbodyEl = document.getElementById('disruption-tbody');
+      var sortBtns = Array.prototype.slice.call(document.querySelectorAll('#disruption-table thead th button'));
+      var currentSort = { key: 'composite', asc: false };
+
+      function getRowVal(tr, key) {
+        var n = tr.getAttribute('data-nation');
+        var item = nationsData.filter(function (d) { return d.nation === n; })[0];
+        return item ? item[key] : '';
+      }
+
+      sortBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-sort');
+          if (currentSort.key === key) {
+            currentSort.asc = !currentSort.asc;
+          } else {
+            currentSort.key = key;
+            currentSort.asc = key === 'nation';
+          }
+          sortBtns.forEach(function (b) {
+            var ind = b.querySelector('.sort-ind');
+            if (ind) ind.textContent = b === btn ? (currentSort.asc ? '↑' : '↓') : '';
+          });
+          if (!tbodyEl) return;
+          var rows = Array.prototype.slice.call(tbodyEl.querySelectorAll('tr'));
+          rows.sort(function (a, b) {
+            var va = getRowVal(a, key);
+            var vb = getRowVal(b, key);
+            if (typeof va === 'number' && typeof vb === 'number') {
+              return currentSort.asc ? va - vb : vb - va;
+            }
+            return currentSort.asc ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va));
+          });
+          rows.forEach(function (r) { tbodyEl.appendChild(r); });
+        });
+      });
+
+      if (tbodyEl) {
+        Array.prototype.slice.call(tbodyEl.querySelectorAll('tr')).forEach(function (tr) {
+          tr.addEventListener('click', function () {
+            selectedNation = tr.getAttribute('data-nation');
+            updateMatrixVisuals();
+          });
+        });
+      }
+
+      var searchInput = document.getElementById('matrix-search');
+      if (searchInput && tbodyEl) {
+        searchInput.addEventListener('input', function () {
+          var q = searchInput.value.trim().toLowerCase();
+          Array.prototype.slice.call(tbodyEl.querySelectorAll('tr')).forEach(function (tr) {
+            var txt = tr.textContent.toLowerCase();
+            tr.style.display = (!q || txt.indexOf(q) !== -1) ? '' : 'none';
+          });
+        });
+      }
+
+      var tableToggleBtn = document.querySelector('#disruption-table-shell .table-mode-toggle');
+      var tableShell = document.getElementById('disruption-table-shell');
+      if (tableToggleBtn && tableShell) {
+        tableToggleBtn.addEventListener('click', function () {
+          var stacked = tableShell.classList.toggle('is-stacked');
+          tableToggleBtn.setAttribute('aria-pressed', String(stacked));
+          tableToggleBtn.textContent = stacked ? 'Table View' : 'Stack Rows';
+        });
+      }
+
+      updateMatrixVisuals();
+
+      // --- 6. Interactive Ring-Fencing Layer Highlighter ---
+      var ringFilterBtns = Array.prototype.slice.call(document.querySelectorAll('[data-ring]'));
+      var ringSvgLayers = Array.prototype.slice.call(document.querySelectorAll('[data-ring-layer]'));
+      var ringCards = Array.prototype.slice.call(document.querySelectorAll('[data-ring-card]'));
+
+      function selectRingLayer(layer) {
+        ringFilterBtns.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-ring') === layer); });
+        ringSvgLayers.forEach(function (g) {
+          var match = layer === 'all' || g.getAttribute('data-ring-layer') === layer;
+          g.style.opacity = match ? '1' : '0.18';
+        });
+        ringCards.forEach(function (c) {
+          var match = layer !== 'all' && c.getAttribute('data-ring-card') === layer;
+          c.classList.toggle('is-selected', match);
+        });
+      }
+
+      ringFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () { selectRingLayer(btn.getAttribute('data-ring')); });
+      });
+      ringSvgLayers.forEach(function (g) {
+        g.addEventListener('click', function () { selectRingLayer(g.getAttribute('data-ring-layer')); });
+      });
+      ringCards.forEach(function (c) {
+        c.addEventListener('click', function () { selectRingLayer(c.getAttribute('data-ring-card')); });
+      });
+
+      // --- 7. Interactive Radar Overlap Explorer ---
+      var vesselSlider = document.getElementById('vessel-slider');
+      var vesselCountVal = document.getElementById('vessel-count-val');
+      var calcSpacingKm = document.getElementById('calc-spacing-km');
+      var calcSpacingNm = document.getElementById('calc-spacing-nm');
+      var calcRadarCov = document.getElementById('calc-radar-cov');
+      var radarFenceSvg = document.getElementById('svg-radar-fence');
+
+      function renderRadarFence(vessels) {
+        var spacingKm = 1500 / vessels;
+        var spacingNm = spacingKm / 1.852;
+        var coveragePct = Math.round((37.04 / spacingKm) * 100); // 20 NM radar diameter ~37 km
+        if (vesselCountVal) vesselCountVal.textContent = vessels;
+        if (calcSpacingKm) calcSpacingKm.textContent = spacingKm.toFixed(1) + ' km';
+        if (calcSpacingNm) calcSpacingNm.textContent = spacingNm.toFixed(1) + ' NM';
+        if (calcRadarCov) calcRadarCov.textContent = coveragePct + '% Fence';
+
+        if (!radarFenceSvg) return;
+        var countShown = Math.min(12, Math.max(4, Math.round(vessels / 15)));
+        var stepX = 560 / (countShown - 1);
+        var radarPxRadius = Math.max(44, Math.min(120, (20 / spacingNm) * (stepX / 2) * 1.15));
+        var parts = ['<rect width="680" height="185" fill="var(--svg-bg)"/>'];
+        parts.push('<line x1="40" y1="95" x2="640" y2="95" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="4 4"/>');
+        for (var i = 0; i < countShown; i++) {
+          var sx = 60 + i * stepX;
+          parts.push('<circle cx="' + sx.toFixed(1) + '" cy="95" r="' + radarPxRadius.toFixed(1) + '" fill="rgba(88, 184, 208, 0.12)" stroke="#58b8d0" stroke-width="1.2" stroke-dasharray="3 3"/>');
+          parts.push('<rect x="' + (sx - 5).toFixed(1) + '" y="90" width="10" height="10" rx="2" fill="#e2a43b"/>');
+        }
+        parts.push('<text x="20" y="24" fill="var(--text-primary)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">RADAR OVERLAP SIMULATION (' + vessels + ' VESSELS ALONG ~1,500 KM CORDON)</text>');
+        parts.push('<text x="20" y="170" fill="#52b788" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">Spacing: ' + spacingKm.toFixed(1) + ' km (' + spacingNm.toFixed(1) + ' NM) vs. 15–25 NM Navigation Radar Horizon</text>');
+        radarFenceSvg.innerHTML = parts.join('');
+      }
+
+      if (vesselSlider) {
+        vesselSlider.addEventListener('input', function () {
+          renderRadarFence(parseInt(vesselSlider.value, 10) || 120);
+        });
+      }
+      renderRadarFence(120);
+
+      // --- 8. Interactive Trigger Architecture Toggles ---
+      var triggersState = { domestic: true, diversion: true, economic: true };
+      var triggerBtns = Array.prototype.slice.call(document.querySelectorAll('[data-trigger]'));
+      var trigActiveCount = document.getElementById('trig-active-count');
+      var trigLatencyReadout = document.getElementById('trig-latency-readout');
+      var trigWindowBar = document.getElementById('trig-window-bar');
+      var trigActionBox = document.getElementById('trig-action-box');
+
+      function updateTriggerSvg() {
+        var active = 0;
+        ['domestic', 'diversion', 'economic'].forEach(function (key) {
+          var on = triggersState[key];
+          if (on) active++;
+          var node = document.getElementById('trig-node-' + key);
+          if (node) node.style.opacity = on ? '1' : '0.25';
+        });
+        if (trigActiveCount) trigActiveCount.textContent = active + ' / 3 Triggers Active';
+        if (active === 3) {
+          if (trigLatencyReadout) {
+            trigLatencyReadout.textContent = 'Status: FULL WINDOW OPEN (>72h Decision Paralysis)';
+            trigLatencyReadout.style.color = 'var(--accent-crimson)';
+          }
+          if (trigWindowBar) trigWindowBar.style.opacity = '1';
+          if (trigActionBox) trigActionBox.style.opacity = '1';
+        } else if (active === 2) {
+          if (trigLatencyReadout) {
+            trigLatencyReadout.textContent = 'Status: ELEVATED LATENCY (Partial Convergence)';
+            trigLatencyReadout.style.color = 'var(--accent-amber)';
+          }
+          if (trigWindowBar) trigWindowBar.style.opacity = '0.85';
+          if (trigActionBox) trigActionBox.style.opacity = '0.78';
+        } else {
+          if (trigLatencyReadout) {
+            trigLatencyReadout.textContent = 'Status: SUB-THRESHOLD (Western Bandwidth Available)';
+            trigLatencyReadout.style.color = 'var(--accent-cyan)';
+          }
+          if (trigWindowBar) trigWindowBar.style.opacity = '0.35';
+          if (trigActionBox) trigActionBox.style.opacity = '0.35';
+        }
+      }
+
+      triggerBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-trigger');
+          triggersState[key] = !triggersState[key];
+          btn.classList.toggle('is-active', triggersState[key]);
+          btn.setAttribute('aria-pressed', String(triggersState[key]));
+          updateTriggerSvg();
+        });
+      });
+
+      ['domestic', 'diversion', 'economic'].forEach(function (key) {
+        var node = document.getElementById('trig-node-' + key);
+        if (node) {
+          node.addEventListener('click', function () {
+            triggersState[key] = !triggersState[key];
+            var btn = document.querySelector('[data-trigger="' + key + '"]');
+            if (btn) {
+              btn.classList.toggle('is-active', triggersState[key]);
+              btn.setAttribute('aria-pressed', String(triggersState[key]));
+            }
+            updateTriggerSvg();
+          });
+        }
+      });
+
+      updateTriggerSvg();
+
+      // --- 9. KaTeX Render ---
+      function renderAllMath() {
+        if (typeof window.renderMathInElement === 'function') {
+          window.renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        renderAllMath();
+      } else {
+        window.addEventListener('load', renderAllMath);
+      }
+    })();
+  </script>
+</body>
+
+</html>

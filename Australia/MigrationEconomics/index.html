@@ -1,0 +1,2377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Immigration Framing &amp; Labor Economics — Counter-Propaganda &amp; Reallocation Dossier</title>
+  <meta name="description" content="Forensic dossier examining how policy failures are deflected onto immigrants, sector-by-sector labor deficits under proposed migration cuts, and Australia's white-collar reallocation model." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-surface: #0e1525;
+      --bg-elevated: #141e33;
+      --bg-card: #11192b;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-cyan: #22d3ee;
+      --accent-sky: #38bdf8;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --accent-emerald: #34d399;
+      --accent-violet: #a78bfa;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-card: 0 12px 32px -12px rgba(2, 6, 23, 0.75);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% -10%, rgba(34, 211, 238, 0.08), transparent 60%),
+        radial-gradient(ellipse 70% 45% at 85% 0%, rgba(251, 191, 36, 0.06), transparent 55%);
+    }
+
+    a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Sticky Header & Progress */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(7, 11, 20, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent-cyan);
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .back-link:hover {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent-cyan);
+      text-decoration: none;
+      transform: translateX(-2px);
+    }
+
+    .brand-tag {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan);
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(148, 163, 184, 0.12);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-amber), var(--accent-rose));
+      transition: width 0.08s linear;
+    }
+
+    /* Container & Hero */
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 4rem;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 2.25rem 1.5rem 5rem;
+      }
+    }
+
+    .hero {
+      background: linear-gradient(145deg, rgba(17, 25, 43, 0.96), rgba(11, 17, 30, 0.98));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 2.5rem;
+      }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 4.2vw, 3rem);
+      line-height: 1.15;
+      margin: 0 0 0.9rem;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 span {
+      color: var(--accent-cyan);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.96rem, 1.8vw, 1.12rem);
+      color: var(--text-secondary);
+      max-width: 860px;
+      margin: 0 0 1.5rem;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 560px) {
+      .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .kpi-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .kpi-card {
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Tab Navigation */
+    .tab-bar-wrap {
+      position: sticky;
+      top: 63px;
+      z-index: 45;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 0.65rem 0;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+    }
+
+    @media (min-width: 768px) {
+      .tab-bar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .tab-btn {
+      appearance: none;
+      min-height: 48px;
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #ffffff;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(56, 189, 248, 0.08));
+      border-color: var(--accent-cyan);
+      color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25);
+    }
+
+    .tab-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .tab-btn[aria-selected="true"] .tab-num {
+      background: rgba(34, 211, 238, 0.22);
+      color: var(--accent-cyan);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlide 0.24s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section & Card Primitives */
+    .section-block {
+      margin-bottom: 2.25rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.15rem;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent-cyan);
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.8vw, 1.95rem);
+      margin: 0 0 0.45rem;
+      color: #ffffff;
+      line-height: 1.22;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--text-secondary);
+      max-width: 820px;
+      font-size: 0.96rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 1.5rem;
+      }
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 0.55rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 820px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    /* Badges & Callouts */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+    }
+
+    .pill-cyan { background: rgba(34, 211, 238, 0.14); color: var(--accent-cyan); border: 1px solid rgba(34, 211, 238, 0.3); }
+    .pill-amber { background: rgba(251, 191, 36, 0.14); color: var(--accent-amber); border: 1px solid rgba(251, 191, 36, 0.3); }
+    .pill-rose { background: rgba(251, 113, 133, 0.14); color: var(--accent-rose); border: 1px solid rgba(251, 113, 133, 0.3); }
+    .pill-emerald { background: rgba(52, 211, 153, 0.14); color: var(--accent-emerald); border: 1px solid rgba(52, 211, 153, 0.3); }
+    .pill-violet { background: rgba(167, 139, 250, 0.14); color: var(--accent-violet); border: 1px solid rgba(167, 139, 250, 0.3); }
+
+    .callout {
+      border-left: 3px solid var(--accent-cyan);
+      background: rgba(34, 211, 238, 0.06);
+      padding: 0.95rem 1.15rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin: 1rem 0;
+    }
+
+    .callout.amber {
+      border-left-color: var(--accent-amber);
+      background: rgba(251, 191, 36, 0.07);
+    }
+
+    .callout.rose {
+      border-left-color: var(--accent-rose);
+      background: rgba(251, 113, 133, 0.07);
+    }
+
+    /* Interactive Controls */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .toggle-btn {
+      min-height: 44px;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--accent-cyan);
+      color: #fff;
+    }
+
+    .toggle-btn.active {
+      background: rgba(34, 211, 238, 0.16);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .toggle-btn.active-amber {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    .toggle-btn.active-rose {
+      background: rgba(251, 113, 133, 0.16);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+
+    .toggle-btn.active-emerald {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    /* Bait vs Reality Interactive Cards */
+    .mask-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mask-card-head {
+      padding: 1rem 1.15rem;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(20, 30, 51, 0.7);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .mask-card-body {
+      padding: 1.1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex-grow: 1;
+    }
+
+    .mask-layer {
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.9rem;
+      font-size: 0.88rem;
+      border: 1px solid transparent;
+    }
+
+    .layer-bait {
+      background: rgba(251, 191, 36, 0.08);
+      border-color: rgba(251, 191, 36, 0.25);
+    }
+
+    .layer-cover {
+      background: rgba(56, 189, 248, 0.08);
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+
+    .layer-reality {
+      background: rgba(251, 113, 133, 0.09);
+      border-color: rgba(251, 113, 133, 0.3);
+    }
+
+    .layer-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.25rem;
+    }
+
+    .reality-toggle {
+      min-height: 44px;
+      width: 100%;
+      margin-top: auto;
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px dashed rgba(251, 113, 133, 0.45);
+      background: rgba(251, 113, 133, 0.08);
+      color: var(--accent-rose);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .reality-toggle:hover {
+      background: rgba(251, 113, 133, 0.16);
+    }
+
+    .reality-toggle[aria-expanded="true"] {
+      border-style: solid;
+      background: rgba(251, 113, 133, 0.16);
+    }
+
+    /* Tables + Mobile Card Fallback */
+    .table-wrap {
+      display: none;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+    }
+
+    @media (min-width: 820px) {
+      .table-wrap {
+        display: block;
+      }
+      .mobile-cards-only {
+        display: none;
+      }
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+    }
+
+    table.data-table th {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      background: var(--bg-elevated);
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    table.data-table td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.data-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .mobile-cards-only {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .mobile-row-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    /* Filter & Search Bar */
+    .filter-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .filter-toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .search-input {
+      min-height: 44px;
+      width: 100%;
+      max-width: 360px;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+    }
+
+    /* Timeline */
+    .timeline-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    /* SVG Diagram Containers */
+    .diagram-frame {
+      background: rgba(7, 11, 20, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      overflow-x: auto;
+    }
+
+    .diagram-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Progress Meters */
+    .meter-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      overflow: hidden;
+      margin: 0.45rem 0;
+    }
+
+    .meter-bar {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Collapsible Details */
+    details.deep-dive {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.1rem;
+      margin-top: 0.9rem;
+    }
+
+    details.deep-dive summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+
+    details.deep-dive summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.deep-dive[open] summary {
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.5rem;
+    }
+
+    /* KaTeX Overflow Guard on 375px */
+    .math-box {
+      background: rgba(7, 11, 20, 0.7);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      overflow-x: auto;
+      margin: 0.7rem 0;
+    }
+
+    .katex-display {
+      margin: 0.4rem 0 !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    /* Slider styling */
+    input[type="range"].forensic-slider {
+      width: 100%;
+      accent-color: var(--accent-cyan);
+      height: 36px;
+      cursor: pointer;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 1.75rem 1rem 3rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="back-link">&larr; Back to Australia</a>
+      <div class="brand-tag">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>WWSUTRU Dossier &bull; Framing &amp; Labor Math</span>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="reading-progress"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Dossier Header -->
+    <section class="hero" aria-label="Investigation Overview">
+      <div class="hero-eyebrow">Counter-Propaganda &amp; Structural Labor Economics</div>
+      <h1>Immigration Framing &amp; <span>Labor Economics</span> Hub</h1>
+      <p class="hero-subtitle">
+        A unified investigative synthesis tracing how governments and newsrooms convert slow, expensive domestic policy failures into anti-immigration stories—and what the hard arithmetic of construction, aged care, agriculture, and white-collar oversupply actually requires if migration is cut to zero.
+      </p>
+
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <span class="kpi-value tabular" style="color: var(--accent-rose);">+16.4%</span>
+          <span class="kpi-label">National rent surge during Australia's closed-border era (Mar 2020&ndash;Jul 2022, CoreLogic) while net migration turned negative.</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value tabular" style="color: var(--accent-amber);">124k&ndash;125k</span>
+          <span class="kpi-label">Homes behind National Housing Accord schedule through Jun 2026 (354k&ndash;356k built vs. 480k target pace; 74%).</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value tabular" style="color: var(--accent-cyan);">85,000 / yr</span>
+          <span class="kpi-label">Annual physical labor vacuum under Net Zero Migration (255,000 frontline workers over a 3-year cycle).</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value tabular" style="color: var(--accent-emerald);">20.8%</span>
+          <span class="kpi-label">Share of Australia's 438,000 saturated CBD white-collar workers (91,000; 1 in 5) forced into manual shifts under zero intake.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Tab Switcher -->
+    <div class="tab-bar-wrap">
+      <nav class="tab-bar" role="tablist" aria-label="Investigation Modules">
+        <button class="tab-btn" role="tab" id="tab-btn-1" aria-selected="true" aria-controls="panel-1" data-tab="panel-1">
+          <span>Media Deflection &amp; Scapegoating</span>
+          <span class="tab-num">01</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-btn-2" aria-selected="false" aria-controls="panel-2" data-tab="panel-2">
+          <span>Workforce Deficits Under Cuts</span>
+          <span class="tab-num">02</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-btn-3" aria-selected="false" aria-controls="panel-3" data-tab="panel-3">
+          <span>White-Collar Glut &amp; Reallocation</span>
+          <span class="tab-num">03</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- =====================================================================
+         TAB 1: MEDIA DEFLECTION & SCAPEGOATING
+         ===================================================================== -->
+    <section id="panel-1" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-1">
+
+      <!-- 1.1 Core Mechanism & 20-Person Village Simulator -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-kicker">Module 1.1 &bull; Political Incentives &amp; Planning Gaps</span>
+          <h2>Why Leaders Shift Blame: Vested Interests &amp; The 20-Person Village</h2>
+          <p>
+            Deep policy reforms take years, public capital, and fights with organized lobbies—such as the multi-million-dollar ad campaigns and harsh media attacks that defeated or weakened Australia's 2010 mining profits tax and 2012 carbon pricing plan. Blaming newcomers offers a quick, visible target without touching domestic vested interests. Economic research captures an essential nuance: immigration lifts national growth, innovation, and tax income in advanced economies, yet sudden arrivals can strain local schools, shelters, and rentals when central governments fail to build homes or share tax revenue locally.
+          </p>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+            <div>
+              <h3 class="card-title" style="margin-bottom:0.15rem;">Interactive Policy Test: The 20-Person Village</h3>
+              <p style="margin:0; font-size:0.88rem; color:var(--text-muted);">Toggle between reinvestment and leadership neglect to see how identical population growth produces prosperity or scapegoating.</p>
+            </div>
+            <div class="btn-group" role="group" aria-label="Village Policy Mode">
+              <button class="toggle-btn active-emerald" id="village-btn-invest" type="button">Path A: Reinvest Surplus</button>
+              <button class="toggle-btn" id="village-btn-neglect" type="button">Path B: Neglect &amp; Blame</button>
+            </div>
+          </div>
+
+          <div class="grid-2" style="align-items:center;">
+            <div class="diagram-frame">
+              <svg id="village-svg" viewBox="0 0 520 260" role="img" aria-label="20-Person Village resource balance diagram">
+                <rect x="0" y="0" width="520" height="260" rx="12" fill="#090f1d"/>
+                <!-- Baseline Capacity -->
+                <text x="20" y="28" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">BASELINE: 20 RESIDENTS &bull; INITIAL CAPACITY: 30 UNITS (+10 SURPLUS)</text>
+                <!-- Capacity Bar -->
+                <text x="20" y="64" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" font-weight="600">Infrastructure Capacity (Water &amp; Farmland)</text>
+                <rect x="20" y="74" width="480" height="24" rx="6" fill="#1e293b"/>
+                <rect id="svg-cap-bar" x="20" y="74" width="380" height="24" rx="6" fill="#34d399"/>
+                <text id="svg-cap-text" x="30" y="90" fill="#070b14" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">40 UNITS (2nd Well + New Fields)</text>
+
+                <!-- Demand Bar -->
+                <text x="20" y="130" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" font-weight="600">Population Demand (20 Locals + 5 Newcomers = 25)</text>
+                <rect x="20" y="140" width="480" height="24" rx="6" fill="#1e293b"/>
+                <rect id="svg-dem-bar" x="20" y="140" width="240" height="24" rx="6" fill="#22d3ee"/>
+                <text id="svg-dem-text" x="30" y="156" fill="#070b14" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">25 UNITS DEMAND</text>
+
+                <!-- Outcome Box -->
+                <rect id="svg-outcome-box" x="20" y="184" width="480" height="58" rx="8" fill="rgba(52, 211, 153, 0.12)" stroke="#34d399" stroke-width="1.5"/>
+                <text id="svg-outcome-title" x="34" y="206" fill="#34d399" font-family="Inter, sans-serif" font-size="13" font-weight="700">OUTCOME: NET WEALTH EXPANSION (+15 UNIT BUFFER)</text>
+                <text id="svg-outcome-sub" x="34" y="226" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">5 newcomers add labor; surplus dug a 2nd well &amp; built housing ahead of arrival.</text>
+              </svg>
+            </div>
+
+            <div id="village-explanation" class="callout" style="margin:0; border-left-color: var(--accent-emerald); background: rgba(52, 211, 153, 0.07);">
+              <strong style="color:#fff; display:block; margin-bottom:0.35rem;">Reinvestment Path: Planning Expands Carrying Capacity</strong>
+              Starting with capacity for 30 people, the 20 residents hold a daily surplus of 10 food and water units. By reinvesting that surplus to dig a second well, clear new fields, and build houses <em>before</em> five newcomers arrive, the five new residents make the village richer through added labor. A country's capacity rises or falls with planning and investment.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.2 News Framing, Social Contagion & Evolutionary Psychology -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-kicker">Module 1.2 &bull; Media Framing &amp; Cognitive Wiring</span>
+          <h2>Framing Mechanics, Algorithmic Contagion &amp; Threat Psychology</h2>
+          <p>How television deadlines, outrage-driven social feeds, and evolved threat detectors turn structural neglect into personal hostility toward outsiders.</p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:1rem;">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem; flex-wrap:wrap;">
+              <h3 class="card-title" style="margin:0;">Iyengar's Framing Split</h3>
+              <div class="btn-group">
+                <button class="toggle-btn active-amber" id="frame-btn-epi" type="button">Episodic Frame</button>
+                <button class="toggle-btn" id="frame-btn-the" type="button">Thematic Frame</button>
+              </div>
+            </div>
+            <div id="framing-display" class="callout amber" style="margin:0 0 0.85rem;">
+              <strong style="color:#fff; display:block; margin-bottom:0.25rem;">Episodic Framing (Dominates Daily News)</strong>
+              Zooms in on one dramatic moment or individual—a crowded border crossing or a single local incident. Paired with political speech linking "immigration" to "illegal immigration," it pushes lawful planned migration out of view and leads viewers to blame individuals rather than government rules.
+            </div>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
+              <strong>2024 Caveat Study:</strong> Framing effects are not automatic. A 2024 economic-crisis news study found episodic stories lowered blame toward both citizens and politicians, while thematic stories raised political blame mainly among viewers who already held right-leaning economic views. Personal stereotypes and emotional reactions strongly mediate how any frame lands.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="pill pill-rose" style="margin-bottom:0.65rem;">PNAS Study &bull; 563,312 Posts</span>
+            <h3 class="card-title">Social Media Moral Contagion &amp; Attention Loops</h3>
+            <p style="font-size:0.92rem; color:var(--text-secondary); margin:0 0 0.75rem;">
+              Platforms profit by maximizing screen time. Analyzing <strong>563,312 social media posts</strong> on divisive political issues, researchers in <em>Proceedings of the National Academy of Sciences</em> found that adding a single <strong>moral-emotional word</strong> increased a post's sharing rate by roughly <strong>19% to 20%</strong>.
+            </p>
+            <div class="callout rose" style="margin:0;">
+              <strong>Echo-Chamber Amplification:</strong> This "moral contagion" spread mainly <em>inside</em> like-minded political bubbles rather than across opposing groups. Steady outrage keeps the brain on high alert, favoring black-and-white tribal loyalty checks where a sharp three-word slogan defeats a detailed chart on housing supply or tax sharing.
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill pill-amber" style="margin-bottom:0.55rem;">Evolutionary Detector</span>
+            <h3 class="card-title">Smoke-Alarm Bias &amp; In-Group Love</h3>
+            <p style="font-size:0.89rem; color:var(--text-secondary); margin:0;">
+              Ancestral threat detectors act like smoke alarms: missing a real danger was deadlier than a false alarm. Yet <strong>Marilynn Brewer</strong> showed <strong>in-group love</strong> comes first and can coexist peacefully with indifference or mild goodwill toward outsiders. Hostility spikes when resources appear <strong>zero-sum</strong> or society splits along a single sharp boundary (race/religion) rather than overlapping civic identities.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="pill pill-rose" style="margin-bottom:0.55rem;">Targeted Threats &amp; Care</span>
+            <h3 class="card-title">Hijacked Caregiving &amp; Gendered Threat</h3>
+            <p style="font-size:0.89rem; color:var(--text-secondary); margin:0;">
+              <strong>Tingting Ji &amp; Joshua Tybur</strong> found sharper bias against male vs. female immigrants when linked to physical violence, whereas infectious-disease framing triggered equal rejection across genders. Across <strong>43 European nations</strong>, generalized distrust of strangers predicted prejudice against multiple minorities. In <strong>Gilead &amp; Liberman (2014, <em>Psych. Science</em>)</strong>, priming family caregiving didn't alter out-group views under natural danger—but paired with an out-group threat, anti-out-group bias jumped sharply.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="pill pill-violet" style="margin-bottom:0.55rem;">Control &amp; Guilt</span>
+            <h3 class="card-title">Compensatory Control &amp; The V-Curve</h3>
+            <p style="font-size:0.89rem; color:var(--text-secondary); margin:0;">
+              Under <strong>Compensatory Control Theory</strong> (Sullivan, Landau, Rothschild), when institutions appear broken, citizens shift from trusting leaders to blaming a visible "enemy" to restore order and reduce group guilt (<strong>dual-motive scapegoating</strong>). Meanwhile, <strong>Jetten, Mols &amp; Postmes</strong> found a <strong>"V-curve"</strong>: both poorer and wealthier above-average citizens oppose immigration more than middle-income groups, driven among the affluent by nostalgia and "collective angst."
+            </p>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:1rem;">
+          <strong>Negativity Bias &amp; Welfare Chauvinism (Germany, <em>Political Behavior</em> 2024):</strong> Survey experiments testing welfare chauvinism—claiming benefits and healthcare should be saved for native-born citizens—showed that claims immigrants drain public funds hardened exclusion views among right-leaning voters via <strong>negativity bias</strong>, whereas factual statements that immigrants pay more in taxes than they take out barely shifted opinions. Overall political ideology mattered more than personal financial struggle.
+        </div>
+      </div>
+
+      <!-- 1.3 Interactive Bait vs. Cover vs. Reality Cards -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-kicker">Module 1.3 &bull; The Positive Mask Decoder</span>
+          <h2>Selling Exclusion as Care: Interactive Bait vs. Reality Cards</h2>
+          <p>
+            Because open prejudice carries high political costs, modern campaigns follow a three-step mask: <strong>(1) The Bait</strong> (a real citizen pain), <strong>(2) The Cover</strong> (a noble moral claim), and <strong>(3) The True Intent &amp; Empirical Reality</strong>. Filter or click below to strip the mask across five historical and contemporary campaigns.
+          </p>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="btn-group" id="mask-filter-group">
+            <button class="toggle-btn active" type="button" data-mask-filter="all">All 5 Campaigns</button>
+            <button class="toggle-btn" type="button" data-mask-filter="australia">Australia (3)</button>
+            <button class="toggle-btn" type="button" data-mask-filter="international">UK &amp; Europe (2)</button>
+          </div>
+          <button class="toggle-btn" id="reveal-all-masks" type="button">Reveal All Realities</button>
+        </div>
+
+        <div class="grid-2" id="mask-cards-grid"></div>
+      </div>
+
+      <!-- 1.4 Australia Case Study: 35 Years + Closed-Border Natural Experiment -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-kicker">Module 1.4 &bull; Australian Case Study</span>
+          <h2>35 Years of Shifting Targets &amp; The Closed-Border Housing Test</h2>
+          <p>Australia's target group rotated across four decades while the scapegoat mechanics stayed identical—and the 2020&ndash;2022 border closure served as an involuntary controlled experiment on housing prices.</p>
+        </div>
+
+        <div class="card" style="margin-bottom:1rem;">
+          <h3 class="card-title">Interactive Timeline: Rotating Targets in Australian Politics (1996&ndash;2026)</h3>
+          <div class="timeline-pills" id="aus-timeline-btns">
+            <button class="toggle-btn active" type="button" data-year="1996">1996 &bull; One Nation</button>
+            <button class="toggle-btn" type="button" data-year="2001">2001 &bull; MV Tampa</button>
+            <button class="toggle-btn" type="button" data-year="2005">2005 &bull; Cronulla</button>
+            <button class="toggle-btn" type="button" data-year="2013">2013 &bull; Stop the Boats</button>
+            <button class="toggle-btn" type="button" data-year="2020">2020&ndash;22 &bull; Closed Borders</button>
+            <button class="toggle-btn" type="button" data-year="2026">2023&ndash;26 &bull; Housing &amp; Tax</button>
+          </div>
+          <div id="aus-timeline-detail" class="callout" style="margin:0;"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="pill pill-rose" style="margin-bottom:0.6rem;">Natural Experiment &amp; Tax Distortion</span>
+            <h3 class="card-title">What Really Drove Housing Costs &amp; Household Squeeze</h3>
+            <ul style="margin:0; padding-left:1.15rem; color:var(--text-secondary); font-size:0.91rem; display:flex; flex-direction:column; gap:0.55rem;">
+              <li><strong>Closed Borders (Mar 2020&ndash;Jul 2022):</strong> Net overseas migration turned negative for the first time since WWI. Despite a brief mid-2020 inner-city rent dip, CoreLogic shows national rents surged <strong>16.4%</strong> and detached capital city house prices climbed sharply—driven by near-zero rates, cash support, regional migration, and smaller household sizes equal to <strong>~120,000 extra homes</strong>.</li>
+              <li><strong>25 Years of Investor Tax Breaks:</strong> Over <strong>85%</strong> of negatively geared property lending went to <em>existing</em> homes rather than new construction; the Grattan Institute (Dec 2025) found the richest 20% captured nearly <strong>90%</strong> of the 50% CGT discount benefit.</li>
+              <li><strong>2026 Tax Reform &amp; Its Limits:</strong> The <em>Treasury Laws Amendment (Tax Reform No. 1) Act 2026</em> (effective July 2027) limits negative gearing to new homes and replaces the 50% CGT discount with inflation indexing and a 30% minimum tax—yet Grattan modeling warns tax reform alone trims house prices by <strong>&lt;1%</strong> because zoning and construction pace remain bottlenecks.</li>
+              <li><strong>Housing Accord Shortfall:</strong> Target of <strong>1.2M homes</strong> over 5 years from Jul 2024 (60,000/quarter). First 8 quarters to Jun 2026 (ABS): <strong>354,354 to 355,817 completions</strong> (<strong>74%</strong> of pace), leaving a <strong>124,200 to 125,646 home deficit</strong>—even as ABS NOM cooled from <strong>538,000</strong> (2022&ndash;23) to <strong>429,000</strong> (2023&ndash;24) to <strong>306,000</strong> (2024&ndash;25).</li>
+              <li><strong>Household Debt &amp; Groceries:</strong> Debt hit a record <strong>$3.33 trillion</strong> (<strong>177%</strong> of disposable income in 2025), and the ACCC (Mar 2025) found the Coles/Woolworths duopoly leverages heavy supplier bargaining power to deliver poorer consumer outcomes.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="pill pill-emerald" style="margin-bottom:0.6rem;">Empirical Balance Sheet</span>
+            <h3 class="card-title">Short-Term Rental Friction vs. Long-Term Gains</h3>
+            <p style="font-size:0.91rem; color:var(--text-secondary); margin:0 0 0.75rem;">
+              Policy evidence confirms a genuine short-term pressure point that politicians exploit: CoreLogic reports <strong>68.9%</strong> of temporary migrants aged 15+ rented in 2021—including <strong>91.6%</strong> of temporary skilled workers and <strong>83.5%</strong> of international students. Sudden post-border rebounds hit city rental markets immediately, even though newcomers rarely buy homes right away.
+            </p>
+            <div style="display:grid; grid-template-columns:1fr; gap:0.65rem;">
+              <div class="kpi-card">
+                <span class="kpi-value tabular" style="color:var(--accent-emerald); font-size:1.25rem;">+$127,000 / person</span>
+                <span class="kpi-label">Treasury projected net lifetime fiscal value added by 2018&ndash;19 permanent migrants above the wider population.</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-value tabular" style="color:var(--accent-cyan); font-size:1.25rem;">+$1.625 Trillion</span>
+                <span class="kpi-label">Productivity Commission projected GDP addition from migration by 2050.</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-value tabular" style="color:var(--accent-sky); font-size:1.25rem;">+0.53% Employment</span>
+                <span class="kpi-label">2024 OECD report: a 1 percentage point rise in migration inflows linked to a 0.53% employment rise for Australian-born workers.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.5 Global Evidence Table & Country Outcomes -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-kicker">Module 1.5 &bull; International Comparative Evidence</span>
+          <h2>Global Evidence: Fiscal Mismatches, Crime Myths &amp; Policy Backfires</h2>
+          <p>Data across the United States, United Kingdom, Hungary, and Japan expose the gap between anti-immigrant narratives and real demographic and fiscal mechanics.</p>
+        </div>
+
+        <!-- Desktop Table -->
+        <div class="table-wrap" style="margin-bottom:1rem;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Policy Area</th>
+                <th>Common Anti-Immigration Claim</th>
+                <th>Independent Empirical Evidence</th>
+                <th>Real Governance Issue Revealed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Economy &amp; Jobs</strong></td>
+                <td>Migrants take jobs and slow growth</td>
+                <td>IMF working paper: 1 pp rise in inflows lifts advanced-economy output nearly <strong>1% by year 5</strong>, with no drop in native employment (note: sudden refugee inflows into developing nations showed no measurable boost).</td>
+                <td>Weak domestic training, low business investment, and local job mismatches.</td>
+              </tr>
+              <tr>
+                <td><strong>Innovation</strong></td>
+                <td>Lower-skill migration drags down modern economies</td>
+                <td>In the US, immigrants are <strong>16%</strong> of inventors, author <strong>23%</strong> of patents, and drive <strong>32%</strong> of total innovation via teamwork spillovers.</td>
+                <td>Long visa backlogs and slow recognition of foreign skills.</td>
+              </tr>
+              <tr>
+                <td><strong>Crime &amp; Safety</strong></td>
+                <td>Outsiders raise violent crime</td>
+                <td>150 years of US data (1870&ndash;2020): immigrants are <strong>60% less likely</strong> to be imprisoned than US-born men; Texas data show lower arrest rates for legal and unauthorized migrants alike.</td>
+                <td>Dramatic episodic news focus on isolated crimes triggers threat alarms.</td>
+              </tr>
+              <tr>
+                <td><strong>Public Budgets</strong></td>
+                <td>Migrants drain national taxes</td>
+                <td>US CBO (2024&ndash;2034): boosts federal revenues <strong>$1.2T</strong> and cuts deficits <strong>$0.9T net</strong> (though "very uncertain" with minor short-term wage/price friction), while 2023 state/local budgets spent <strong>$19.3B</strong> vs. <strong>$10.1B</strong> direct taxes (<strong>$9.2B&ndash;$9.8B</strong> local shortfall).</td>
+                <td>Intergovernmental budget mismatch: national governments collect income taxes while local councils pay school and shelter bills.</td>
+              </tr>
+              <tr>
+                <td><strong>Public Services &amp; Aging</strong></td>
+                <td>Blocking migration protects national services</td>
+                <td>Post-Brexit EU NHS nurses fell <strong>28%</strong> (2016&ndash;2021); Japan's foreign workforce hit <strong>2,571,037</strong> in Oct 2025 (2x 2019) despite strict citizenship rules.</td>
+                <td>Aging workforces and chronic underfunding in health and care.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Card Fallback -->
+        <div class="mobile-cards-only" style="margin-bottom:1rem;">
+          <div class="mobile-row-card">
+            <span class="pill pill-cyan">Economy &amp; Jobs</span>
+            <div><strong>Claim:</strong> Migrants take jobs &amp; slow growth.</div>
+            <div><strong>Evidence:</strong> IMF: +1 pp inflow lifts advanced-economy output ~1% by year 5, no native job loss (no measurable boost in developing-nation refugee surges).</div>
+            <div style="color:var(--text-muted); font-size:0.85rem;"><strong>Root Failure:</strong> Weak domestic training &amp; low investment.</div>
+          </div>
+          <div class="mobile-row-card">
+            <span class="pill pill-cyan">Innovation</span>
+            <div><strong>Claim:</strong> Migration drags down modern economies.</div>
+            <div><strong>Evidence:</strong> US immigrants = 16% of inventors, 23% of patents, 32% of innovation via teamwork spillovers.</div>
+            <div style="color:var(--text-muted); font-size:0.85rem;"><strong>Root Failure:</strong> Visa backlogs &amp; slow skill recognition.</div>
+          </div>
+          <div class="mobile-row-card">
+            <span class="pill pill-cyan">Crime &amp; Safety</span>
+            <div><strong>Claim:</strong> Outsiders raise violent crime.</div>
+            <div><strong>Evidence:</strong> 1870&ndash;2020 US data: 60% lower imprisonment; Texas data shows lower arrest rates for legal &amp; unauthorized migrants.</div>
+            <div style="color:var(--text-muted); font-size:0.85rem;"><strong>Root Failure:</strong> Episodic headlines trigger threat alarms.</div>
+          </div>
+          <div class="mobile-row-card">
+            <span class="pill pill-amber">Public Budgets</span>
+            <div><strong>Claim:</strong> Migrants drain national taxes.</div>
+            <div><strong>Evidence:</strong> US CBO: +$1.2T federal revenue / -$0.9T net deficit (2024&ndash;2034), vs. $19.3B local spend &amp; $10.1B local tax in 2023 ($9.2B&ndash;$9.8B gap).</div>
+            <div style="color:var(--text-muted); font-size:0.85rem;"><strong>Root Failure:</strong> Federal revenue hoarding vs. local service bills.</div>
+          </div>
+          <div class="mobile-row-card">
+            <span class="pill pill-rose">Services &amp; Aging</span>
+            <div><strong>Claim:</strong> Blocking migration protects public services.</div>
+            <div><strong>Evidence:</strong> UK EU nurses -28% (2016&ndash;21); Japan foreign workers hit 2,571,037 (Oct 2025).</div>
+            <div style="color:var(--text-muted); font-size:0.85rem;"><strong>Root Failure:</strong> Aging demographics &amp; chronic health underfunding.</div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill pill-rose" style="margin-bottom:0.55rem;">United Kingdom &bull; Brexit Backfire</span>
+            <h3 class="card-title">Lost GDP &amp; The 906k Swing</h3>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin:0;">
+              Vote Leave promised &pound;350m/week for the NHS. Later NHS budget increases came mainly from a 2018 spending deal and COVID-19, while IFS research (cited 2026) estimates Brexit left UK GDP <strong>4% to 8% smaller</strong>—costing more in lost tax revenue than &pound;350m/week. EU NHS nurses fell <strong>28%</strong> (2016&ndash;2021), forcing non-EU health/study visas to push UK net migration to a record <strong>906,000</strong> (year to Jun 2023) before 2024 restrictions cut it to <strong>204,000</strong> (Jun 2025) and social care visas to near zero.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="pill pill-amber" style="margin-bottom:0.55rem;">Hungary &bull; Rhetoric vs. Factories</span>
+            <h3 class="card-title">Emigration &amp; Quiet Guest Workers</h3>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin:0;">
+              Despite anti-migrant campaigns and family subsidies, Hungary's population shrank nearly <strong>8%</strong> post-communism, with 2024 births hitting a record low of <strong>77,500</strong>. Over a third of the decline came from young Hungarians emigrating because local salaries could not cover city living costs. Quietly, factories imported nearly <strong>100,000 Asian</strong> and over <strong>11,000 African</strong> guest workers—creating friction between strict speeches and industrial survival.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="pill pill-cyan" style="margin-bottom:0.55rem;">Japan &bull; Demographic Arithmetic</span>
+            <h3 class="card-title">-21.4M Working-Age Collapse</h3>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin:0;">
+              Japan's working-age population is projected to fall by <strong>21.4 million</strong> between 2025 and 2050. Even after lifting female employment from <strong>56.7% to 75.3%</strong> and keeping older citizens in the workforce, severe shortages pushed Japan's foreign workforce to a record <strong>2,571,037</strong> by October 2025 (more than double 2019 levels) despite nationalist resistance to citizenship paths.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.6 Practical Remedies & Diagnostic Checklist -->
+      <div class="section-block">
+        <div class="card" style="border-color: rgba(52, 211, 153, 0.35);">
+          <span class="pill pill-emerald" style="margin-bottom:0.65rem;">Module 1.6 &bull; Policy Remedies &amp; Citizen Verification</span>
+          <h3 class="card-title">Four Diagnostic Checks to Read Past Scapegoat Framing</h3>
+          <p style="font-size:0.92rem; color:var(--text-secondary); margin:0 0 0.85rem;">
+            Real solutions require fixing the intergovernmental <strong>budget mismatch</strong> (sending dedicated federal funding for classrooms, clinics, transit, and social housing to high-growth councils), directing tax breaks toward new housing supply rather than speculation, accelerating land-use approvals, and applying four public checks:
+          </p>
+          <div class="grid-2">
+            <div class="callout" style="margin:0; border-left-color:var(--accent-emerald);"><strong>1. Check the Timeline Against Closed Borders:</strong> Did high rents or clinic delays also occur when migration stopped (2020&ndash;2022) or worsen after borders tightened?</div>
+            <div class="callout" style="margin:0; border-left-color:var(--accent-emerald);"><strong>2. Look Past Single Dramatic Stories:</strong> Notice when episodic border imagery replaces wide trends in homebuilding, wages, and tax rules.</div>
+            <div class="callout" style="margin:0; border-left-color:var(--accent-emerald);"><strong>3. Follow the Tax Money:</strong> Check whether local service strain stems from national treasuries keeping income taxes instead of funding local schools, shelters, and clinics.</div>
+            <div class="callout" style="margin:0; border-left-color:var(--accent-emerald);"><strong>4. Separate the Bait from the True Intent:</strong> Take the underlying pain seriously—expensive housing, tight budgets, safe streets—while asking if blocking newcomers builds a single home, trains a nurse, or lowers grocery bills.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 2: WORKFORCE DEFICITS UNDER MIGRATION CUTS
+         ===================================================================== -->
+    <section id="panel-2" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-2">
+
+      <!-- 2.1 ALP vs PHON Policy Frameworks -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-kicker">Module 2.1 &bull; Contraction Frameworks</span>
+          <h2>Proposed Migration Contractions: ALP Consolidation vs. One Nation Freeze</h2>
+          <p>
+            Both major contraction frameworks assume that curbing Net Overseas Migration (NOM) will either induce domestic workers into empty roles or compel automation and higher real wages. Evaluating that premise requires mapping where migrant workers actually work.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="border-top: 3px solid var(--accent-amber);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.65rem;">
+              <h3 class="card-title" style="margin:0;">Australian Labor Party (ALP)</h3>
+              <span class="pill pill-amber">NOM ~250k&ndash;260k</span>
+            </div>
+            <p style="font-size:0.9rem; color:var(--text-secondary); margin:0 0 0.7rem;">
+              Halving intake from the 2022&ndash;23 peak (policy benchmark ~528,000; ABS final figure 538,000).
+            </p>
+            <ul style="margin:0; padding-left:1.15rem; font-size:0.88rem; color:var(--text-secondary); display:flex; flex-direction:column; gap:0.35rem;">
+              <li><strong>Levers:</strong> International student enrolment caps; Temporary Skilled Migration Income Threshold (TSMIT) raised to <strong>$70,000+</strong>; heightened English requirements; crackdowns on unregulated vocational colleges.</li>
+              <li><strong>Labor Impact:</strong> Immediate contraction of casual, shift-work, and entry-level service labor (students), alongside secondary skilled-labor pipelines.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-top: 3px solid var(--accent-rose);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.65rem;">
+              <h3 class="card-title" style="margin:0;">Pauline Hanson's One Nation (PHON)</h3>
+              <span class="pill pill-rose">Zero / &le;20,000 Places</span>
+            </div>
+            <p style="font-size:0.9rem; color:var(--text-secondary); margin:0 0 0.7rem;">
+              Near-total freeze on permanent migration intake and temporary worker pipelines.
+            </p>
+            <ul style="margin:0; padding-left:1.15rem; font-size:0.88rem; color:var(--text-secondary); display:flex; flex-direction:column; gap:0.35rem;">
+              <li><strong>Levers:</strong> Freeze on permanent intake; elimination of post-study work rights; strict limits on temporary skilled &amp; humanitarian visas; isolated critical exemptions only.</li>
+              <li><strong>Labor Impact:</strong> Structural shutdown of external labor inflow across primary industries, heavy civil construction, aged care, and regional agriculture.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.2 Four Sectors Facing Critical Labor Deficits -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-kicker">Module 2.2 &bull; Frontline Bottlenecks</span>
+          <h2>Four Sectors Facing Acute Labor Vacuums</h2>
+          <p>Migrant labor in Australia is concentrated in physically demanding, shift-dependent, or regionally dispersed foundation roles.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+              <h3 class="card-title" style="margin:0;">A. The Care Economy</h3>
+              <span class="pill pill-rose">&gt;35% / ~37% Migrant</span>
+            </div>
+            <div class="meter-track"><div class="meter-bar" style="width:37%; background:var(--accent-rose);"></div></div>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin:0.5rem 0 0;">
+              Over <strong>35%</strong> of aged care staff and <strong>~37%</strong> of personal care assistants are overseas-born. CEDA projects an annual deficit of at least <strong>20,000 to 25,000 direct care workers</strong> over the decade to meet statutory care minutes. Non-standard shifts, heavy lifting, burnout, and bodily-fluid exposure caused domestic recruitment to stall even after a <strong>15%</strong> government-funded award wage rise.
+            </p>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+              <h3 class="card-title" style="margin:0;">B. Civil &amp; Residential Construction</h3>
+              <span class="pill pill-amber">~24% Migrant</span>
+            </div>
+            <div class="meter-track"><div class="meter-bar" style="width:24%; background:var(--accent-amber);"></div></div>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin:0.5rem 0 0;">
+              Roughly <strong>24%</strong> of national construction workers are overseas-born. Delivering <strong>1.2 million homes by 2029</strong> carries a projected deficit exceeding <strong>90,000 to 116,000</strong> trade and construction workers (BuildSkills Australia, HIA). Bricklaying, formwork carpentry, concreting, steel fixing, and roof tiling see domestic apprentice dropouts above <strong>50%</strong>.
+            </p>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+              <h3 class="card-title" style="margin:0;">C. Agriculture, Processing &amp; Abattoirs</h3>
+              <span class="pill pill-cyan">30%&ndash;50% Floor Labor</span>
+            </div>
+            <div class="meter-track"><div class="meter-bar" style="width:45%; background:var(--accent-cyan);"></div></div>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin:0.5rem 0 0;">
+              Relies on the Pacific Australia Labour Mobility (PALM) scheme, working holiday makers, and regional visas. In regional meat processing, overseas workers form <strong>30% to 50%</strong> of floor staff. High-cadence manual labor, temperature extremes (cold storage or direct summer sun), and rural isolation outstrip local regional populations.
+            </p>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+              <h3 class="card-title" style="margin:0;">D. Logistics, Sanitation &amp; Commercial Food</h3>
+              <span class="pill pill-violet">00:00&ndash;06:00 Buffer</span>
+            </div>
+            <div class="meter-track"><div class="meter-bar" style="width:40%; background:var(--accent-violet);"></div></div>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin:0.5rem 0 0;">
+              Student visa holders and temporary graduates serve as the core staffing buffer for night-shift distribution hubs (<strong>00:00 to 06:00</strong>), commercial cleaning, kitchen hands, and line cooks—roles marked by anti-social hours, low social prestige, and flat career ladders.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.3 SVG Diagram 1: Domestic Workforce Distribution Mismatch -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-kicker">Module 2.3 &bull; Structural Asymmetry Diagram</span>
+          <h2>Domestic Workforce Distribution Mismatch</h2>
+          <p>Australia's tertiary education system concentrates domestic graduates in climate-controlled CBD corporate support (Business/Commerce, Marketing/PR/Comms, HR/DEI, Junior Strategy Consulting) while physical production relies on migrant pipelines.</p>
+        </div>
+
+        <div class="diagram-frame">
+          <svg viewBox="0 0 880 340" role="img" aria-label="Domestic Workforce Distribution Mismatch Diagram">
+            <defs>
+              <marker id="arrowCyan" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L9,3 z" fill="#22d3ee"/>
+              </marker>
+              <marker id="arrowRose" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L9,3 z" fill="#fb7185"/>
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="880" height="340" rx="14" fill="#080d1a"/>
+            <text x="28" y="34" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">DOMESTIC SURPLUS / OVERSATURATED WHITE-COLLAR POOLS (SYDNEY / MELBOURNE / BRISBANE CBDs)</text>
+
+            <!-- Top 4 Boxes -->
+            <rect x="28" y="52" width="192" height="68" rx="10" fill="#132038" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="124" y="82" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="700">Corporate Comms &amp; PR</text>
+            <text x="124" y="102" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">Brand / CSR / Messaging</text>
+
+            <rect x="238" y="52" width="192" height="68" rx="10" fill="#132038" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="334" y="82" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="700">Generalist HR &amp; DEI</text>
+            <text x="334" y="102" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">Compliance / Recruiting</text>
+
+            <rect x="448" y="52" width="192" height="68" rx="10" fill="#132038" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="544" y="82" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="700">Digital Marketing</text>
+            <text x="544" y="102" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">Social / Campaigns</text>
+
+            <rect x="658" y="52" width="194" height="68" rx="10" fill="#132038" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="755" y="82" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="700">Business Admin &amp; Strategy</text>
+            <text x="755" y="102" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">Advisory / Slide Decks</text>
+
+            <!-- Center Transition Barrier -->
+            <line x1="124" y1="120" x2="124" y2="212" stroke="#22d3ee" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowCyan)"/>
+            <line x1="334" y1="120" x2="334" y2="212" stroke="#22d3ee" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowCyan)"/>
+            <line x1="544" y1="120" x2="544" y2="212" stroke="#22d3ee" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowCyan)"/>
+            <line x1="755" y1="120" x2="755" y2="212" stroke="#22d3ee" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowCyan)"/>
+
+            <rect x="170" y="148" width="540" height="38" rx="8" fill="#231624" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="440" y="171" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">THEORETICAL SHIFT REQUIRED UNDER ZERO MIGRATION (RELOCATION + PHYSICAL BARRIER)</text>
+
+            <!-- Bottom 4 Boxes -->
+            <text x="28" y="210" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">CRITICAL DEFICIT SECTORS (CURRENTLY MIGRANT-SUPPORTED)</text>
+
+            <rect x="28" y="224" width="192" height="82" rx="10" fill="#21121d" stroke="#fb7185" stroke-width="1.5"/>
+            <text x="124" y="256" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="700">Bricklaying &amp; Concreting</text>
+            <text x="124" y="276" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="11">35&deg;C Sites &bull; 06:00 Start</text>
+            <text x="124" y="294" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10.5">24% Overseas-Born</text>
+
+            <rect x="238" y="224" width="192" height="82" rx="10" fill="#21121d" stroke="#fb7185" stroke-width="1.5"/>
+            <text x="334" y="256" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="700">Aged &amp; Disability Care</text>
+            <text x="334" y="276" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="11">Manual Lifting &bull; Night Shifts</text>
+            <text x="334" y="294" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10.5">&gt;35%&ndash;37% Overseas-Born</text>
+
+            <rect x="448" y="224" width="192" height="82" rx="10" fill="#21121d" stroke="#fb7185" stroke-width="1.5"/>
+            <text x="544" y="256" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="700">Regional Abattoirs &amp; Ag</text>
+            <text x="544" y="276" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="11">4&deg;C Cold-Store &bull; Rural Towns</text>
+            <text x="544" y="294" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10.5">30%&ndash;50% Overseas Floor Staff</text>
+
+            <rect x="658" y="224" width="194" height="82" rx="10" fill="#21121d" stroke="#fb7185" stroke-width="1.5"/>
+            <text x="755" y="256" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="700">Night Logistics &amp; Plant</text>
+            <text x="755" y="276" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="11">00:00&ndash;06:00 &bull; Deep Trenching</text>
+            <text x="755" y="294" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10.5">Student / Temp Grad Buffer</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 2.4 Forced Career Realignment Matrix -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-kicker">Module 2.4 &bull; Occupational Reality Check</span>
+          <h2>The Forced Career Realignment Matrix</h2>
+          <p>To prevent civil infrastructure collapse, aged care closures, and agricultural failure under Labor (~250k) or One Nation (&le;20k) cuts, oversaturated domestic desk roles must convert into frontline manual roles.</p>
+        </div>
+
+        <div class="filter-toolbar">
+          <input type="search" id="realign-search" class="search-input" placeholder="Filter by role, environment, or shock (e.g. cold, heat, HR)..." aria-label="Filter career realignment matrix" />
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Oversaturated Domestic Occupation</th>
+                <th>Required Realignment Occupation</th>
+                <th>Primary Functional Shock &amp; Trade-Offs</th>
+              </tr>
+            </thead>
+            <tbody id="realign-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="mobile-cards-only" id="realign-mobile-cards"></div>
+      </div>
+
+      <!-- 2.5 Economic Feedback Loops SVG + 3 Structural Distortions -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-kicker">Module 2.5 &bull; Macroeconomic Feedback</span>
+          <h2>Why "Just Raise Wages" Fails: Cost-Push Spirals &amp; Supply Collapse</h2>
+          <p>Click any stage in the causal chain below to inspect why halting migration without domestic reallocation triggers cost-push inflation and contraction rather than seamless wage-driven substitution.</p>
+        </div>
+
+        <div class="diagram-frame" style="margin-bottom:1rem;">
+          <svg viewBox="0 0 880 420" role="img" aria-label="Economic Feedback Loops of the Domestic Substitution Model">
+            <defs>
+              <marker id="arrRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L9,3 z" fill="#fb7185"/>
+              </marker>
+              <marker id="arrAmb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L9,3 z" fill="#fbbf24"/>
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="880" height="420" rx="14" fill="#080d1a"/>
+
+            <!-- Step 1 -->
+            <rect x="290" y="18" width="300" height="42" rx="8" fill="#17253e" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="440" y="44" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">1. Migration Cuts Enacted</text>
+            <line x1="440" y1="60" x2="440" y2="82" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrAmb)"/>
+
+            <!-- Step 2 -->
+            <rect x="210" y="86" width="460" height="44" rx="8" fill="#231c15" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="440" y="113" text-anchor="middle" fill="#fbbf24" font-family="Inter, sans-serif" font-size="13" font-weight="700">2. Critical Shortages in Care, Trades &amp; Food Processing</text>
+
+            <!-- Branch Connectors -->
+            <path d="M440 130 L440 146 M150 146 L730 146 M150 146 L150 162 M440 146 L440 162 M730 146 L730 162" stroke="#fb7185" stroke-width="1.8" fill="none"/>
+
+            <!-- 3 Branch Boxes -->
+            <rect x="24" y="164" width="252" height="84" rx="10" fill="#21121d" stroke="#fb7185" stroke-width="1.5"/>
+            <text x="150" y="188" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Construction Delays &amp; Failures</text>
+            <text x="150" y="210" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">&bull; Housing supply drops further</text>
+            <text x="150" y="229" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">&bull; Fixed-price builder insolvencies rise</text>
+
+            <rect x="314" y="164" width="252" height="84" rx="10" fill="#21121d" stroke="#fb7185" stroke-width="1.5"/>
+            <text x="440" y="188" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Care Home Bed Closures</text>
+            <text x="440" y="210" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">&bull; State health systems clog</text>
+            <text x="440" y="229" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">&bull; Families exit work for unpaid care</text>
+
+            <rect x="604" y="164" width="252" height="84" rx="10" fill="#21121d" stroke="#fb7185" stroke-width="1.5"/>
+            <text x="730" y="188" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Food Supply Chain Bottlenecks</text>
+            <text x="730" y="210" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">&bull; Local wholesale food prices jump</text>
+            <text x="730" y="229" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">&bull; Import reliance increases</text>
+
+            <!-- Merge Connectors -->
+            <path d="M150 248 L150 264 M440 248 L440 264 M730 248 L730 264 M150 264 L730 264" stroke="#fb7185" stroke-width="1.8" fill="none"/>
+            <line x1="440" y1="264" x2="440" y2="280" stroke="#fb7185" stroke-width="2" marker-end="url(#arrRed)"/>
+
+            <!-- Step 4 -->
+            <rect x="240" y="284" width="400" height="38" rx="8" fill="#2d1322" stroke="#fb7185" stroke-width="1.5"/>
+            <text x="440" y="308" text-anchor="middle" fill="#fda4af" font-family="Inter, sans-serif" font-size="13" font-weight="700">3. Cost-Push Inflationary Surge</text>
+            <line x1="440" y1="322" x2="440" y2="334" stroke="#fb7185" stroke-width="2" marker-end="url(#arrRed)"/>
+
+            <!-- Step 5 -->
+            <rect x="240" y="338" width="400" height="34" rx="8" fill="#2d1322" stroke="#fb7185" stroke-width="1.5"/>
+            <text x="440" y="360" text-anchor="middle" fill="#fda4af" font-family="Inter, sans-serif" font-size="13" font-weight="700">4. Aggressive Reserve Bank Rate Hikes</text>
+            <line x1="440" y1="372" x2="440" y2="380" stroke="#fb7185" stroke-width="2" marker-end="url(#arrRed)"/>
+
+            <!-- Step 6 -->
+            <rect x="210" y="382" width="460" height="30" rx="8" fill="#3f111f" stroke="#f43f5e" stroke-width="1.8"/>
+            <text x="440" y="402" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">5. Broad Economic Contraction &amp; Job Losses</text>
+          </svg>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill pill-rose" style="margin-bottom:0.5rem;">Distortion 01</span>
+            <h3 class="card-title">Cost-Push Wage Spiral in Public Services</h3>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin:0;">
+              Aged care, early childhood education, and NDIS wages are funded by tax revenues and subsidies. Doubling or tripling base pay to lure marketing directors into care forces either <strong>massive tax hikes</strong> on remaining workers or <strong>severe care rationing</strong>, pulling family members out of paid jobs into unpaid home care.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="pill pill-amber" style="margin-bottom:0.5rem;">Distortion 02</span>
+            <h3 class="card-title">Supply Collapse Outweighs Demand Drop</h3>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin:0;">
+              Cutting migration trims future rental demand increments, yet losing civil trades pushes completion timelines from <strong>9&ndash;12 months to 24+ months</strong>, drives subcontractor bidding wars per square meter, and drops net home completions faster than demand declines—worsening the housing deficit.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="pill pill-violet" style="margin-bottom:0.5rem;">Distortion 03</span>
+            <h3 class="card-title">Downward Occupational Rigidity</h3>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin:0;">
+              When white-collar openings shrink, tertiary-educated workers rarely shift into manual trades or sanitation; instead they enter extended underemployment (part-time retail, hospitality, rideshare), prolonged welfare reliance, or <strong>credential inflation</strong> (master's degrees to compete for junior admin roles).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 3: WHITE-COLLAR GLUT & DOMESTIC REALLOCATION MODEL
+         ===================================================================== -->
+    <section id="panel-3" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-3">
+
+      <!-- 3.1 Quantitative Framework & Interactive Calculator -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-kicker">Module 3.1 &bull; The Arithmetic of Border Autarky</span>
+          <h2>Quantitative Reallocation Model: Calculating the White-Collar Exodus</h2>
+          <p>
+            Based on modeling from Jobs and Skills Australia (JSA), HIA, BuildSkills Australia, and CEDA, cutting migration to Net Zero creates an annual physical vacuum of <strong>85,000 full-time workers/year</strong> (<strong>255,000</strong> over a 3-year economic cycle). Balancing the ledger domestically requires reallocating <strong>91,000</strong> workers out of <strong>438,000</strong> active CBD white-collar roles (<strong>20.8%</strong>—one in five) over 36 months.
+          </p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:1.25rem;">
+          <div class="card">
+            <h3 class="card-title">Core Deficit Equation &amp; Annual Breakdown</h3>
+            <div class="math-box">
+              $$\text{Annual Physical Deficit } (D_{\text{phys}}) = D_{\text{care}} + D_{\text{build}} + D_{\text{agri}} + D_{\text{logistics}}$$
+              $$D_{\text{phys}} = 28{,}000 + 24{,}000 + 18{,}000 + 15{,}000 \approx \mathbf{85{,}000\text{ workers/year}}$$
+            </div>
+            <div style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:0.65rem; margin-top:0.75rem;">
+              <div class="kpi-card">
+                <span class="kpi-value tabular" style="color:var(--accent-rose); font-size:1.15rem;">~28,000 / yr</span>
+                <span class="kpi-label">Direct Care (Aged &amp; Disability)</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-value tabular" style="color:var(--accent-amber); font-size:1.15rem;">~24,000 / yr</span>
+                <span class="kpi-label">Civil &amp; Residential Trades</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-value tabular" style="color:var(--accent-cyan); font-size:1.15rem;">~18,000 / yr</span>
+                <span class="kpi-label">Meat Processing &amp; Ag Harvest</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-value tabular" style="color:var(--accent-violet); font-size:1.15rem;">~15,000 / yr</span>
+                <span class="kpi-label">Heavy Transport &amp; Night Logistics</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="border-color: rgba(34, 211, 238, 0.35);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">
+              <h3 class="card-title" style="margin:0;">Interactive Reallocation Simulator</h3>
+              <span class="pill pill-cyan" id="sim-preset-badge">Baseline: Net Zero (100%)</span>
+            </div>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin:0 0 0.75rem;">
+              Adjust the migration-cut severity slider (0% = status quo, 50% = illustrative partial cut, 100% = full Net Zero paper baseline) to scale the 3-year domestic reallocation pressure across all five white-collar pools.
+            </p>
+
+            <label for="cut-slider" style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-secondary);">
+              <span>Migration Contraction Severity</span>
+              <span class="mono tabular" id="cut-slider-val" style="color:var(--accent-cyan);">100% (Net Zero Baseline)</span>
+            </label>
+            <input type="range" id="cut-slider" class="forensic-slider" min="0" max="100" step="5" value="100" />
+
+            <div class="btn-group" style="margin: 0.45rem 0 0.9rem;">
+              <button class="toggle-btn" type="button" data-sim-preset="0">Status Quo (0%)</button>
+              <button class="toggle-btn" type="button" data-sim-preset="50">ALP-Scale Cut (50%)</button>
+              <button class="toggle-btn active" type="button" data-sim-preset="100">Net Zero PHON (100%)</button>
+            </div>
+
+            <div style="display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap:0.55rem;">
+              <div class="kpi-card">
+                <span class="kpi-value tabular" id="sim-annual-vac" style="color:var(--accent-amber); font-size:1.15rem;">85,000</span>
+                <span class="kpi-label">Annual Physical Vacuum</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-value tabular" id="sim-mapped-req" style="color:var(--accent-rose); font-size:1.15rem;">91,000</span>
+                <span class="kpi-label">3-Yr White-Collar Exits</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-value tabular" id="sim-exit-rate" style="color:var(--accent-cyan); font-size:1.15rem;">20.8%</span>
+                <span class="kpi-label">Aggregate Exit Rate (1 in <span id="sim-ratio">4.8</span>)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.2 Five Oversaturated White-Collar Pools -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-kicker">Module 3.2 &bull; Sector-by-Sector Arithmetic</span>
+          <h2>The Five Oversaturated Domestic Pools &amp; Required Exit Rates</h2>
+          <p>Each card shows the verified ANZSCO pool size, graduate oversupply or AI exposure, exact Net Zero fraction formula, and live scaled demand from the simulator above.</p>
+        </div>
+
+        <div class="grid-2" id="pool-cards-container"></div>
+      </div>
+
+      <!-- 3.3 Consolidated Domestic Realignment Matrix + Visual Comparison -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-kicker">Module 3.3 &bull; Consolidated Realignment Ledger</span>
+          <h2>3-Year Reallocation Matrix: 438,000 Corporate Pool &rarr; 91,000 Manual Exits</h2>
+          <p>Comparing active domestic pool size, target physical sector, Net Zero 3-year transfer count, and required exit rate \(n\%\).</p>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:1rem;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Domestic Saturated Field</th>
+                <th>Active Pool</th>
+                <th>Target Critical Sector</th>
+                <th>3-Yr Reallocation</th>
+                <th>Exit Rate (\(n\%\))</th>
+                <th>Operational Reality of the Shift</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Human Resources &amp; DEI</strong> <span class="mono" style="font-size:0.75rem; color:var(--text-muted);">(2231)</span></td>
+                <td class="tabular mono">92,000</td>
+                <td>Aged &amp; Disability Care</td>
+                <td class="tabular mono" data-matrix-count="25000">25,000</td>
+                <td class="tabular mono" style="color:var(--accent-rose); font-weight:700;" data-matrix-pct="92000:25000">27.2%</td>
+                <td>Policy compliance &rarr; manual patient lifting, personal hygiene, overnight residential care.</td>
+              </tr>
+              <tr>
+                <td><strong>Junior Legal &amp; Paralegal</strong> <span class="mono" style="font-size:0.75rem; color:var(--text-muted);">(2713 sub)</span></td>
+                <td class="tabular mono">45,000</td>
+                <td>Freight Logistics &amp; Transport</td>
+                <td class="tabular mono" data-matrix-count="9500">9,500</td>
+                <td class="tabular mono" style="color:var(--accent-amber); font-weight:700;" data-matrix-pct="45000:9500">21.1%</td>
+                <td>Document discovery &rarr; HR/HC/MC heavy vehicle night freight (Melbourne&ndash;Sydney&ndash;Brisbane).</td>
+              </tr>
+              <tr>
+                <td><strong>Marketing Specialists</strong> <span class="mono" style="font-size:0.75rem; color:var(--text-muted);">(225113)</span></td>
+                <td class="tabular mono">78,000</td>
+                <td>Regional Meat &amp; Ag Processing</td>
+                <td class="tabular mono" data-matrix-count="16000">16,000</td>
+                <td class="tabular mono" style="color:var(--accent-amber); font-weight:700;" data-matrix-pct="78000:16000">20.5%</td>
+                <td>Remote social campaigns &rarr; cold-storage abattoir floor shifts (Tamworth, Murray Bridge, Dinmore).</td>
+              </tr>
+              <tr>
+                <td><strong>Advertising &amp; PR</strong> <span class="mono" style="font-size:0.75rem; color:var(--text-muted);">(2251, 2253)</span></td>
+                <td class="tabular mono">115,000</td>
+                <td>Residential Construction Trades</td>
+                <td class="tabular mono" data-matrix-count="22000">22,000</td>
+                <td class="tabular mono" style="color:var(--accent-cyan); font-weight:700;" data-matrix-pct="115000:22000">19.1%</td>
+                <td>Campaign schedules &rarr; bricklaying, plastering, formwork carpentry, roofing in summer heat.</td>
+              </tr>
+              <tr>
+                <td><strong>Management Consultants</strong> <span class="mono" style="font-size:0.75rem; color:var(--text-muted);">(2247)</span></td>
+                <td class="tabular mono">108,000</td>
+                <td>Civil Plant &amp; Earthmoving</td>
+                <td class="tabular mono" data-matrix-count="18500">18,500</td>
+                <td class="tabular mono" style="color:var(--accent-cyan); font-weight:700;" data-matrix-pct="108000:18500">17.1%</td>
+                <td>Slide decks &amp; corporate advisory &rarr; excavation, stormwater, trench shoring, civil concrete pours.</td>
+              </tr>
+              <tr style="background:rgba(34, 211, 238, 0.08);">
+                <td><strong>TOTALS</strong></td>
+                <td class="tabular mono"><strong>438,000</strong></td>
+                <td><strong>Primary / Manual Deficits</strong></td>
+                <td class="tabular mono"><strong data-matrix-count="91000">91,000</strong></td>
+                <td class="tabular mono" style="color:#fff;"><strong data-matrix-pct="438000:91000">20.8%</strong></td>
+                <td><strong>1 in every 5 domestic corporate professionals must permanently exit the office.</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mobile-cards-only" id="matrix-mobile-cards" style="margin-bottom:1rem;"></div>
+      </div>
+
+      <!-- 3.4 Geographic Dislocation SVG & 3 Impediments -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-kicker">Module 3.4 &bull; Friction &amp; Dislocation</span>
+          <h2>Why 20.8% Cannot Reallocate Seamlessly</h2>
+          <p>Three structural barriers block market-driven career conversion from CBD offices to outer-ring and regional physical worksites.</p>
+        </div>
+
+        <div class="diagram-frame" style="margin-bottom:1rem;">
+          <svg viewBox="0 0 880 210" role="img" aria-label="Geographic Dislocation between CBD Corporate Surplus and Outer-Ring/Rural Physical Vacancies">
+            <rect x="0" y="0" width="880" height="210" rx="12" fill="#080d1a"/>
+            <text x="28" y="30" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">GEOGRAPHIC DISLOCATION &amp; STRUCTURAL RESISTANCE</text>
+
+            <rect x="28" y="54" width="320" height="122" rx="10" fill="#132038" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="188" y="84" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="14" font-weight="700">Corporate Labor Surplus</text>
+            <text x="188" y="108" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="12">Sydney / Melbourne / Brisbane CBDs</text>
+            <text x="188" y="132" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">Densely clustered within 15 km of GPOs</text>
+            <text x="188" y="152" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">Desk-bound &bull; Climate-controlled &bull; School ties</text>
+
+            <!-- Barrier Arrow -->
+            <line x1="358" y1="115" x2="520" y2="115" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="6,4"/>
+            <rect x="372" y="92" width="136" height="44" rx="8" fill="#2d1322" stroke="#fb7185" stroke-width="1.5"/>
+            <text x="440" y="111" text-anchor="middle" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">STRUCTURAL</text>
+            <text x="440" y="126" text-anchor="middle" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">RESISTANCE</text>
+
+            <rect x="530" y="54" width="322" height="122" rx="10" fill="#21121d" stroke="#fb7185" stroke-width="1.5"/>
+            <text x="691" y="84" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="14" font-weight="700">Physical Labor Vacancies</text>
+            <text x="691" y="108" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="12">Greenfields &bull; Rural Hubs &bull; Outer Care</text>
+            <text x="691" y="132" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">Tamworth, Murray Bridge, Dinmore, fringes</text>
+            <text x="691" y="152" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">Requires mass relocation &amp; physical conditioning</text>
+          </svg>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill pill-amber" style="margin-bottom:0.5rem;">Barrier 01</span>
+            <h3 class="card-title">Human Capital Sunk-Cost Trap</h3>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin:0;">
+              Workers carrying <strong>$40,000&ndash;$80,000</strong> in HELP debt for Business or Communications degrees resist downward occupational mobility—choosing rideshare driving, caf&eacute; shifts, or junior office admin over manual labor while waiting for corporate openings.
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill pill-cyan" style="margin-bottom:0.5rem;">Barrier 02</span>
+            <h3 class="card-title">15 km CBD Geographic Mismatch</h3>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin:0;">
+              Corporate surpluses sit inside a <strong>15 km radius</strong> of Sydney, Melbourne, and Brisbane GPOs, while vacancies lie on outer greenfield estates and regional processing hubs—blocked by mortgages, school zoning, and family ties.
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill pill-rose" style="margin-bottom:0.5rem;">Barrier 03</span>
+            <h3 class="card-title">Physical Attrition Barrier</h3>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin:0;">
+              Structural trades suffer <strong>&gt;50% apprentice cancellation</strong> even among young domestic recruits. Retraining a 38-year-old corporate communications manager into bricklaying hits immediate orthopedic, stamina, and workplace safety limits.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.5 Interactive Options A / B / C Strategic Comparison -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-kicker">Module 3.5 &bull; The Real Policy Choice</span>
+          <h2>Options A, B &amp; C: Inspecting the Unavoidable Trade-Offs</h2>
+          <p>Demanding zero migration while expecting everyone to keep CBD office jobs is an arithmetic impossibility. Compare the three coherent structural equilibria below.</p>
+        </div>
+
+        <div class="btn-group" style="margin-bottom:1rem;" id="option-selector-btns">
+          <button class="toggle-btn active" type="button" data-opt="all">Compare All 3 Side-by-Side</button>
+          <button class="toggle-btn" type="button" data-opt="A">Focus: Option A (Targeted Migration)</button>
+          <button class="toggle-btn" type="button" data-opt="B">Focus: Option B (Zero + Conscription)</button>
+          <button class="toggle-btn" type="button" data-opt="C">Focus: Option C (Structural Decline)</button>
+        </div>
+
+        <div class="grid-3" id="options-grid">
+          <div class="card" data-opt-card="A" style="border-top: 3px solid var(--accent-emerald);">
+            <span class="pill pill-emerald" style="margin-bottom:0.6rem;">Option A</span>
+            <h3 class="card-title">Sustained Targeted Migration</h3>
+            <p style="font-size:0.89rem; color:var(--text-secondary); margin:0 0 0.75rem;">
+              Continue importing overseas labor to staff civil construction, aged care facilities, and primary food production while preserving the domestic population's white-collar career preferences.
+            </p>
+            <ul style="margin:0; padding-left:1.1rem; font-size:0.84rem; color:var(--text-muted); display:flex; flex-direction:column; gap:0.35rem;">
+              <li><strong>Housing &amp; Care:</strong> Construction &amp; statutory care capacity remain staffed (requires matching local infrastructure &amp; tax reform).</li>
+              <li><strong>CBD Workforce:</strong> Maintains desk-based career mobility without state reallocation.</li>
+            </ul>
+          </div>
+
+          <div class="card" data-opt-card="B" style="border-top: 3px solid var(--accent-amber);">
+            <span class="pill pill-amber" style="margin-bottom:0.6rem;">Option B</span>
+            <h3 class="card-title">Total Freeze With Domestic Conscription</h3>
+            <p style="font-size:0.89rem; color:var(--text-secondary); margin:0 0 0.75rem;">
+              Cut immigration to zero, accept that <strong>1 in every 5</strong> domestic marketing, HR, comms, junior legal, and consulting professionals must shift into hard manual labor, and enforce it via severe economic pressure or state incentives.
+            </p>
+            <ul style="margin:0; padding-left:1.1rem; font-size:0.84rem; color:var(--text-muted); display:flex; flex-direction:column; gap:0.35rem;">
+              <li><strong>Physical Ledger:</strong> 91,000 CBD workers retrained over 36 months into trades, care, abattoirs, and freight.</li>
+              <li><strong>Social Cost:</strong> Mass geographic displacement &amp; sharp drop in white-collar living expectations.</li>
+            </ul>
+          </div>
+
+          <div class="card" data-opt-card="C" style="border-top: 3px solid var(--accent-rose);">
+            <span class="pill pill-rose" style="margin-bottom:0.6rem;">Option C</span>
+            <h3 class="card-title">Structural Decline</h3>
+            <p style="font-size:0.89rem; color:var(--text-secondary); margin:0 0 0.75rem;">
+              Cut immigration to zero <em>without</em> domestic career reallocation. If the borders close and nobody picks up the trowel, physical output contracts across every essential system.
+            </p>
+            <ul style="margin:0; padding-left:1.1rem; font-size:0.84rem; color:var(--text-muted); display:flex; flex-direction:column; gap:0.35rem;">
+              <li><strong>Physical Ledger:</strong> Unfinished housing developments, closed aged care beds, unharvested food output.</li>
+              <li><strong>Macro Result:</strong> Systemic supply-side inflation, RBA rate hikes, and broad economic contraction.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>WWSUTRU Investigative Synthesis &bull; Counter-Propaganda &amp; Labor Arithmetic Dossier</div>
+    <div style="margin-top:0.35rem;"><a href="../index.html">&larr; Return to Australia Section</a></div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- Reading Progress Bar ---
+      const progressBar = document.getElementById('reading-progress');
+      function updateProgress() {
+        const doc = document.documentElement;
+        const scrollTop = doc.scrollTop || document.body.scrollTop;
+        const scrollHeight = doc.scrollHeight - doc.clientHeight;
+        const pct = scrollHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // --- Primary Tab Navigation ---
+      const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+      const tabPanels = Array.from(document.querySelectorAll('.tab-panel'));
+
+      function activateTab(targetId) {
+        tabBtns.forEach(function (btn) {
+          const isMatch = btn.dataset.tab === targetId;
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        tabPanels.forEach(function (panel) {
+          panel.classList.toggle('active', panel.id === targetId);
+        });
+        updateProgress();
+      }
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activateTab(btn.dataset.tab);
+        });
+      });
+
+      // --- Tab 1: 20-Person Village Simulator ---
+      const vInvestBtn = document.getElementById('village-btn-invest');
+      const vNeglectBtn = document.getElementById('village-btn-neglect');
+      const svgCapBar = document.getElementById('svg-cap-bar');
+      const svgCapText = document.getElementById('svg-cap-text');
+      const svgDemBar = document.getElementById('svg-dem-bar');
+      const svgDemText = document.getElementById('svg-dem-text');
+      const svgOutcomeBox = document.getElementById('svg-outcome-box');
+      const svgOutcomeTitle = document.getElementById('svg-outcome-title');
+      const svgOutcomeSub = document.getElementById('svg-outcome-sub');
+      const villageExpl = document.getElementById('village-explanation');
+
+      function setVillageMode(mode) {
+        if (mode === 'invest') {
+          vInvestBtn.className = 'toggle-btn active-emerald';
+          vNeglectBtn.className = 'toggle-btn';
+          svgCapBar.setAttribute('width', '380');
+          svgCapBar.setAttribute('fill', '#34d399');
+          svgCapText.textContent = '40 UNITS (2nd Well + New Fields)';
+          svgDemBar.setAttribute('width', '240');
+          svgDemBar.setAttribute('fill', '#22d3ee');
+          svgDemText.textContent = '25 UNITS DEMAND';
+          svgOutcomeBox.setAttribute('fill', 'rgba(52, 211, 153, 0.12)');
+          svgOutcomeBox.setAttribute('stroke', '#34d399');
+          svgOutcomeTitle.setAttribute('fill', '#34d399');
+          svgOutcomeTitle.textContent = 'OUTCOME: NET WEALTH EXPANSION (+15 UNIT BUFFER)';
+          svgOutcomeSub.textContent = '5 newcomers add labor; surplus dug a 2nd well & built housing ahead of arrival.';
+          villageExpl.style.borderLeftColor = 'var(--accent-emerald)';
+          villageExpl.style.background = 'rgba(52, 211, 153, 0.07)';
+          villageExpl.innerHTML = '<strong style="color:#fff; display:block; margin-bottom:0.35rem;">Reinvestment Path: Planning Expands Carrying Capacity</strong>Starting with capacity for 30 people, the 20 residents hold a daily surplus of 10 food and water units. By reinvesting that surplus to dig a second well, clear new fields, and build houses <em>before</em> five newcomers arrive, the five new residents make the village richer through added labor. A country\'s capacity rises or falls with planning and investment.';
+        } else {
+          vInvestBtn.className = 'toggle-btn';
+          vNeglectBtn.className = 'toggle-btn active-rose';
+          svgCapBar.setAttribute('width', '190');
+          svgCapBar.setAttribute('fill', '#fbbf24');
+          svgCapText.textContent = '20 UNITS (Dry Spell + Unrepaired Well)';
+          svgDemBar.setAttribute('width', '290');
+          svgDemBar.setAttribute('fill', '#fb7185');
+          svgDemText.textContent = '25 UNITS DEMAND (DEFICIT)';
+          svgOutcomeBox.setAttribute('fill', 'rgba(251, 113, 133, 0.14)');
+          svgOutcomeBox.setAttribute('stroke', '#fb7185');
+          svgOutcomeTitle.setAttribute('fill', '#fb7185');
+          svgOutcomeTitle.textContent = 'OUTCOME: HOARDING, DISTRUST & SCAPEGOATING (-5 DEFICIT)';
+          svgOutcomeSub.textContent = 'Leaders wasted the surplus & skipped repairs—then blamed the 5 newcomers for the dry spell.';
+          villageExpl.style.borderLeftColor = 'var(--accent-rose)';
+          villageExpl.style.background = 'rgba(251, 113, 133, 0.08)';
+          villageExpl.innerHTML = '<strong style="color:#fff; display:block; margin-bottom:0.35rem;">Neglect Path: Leadership Failure Disguised as Overcrowding</strong>If leaders waste the 10-unit surplus and skip repairs, the same five newcomers push demand above degraded supply. When a dry spell hits, shortages trigger hoarding and distrust—allowing careless leaders to blame the five newcomers for ruining the village.';
+        }
+      }
+
+      vInvestBtn.addEventListener('click', function () { setVillageMode('invest'); });
+      vNeglectBtn.addEventListener('click', function () { setVillageMode('neglect'); });
+
+      // --- Tab 1: Iyengar Framing Toggle ---
+      const fEpiBtn = document.getElementById('frame-btn-epi');
+      const fTheBtn = document.getElementById('frame-btn-the');
+      const framingDisplay = document.getElementById('framing-display');
+
+      fEpiBtn.addEventListener('click', function () {
+        fEpiBtn.className = 'toggle-btn active-amber';
+        fTheBtn.className = 'toggle-btn';
+        framingDisplay.className = 'callout amber';
+        framingDisplay.innerHTML = '<strong style="color:#fff; display:block; margin-bottom:0.25rem;">Episodic Framing (Dominates Daily News)</strong>Zooms in on one dramatic moment or individual—a crowded border crossing or a single local incident. Paired with political speech linking "immigration" to "illegal immigration," it pushes lawful planned migration out of view and leads viewers to blame individuals rather than government rules.';
+      });
+
+      fTheBtn.addEventListener('click', function () {
+        fTheBtn.className = 'toggle-btn active';
+        fEpiBtn.className = 'toggle-btn';
+        framingDisplay.className = 'callout';
+        framingDisplay.innerHTML = '<strong style="color:#fff; display:block; margin-bottom:0.25rem;">Thematic Framing (Structural Context)</strong>Steps back to examine long-term trends in housing completions, investor tax concessions, intergovernmental budget sharing, and demographic aging—exposing government choices rather than individual outsiders.';
+      });
+
+      // --- Tab 1: Bait vs. Cover vs. Reality Cards ---
+      const maskCampaigns = [
+        {
+          id: 'aus-1996',
+          region: 'australia',
+          tag: 'Australia (1996)',
+          slogan: '"Swamped by Asians" (One Nation Launch)',
+          bait: 'Economic insecurity and resentment among voters feeling left behind by structural economic changes.',
+          cover: 'Claiming to fight for "equality for all Australians" against out-of-touch elites.',
+          reality: 'Aimed to abolish multiculturalism and reverse non-discriminatory migration policy.'
+        },
+        {
+          id: 'aus-2013',
+          region: 'australia',
+          tag: 'Australia (2013)',
+          slogan: '"Stop the boats" (Operation Sovereign Borders)',
+          bait: 'Anxiety over border control, maritime arrivals, and national sovereignty.',
+          cover: 'Humanitarian moral framing promising to "stop the deaths at sea."',
+          reality: 'Implemented hard deterrence, turning back boats at sea, and indefinite offshore processing.'
+        },
+        {
+          id: 'uk-2016',
+          region: 'international',
+          tag: 'United Kingdom (2016)',
+          slogan: 'Vote Leave "£350m a week for the NHS" Bus',
+          bait: 'Long hospital queues, stretched local clinics, and post-austerity service strain.',
+          cover: 'Promising to redirect EU membership fees directly to save public hospitals.',
+          reality: 'Economists estimate Brexit shrank UK GDP by 4% to 8%, costing more in lost tax revenue than £350m/week; EU NHS nurses fell 28% (2016–2021).'
+        },
+        {
+          id: 'eu-welfare',
+          region: 'international',
+          tag: 'Europe (2010s–2020s)',
+          slogan: 'Welfare Chauvinist Benefit Limits',
+          bait: 'Fears over public hospital capacity, pension sustainability, and household budgets.',
+          cover: 'Protecting welfare benefits and healthcare for native-born citizens and urging newcomers to "earn their right."',
+          reality: 'Exploits negativity bias (German 2024 experiment) while ignoring steep population aging and fiscal tax contributions.'
+        },
+        {
+          id: 'aus-2026',
+          region: 'australia',
+          tag: 'Australia (2023–2026)',
+          slogan: 'Cutting "Mass Migration" to Fix Housing',
+          bait: 'Sky-high rents, locked-out first-home buyers, and record $3.33T household debt.',
+          cover: 'Getting "young Australians into housing" by slashing student and migrant intakes.',
+          reality: 'Diverts focus from 25 years of investor tax breaks (>85% negative gearing on existing homes; richest 20% taking ~90% of CGT discount) and a 124,200–125,646 home building shortfall.'
+        }
+      ];
+
+      const maskGrid = document.getElementById('mask-cards-grid');
+      const maskFilterBtns = Array.from(document.querySelectorAll('[data-mask-filter]'));
+      const revealAllBtn = document.getElementById('reveal-all-masks');
+      let currentMaskFilter = 'all';
+      let allMasksRevealed = false;
+
+      function renderMaskCards() {
+        const items = maskCampaigns.filter(function (c) {
+          return currentMaskFilter === 'all' || c.region === currentMaskFilter;
+        });
+
+        maskGrid.innerHTML = items.map(function (c) {
+          const isOpen = allMasksRevealed;
+          return (
+            '<article class="mask-card">' +
+              '<div class="mask-card-head">' +
+                '<div>' +
+                  '<span class="pill pill-cyan" style="margin-bottom:0.4rem;">' + c.tag + '</span>' +
+                  '<h3 class="card-title" style="margin:0;">' + c.slogan + '</h3>' +
+                '</div>' +
+              '</div>' +
+              '<div class="mask-card-body">' +
+                '<div class="mask-layer layer-bait">' +
+                  '<span class="layer-label" style="color:var(--accent-amber);">1. The Bait (Real Pain)</span>' +
+                  '<span>' + c.bait + '</span>' +
+                '</div>' +
+                '<div class="mask-layer layer-cover">' +
+                  '<span class="layer-label" style="color:var(--accent-sky);">2. The Positive Cover</span>' +
+                  '<span>' + c.cover + '</span>' +
+                '</div>' +
+                '<div class="mask-layer layer-reality ' + (isOpen ? '' : 'hidden') + '" id="reality-' + c.id + '">' +
+                  '<span class="layer-label" style="color:var(--accent-rose);">3. True Intent &amp; Reality</span>' +
+                  '<span>' + c.reality + '</span>' +
+                '</div>' +
+                '<button class="reality-toggle" type="button" data-reveal-id="' + c.id + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+                  (isOpen ? 'Hide Empirical Reality' : 'Strip the Mask: Reveal True Intent &amp; Reality') +
+                '</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        Array.from(maskGrid.querySelectorAll('.reality-toggle')).forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const target = document.getElementById('reality-' + btn.dataset.revealId);
+            const willShow = target.classList.contains('hidden');
+            target.classList.toggle('hidden', !willShow);
+            btn.setAttribute('aria-expanded', willShow ? 'true' : 'false');
+            btn.textContent = willShow ? 'Hide Empirical Reality' : 'Strip the Mask: Reveal True Intent & Reality';
+          });
+        });
+      }
+
+      maskFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentMaskFilter = btn.dataset.maskFilter;
+          maskFilterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          renderMaskCards();
+        });
+      });
+
+      revealAllBtn.addEventListener('click', function () {
+        allMasksRevealed = !allMasksRevealed;
+        revealAllBtn.classList.toggle('active-rose', allMasksRevealed);
+        revealAllBtn.textContent = allMasksRevealed ? 'Hide All Realities' : 'Reveal All Realities';
+        renderMaskCards();
+      });
+
+      renderMaskCards();
+
+      // --- Tab 1: Australian 35-Year Timeline ---
+      const ausTimelineData = {
+        '1996': {
+          title: '1996: One Nation & "Swamped by Asians"',
+          text: 'Pauline Hanson warned Australia risked being "swamped by Asians" while framing her movement as a fight for "equality for all Australians"—using egalitarian cover language to push against multiculturalism and non-discriminatory migration.'
+        },
+        '2001': {
+          title: '2001: MV Tampa & The "Pacific Solution"',
+          text: 'Prime Minister John Howard turned the MV Tampa rescue of 433 asylum seekers into an election-year security crisis, launching offshore processing under the "Pacific Solution."'
+        },
+        '2005': {
+          title: '2001–2005: Middle Eastern / Muslim Shift & Cronulla Riots',
+          text: 'Public fear pivoted toward Middle Eastern and Muslim communities after 2001, exploding in the 2005 Cronulla beach riots after talkback radio hosts framed a local dispute as a battle over "Australian values."'
+        },
+        '2013': {
+          title: '2010s: "Stop the Boats" & Humanitarian Deterrence',
+          text: 'Operation Sovereign Borders paired strict deterrence, boat turn-backs, and offshore processing with the humanitarian cover promise of preventing drownings at sea.'
+        },
+        '2020': {
+          title: 'Mar 2020–Jul 2022: Closed Borders Natural Experiment',
+          text: 'Borders stayed mostly shut, turning net overseas migration negative for the first time since World War I. Yet national rents surged 16.4% (CoreLogic) and capital-city house prices climbed sharply due to near-zero interest rates, government cash support, regional moves, and smaller household sizes (~120,000 extra homes of demand).'
+        },
+        '2026': {
+          title: '2023–2026: "Mass Migration" Blamed for Housing Shortfall',
+          text: 'Opposition leaders and think tanks such as the Institute of Public Affairs blamed post-pandemic migration and students—even as ABS NOM fell from 538k (2022–23) to 429k (2023–24) to 306k (2024–25), Housing Accord completions hit only 74% (124,200–125,646 behind), and the 2026 tax act finally targeted negative gearing and CGT discounts starting July 2027.'
+        }
+      };
+
+      const tlBtns = Array.from(document.querySelectorAll('#aus-timeline-btns .toggle-btn'));
+      const tlDetail = document.getElementById('aus-timeline-detail');
+
+      function setTimelineYear(yr) {
+        const d = ausTimelineData[yr];
+        if (!d) return;
+        tlBtns.forEach(function (b) { b.classList.toggle('active', b.dataset.year === yr); });
+        tlDetail.innerHTML = '<strong style="color:#fff; display:block; margin-bottom:0.25rem;">' + d.title + '</strong>' + d.text;
+      }
+
+      tlBtns.forEach(function (b) {
+        b.addEventListener('click', function () { setTimelineYear(b.dataset.year); });
+      });
+      setTimelineYear('1996');
+
+      // --- Tab 2: Forced Career Realignment Matrix ---
+      const realignRows = [
+        {
+          current: 'Corporate Communications / PR Specialist',
+          target: 'Aged Care Assistant / Personal Support Worker',
+          env: 'Air-conditioned corporate suites -> Residential care wings',
+          tasks: 'Media releases & brand reputation -> Personal hygiene, manual lifting, night shifts, dementia care',
+          cond: 'Ergonomic desk work -> High musculoskeletal strain & strict compliance reporting'
+        },
+        {
+          current: 'Junior Management Consultant / Strategy Analyst',
+          target: 'Formwork Carpenter / Concreter',
+          env: 'Slide decks & client meetings -> Active construction sites in 35°C heat',
+          tasks: 'Process mapping -> Bending rebar, screeding concrete, managing heavy structural loads',
+          cond: 'Mental fatigue -> High physical injury risk & 06:00 site starts'
+        },
+        {
+          current: 'Digital Marketing Coordinator / Social Media Manager',
+          target: 'Agricultural Harvest / Abattoir Floor Worker',
+          env: 'Hybrid/remote work from capital cities -> Relocation to regional processing towns',
+          tasks: 'Ad conversions & copy schedules -> Industrial butchery, high-speed meat packing, fruit picking',
+          cond: 'Flexible screen time -> Cold-store shifts (4°C), mandatory PPE, continuous standing'
+        },
+        {
+          current: 'Human Resources Generalist / DEI Officer',
+          target: 'Early Childhood Educator / Enrolled Nurse',
+          env: 'Corporate compliance meetings -> Understaffed regional daycares or hospital wards',
+          tasks: 'Policy review & internal surveys -> Direct patient care, medication administration, diaper changing, infection control',
+          cond: 'High discretionary autonomy -> Regulated staff-to-patient ratios with zero WFH capacity'
+        },
+        {
+          current: 'Middle-Management Business Operations Lead',
+          target: 'Civil Heavy Plant Operator / Pipe Layer',
+          env: 'Zoom management & spreadsheet audits -> Deep trenching, drainage installation, road surfacing',
+          tasks: 'Operational workflows -> Municipal water mains, civil excavation, asphalt raking',
+          cond: 'Low physical wear -> Noise, airborne particulate matter, strict site safety liabilities'
+        }
+      ];
+
+      const realignTbody = document.getElementById('realign-table-body');
+      const realignMobile = document.getElementById('realign-mobile-cards');
+      const realignSearch = document.getElementById('realign-search');
+
+      function renderRealign(query) {
+        const q = (query || '').trim().toLowerCase();
+        const filtered = realignRows.filter(function (r) {
+          if (!q) return true;
+          return (r.current + ' ' + r.target + ' ' + r.env + ' ' + r.tasks + ' ' + r.cond).toLowerCase().includes(q);
+        });
+
+        if (filtered.length === 0) {
+          realignTbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:var(--text-muted);">No matching occupations for "' + q + '"</td></tr>';
+          realignMobile.innerHTML = '<div class="mobile-row-card" style="text-align:center; color:var(--text-muted);">No matching occupations.</div>';
+          return;
+        }
+
+        realignTbody.innerHTML = filtered.map(function (r) {
+          return (
+            '<tr>' +
+              '<td><strong style="color:#fff;">' + r.current + '</strong></td>' +
+              '<td><strong style="color:var(--accent-rose);">' + r.target + '</strong></td>' +
+              '<td>' +
+                '<div><strong>Environment:</strong> ' + r.env + '</div>' +
+                '<div><strong>Tasks:</strong> ' + r.tasks + '</div>' +
+                '<div><strong>Conditions:</strong> ' + r.cond + '</div>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        realignMobile.innerHTML = filtered.map(function (r) {
+          return (
+            '<div class="mobile-row-card">' +
+              '<div style="font-size:0.78rem; color:var(--accent-cyan); font-family:var(--font-mono);">CAREER REALIGNMENT</div>' +
+              '<div><strong style="color:#fff;">' + r.current + '</strong> &rarr; <strong style="color:var(--accent-rose);">' + r.target + '</strong></div>' +
+              '<div style="font-size:0.86rem; color:var(--text-secondary);"><strong>Env:</strong> ' + r.env + '</div>' +
+              '<div style="font-size:0.86rem; color:var(--text-secondary);"><strong>Tasks:</strong> ' + r.tasks + '</div>' +
+              '<div style="font-size:0.86rem; color:var(--text-muted);"><strong>Shock:</strong> ' + r.cond + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      realignSearch.addEventListener('input', function () {
+        renderRealign(realignSearch.value);
+      });
+      renderRealign('');
+
+      // --- Tab 3: White-Collar Pool Cards + Interactive Simulator ---
+      const pools = [
+        {
+          id: 'pr',
+          title: 'A. Advertising, PR & Corporate Comms',
+          anzsco: 'ANZSCO 2251, 2253',
+          pool: 115000,
+          req: 22000,
+          target: 'Residential Construction (Finishing Trades & Site Labor)',
+          color: 'var(--accent-cyan)',
+          notes: '~14,000 media/comms/PR graduates per year into <3,500 organic replacement roles. CSR, internal messaging & brand maintenance compressed; nearly 1 in 5 must shift into carpentry, plastering, or bricklaying.'
+        },
+        {
+          id: 'hr',
+          title: 'B. HR, DEI Officers & Recruitment',
+          anzsco: 'ANZSCO 2231',
+          pool: 92000,
+          req: 25000,
+          target: 'Direct Aged & Disability Care (PCAs)',
+          color: 'var(--accent-rose)',
+          notes: 'Severe oversupply and extreme vulnerability to AI-driven applicant tracking and workflow automation. More than 1 in 4 must retrain for overnight/shift care assisting non-ambulatory residents.'
+        },
+        {
+          id: 'mgmt',
+          title: 'C. Management, Org & Strategy Analysts',
+          anzsco: 'ANZSCO 2247',
+          pool: 108000,
+          req: 18500,
+          target: 'Heavy Civil Construction, Concreting & Plant Ops',
+          color: 'var(--accent-sky)',
+          notes: 'Among the highest per-capita concentrations in the OECD; Big Four downsizing exposed junior strategy redundancies. Must trade slide decks for machinery licenses, trench shoring, and concrete pours.'
+        },
+        {
+          id: 'mkt',
+          title: 'D. Marketing Coordinators & Social Media',
+          anzsco: 'ANZSCO 225113',
+          pool: 78000,
+          req: 16000,
+          target: 'Regional Meat Processing, Abattoirs & Ag Logistics',
+          color: 'var(--accent-amber)',
+          notes: 'Extreme entry-level oversupply and contract instability. Over 1 in 5 must relocate from capital cities to regional facilities (Tamworth, Murray Bridge, Dinmore) for cold-chain abattoir floor shifts.'
+        },
+        {
+          id: 'legal',
+          title: 'E. Junior Legal Graduates & Paralegals',
+          anzsco: 'ANZSCO 2713 subset',
+          pool: 45000,
+          req: 9500,
+          target: 'Regional Freight Transport, Distribution & Rail Logistics',
+          color: 'var(--accent-violet)',
+          notes: 'Law schools graduate ~15,000/yr for <6,000 practicing roles. Over 1 in 5 junior legal staff must acquire HR/HC/MC heavy vehicle licenses for night freight between Melbourne, Sydney, and Brisbane.'
+        }
+      ];
+
+      const poolContainer = document.getElementById('pool-cards-container');
+      const matrixMobileContainer = document.getElementById('matrix-mobile-cards');
+      const cutSlider = document.getElementById('cut-slider');
+      const cutSliderVal = document.getElementById('cut-slider-val');
+      const simBadge = document.getElementById('sim-preset-badge');
+      const simAnnualVac = document.getElementById('sim-annual-vac');
+      const simMappedReq = document.getElementById('sim-mapped-req');
+      const simExitRate = document.getElementById('sim-exit-rate');
+      const simRatio = document.getElementById('sim-ratio');
+      const presetBtns = Array.from(document.querySelectorAll('[data-sim-preset]'));
+
+      function formatNum(n) {
+        return Math.round(n).toLocaleString('en-US');
+      }
+
+      function renderPoolsAndMatrix(severityPct) {
+        const factor = severityPct / 100;
+        const annualVac = 85000 * factor;
+        const totalReq = 91000 * factor;
+        const totalPct = (totalReq / 438000) * 100;
+        const oneInX = totalPct > 0 ? (100 / totalPct).toFixed(1) : '∞';
+
+        cutSliderVal.textContent = severityPct + '% ' + (severityPct === 100 ? '(Net Zero Baseline)' : severityPct === 0 ? '(Status Quo)' : '(Scaled Model)');
+        simBadge.textContent = severityPct === 100 ? 'Baseline: Net Zero (100%)' : severityPct === 50 ? 'Illustrative Half-Cut (50%)' : 'Custom Cut (' + severityPct + '%)';
+        simAnnualVac.textContent = formatNum(annualVac);
+        simMappedReq.textContent = formatNum(totalReq);
+        simExitRate.textContent = totalPct.toFixed(1) + '%';
+        simRatio.textContent = oneInX;
+
+        presetBtns.forEach(function (b) {
+          b.classList.toggle('active', Number(b.dataset.simPreset) === severityPct);
+        });
+
+        poolContainer.innerHTML = pools.map(function (p) {
+          const scaledReq = Math.round(p.req * factor);
+          const scaledPct = (scaledReq / p.pool) * 100;
+          const basePct = ((p.req / p.pool) * 100).toFixed(1);
+          const ratioText = scaledPct > 0 ? ('1 in ' + (100 / scaledPct).toFixed(1)) : '0 exits';
+          const latexBlock = '$$\\frac{' + p.req.toLocaleString('en-US') + '\\text{ workers required}}{' + p.pool.toLocaleString('en-US') + '\\text{ total workforce}} = \\mathbf{' + basePct + '\\%}$$';
+
+          return (
+            '<article class="card">' +
+              '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;">' +
+                '<h3 class="card-title" style="margin:0;">' + p.title + '</h3>' +
+                '<span class="pill pill-cyan">' + p.anzsco + '</span>' +
+              '</div>' +
+              '<div style="font-size:0.84rem; color:var(--text-muted); margin-bottom:0.5rem;">' +
+                'Pool: <strong class="tabular mono" style="color:#fff;">' + p.pool.toLocaleString('en-US') + '</strong> &bull; ' +
+                'Target: <strong style="color:var(--accent-amber);">' + p.target + '</strong>' +
+              '</div>' +
+              '<div class="meter-track"><div class="meter-bar" style="width:' + Math.min(100, scaledPct * 2.5).toFixed(1) + '%; background:' + p.color + ';"></div></div>' +
+              '<div style="display:flex; justify-content:space-between; font-size:0.84rem; font-family:var(--font-mono); margin-bottom:0.55rem;">' +
+                '<span>Scaled Exits: <strong style="color:#fff;">' + formatNum(scaledReq) + '</strong></span>' +
+                '<span style="color:' + p.color + '; font-weight:700;">' + scaledPct.toFixed(1) + '% (' + ratioText + ')</span>' +
+              '</div>' +
+              '<div class="math-box">' + latexBlock + '</div>' +
+              '<p style="font-size:0.87rem; color:var(--text-secondary); margin:0;">' + p.notes + '</p>' +
+            '</article>'
+          );
+        }).join('');
+
+        // Update matrix table cells dynamically
+        Array.from(document.querySelectorAll('[data-matrix-count]')).forEach(function (el) {
+          const base = Number(el.dataset.matrixCount);
+          el.textContent = formatNum(base * factor);
+        });
+        Array.from(document.querySelectorAll('[data-matrix-pct]')).forEach(function (el) {
+          const parts = el.dataset.matrixPct.split(':').map(Number);
+          const pct = ((parts[1] * factor) / parts[0]) * 100;
+          el.textContent = pct.toFixed(1) + '%';
+        });
+
+        // Update mobile matrix cards
+        matrixMobileContainer.innerHTML = pools.map(function (p) {
+          const scaledReq = Math.round(p.req * factor);
+          const scaledPct = ((scaledReq / p.pool) * 100).toFixed(1);
+          return (
+            '<div class="mobile-row-card">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">' +
+                '<strong style="color:#fff;">' + p.title + '</strong>' +
+                '<span class="pill pill-rose tabular">' + scaledPct + '%</span>' +
+              '</div>' +
+              '<div style="font-size:0.85rem; color:var(--text-secondary);">Pool: <span class="mono tabular">' + p.pool.toLocaleString('en-US') + '</span> &rarr; Exits: <strong class="mono tabular">' + formatNum(scaledReq) + '</strong></div>' +
+              '<div style="font-size:0.85rem; color:var(--accent-amber);">Target: ' + p.target + '</div>' +
+            '</div>'
+          );
+        }).join('') +
+        '<div class="mobile-row-card" style="border-color:var(--accent-cyan); background:rgba(34,211,238,0.08);">' +
+          '<div style="display:flex; justify-content:space-between; align-items:center;"><strong>TOTALS</strong><span class="pill pill-cyan tabular">' + totalPct.toFixed(1) + '%</span></div>' +
+          '<div style="font-size:0.88rem;">438,000 Corporate Pool &rarr; <strong>' + formatNum(totalReq) + ' Manual Exits</strong> (1 in ' + oneInX + ')</div>' +
+        '</div>';
+
+        renderKatexSafely();
+      }
+
+      function renderKatexSafely() {
+        if (typeof window.renderMathInElement === 'function') {
+          window.renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\(', right: '\\)', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      cutSlider.addEventListener('input', function () {
+        renderPoolsAndMatrix(Number(cutSlider.value));
+      });
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const val = Number(btn.dataset.simPreset);
+          cutSlider.value = String(val);
+          renderPoolsAndMatrix(val);
+        });
+      });
+
+      // --- Tab 3: Options A / B / C Focus ---
+      const optBtns = Array.from(document.querySelectorAll('#option-selector-btns .toggle-btn'));
+      const optCards = Array.from(document.querySelectorAll('[data-opt-card]'));
+
+      optBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const opt = btn.dataset.opt;
+          optBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          optCards.forEach(function (card) {
+            const match = opt === 'all' || card.dataset.optCard === opt;
+            card.style.opacity = match ? '1' : '0.32';
+            card.style.transform = (opt !== 'all' && match) ? 'translateY(-3px)' : 'none';
+          });
+        });
+      });
+
+      renderPoolsAndMatrix(100);
+      window.addEventListener('load', renderKatexSafely);
+    })();
+  </script>
+</body>
+</html>

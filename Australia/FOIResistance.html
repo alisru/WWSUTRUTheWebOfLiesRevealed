@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Architecture of Silence: An Analysis of Executive Information Control as a Vector of Minimisation in the Albanese Administration | WWSUTRU</title>
+  <meta name="description" content="Analysis of Freedom of Information (FOI) Reforms and Executive Secrecy as Indicators of &#x27;Minimisation&#x27; and Authoritarian Drift">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('wwsutru_broadsheet_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root,
+    html[data-theme="dark"] {
+      --bg-paper: #111215;
+      --bg-surface: #181a1f;
+      --bg-elevated: #20232b;
+      --bg-topbar: rgba(17, 18, 21, 0.90);
+      --text-primary: #ede9df;
+      --text-secondary: #b4b8c2;
+      --text-muted: #828794;
+      --border-hairline: rgba(237, 233, 223, 0.13);
+      --border-strong: rgba(237, 233, 223, 0.30);
+      --accent-crimson: #e04f47;
+      --accent-amber: #e2a43b;
+      --accent-quote-bg: rgba(224, 79, 71, 0.08);
+      --table-stripe: rgba(237, 233, 223, 0.03);
+      --shadow-scroll-rgb: 17, 18, 21;
+      --sheet-backdrop: rgba(8, 9, 12, 0.72);
+      --pill-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    html[data-theme="light"] {
+      --bg-paper: #f4f1ea;
+      --bg-surface: #eae5da;
+      --bg-elevated: #fbf9f4;
+      --bg-topbar: rgba(244, 241, 234, 0.92);
+      --text-primary: #17181b;
+      --text-secondary: #40444e;
+      --text-muted: #646975;
+      --border-hairline: rgba(23, 24, 27, 0.14);
+      --border-strong: rgba(23, 24, 27, 0.34);
+      --accent-crimson: #a8241e;
+      --accent-amber: #9e6208;
+      --accent-quote-bg: rgba(168, 36, 30, 0.06);
+      --table-stripe: rgba(23, 24, 27, 0.035);
+      --shadow-scroll-rgb: 244, 241, 234;
+      --sheet-backdrop: rgba(23, 24, 27, 0.48);
+      --pill-shadow: 0 10px 28px rgba(23, 24, 27, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-editorial { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; }
+    .font-mono-meta { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--accent-crimson) 0%, var(--accent-amber) 100%);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    .broadsheet-topbar {
+      background-color: var(--bg-topbar);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .masthead-double-rule {
+      border-top: 3px solid var(--text-primary);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .masthead-bottom-rule {
+      border-bottom: 2px solid var(--text-primary);
+    }
+
+    .broadsheet-prose {
+      max-width: 68ch;
+      width: 100%;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(1.0625rem, 0.3vw + 0.98rem, 1.125rem);
+      line-height: 1.72;
+      color: var(--text-primary);
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .broadsheet-prose > :first-child { margin-top: 0; }
+
+    .broadsheet-prose p {
+      margin-top: 0;
+      margin-bottom: 1.35rem;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose strong { font-weight: 700; color: var(--text-primary); }
+    .broadsheet-prose em { font-style: italic; }
+
+    .broadsheet-prose a {
+      color: var(--accent-crimson);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      word-break: break-word;
+      transition: color 0.15s ease;
+    }
+    .broadsheet-prose a:hover { color: var(--accent-amber); }
+
+    .broadsheet-prose h1,
+    .broadsheet-prose h2,
+    .broadsheet-prose h3,
+    .broadsheet-prose h4 {
+      font-family: 'Newsreader', Georgia, serif;
+      color: var(--text-primary);
+      scroll-margin-top: 5.25rem;
+      letter-spacing: -0.015em;
+    }
+
+    .broadsheet-prose h2 {
+      font-size: clamp(1.45rem, 1.8vw + 1.0rem, 1.92rem);
+      font-weight: 600;
+      line-height: 1.22;
+      margin-top: 2.75rem;
+      margin-bottom: 1.05rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-strong);
+      position: relative;
+    }
+
+    .broadsheet-prose h2::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 3.25rem;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-crimson), var(--accent-amber));
+    }
+
+    .broadsheet-prose h3 {
+      font-size: clamp(1.2rem, 1vw + 0.92rem, 1.44rem);
+      font-weight: 600;
+      line-height: 1.28;
+      margin-top: 2.0rem;
+      margin-bottom: 0.72rem;
+    }
+
+    .broadsheet-prose h4 {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.35;
+      margin-top: 1.55rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent-amber);
+    }
+
+    #article-content > p:first-of-type::first-letter,
+    #article-content > h2:first-of-type + p::first-letter {
+      font-family: 'Newsreader', Georgia, serif;
+      float: left;
+      font-size: 3.75rem;
+      line-height: 0.82;
+      font-weight: 700;
+      padding-top: 0.25rem;
+      padding-right: 0.65rem;
+      padding-bottom: 0.1rem;
+      color: var(--accent-crimson);
+    }
+
+    .broadsheet-prose ul,
+    .broadsheet-prose ol {
+      margin-top: 0.25rem;
+      margin-bottom: 1.4rem;
+      padding-left: 1.45rem;
+    }
+
+    .broadsheet-prose ul { list-style: none; }
+
+    .broadsheet-prose ul > li {
+      position: relative;
+      margin-bottom: 0.68rem;
+      padding-left: 0.25rem;
+    }
+
+    .broadsheet-prose ul > li::before {
+      content: "";
+      position: absolute;
+      left: -1.15rem;
+      top: 0.68em;
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-crimson);
+      transform: rotate(45deg);
+    }
+
+    .broadsheet-prose ul ul { margin-top: 0.5rem; margin-bottom: 0.45rem; }
+    .broadsheet-prose ul ul > li::before {
+      background-color: transparent;
+      border: 1.5px solid var(--accent-amber);
+      width: 6px;
+      height: 6px;
+      transform: none;
+      border-radius: 9999px;
+    }
+
+    .broadsheet-prose ol { list-style-type: decimal; }
+    .broadsheet-prose ol > li { margin-bottom: 0.68rem; padding-left: 0.25rem; }
+    .broadsheet-prose ol > li::marker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose hr {
+      border: 0;
+      height: 1px;
+      background: var(--border-hairline);
+      margin: 2.3rem 0;
+      position: relative;
+      overflow: visible;
+    }
+
+    .broadsheet-prose hr::after {
+      content: "◆";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 0 0.75rem;
+      background-color: var(--bg-paper);
+      color: var(--accent-amber);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      transition: background-color 0.25s ease;
+    }
+
+    .broadsheet-prose blockquote {
+      margin: 1.9rem 0;
+      padding: 1.1rem 1.35rem;
+      background-color: var(--accent-quote-bg);
+      border-left: 4px solid var(--accent-crimson);
+      border-top: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.08rem, 0.6vw + 0.96rem, 1.25rem);
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose blockquote p:last-child { margin-bottom: 0; }
+
+    .broadsheet-prose code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.87em;
+      padding: 0.14em 0.38em;
+      border-radius: 3px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose pre {
+      margin: 1.65rem 0;
+      padding: 1rem 1.15rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-amber);
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-prose pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table-shell {
+      margin: 1.8rem 0;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .broadsheet-table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+    }
+
+    .table-scroll-container { position: relative; width: 100%; }
+    .table-scroll-viewport { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    .table-scroll-container::before,
+    .table-scroll-container::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 2;
+    }
+    .table-scroll-container::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container.can-scroll-left::before { opacity: 1; }
+    .table-scroll-container.can-scroll-right::after { opacity: 1; }
+
+    .broadsheet-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-table thead th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-amber);
+      background-color: var(--bg-elevated);
+      padding: 0.75rem 0.9rem;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .broadsheet-table tbody td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table tbody tr:nth-child(even) { background-color: var(--table-stripe); }
+    .broadsheet-table tbody tr:last-child td { border-bottom: none; }
+
+    @media (max-width: 639px) {
+      .broadsheet-table-shell.is-stacked .table-scroll-container::before,
+      .broadsheet-table-shell.is-stacked .table-scroll-container::after { display: none; }
+      .broadsheet-table-shell.is-stacked .table-scroll-viewport { overflow-x: visible; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table { min-width: 0; display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table thead { display: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody { display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody tr {
+        display: block;
+        padding: 0.75rem 0.9rem;
+        border-bottom: 1px solid var(--border-strong);
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td {
+        display: grid;
+        grid-template-columns: 7.5rem 1fr;
+        gap: 0.65rem;
+        padding: 0.35rem 0;
+        border-bottom: 1px dashed var(--border-hairline);
+        font-size: 0.9rem;
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td:last-child { border-bottom: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td::before {
+        content: attr(data-label);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--accent-amber);
+        padding-top: 0.15rem;
+      }
+    }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.5rem 0.25rem;
+      margin: 1rem 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 0.36rem 0 0.36rem 0.75rem;
+      border-left: 2px solid var(--border-hairline);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      line-height: 1.38;
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .toc-link:hover { color: var(--text-primary); border-left-color: var(--border-strong); }
+    .toc-link.is-sub { padding-left: 1.3rem; font-size: 0.79rem; }
+    .toc-link.is-active { color: var(--text-primary); font-weight: 600; border-left-color: var(--accent-crimson); }
+
+    .mobile-toc-pill {
+      position: fixed;
+      right: 1rem;
+      bottom: max(1.15rem, env(safe-area-inset-bottom));
+      z-index: 45;
+      min-height: 44px;
+      padding: 0.55rem 0.95rem;
+      border-radius: 9999px;
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--pill-shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    @media (min-width: 1024px) { .mobile-toc-pill { display: none; } }
+
+    .bottom-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: var(--sheet-backdrop);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .bottom-sheet-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+    .bottom-sheet-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 55;
+      max-height: 76vh;
+      background-color: var(--bg-elevated);
+      border-top: 2px solid var(--accent-crimson);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.45);
+      transform: translateY(105%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    .bottom-sheet-panel.is-open { transform: translateY(0); }
+
+    .utility-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+    .utility-btn:hover { border-color: var(--accent-amber); }
+
+    @media print {
+      .broadsheet-topbar, #reading-progress, .mobile-toc-pill, .bottom-sheet-backdrop, .bottom-sheet-panel, aside#desktop-toc-rail { display: none !important; }
+      html, body { background: #ffffff !important; color: #000000 !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <header class="broadsheet-topbar sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html"
+           class="font-mono-meta text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border transition-colors shrink-0"
+           style="border-color: var(--border-hairline); color: var(--text-primary); background-color: var(--bg-surface);">
+          <span aria-hidden="true">←</span>
+          <span>Australia</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle"
+                type="button"
+                class="utility-btn"
+                aria-label="Toggle daylight print or dark charcoal reading mode"
+                aria-pressed="false">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span id="theme-label">Daylight</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-24">
+    <section aria-label="Article Masthead" class="mb-10 sm:mb-12">
+      <div class="masthead-double-rule py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono-meta text-[11px] sm:text-xs uppercase tracking-[0.12em]">
+        <span style="color: var(--accent-crimson); font-weight: 600;">Australia</span>
+        <span class="flex items-center gap-2" style="color: var(--text-secondary);">
+          <span>December 06, 2025</span><span aria-hidden="true">·</span>
+          <span id="meta-reading-time">— min read</span>
+          <span aria-hidden="true">·</span>
+          <span id="meta-word-count">— words</span>
+        </span>
+      </div>
+
+      <div class="py-6 sm:py-8 masthead-bottom-rule">
+        <h1 class="font-editorial font-bold tracking-tight"
+            style="font-size: clamp(1.9rem, 4vw + 0.75rem, 3.05rem); line-height: 1.12; color: var(--text-primary);">
+          The Architecture of Silence: An Analysis of Executive Information Control as a Vector of Minimisation in the Albanese Administration
+        </h1>
+        <p class="font-editorial italic mt-4 max-w-[62ch]" style="font-size: clamp(1.08rem, 1.0vw + 0.85rem, 1.3rem); line-height: 1.48; color: var(--text-secondary);">Analysis of Freedom of Information (FOI) Reforms and Executive Secrecy as Indicators of &#x27;Minimisation&#x27; and Authoritarian Drift</p>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-10 xl:gap-14 items-start">
+      <aside id="desktop-toc-rail"
+             aria-label="Table of Contents"
+             class="hidden lg:block sticky top-20 self-start max-h-[calc(100vh-6rem)] overflow-y-auto pr-2">
+        <div class="font-mono-meta text-[11px] uppercase tracking-[0.14em] mb-3 pb-2 border-b"
+             style="color: var(--accent-amber); border-color: var(--border-hairline);">
+          Contents
+        </div>
+        <nav id="desktop-toc" class="space-y-0.5"></nav>
+      </aside>
+
+      <main class="min-w-0">
+        <article id="article-content" class="broadsheet-prose">
+          <h2>1. Introduction: The Minimisation Hypothesis and the Australian Theatre</h2>
+<p>In the contemporary geopolitical landscape, the erosion of liberal democracy is rarely heralded by the rumble of tanks or the suspension of the constitution. Instead, as detailed in the <em>Investigative Primer</em>, the degradation is &quot;rhizomatic&quot;—operating like an underground root system that spreads through networks of influence, exploiting existing societal fissures without a singular, visible command center.<sup>1</sup> This phenomenon, defined as the &quot;Minimisation Plan,&quot; seeks not the military conquest of the West, but its &quot;systematic erosion&quot; to facilitate a transition toward a multipolar world order favorable to authoritarianism. The ultimate strategic objective is to render democracy chaotic, corrupt, and ultimately unworkable, thereby validating the authoritarian thesis through the manufactured failure of its alternative.</p>
+<p>This report posits that the current trajectory of the Australian Federal Government, under the leadership of Prime Minister Anthony Albanese, exhibits distinct and quantifiable indicators of this Minimisation strategy. Specifically, the administration's aggressive maneuvers to curtail Freedom of Information (FOI) access, defy judicial rulings regarding executive secrecy, and weaponize legislative instruments against public scrutiny constitute a significant &quot;authoritarian tell.&quot; These actions are not merely administrative adjustments or bureaucratic inefficiencies; they represent a coordinated vector designed to induce &quot;Epistemic Nihilism&quot;—a state where the citizenry is deprived of the objective truths necessary to hold power to account.</p>
+<p>The analysis that follows applies the methodologies of the <em>Psochic Hegemony</em> framework to the Albanese administration's information control policies. By mapping the distance between the government's &quot;Framed Intent&quot; (modernization, efficiency, protection) and the &quot;True Vector&quot; (secrecy, surveillance, extraction of rights), we can measure the presence of the &quot;Greater Lie.&quot; The evidence suggests that the administration is actively constructing an &quot;Architecture of Silence,&quot; a structural transformation of the Australian state from a participatory democracy into a closed, executive-dominated system characteristic of the Minimisation Plan's &quot;Compliant&quot; archetype.</p>
+<h2>2. Theoretical Framework: Operationalizing the Minimisation Lens</h2>
+<p>To accurately diagnose the pathology of the current administration, one must first establish the specific definitions and analytical tools provided by the <em>Investigative Primer</em> and <em>SOP</em> documents. These concepts form the diagnostic criteria against which the government's actions will be measured.</p>
+<h3>2.1 Rhizomatic War and Systemic Erosion</h3>
+<p>The conflict described in the <em>Primer</em> is a &quot;Rhizomatic War,&quot; a decentralized form of aggression that lacks a clear front line.<sup>1</sup> In the context of information control, this manifests as a pervasive culture of secrecy that spreads horizontally across government agencies. It is not necessarily ordered by a single directive but propagates through a shared incentive structure that rewards opacity and penalizes disclosure. The goal is the &quot;systematic erosion of Western liberal democracies&quot; over multiple decades and domains. By severing the feedback loop between the government’s actions and the public’s knowledge, the rhizome destabilizes the institutional cohesion required for a functioning democracy.</p>
+<h3>2.2 Delusionism: The Philosophical Core</h3>
+<p>The philosophical underpinning of the Minimisation strategy is &quot;Delusionism,&quot; a worldview that actively rejects the existence of a single, verifiable, objective truth.<sup>1</sup> Instead, it posits that reality is composed of malleable narratives. In the Australian theatre, this is observable in the government's attempt to redefine established legal and political concepts—such as the definition of &quot;Cabinet&quot; or &quot;vexatious&quot;—to suit its immediate political needs. By controlling the primary source material of governance (the documents), the administration seeks to impose a &quot;Malleable Reality&quot; where the truth is whatever the Executive says it is at any given moment.</p>
+<h3>2.3 The Psochic Hegemony Model</h3>
+<p>The <em>Psochic Hegemony</em> model provides a coordinate system for mapping political actions based on their intent and outcome.<sup>1</sup></p>
+<ul>
+<li>
+<p><strong>The Maximiser Vector (+ψ, +υ):</strong> Actions that are proactive and beneficial to the collective (e.g., genuine transparency reforms that empower citizens).</p>
+</li>
+<li>
+<p><strong>The Minimiser Vector (-ψ, -υ):</strong> Actions that are reactive and extractive, draining social cohesion and trust.</p>
+</li>
+<li>
+<p><strong>The Greater Lie (+ψ / -υ):</strong> This is the most dangerous quadrant, where the <em>Framed Intent</em> is benevolent (high potentiality/greater good), but the <em>True Vector</em> is system-degrading (low potentiality/extraction).</p>
+</li>
+</ul>
+<p>This report argues that the Albanese Government’s FOI reforms sit firmly within the &quot;Greater Lie&quot; quadrant. The administration frames its actions as &quot;strengthening&quot; the framework to protect public servants and save taxpayer money (Framed Intent), while the operational reality is the stripping of anonymity, the imposition of financial barriers, and the expansion of secrecy (True Vector). The &quot;vast distance&quot; between these two points is the metric of the deception.</p>
+<h3>2.4 The &quot;Hum&quot; of Illogical Dynamics</h3>
+<p>The <em>Primer</em> describes a &quot;persistent signal&quot; or &quot;hum&quot; of illogical political dynamics that betrays the presence of the Minimisation Plan.<sup>1</sup> This &quot;hum&quot; arises when a government's actions fundamentally contradict its stated values or logical governance principles. In this analysis, the &quot;hum&quot; is the deafening dissonance of a Prime Minister who campaigned on &quot;integrity&quot; and &quot;sunlight&quot; <sup>2</sup> aggressively litigating to keep his diary secret and legislating to ban anonymous FOI requests. The logical disconnect serves to disorient the public, contributing to &quot;strategic exhaustion.&quot;</p>
+<h2>3. The Pre-Election Maximiser Simulation: The &quot;Sunlight&quot; Rhetoric</h2>
+<p>The efficacy of the Minimisation strategy relies heavily on the initial acquisition of trust. To dismantle democratic safeguards from within, an actor must first gain control of the levers of power by simulating a commitment to those very safeguards. The behavior of Anthony Albanese and the Labor Party prior to the 2022 election constitutes a textbook &quot;Maximiser Simulation.&quot;</p>
+<h3>3.1 The Promise of Disclosure</h3>
+<p>During the tenure of the Morrison Government, Anthony Albanese positioned himself as the champion of transparency. He capitalized on the public's growing unease with the Coalition's secrecy—exemplified by the &quot;Cabinet of One&quot; scandal and the opaque management of the National Cabinet.<sup>3</sup> Albanese’s rhetoric was unequivocal. In 2019, he stated:</p>
+<blockquote>
+<p><em>&quot;We need a culture of disclosure. The current delays, obstacles, costs, exemptions make it easier for the government to hide information from the public. That is just not right.&quot;</em> <sup>4</sup></p>
+</blockquote>
+<p>He further promised that a Labor government would &quot;restore trust and accountability in politics,&quot; explicitly contrasting his vision with the &quot;cult of secrecy&quot; and &quot;culture of cover-up&quot; he attributed to his predecessor.<sup>2</sup> This framing placed him squarely in the &quot;Greater Good&quot; quadrant of the Psochic Hegemony model—promising to restore the feedback mechanisms of democracy and empower the citizenry with information.</p>
+<h3>3.2 The Small Target Strategy as a Precursor</h3>
+<p>However, a retrospective analysis of Labor's 2022 campaign strategy—the so-called &quot;small target&quot; approach—reveals early indicators of a Minimisation mindset.<sup>5</sup> The strategy involved minimizing policy differences with the Coalition to reduce the surface area for attack. While politically effective, this approach inherently reduces &quot;potentiality&quot;—the range of genuine choices available to the electorate. By converging on the center and stripping away ambitious reform agendas, the Labor Party contributed to the &quot;low potentiality&quot; environment described in the <em>Primer</em>.<sup>1</sup></p>
+<p>The &quot;small target&quot; strategy was not merely electoral pragmatism; it was a training ground for the &quot;consensus politics&quot; that would follow.<sup>5</sup> This form of consensus, often described as &quot;thin labourism,&quot; seeks to manage the status quo rather than transform it. It prioritizes the stability of the system (and the Executive's place within it) over the disruptive potential of genuine democratic contestation. This desire for control and the avoidance of &quot;chaotic&quot; scrutiny would metastasize into the administration's governance style post-election.</p>
+<h2>4. Operationalizing Secrecy: The Statistical Reality of the &quot;Compliant&quot; State</h2>
+<p>Upon assuming office, the &quot;Maximiser Simulation&quot; dissolved, revealing the &quot;True Vector&quot; of the administration. Far from the promised &quot;sunlight,&quot; the Albanese Government has overseen a quantifiable degradation in the accessibility of government information. This regression aligns with the <em>Minimisation Plan's</em> objective of &quot;making democracy appear unworkable&quot; by clogging its arteries with bureaucratic obstruction.</p>
+<h3>4.1 The Metrics of Decline</h3>
+<p>The statistical data regarding Freedom of Information performance under the Albanese Government paints a damning picture of systemic decay. The <em>Centre for Public Integrity</em> (CPI) and other watchdog bodies have documented a sharp decline in transparency metrics, often exceeding the secrecy levels of the previous Morrison administration.<sup>7</sup></p>
+<p><strong>Table 1: Comparative Analysis of FOI Performance</strong></p>
+<hr />
+<p><strong>Metric</strong>                     <strong>Historical Baseline (e.g., 2006-07 / 2011-12)</strong>   <strong>Albanese Government (2023-24)</strong>   <strong>Trend Indicator</strong></p>
+<hr />
+<p><strong>Requests Granted in Full</strong>   81% (2006-07) <sup>8</sup>                                   21% <sup>8</sup>                             <strong>Severe Regression</strong> (-60%)</p>
+<p><strong>Outright Refusal Rate</strong>      12% (2011-12) <sup>7</sup>                                   23% <sup>7</sup>                             <strong>Negative Growth</strong> (+91%)</p>
+<p><strong>Processing Time (Avg)</strong>      13 Hours (2006-07) <sup>8</sup>                              51 Hours <sup>8</sup>                        <strong>Bureaucratic Thickening</strong> (+292%)</p>
+<h2><strong>Senate Order Compliance</strong>    Higher historical avg.                              Lowest since 2016 <sup>10</sup>              <strong>Executive Defiance</strong></h2>
+<h3>4.2 Interpreting the Data through the Minimisation Lens</h3>
+<p>The data in Table 1 is not merely a record of administrative failure; it is a signature of &quot;Strategic Exhaustion.&quot;</p>
+<ul>
+<li>
+<p><strong>The 51-Hour Barrier:</strong> The massive increase in processing time—from 13 to 51 hours—suggests a deliberate inflation of the &quot;cost&quot; of truth. The government employs four times the labor to process the same request, yet releases a fraction of the information.<sup>8</sup> This inefficiency is likely manufactured or sustained to justify claims that the system is &quot;overwhelmed&quot; and requires restrictive reform (a &quot;Manufactured Crisis&quot; <sup>1</sup>).</p>
+</li>
+<li>
+<p><strong>The Refusal Spike:</strong> The doubling of the refusal rate to 23% indicates a shift in the default posture of the state. The presumption has moved from &quot;disclosure unless exempt&quot; to &quot;secrecy unless compelled.&quot; This inversion is a hallmark of the &quot;Compliant&quot; state, which views information as a proprietary asset of the Executive rather than a public good.</p>
+</li>
+<li>
+<p><strong>The &quot;In Part&quot; Illusion:</strong> While 76% of requests are granted &quot;in part,&quot; testimony suggests these documents are often so heavily redacted as to be useless.<sup>8</sup> This is &quot;performative transparency&quot;—providing the <em>form</em> of the document without its <em>substance</em>. This aligns with the &quot;Delusionism&quot; concept, where the appearance of compliance is maintained to mask the reality of concealment.</p>
+</li>
+</ul>
+<h3>4.3 Senate Compliance and Executive Dominance</h3>
+<p>The Centre for Public Integrity notes that the Albanese government’s compliance rate with Senate orders for the production of documents is the lowest of any government since 2016, and the second-worst since 1993.<sup>7</sup> In a parliamentary democracy, the Executive is accountable to the Legislature. By systematically refusing Senate orders, the Albanese administration is effectively asserting a form of &quot;Executive Supremacy,&quot; severing the constitutional check on its power. This erosion of institutional oversight is a core objective of the Minimisation Plan, as it renders the parliament impotent and the democracy &quot;unworkable.&quot;</p>
+<h2>5. The Legislative Weaponization: <em><strong>The Freedom of Information Amendment Bill 2025</strong></em></h2>
+<p>The transition from passive obstruction to active structural degradation is marked by the introduction of the <em>Freedom of Information Amendment Bill 2025</em>. This legislation represents the kinetic phase of the war on transparency, codifying the Minimisation strategy into statute. By analyzing the specific provisions of the Bill, we can observe the government's attempt to construct a permanent &quot;Architecture of Silence.&quot;</p>
+<h3>5.1 The &quot;Vexatious&quot; Trap: Codifying Subjectivity</h3>
+<p>A central pillar of the Bill is the strengthening of powers for agencies to refuse requests they deem &quot;vexatious,&quot; &quot;frivolous,&quot; or an &quot;abuse of process&quot;.<sup>11</sup></p>
+<ul>
+<li>
+<p><strong>The Framed Intent:</strong> The government argues this is necessary to stop automated bots and &quot;obsessive&quot; applicants who clog the system, thereby saving taxpayer money.<sup>11</sup></p>
+</li>
+<li>
+<p><strong>The Minimisation Analysis:</strong> The terms &quot;vexatious&quot; and &quot;frivolous&quot; are left dangerously vague and subjective.<sup>12</sup> In an authoritarian framework, any inquiry that challenges the state’s narrative or exposes uncomfortable truths is, by definition, vexatious. By empowering the very agencies being scrutinized to define what constitutes &quot;abuse,&quot; the Bill creates a closed loop of impunity.</p>
+</li>
+<li>
+<p><strong>The Weaponization of Time:</strong> The Bill empowers agencies to refuse requests that cause an &quot;unreasonable diversion of resources&quot;.<sup>13</sup> Given the government's own admission that processing times have blown out to 51 hours per request, <em>any</em> significant request can now be refused on these grounds. This effectively legalizes the &quot;Strategic Exhaustion&quot; tactic, allowing the bureaucracy to define its own capacity to be scrutinized.</p>
+</li>
+</ul>
+<h3>5.2 The Transparency Tax: Fees as &quot;High Requirement&quot;</h3>
+<p>The Bill reintroduces application fees and fees for internal and Information Commissioner reviews.<sup>11</sup></p>
+<ul>
+<li>
+<p><strong>High Requirement Dynamics:</strong> The <em>Psochic Hegemony</em> model identifies authoritarianism with &quot;High Requirement&quot; (high cost/coercion).<sup>1</sup> By monetizing access to the review process, the government ensures that truth becomes a luxury good.</p>
+</li>
+<li>
+<p><strong>The Filter Effect:</strong> While the government claims these fees are &quot;modest&quot; ($30-$50), the cumulative cost of a complex investigation—involving multiple requests and reviews—can run into the thousands. This acts as a class-based filter, effectively pricing independent journalists, community groups, and ordinary citizens out of the market for accountability. Only the &quot;Compliant&quot; corporate media and well-funded interests will retain the capacity to scrutinize the state.</p>
+</li>
+<li>
+<p><strong>The &quot;Personal Information&quot; Loophole:</strong> The exemption of personal information requests (which make up 72% of volume) <sup>11</sup> is a calculated political maneuver. It inoculates the government against broad populist backlash (since most people just want their own Centrelink file) while surgically targeting the 28% of requests that constitute <em>political</em> scrutiny (policy documents, spending, decisions). This is a precise excision of the democratic accountability mechanism.</p>
+</li>
+</ul>
+<h3>5.3 The End of Anonymity: The Panopticon Effect</h3>
+<p>Perhaps the most dystopian element of the Bill is the absolute ban on anonymous and pseudonymous FOI requests.<sup>11</sup></p>
+<ul>
+<li>
+<p><strong>The Surveillance Infrastructure:</strong> This provision mandates that every applicant must identify themselves to the government. This aligns with the &quot;True Vector&quot; of surveillance and control.</p>
+</li>
+<li>
+<p><strong>Silencing the Whistleblower:</strong> Anonymity is the primary shield for whistleblowers within the public service. A bureaucrat cannot request documents exposing corruption in their own department if they must reveal their identity to that department. The ban effectively creates a &quot;Panopticon,&quot; where the state can observe every citizen attempting to observe it.</p>
+</li>
+<li>
+<p><strong>The &quot;Foreign Actor&quot; Pretext:</strong> The government justifies this ban by citing the threat of &quot;nefarious offshore actors&quot;.<sup>11</sup> This invokes the &quot;Propaganda Script&quot; described in the <em>Primer</em> <sup>1</sup>, using an external enemy to justify internal repression. There is scant evidence that foreign spies are using the FOI Act to access sensitive information (which is already exempt under national security grounds), making this a clear &quot;Manufactured Justification.&quot;</p>
+</li>
+</ul>
+<h3>5.4 Broadening the &quot;Cabinet&quot; Shield</h3>
+<p>The Bill proposes shifting the test for Cabinet exemptions from &quot;dominant purpose&quot; to &quot;substantial purpose&quot;.<sup>15</sup></p>
+<ul>
+<li>
+<p><strong>The Mechanism:</strong> Currently, a document is only exempt if it was created <em>specifically</em> for Cabinet. The new rule would exempt documents where Cabinet consideration was just <em>one</em> of the purposes.</p>
+</li>
+<li>
+<p><strong>The Black Box Expansion:</strong> This allows the government to &quot;launder&quot; almost any contentious document by simply walking it through the Cabinet room or claiming it was prepared with Cabinet in mind. It expands the &quot;Black Box&quot; of executive secrecy to cover the entire deliberative process of government, effectively rendering the FOI Act moot for policy-related materials.</p>
+</li>
+</ul>
+<h2>6. The Sovereign Exception: The National Cabinet and the Rule by Law</h2>
+<p>The Albanese Government's handling of the &quot;National Cabinet&quot; provides a stark case study in the rejection of the rule of law—a core indicator of authoritarian drift. This episode demonstrates how the administration uses &quot;Rule by Law&quot; (law as a tool of power) rather than submitting to the &quot;Rule of Law&quot; (power subject to law).</p>
+<h3>6.1 The Legal Fiction of National Cabinet</h3>
+<p>The &quot;National Cabinet&quot; was established by the Morrison Government as a substitute for COAG (Council of Australian Governments) during the pandemic. Morrison claimed it was a committee of the Federal Cabinet, thus exempt from FOI laws, despite it including state premiers who are not responsible to the Federal Parliament.<sup>17</sup> This was a &quot;State of Exception&quot; maneuver, suspending transparency norms under the guise of emergency.</p>
+<h3>6.2 The Judicial Rebuke: <em><strong>Patrick v Secretary</strong></em></h3>
+<p>In the landmark case <em>Patrick v Secretary, Department of Prime Minister and Cabinet</em>, Justice Richard White of the Administrative Appeals Tribunal (AAT) ruled unequivocally that the National Cabinet was <em>not</em> a committee of the Federal Cabinet.<sup>17</sup></p>
+<ul>
+<li>
+<p><strong>The Ruling:</strong> Justice White found that the body did not meet the constitutional or statutory definitions of a Cabinet committee. Therefore, its documents were not automatically exempt from FOI.</p>
+</li>
+<li>
+<p><strong>The Implication:</strong> This was a victory for the rule of law, stripping away the cloak of secrecy Morrison had constructed.</p>
+</li>
+</ul>
+<h3>6.3 The Albanese &quot;Double Down&quot;</h3>
+<p>Despite campaigning against Morrison’s secrecy and labeling the National Cabinet setup a &quot;sham,&quot; the Albanese Government has aggressively maintained the very secrecy they once decried.</p>
+<ul>
+<li>
+<p><strong>Ignoring the Precedent:</strong> Departmental officials under Albanese have stated on record that they are &quot;not bound&quot; to apply Justice White's findings to other FOI requests.<sup>17</sup> They argue the ruling applies only to the specific documents in that one case. This forces every single applicant to fight a fresh legal battle to access documents that the courts have already declared should be accessible.</p>
+</li>
+<li>
+<p><strong>The &quot;Rule by Law&quot; Tactic:</strong> This is a strategy of attrition. The government knows it is legally wrong (based on the AAT ruling), but it possesses the resources to out-litigate and exhaust any challenger. By refusing to accept the judicial precedent, the Executive asserts a <em>de facto</em> sovereignty over the Judiciary, deciding which rulings it will honor and which it will ignore.</p>
+</li>
+<li>
+<p><strong>Legislative Retrenchment:</strong> The government has even attempted to legislate the secrecy retrospectively, further entrenching the &quot;National Cabinet&quot; as a zone of total opacity.<sup>19</sup> This creates a permanent &quot;State of Exception&quot; where the most critical decisions affecting the federation—housing, health, infrastructure—are made in a forum hermetically sealed from public view.</p>
+</li>
+</ul>
+<h2>7. The Personal is Political: The Diary Saga and Executive Narcissism</h2>
+<p>The struggle of former Senator Rex Patrick to access Prime Minister Albanese’s diary serves as a perfect microcosm of the &quot;Greater Lie&quot; in action. It reveals the personal psychology of the leadership and the extent to which the &quot;sunlight&quot; rhetoric has been abandoned.</p>
+<h3>7.1 The Request and the &quot;Hum&quot;</h3>
+<p>Rex Patrick sought access to the PM's diary to ascertain who Albanese was meeting—lobbyists, donors, or community groups. This is a fundamental accountability mechanism in any democracy.<sup>20</sup></p>
+<ul>
+<li>
+<p><strong>The Resistance:</strong> The PM's office fought this request with disproportionate ferocity, claiming that processing the diary would be an &quot;unreasonable diversion of resources&quot;.<sup>22</sup> This claim constitutes the &quot;Hum&quot;—the illogical assertion that the highest office in the land, with its massive staff, cannot manage a simple calendar export.</p>
+</li>
+<li>
+<p><strong>The Cost of Secrecy:</strong> The government spent significantly more taxpayer money on external lawyers to fight the release than it would have cost to simply process the request.<sup>22</sup> This irrationality—spending money to hide how money is spent—betrays the Minimisation agenda: the goal is not efficiency; the goal is the <em>principle</em> of secrecy.</p>
+</li>
+</ul>
+<h3>7.2 The &quot;Steak Knives&quot; Capitulation</h3>
+<p>Facing an almost certain loss in the tribunal (given the precedent of the <em>Brandis</em> diary case), the PM's office offered a &quot;tactical capitulation.&quot; They agreed to release a portion of the diary—&quot;100 days plus one month of your choosing&quot;—likening the offer to a set of &quot;steak knives&quot; in a cheap infomercial.<sup>20</sup></p>
+<ul>
+<li>
+<p><strong>Infantilizing the Citizen:</strong> This negotiation tactic reduces a legal right (access to information) to a favor dispensed by the monarch. It treats the public not as the owners of the government's information, but as subjects to be placated with scraps.</p>
+</li>
+<li>
+<p><strong>Avoiding Precedent:</strong> By settling before a final ruling, the government avoided a binding legal precedent that would have forced the release of <em>all</em> future diaries. This preserves the &quot;Grey Zone&quot; of secrecy, allowing them to fight the next request just as hard.</p>
+</li>
+</ul>
+<h3>7.3 The &quot;Thin-Skinned&quot; Leader</h3>
+<p>The <em>Primer</em> suggests that authoritarian systems often reflect the psychological fragility of their leaders. Albanese has been described by critics and observers as &quot;thin-skinned&quot; regarding media scrutiny.<sup>23</sup> His &quot;grumpy&quot; interactions with journalists who press him on details <sup>24</sup> and his defensive posture when challenged suggest a leader who views scrutiny as a personal affront rather than a democratic necessity. This psychological trait amplifies the structural drift toward secrecy; policies are enacted not just for strategic gain, but to protect the ego of the Executive from the &quot;discomfort&quot; of accountability.</p>
+<h2>8. The Digital Panopticon: The Convergence of FOI Reform and the Social Media Ban</h2>
+<p>To fully understand the Minimisation architecture, one must view the FOI reforms in parallel with other government initiatives, specifically the proposed Social Media Ban for children. These two policies, while seemingly distinct, are convergent vectors of a single strategy: the elimination of anonymous citizenry and the centralization of state surveillance.</p>
+<h3>8.1 The &quot;Greater Lie&quot; of Child Safety</h3>
+<p>As analyzed in the <em>Albanese Social Media Ban</em> document, the ban is framed as a moral imperative to protect children from online harm (Maximiser Intent).<sup>1</sup> However, the technical implementation of such a ban requires a national age-verification infrastructure.</p>
+<ul>
+<li>
+<p><strong>The True Vector:</strong> To verify the age of a child, the platform must verify the identity of <em>every user</em>. This necessitates a Digital ID system where every Australian must link their online activity to their government-verified identity.</p>
+</li>
+<li>
+<p><strong>The Intersection:</strong> When combined with the FOI Bill's ban on anonymous requests <sup>15</sup>, a clear pattern emerges. The government is systematically dismantling the ability of the citizen to interact with the state or the public sphere anonymously.</p>
+</li>
+</ul>
+<h3>8.2 The One-Way Mirror</h3>
+<p>The result of these converging policies is the construction of a &quot;One-Way Mirror&quot; (or Panopticon):</p>
+<ol>
+<li>
+<p><strong>State Visibility:</strong> The government grants itself the power to know the identity of every person accessing information (FOI) or communicating online (Social Media Ban).</p>
+</li>
+<li>
+<p><strong>Citizen Blindness:</strong> The government simultaneously legislates to hide its own internal workings (Cabinet exemptions, National Cabinet secrecy) from the citizen.</p>
+</li>
+</ol>
+<p>This asymmetry is the definition of the &quot;Psochic Hegemony&quot; sought by the Minimisation Plan. A population that is fully visible to the state but cannot see the state is a population that cannot effectively organize, dissent, or hold power to account. It creates a &quot;High Requirement&quot; environment (you must identify yourself) coupled with &quot;Low Potentiality&quot; (you cannot see what we are doing).</p>
+<h2>9. The &quot;Hum&quot; of the Compliant: The Broader Ecosystem</h2>
+<p>The Minimisation Plan does not operate in a vacuum; it requires the complicity of the broader political and media ecosystem. The Albanese Government’s ability to pursue these authoritarian vectors with minimal backlash highlights the role of &quot;The Compliant.&quot;</p>
+<h3>9.1 The Absence of Opposition</h3>
+<p>While the Coalition has opposed the FOI Bill for political reasons, their own track record (Morrison's secrecy) makes their opposition performative rather than principled. The &quot;Small Target&quot; strategy employed by Labor effectively neutralized policy debate, creating a consensus of silence. The major parties have converged on a model of &quot;Executive Supremacy,&quot; where the primary goal of both sides is to protect the machinery of government from public intrusion.</p>
+<h3>9.2 The Role of the Crossbench and Civil Society</h3>
+<p>The only genuine resistance—the &quot;Maximiser&quot; pushback—has come from the Crossbench (Independents like David Pocock, Rex Patrick, and the Greens) and civil society organizations like the Centre for Public Integrity.<sup>14</sup></p>
+<ul>
+<li><strong>The &quot;Friendless&quot; Bill:</strong> Senator David Pocock described the FOI Bill as a &quot;bad bill with no friends,&quot; noting that the only submissions in support came from government agencies themselves.<sup>26</sup> This isolation of the Executive—standing alone against the legal fraternity, civil society, and the independent press—reveals the &quot;Rhizomatic&quot; nature of the conflict. The government is not responding to a public demand for secrecy; it is imposing it against the public will to serve its own systemic needs.</li>
+</ul>
+<h3>9.3 Media Management and the &quot;Drop&quot;</h3>
+<p>The government’s strategy of &quot;selective regulation&quot; regarding misinformation <sup>1</sup> further complicates the landscape. By threatening to regulate &quot;misinformation&quot; while simultaneously withholding the &quot;truth&quot; (via FOI refusals), the government positions itself as the arbiter of reality. It can starve independent journalists of facts while feeding &quot;exclusive drops&quot; to compliant mainstream media outlets, ensuring that the only narrative that gains traction is the one the government has curated.</p>
+<h2>10. Conclusion: The Event Horizon of Australian Democracy</h2>
+<p>The research and analysis conducted for this report support the conclusion that the Albanese Government’s approach to information control is a manifestation of the &quot;Minimisation Plan.&quot; The administration exhibits the key indicators of &quot;Authoritarian Drift&quot; described in the <em>Investigative Primer</em>.</p>
+<p>The &quot;Architecture of Silence&quot; being constructed is robust and multi-faceted:</p>
+<ol>
+<li>
+<p><strong>Legal:</strong> The <em>FOI Amendment Bill 2025</em> codifies secrecy and prices out scrutiny.</p>
+</li>
+<li>
+<p><strong>Constitutional:</strong> The defiance of the AAT regarding National Cabinet asserts Executive Supremacy over the Judiciary.</p>
+</li>
+<li>
+<p><strong>Technological:</strong> The Social Media Ban and anonymous FOI ban build a surveillance infrastructure.</p>
+</li>
+<li>
+<p><strong>Cultural:</strong> The normalization of &quot;Cabinet confidentiality&quot; for non-Cabinet matters creates a culture of opacity.</p>
+</li>
+</ol>
+<p>This is not merely a government that is &quot;thin-skinned&quot; or &quot;grumpy&quot; about bad press. It is a government that is systematically dismantling the feedback loops that make democracy functional. By making the FOI system &quot;unworkable&quot; for the average citizen—through fees, delays, complexity, and identity mandates—the government is actively validating the authoritarian thesis: that the people are not fit to know, and the state is not required to answer.</p>
+<p>The &quot;Hum&quot; is no longer a background noise; it is the dominant frequency of Australian politics. The &quot;Greater Lie&quot; has been established: that to save democracy, we must hide its workings. If this trajectory is not arrested, the Australian theatre risks entering an &quot;Event Horizon&quot; of Minimisation, where the gravity of executive power becomes so great that no light—no truth—can escape.</p>
+<h3>Summary of Indicators and Minimisation Mapping</h3>
+<hr />
+<p><strong>Minimisation Indicator</strong>   <strong>Albanese Government Action</strong>                                              <strong>Psochic Hegemony Mapping</strong></p>
+<hr />
+<p><strong>Delusionism</strong>              Branding secrecy laws as &quot;Integrity&quot; measures; redefining &quot;Cabinet.&quot;        <strong>The Greater Lie</strong>: High gap between Framed Intent (+ψ) and True Vector (-υ).</p>
+<p><strong>Rhizomatic War</strong>           Secrecy spreading horizontally; defying court rulings (National Cabinet).   <strong>Systemic Erosion</strong>: Undermining the judiciary and legislative oversight.</p>
+<p><strong>High Requirement</strong>         Introducing fees and ID requirements for FOI; Social Media ID checks.       <strong>Coercion</strong>: Increasing the cost (financial/privacy) of truth to deter inquiry.</p>
+<p><strong>Low Potentiality</strong>         Broadening &quot;Cabinet&quot; exemptions; refusing 23% of FOI requests.              <strong>Information Void</strong>: Removing choices and facts from the public domain.</p>
+<p><strong>Manufactured Crisis</strong>      Claiming the FOI system is &quot;broken&quot; by &quot;vexatious&quot; users to justify cuts.   <strong>Manufactured Justification</strong>: Creating a pretext for authoritarian control.</p>
+<h2><strong>The Compliant</strong>            Media management; &quot;Small Target&quot; consensus; ignoring Senate orders.         <strong>Consolidation</strong>: Protecting the &quot;System&quot; over the &quot;Citizen.&quot;</h2>
+<p><strong>Final Assessment:</strong> The Albanese Government’s information control strategy represents a <strong>System-Degrading Vector</strong> designed to insulate the executive from scrutiny, aligning fully with the tactical objectives of the Minimisation Plan to render the democratic process opaque and effectively unworkable.</p>
+<h4>Works cited</h4>
+<ol>
+<li>
+<p>InvestigativePrimer.html</p>
+</li>
+<li>
+<p>Hansard - Senate 29/10/2025 Parliament of Australia, accessed December 6, 2025, <a href="https://www.aph.gov.au/Parliamentary_Business/Hansard/Hansard_Display?bid=chamber/hansards/28863/&amp;sid=0226">https://www.aph.gov.au/Parliamentary_Business/Hansard/Hansard_Display?bid=chamber/hansards/28863/&amp;sid=0226</a></p>
+</li>
+<li>
+<p>Hansard - House of Representatives 30/11/2022 Parliament of Australia, accessed December 6, 2025, <a href="https://www.aph.gov.au/Parliamentary_Business/Hansard/Hansard_Display?bid=chamber/hansardr/26233/&amp;sid=0012">https://www.aph.gov.au/Parliamentary_Business/Hansard/Hansard_Display?bid=chamber/hansardr/26233/&amp;sid=0012</a></p>
+</li>
+<li>
+<p>Radio interview – ABC Radio AM | Our ministers - Attorney-General's portfolio, accessed December 6, 2025, <a href="https://ministers.ag.gov.au/media-centre/transcripts/radio-interview-abc-radio-am-03-09-2025">https://ministers.ag.gov.au/media-centre/transcripts/radio-interview-abc-radio-am-03-09-2025</a></p>
+</li>
+<li>
+<p>Full article: Recalibrating labour-capital relations: a typology of consensus politics under the Albanese Labor Government - Taylor &amp; Francis Online, accessed December 6, 2025, <a href="https://www.tandfonline.com/doi/full/10.1080/10361146.2025.2504380">https://www.tandfonline.com/doi/full/10.1080/10361146.2025.2504380</a></p>
+</li>
+<li>
+<p>Party explanations for the 2022 Australian election result - Taylor &amp; Francis Online, accessed December 6, 2025, <a href="https://www.tandfonline.com/doi/full/10.1080/10361146.2023.2257611">https://www.tandfonline.com/doi/full/10.1080/10361146.2023.2257611</a></p>
+</li>
+<li>
+<p>Albanese government worse than Morrison era at producing documents for public scrutiny, report finds | Freedom of information | The Guardian, accessed December 6, 2025, <a href="https://www.theguardian.com/australia-news/2025/jul/24/albanese-government-worse-than-morrison-era-at-producing-documents-for-public-scrutiny-report-finds">https://www.theguardian.com/australia-news/2025/jul/24/albanese-government-worse-than-morrison-era-at-producing-documents-for-public-scrutiny-report-finds</a></p>
+</li>
+<li>
+<p>The price of freedom - Parliament of Australia, accessed December 6, 2025, <a href="https://www.aph.gov.au/DocumentStore.ashx?id=08596904-78e6-4903-8d3c-fa78b9370d83&amp;subId=779449">https://www.aph.gov.au/DocumentStore.ashx?id=08596904-78e6-4903-8d3c-fa78b9370d83&amp;subId=779449</a></p>
+</li>
+<li>
+<p>The price of freedom - The Australia Institute, accessed December 6, 2025, <a href="https://australiainstitute.org.au/wp-content/uploads/2025/10/P1899-The-price-of-freedom-Australias-flawed-freedom-of-information-system-Web.pdf">https://australiainstitute.org.au/wp-content/uploads/2025/10/P1899-The-price-of-freedom-Australias-flawed-freedom-of-information-system-Web.pdf</a></p>
+</li>
+<li>
+<p>Governments are becoming increasingly secretive. Here's how they can be made to be more transparent - UNSW Sydney, accessed December 6, 2025, <a href="https://www.unsw.edu.au/newsroom/news/2025/08/how-secretive-governments-made-more-transparent">https://www.unsw.edu.au/newsroom/news/2025/08/how-secretive-governments-made-more-transparent</a></p>
+</li>
+<li>
+<p>Strengthening the Freedom of Information Framework | Our ministers ..., accessed December 6, 2025, <a href="https://ministers.ag.gov.au/media-centre/strengthening-freedom-information-framework-03-09-2025">https://ministers.ag.gov.au/media-centre/strengthening-freedom-information-framework-03-09-2025</a></p>
+</li>
+<li>
+<p>Freedom of Information Amendment Bill 2025 Submission 22 - Parliament of Australia, accessed December 6, 2025, <a href="https://www.aph.gov.au/DocumentStore.ashx?id=4aaf31d9-b91a-452b-8544-8216793cbcbd&amp;subId=778891">https://www.aph.gov.au/DocumentStore.ashx?id=4aaf31d9-b91a-452b-8544-8216793cbcbd&amp;subId=778891</a></p>
+</li>
+<li>
+<p>Hansard - Senate 24/11/2025 Parliament of Australia, accessed December 6, 2025, <a href="https://www.aph.gov.au/Parliamentary_Business/Hansard/Hansard_Display?bid=chamber/hansards/28882/&amp;sid=0300">https://www.aph.gov.au/Parliamentary_Business/Hansard/Hansard_Display?bid=chamber/hansards/28882/&amp;sid=0300</a></p>
+</li>
+<li>
+<p>FOI Amendment Bill 2025 Senate Submission - Parliament of Australia, accessed December 6, 2025, <a href="https://www.aph.gov.au/DocumentStore.ashx?id=2ff23f28-507d-4111-97a9-e76e7d0511b5&amp;subId=778787">https://www.aph.gov.au/DocumentStore.ashx?id=2ff23f28-507d-4111-97a9-e76e7d0511b5&amp;subId=778787</a></p>
+</li>
+<li>
+<p>Dissenting Report from Senator David Pocock - Parliament of Australia, accessed December 6, 2025, <a href="https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Legal_and_Constitutional_Affairs/FOIBill2025/Report/Dissenting_Report_from_Senator_David_Pocock">https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Legal_and_Constitutional_Affairs/FOIBill2025/Report/Dissenting_Report_from_Senator_David_Pocock</a></p>
+</li>
+<li>
+<p>Hansard - Federation Chamber 4/11/2025 Parliament of Australia, accessed December 6, 2025, <a href="https://www.aph.gov.au/Parliamentary_Business/Hansard/Hansard_Display?bid=chamber/hansardr/28872/&amp;sid=0244">https://www.aph.gov.au/Parliamentary_Business/Hansard/Hansard_Display?bid=chamber/hansardr/28872/&amp;sid=0244</a></p>
+</li>
+<li>
+<p>Labor, One Nation and Rex Patrick unite to decry Coalition's refusal ..., accessed December 6, 2025, <a href="https://www.theguardian.com/australia-news/2021/dec/01/labor-one-nation-and-rex-patrick-unite-to-decry-coalitions-refusal-to-release-national-cabinet-documents">https://www.theguardian.com/australia-news/2021/dec/01/labor-one-nation-and-rex-patrick-unite-to-decry-coalitions-refusal-to-release-national-cabinet-documents</a></p>
+</li>
+<li>
+<p>Vanishing cabinet - Parliament of Australia, accessed December 6, 2025, <a href="https://www.aph.gov.au/DocumentStore.ashx?id=f1dbe7e5-3052-49c0-b1b5-0cbbb0682aad&amp;subId=715060">https://www.aph.gov.au/DocumentStore.ashx?id=f1dbe7e5-3052-49c0-b1b5-0cbbb0682aad&amp;subId=715060</a></p>
+</li>
+<li>
+<p>Legal experts criticise national cabinet secrecy bid as 'bizarre' and 'disrespectful' - SBS, accessed December 6, 2025, <a href="https://www.sbs.com.au/news/article/legal-experts-criticise-national-cabinet-secrecy-bid-as-bizarre-and-disrespectful/4eewqdcsw">https://www.sbs.com.au/news/article/legal-experts-criticise-national-cabinet-secrecy-bid-as-bizarre-and-disrespectful/4eewqdcsw</a></p>
+</li>
+<li>
+<p>One hundred days of Albo's diary - plus a set of steak knives - Michael West Media, accessed December 6, 2025, <a href="https://michaelwest.com.au/one-hundred-days-of-albos-diary-plus-a-set-of-steak-knives/">https://michaelwest.com.au/one-hundred-days-of-albos-diary-plus-a-set-of-steak-knives/</a></p>
+</li>
+<li>
+<p>The Secret Diary of a Prime Minister - Michael West Media, accessed December 6, 2025, <a href="https://michaelwest.com.au/the-secret-diary-of-a-prime-minister-date-with-asio-or-billionaires-barbie-make-ministers-diaries-public/">https://michaelwest.com.au/the-secret-diary-of-a-prime-minister-date-with-asio-or-billionaires-barbie-make-ministers-diaries-public/</a></p>
+</li>
+<li>
+<p>PM Albanese's Diary: complete and total surrender after long and expensive battle, accessed December 6, 2025, <a href="https://michaelwest.com.au/pm-albaneses-diary-complete-and-total-surrender-after-long-and-expensive-battle/">https://michaelwest.com.au/pm-albaneses-diary-complete-and-total-surrender-after-long-and-expensive-battle/</a></p>
+</li>
+<li>
+<p>Feeling Political - OAPEN Library, accessed December 6, 2025, <a href="https://library.oapen.org/bitstream/id/f671c17c-720a-4056-8884-9ae0165c8fc7/978-3-030-89858-8.pdf">https://library.oapen.org/bitstream/id/f671c17c-720a-4056-8884-9ae0165c8fc7/978-3-030-89858-8.pdf</a></p>
+</li>
+<li>
+<p>Press conference with Minister Butler, Adelaide – 13 November 2025, accessed December 6, 2025, <a href="https://www.health.gov.au/ministers/the-hon-mark-butler-mp/media/press-conference-with-minister-butler-adelaide-13-november-2025?language=en">https://www.health.gov.au/ministers/the-hon-mark-butler-mp/media/press-conference-with-minister-butler-adelaide-13-november-2025?language=en</a></p>
+</li>
+<li>
+<p>Hansard - Committee 8/10/2025 Parliament of Australia, accessed December 6, 2025, <a href="https://www.aph.gov.au/Parliamentary_Business/Hansard/Hansard_Display?bid=committees/estimate/28994/&amp;sid=0003">https://www.aph.gov.au/Parliamentary_Business/Hansard/Hansard_Display?bid=committees/estimate/28994/&amp;sid=0003</a></p>
+</li>
+<li>
+<p>SENATE INQUIRY CONDEMNS DEFICIENT FOI BILL - David Pocock, accessed December 6, 2025, <a href="https://www.davidpocock.com.au/senate_inquiry_condemns_deficient_foi_bill">https://www.davidpocock.com.au/senate_inquiry_condemns_deficient_foi_bill</a></p>
+</li>
+</ol>
+
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <button id="mobile-toc-pill"
+          type="button"
+          class="mobile-toc-pill"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="mobile-toc-sheet">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <line x1="4" y1="6" x2="20" y2="6"></line>
+      <line x1="4" y1="12" x2="15" y2="12"></line>
+      <line x1="4" y1="18" x2="18" y2="18"></line>
+    </svg>
+    <span>Sections</span>
+    <span id="mobile-toc-progress"
+          class="px-1.5 py-0.5 rounded text-[10px]"
+          style="background-color: var(--accent-quote-bg); color: var(--accent-amber);">
+      1/1
+    </span>
+  </button>
+
+  <div id="mobile-toc-backdrop" class="bottom-sheet-backdrop" aria-hidden="true"></div>
+  <div id="mobile-toc-sheet"
+       class="bottom-sheet-panel"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="mobile-toc-title"
+       aria-hidden="true">
+    <div class="flex justify-center pt-2.5 pb-1">
+      <span class="w-10 h-1 rounded-full" style="background-color: var(--border-strong);"></span>
+    </div>
+    <div class="px-5 py-3 flex items-center justify-between border-b"
+         style="border-color: var(--border-hairline);">
+      <div>
+        <h2 id="mobile-toc-title" class="font-mono-meta text-xs uppercase tracking-[0.12em] font-semibold"
+            style="color: var(--accent-amber);">
+          Contents
+        </h2>
+        <p id="mobile-sheet-meta" class="font-mono-meta text-[11px] mt-0.5" style="color: var(--text-muted);">
+          Jump to section
+        </p>
+      </div>
+      <button id="mobile-toc-close" type="button" class="utility-btn" aria-label="Close sections menu">Close ✕</button>
+    </div>
+    <nav id="mobile-toc-list" class="overflow-y-auto px-5 py-3 space-y-1"></nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      var themeLabel = document.getElementById('theme-label');
+
+      function applyThemeUI(theme) {
+        var isLight = theme === 'light';
+        htmlEl.setAttribute('data-theme', theme);
+        themeBtn.setAttribute('aria-pressed', String(isLight));
+        themeIcon.textContent = isLight ? '☾' : '☀';
+        themeLabel.textContent = isLight ? 'Charcoal' : 'Daylight';
+      }
+
+      applyThemeUI(htmlEl.getAttribute('data-theme') || 'dark');
+
+      themeBtn.addEventListener('click', function () {
+        var next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyThemeUI(next);
+        try { localStorage.setItem('wwsutru_broadsheet_theme', next); } catch (e) {}
+      });
+
+      var articleEl = document.getElementById('article-content');
+      var readingTimeEl = document.getElementById('meta-reading-time');
+      var wordCountEl = document.getElementById('meta-word-count');
+      var mobileSheetMeta = document.getElementById('mobile-sheet-meta');
+
+      if (articleEl) {
+        var rawText = (articleEl.innerText || articleEl.textContent || '').trim();
+        var words = rawText ? rawText.split(/\s+/).length : 0;
+        var minutes = Math.max(1, Math.ceil(words / 225));
+        var timeStr = minutes + ' min read';
+        var wordStr = words.toLocaleString() + ' words';
+        if (readingTimeEl) readingTimeEl.textContent = timeStr;
+        if (wordCountEl) wordCountEl.textContent = wordStr;
+        if (mobileSheetMeta) mobileSheetMeta.textContent = timeStr + ' · ' + wordStr;
+      }
+
+      var desktopToc = document.getElementById('desktop-toc');
+      var desktopRail = document.getElementById('desktop-toc-rail');
+      var mobileTocList = document.getElementById('mobile-toc-list');
+      var mobileProgressPill = document.getElementById('mobile-toc-progress');
+      var mobilePillBtn = document.getElementById('mobile-toc-pill');
+      var headings = articleEl ? Array.prototype.slice.call(articleEl.querySelectorAll('h2, h3')) : [];
+      var h2List = headings.filter(function (h) { return h.tagName === 'H2'; });
+
+      function slugify(text, idx) {
+        var base = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        return base || 'section-' + idx;
+      }
+
+      if (headings.length === 0) {
+        if (desktopRail) desktopRail.style.display = 'none';
+        if (mobilePillBtn) mobilePillBtn.style.display = 'none';
+      } else {
+        headings.forEach(function (heading, idx) {
+          if (!heading.id) heading.id = slugify(heading.textContent, idx + 1) + '-' + (idx + 1);
+          var isSub = heading.tagName === 'H3';
+
+          if (desktopToc) {
+            var dLink = document.createElement('a');
+            dLink.href = '#' + heading.id;
+            dLink.textContent = heading.textContent.trim();
+            dLink.className = 'toc-link' + (isSub ? ' is-sub' : '');
+            dLink.setAttribute('data-toc-target', heading.id);
+            desktopToc.appendChild(dLink);
+          }
+
+          if (mobileTocList) {
+            var mLink = document.createElement('a');
+            mLink.href = '#' + heading.id;
+            mLink.textContent = heading.textContent.trim();
+            mLink.className = 'block py-2.5 px-3 rounded text-sm transition-colors ' + (isSub ? 'pl-7 opacity-85' : 'font-semibold');
+            mLink.style.color = 'var(--text-primary)';
+            mLink.setAttribute('data-toc-target', heading.id);
+            mLink.addEventListener('click', function () { closeBottomSheet(); });
+            mobileTocList.appendChild(mLink);
+          }
+        });
+      }
+
+      var progressBar = document.getElementById('reading-progress');
+      var desktopLinks = desktopToc ? Array.prototype.slice.call(desktopToc.querySelectorAll('[data-toc-target]')) : [];
+
+      function updateScrollState() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(2) + '%';
+
+        var activeId = headings.length ? headings[0].id : null;
+        var offset = 120;
+        for (var i = 0; i < headings.length; i++) {
+          if (headings[i].getBoundingClientRect().top <= offset) {
+            activeId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+
+        desktopLinks.forEach(function (link) {
+          var isActive = link.getAttribute('data-toc-target') === activeId;
+          link.classList.toggle('is-active', isActive);
+          if (isActive && desktopRail && desktopRail.scrollHeight > desktopRail.clientHeight) {
+            var linkRect = link.getBoundingClientRect();
+            var railRect = desktopRail.getBoundingClientRect();
+            if (linkRect.top < railRect.top + 32 || linkRect.bottom > railRect.bottom - 32) {
+              link.scrollIntoView({ block: 'nearest' });
+            }
+          }
+        });
+
+        if (mobileProgressPill && h2List.length) {
+          var currentH2 = 1;
+          for (var j = 0; j < h2List.length; j++) {
+            if (h2List[j].getBoundingClientRect().top <= offset + 20) {
+              currentH2 = j + 1;
+            }
+          }
+          mobileProgressPill.textContent = currentH2 + '/' + h2List.length;
+        }
+      }
+
+      var scrollTicking = false;
+      window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(function () {
+            updateScrollState();
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      }, { passive: true });
+      updateScrollState();
+
+      var sheetBackdrop = document.getElementById('mobile-toc-backdrop');
+      var sheetPanel = document.getElementById('mobile-toc-sheet');
+      var sheetCloseBtn = document.getElementById('mobile-toc-close');
+
+      function openBottomSheet() {
+        sheetBackdrop.classList.add('is-open');
+        sheetPanel.classList.add('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'false');
+        sheetPanel.setAttribute('aria-hidden', 'false');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'true');
+        if (sheetCloseBtn) sheetCloseBtn.focus();
+      }
+
+      function closeBottomSheet() {
+        sheetBackdrop.classList.remove('is-open');
+        sheetPanel.classList.remove('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'true');
+        sheetPanel.setAttribute('aria-hidden', 'true');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (mobilePillBtn) mobilePillBtn.addEventListener('click', openBottomSheet);
+      if (sheetCloseBtn) sheetCloseBtn.addEventListener('click', closeBottomSheet);
+      if (sheetBackdrop) sheetBackdrop.addEventListener('click', closeBottomSheet);
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && sheetPanel && sheetPanel.classList.contains('is-open')) {
+          closeBottomSheet();
+          if (mobilePillBtn) mobilePillBtn.focus();
+        }
+      });
+
+      function initTables() {
+        if (!articleEl) return;
+        var rawTables = Array.prototype.slice.call(articleEl.querySelectorAll('table'));
+        rawTables.forEach(function (tbl, idx) {
+          if (tbl.closest('[data-broadsheet-table]')) return;
+          tbl.classList.add('broadsheet-table');
+          var shell = document.createElement('div');
+          shell.className = 'broadsheet-table-shell';
+          shell.setAttribute('data-broadsheet-table', '');
+          shell.innerHTML =
+            '<div class="broadsheet-table-toolbar">' +
+              '<span class="font-mono-meta text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Table ' + (idx + 1) + '</span>' +
+              '<button type="button" class="utility-btn sm:hidden table-mode-toggle" aria-pressed="false">Stack Rows</button>' +
+            '</div>' +
+            '<div class="table-scroll-container"><div class="table-scroll-viewport"></div></div>';
+          tbl.parentNode.insertBefore(shell, tbl);
+          shell.querySelector('.table-scroll-viewport').appendChild(tbl);
+        });
+
+        var shells = Array.prototype.slice.call(document.querySelectorAll('[data-broadsheet-table]'));
+        shells.forEach(function (shell) {
+          var container = shell.querySelector('.table-scroll-container');
+          var viewport = shell.querySelector('.table-scroll-viewport');
+          var table = shell.querySelector('table');
+          var toggleBtn = shell.querySelector('.table-mode-toggle');
+
+          if (table) {
+            var headers = Array.prototype.slice.call(table.querySelectorAll('thead th')).map(function (th) {
+              return th.textContent.trim();
+            });
+            var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+            rows.forEach(function (tr) {
+              Array.prototype.slice.call(tr.children).forEach(function (td, colIdx) {
+                if (headers[colIdx]) td.setAttribute('data-label', headers[colIdx]);
+              });
+            });
+          }
+
+          function syncScrollShadows() {
+            if (!viewport || !container) return;
+            var maxScroll = viewport.scrollWidth - viewport.clientWidth;
+            container.classList.toggle('can-scroll-left', viewport.scrollLeft > 4);
+            container.classList.toggle('can-scroll-right', maxScroll > 4 && viewport.scrollLeft < maxScroll - 4);
+          }
+
+          if (viewport) {
+            viewport.addEventListener('scroll', syncScrollShadows, { passive: true });
+            window.addEventListener('resize', syncScrollShadows, { passive: true });
+            syncScrollShadows();
+          }
+
+          if (toggleBtn) {
+            toggleBtn.addEventListener('click', function () {
+              var stacked = shell.classList.toggle('is-stacked');
+              toggleBtn.setAttribute('aria-pressed', String(stacked));
+              toggleBtn.textContent = stacked ? 'Table View' : 'Stack Rows';
+              syncScrollShadows();
+            });
+          }
+        });
+      }
+
+      initTables();
+
+      function renderAllMath() {
+        if (typeof window.renderMathInElement === 'function') {
+          window.renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        renderAllMath();
+      } else {
+        window.addEventListener('load', renderAllMath);
+      }
+    })();
+  </script>
+</body>
+
+</html>

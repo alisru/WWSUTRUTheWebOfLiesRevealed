@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>America Under Ideological Siege: The Minimisation Plan and the CRINK Axis | WWSUTRU</title>
+  <meta name="description" content="Strategic Analysis of the Sino-Russian &quot;Minimisation Plan&quot; and the Ideological Siege of the West.">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('wwsutru_broadsheet_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root,
+    html[data-theme="dark"] {
+      --bg-paper: #111215;
+      --bg-surface: #181a1f;
+      --bg-elevated: #20232b;
+      --bg-topbar: rgba(17, 18, 21, 0.90);
+      --text-primary: #ede9df;
+      --text-secondary: #b4b8c2;
+      --text-muted: #828794;
+      --border-hairline: rgba(237, 233, 223, 0.13);
+      --border-strong: rgba(237, 233, 223, 0.30);
+      --accent-crimson: #e04f47;
+      --accent-amber: #e2a43b;
+      --accent-quote-bg: rgba(224, 79, 71, 0.08);
+      --table-stripe: rgba(237, 233, 223, 0.03);
+      --shadow-scroll-rgb: 17, 18, 21;
+      --sheet-backdrop: rgba(8, 9, 12, 0.72);
+      --pill-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    html[data-theme="light"] {
+      --bg-paper: #f4f1ea;
+      --bg-surface: #eae5da;
+      --bg-elevated: #fbf9f4;
+      --bg-topbar: rgba(244, 241, 234, 0.92);
+      --text-primary: #17181b;
+      --text-secondary: #40444e;
+      --text-muted: #646975;
+      --border-hairline: rgba(23, 24, 27, 0.14);
+      --border-strong: rgba(23, 24, 27, 0.34);
+      --accent-crimson: #a8241e;
+      --accent-amber: #9e6208;
+      --accent-quote-bg: rgba(168, 36, 30, 0.06);
+      --table-stripe: rgba(23, 24, 27, 0.035);
+      --shadow-scroll-rgb: 244, 241, 234;
+      --sheet-backdrop: rgba(23, 24, 27, 0.48);
+      --pill-shadow: 0 10px 28px rgba(23, 24, 27, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-editorial { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; }
+    .font-mono-meta { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--accent-crimson) 0%, var(--accent-amber) 100%);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    .broadsheet-topbar {
+      background-color: var(--bg-topbar);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .masthead-double-rule {
+      border-top: 3px solid var(--text-primary);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .masthead-bottom-rule {
+      border-bottom: 2px solid var(--text-primary);
+    }
+
+    .broadsheet-prose {
+      max-width: 68ch;
+      width: 100%;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(1.0625rem, 0.3vw + 0.98rem, 1.125rem);
+      line-height: 1.72;
+      color: var(--text-primary);
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .broadsheet-prose > :first-child { margin-top: 0; }
+
+    .broadsheet-prose p {
+      margin-top: 0;
+      margin-bottom: 1.35rem;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose strong { font-weight: 700; color: var(--text-primary); }
+    .broadsheet-prose em { font-style: italic; }
+
+    .broadsheet-prose a {
+      color: var(--accent-crimson);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      word-break: break-word;
+      transition: color 0.15s ease;
+    }
+    .broadsheet-prose a:hover { color: var(--accent-amber); }
+
+    .broadsheet-prose h1,
+    .broadsheet-prose h2,
+    .broadsheet-prose h3,
+    .broadsheet-prose h4 {
+      font-family: 'Newsreader', Georgia, serif;
+      color: var(--text-primary);
+      scroll-margin-top: 5.25rem;
+      letter-spacing: -0.015em;
+    }
+
+    .broadsheet-prose h2 {
+      font-size: clamp(1.45rem, 1.8vw + 1.0rem, 1.92rem);
+      font-weight: 600;
+      line-height: 1.22;
+      margin-top: 2.75rem;
+      margin-bottom: 1.05rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-strong);
+      position: relative;
+    }
+
+    .broadsheet-prose h2::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 3.25rem;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-crimson), var(--accent-amber));
+    }
+
+    .broadsheet-prose h3 {
+      font-size: clamp(1.2rem, 1vw + 0.92rem, 1.44rem);
+      font-weight: 600;
+      line-height: 1.28;
+      margin-top: 2.0rem;
+      margin-bottom: 0.72rem;
+    }
+
+    .broadsheet-prose h4 {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.35;
+      margin-top: 1.55rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent-amber);
+    }
+
+    #article-content > p:first-of-type::first-letter,
+    #article-content > h2:first-of-type + p::first-letter {
+      font-family: 'Newsreader', Georgia, serif;
+      float: left;
+      font-size: 3.75rem;
+      line-height: 0.82;
+      font-weight: 700;
+      padding-top: 0.25rem;
+      padding-right: 0.65rem;
+      padding-bottom: 0.1rem;
+      color: var(--accent-crimson);
+    }
+
+    .broadsheet-prose ul,
+    .broadsheet-prose ol {
+      margin-top: 0.25rem;
+      margin-bottom: 1.4rem;
+      padding-left: 1.45rem;
+    }
+
+    .broadsheet-prose ul { list-style: none; }
+
+    .broadsheet-prose ul > li {
+      position: relative;
+      margin-bottom: 0.68rem;
+      padding-left: 0.25rem;
+    }
+
+    .broadsheet-prose ul > li::before {
+      content: "";
+      position: absolute;
+      left: -1.15rem;
+      top: 0.68em;
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-crimson);
+      transform: rotate(45deg);
+    }
+
+    .broadsheet-prose ul ul { margin-top: 0.5rem; margin-bottom: 0.45rem; }
+    .broadsheet-prose ul ul > li::before {
+      background-color: transparent;
+      border: 1.5px solid var(--accent-amber);
+      width: 6px;
+      height: 6px;
+      transform: none;
+      border-radius: 9999px;
+    }
+
+    .broadsheet-prose ol { list-style-type: decimal; }
+    .broadsheet-prose ol > li { margin-bottom: 0.68rem; padding-left: 0.25rem; }
+    .broadsheet-prose ol > li::marker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose hr {
+      border: 0;
+      height: 1px;
+      background: var(--border-hairline);
+      margin: 2.3rem 0;
+      position: relative;
+      overflow: visible;
+    }
+
+    .broadsheet-prose hr::after {
+      content: "◆";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 0 0.75rem;
+      background-color: var(--bg-paper);
+      color: var(--accent-amber);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      transition: background-color 0.25s ease;
+    }
+
+    .broadsheet-prose blockquote {
+      margin: 1.9rem 0;
+      padding: 1.1rem 1.35rem;
+      background-color: var(--accent-quote-bg);
+      border-left: 4px solid var(--accent-crimson);
+      border-top: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.08rem, 0.6vw + 0.96rem, 1.25rem);
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose blockquote p:last-child { margin-bottom: 0; }
+
+    .broadsheet-prose code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.87em;
+      padding: 0.14em 0.38em;
+      border-radius: 3px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose pre {
+      margin: 1.65rem 0;
+      padding: 1rem 1.15rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-amber);
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-prose pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table-shell {
+      margin: 1.8rem 0;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .broadsheet-table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+    }
+
+    .table-scroll-container { position: relative; width: 100%; }
+    .table-scroll-viewport { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    .table-scroll-container::before,
+    .table-scroll-container::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 2;
+    }
+    .table-scroll-container::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container.can-scroll-left::before { opacity: 1; }
+    .table-scroll-container.can-scroll-right::after { opacity: 1; }
+
+    .broadsheet-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-table thead th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-amber);
+      background-color: var(--bg-elevated);
+      padding: 0.75rem 0.9rem;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .broadsheet-table tbody td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table tbody tr:nth-child(even) { background-color: var(--table-stripe); }
+    .broadsheet-table tbody tr:last-child td { border-bottom: none; }
+
+    @media (max-width: 639px) {
+      .broadsheet-table-shell.is-stacked .table-scroll-container::before,
+      .broadsheet-table-shell.is-stacked .table-scroll-container::after { display: none; }
+      .broadsheet-table-shell.is-stacked .table-scroll-viewport { overflow-x: visible; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table { min-width: 0; display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table thead { display: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody { display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody tr {
+        display: block;
+        padding: 0.75rem 0.9rem;
+        border-bottom: 1px solid var(--border-strong);
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td {
+        display: grid;
+        grid-template-columns: 7.5rem 1fr;
+        gap: 0.65rem;
+        padding: 0.35rem 0;
+        border-bottom: 1px dashed var(--border-hairline);
+        font-size: 0.9rem;
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td:last-child { border-bottom: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td::before {
+        content: attr(data-label);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--accent-amber);
+        padding-top: 0.15rem;
+      }
+    }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.5rem 0.25rem;
+      margin: 1rem 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 0.36rem 0 0.36rem 0.75rem;
+      border-left: 2px solid var(--border-hairline);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      line-height: 1.38;
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .toc-link:hover { color: var(--text-primary); border-left-color: var(--border-strong); }
+    .toc-link.is-sub { padding-left: 1.3rem; font-size: 0.79rem; }
+    .toc-link.is-active { color: var(--text-primary); font-weight: 600; border-left-color: var(--accent-crimson); }
+
+    .mobile-toc-pill {
+      position: fixed;
+      right: 1rem;
+      bottom: max(1.15rem, env(safe-area-inset-bottom));
+      z-index: 45;
+      min-height: 44px;
+      padding: 0.55rem 0.95rem;
+      border-radius: 9999px;
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--pill-shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    @media (min-width: 1024px) { .mobile-toc-pill { display: none; } }
+
+    .bottom-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: var(--sheet-backdrop);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .bottom-sheet-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+    .bottom-sheet-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 55;
+      max-height: 76vh;
+      background-color: var(--bg-elevated);
+      border-top: 2px solid var(--accent-crimson);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.45);
+      transform: translateY(105%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    .bottom-sheet-panel.is-open { transform: translateY(0); }
+
+    .utility-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+    .utility-btn:hover { border-color: var(--accent-amber); }
+
+    @media print {
+      .broadsheet-topbar, #reading-progress, .mobile-toc-pill, .bottom-sheet-backdrop, .bottom-sheet-panel, aside#desktop-toc-rail { display: none !important; }
+      html, body { background: #ffffff !important; color: #000000 !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <header class="broadsheet-topbar sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html"
+           class="font-mono-meta text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border transition-colors shrink-0"
+           style="border-color: var(--border-hairline); color: var(--text-primary); background-color: var(--bg-surface);">
+          <span aria-hidden="true">←</span>
+          <span>Grand Strategy</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle"
+                type="button"
+                class="utility-btn"
+                aria-label="Toggle daylight print or dark charcoal reading mode"
+                aria-pressed="false">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span id="theme-label">Daylight</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-24">
+    <section aria-label="Article Masthead" class="mb-10 sm:mb-12">
+      <div class="masthead-double-rule py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono-meta text-[11px] sm:text-xs uppercase tracking-[0.12em]">
+        <span style="color: var(--accent-crimson); font-weight: 600;">Grand Strategy</span>
+        <span class="flex items-center gap-2" style="color: var(--text-secondary);">
+          <span>February 26, 2026</span><span aria-hidden="true">·</span>
+          <span id="meta-reading-time">— min read</span>
+          <span aria-hidden="true">·</span>
+          <span id="meta-word-count">— words</span>
+        </span>
+      </div>
+
+      <div class="py-6 sm:py-8 masthead-bottom-rule">
+        <h1 class="font-editorial font-bold tracking-tight"
+            style="font-size: clamp(1.9rem, 4vw + 0.75rem, 3.05rem); line-height: 1.12; color: var(--text-primary);">
+          America Under Ideological Siege: The Minimisation Plan and the CRINK Axis
+        </h1>
+        <p class="font-editorial italic mt-4 max-w-[62ch]" style="font-size: clamp(1.08rem, 1.0vw + 0.85rem, 1.3rem); line-height: 1.48; color: var(--text-secondary);">Strategic Analysis of the Sino-Russian &quot;Minimisation Plan&quot; and the Ideological Siege of the West.</p>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-10 xl:gap-14 items-start">
+      <aside id="desktop-toc-rail"
+             aria-label="Table of Contents"
+             class="hidden lg:block sticky top-20 self-start max-h-[calc(100vh-6rem)] overflow-y-auto pr-2">
+        <div class="font-mono-meta text-[11px] uppercase tracking-[0.14em] mb-3 pb-2 border-b"
+             style="color: var(--accent-amber); border-color: var(--border-hairline);">
+          Contents
+        </div>
+        <nav id="desktop-toc" class="space-y-0.5"></nav>
+      </aside>
+
+      <main class="min-w-0">
+        <article id="article-content" class="broadsheet-prose">
+          <h2>1. Executive Summary</h2>
+<p>The United States and the broader Western order are currently subject to a sophisticated, multi-decade grand strategy known as the <strong>&quot;Minimisation Plan.&quot;</strong> This strategy is orchestrated by the <strong>CRINK Axis</strong> (China, Russia, Iran, North Korea) with the explicit goal of dismantling the US-led international system through <strong>&quot;Strategic Exhaustion&quot;</strong> rather than direct kinetic confrontation.</p>
+<p>The siege is primarily ideological and psychological, utilizing a doctrine of <strong>&quot;Delusionism&quot;</strong>—the weaponization of complex, contradictory narratives (simulacra) to erode the target population's capacity for shared reality and truth-seeking. This report synthesizes key findings regarding this strategy, its operational mechanisms, and its internal agents, now detailed to include the broader <strong>&quot;Authoritarian International&quot;</strong>—specifically the roles of Israel, Hungary, and other aligned illiberal movements.</p>
+<hr />
+<h2>2. The Aggressor: The CRINK Axis (The Core)</h2>
+<p>The <strong>CRINK Axis</strong> represents a coordinated &quot;Axis of Upheaval&quot; functioning as an integrated system rather than a loose alliance.</p>
+<ul>
+<li><strong>China (The Architect &amp; Bank):</strong> Provides the economic engine, long-term strategic planning (&quot;The Hundred-Year Marathon&quot;), and technological infrastructure. It focuses on displacing the dollar and capturing global infrastructure (Belt and Road).</li>
+<li><strong>Russia (The Battering Ram):</strong> Acts as the primary disruptor, executing aggressive intelligence operations, kinetic interventions (Ukraine), and the &quot;firehose of falsehood&quot; propaganda model.</li>
+<li><strong>Iran (The Asymmetric Spoiler):</strong> Utilizes proxy networks (Hezbollah, Houthis) to destabilize the Middle East, distracting and exhausting Western resources.</li>
+<li><strong>North Korea (The Arsenal):</strong> Functions as a manufacturing hub for munitions and a nuclear provocateur to tie down US assets in the Pacific.</li>
+</ul>
+<p><strong>Strategic Division of Labor:</strong> Russia breaks the windows; China buys the building; Iran sets fires in the lobby; North Korea guards the perimeter.</p>
+<h3>The End Game: What They Want</h3>
+<p>The axis is not merely disruptive; it has concrete, restorative goals:</p>
+<ul>
+<li><strong>China (The New Tribute System):</strong> Beijing does not want to <em>occupy</em> the West, but to <em>subordinate</em> it. The goal is a <strong>Global Tribute System</strong> where key economic nodes (ports, cables, lithium) are Chinese-controlled, and Western nations pay &quot;tribute&quot; via trade dependency and silence on human rights. The ultimate aim is <strong>De-dollarization</strong>, ending the US capacity to sanction.</li>
+<li><strong>Russia (Territorial Reclamation):</strong> Moscow's goal is <strong>Restoration</strong>. It seeks to physically reclaim the Soviet security perimeter (Ukraine, Baltics, Moldova) and shatter NATO cohesion, proving that Article 5 is a paper tiger.</li>
+</ul>
+<hr />
+<h2>3. The Grand Strategy: The Minimisation Plan</h2>
+<p><strong>The Core Concept:</strong>
+The Minimisation Plan is not designed to &quot;defeat&quot; the US militarily in a singular battle, but to minimize its global relevance and internal cohesion until it collapses under its own weight. It functions as an <strong>Ideological Siege</strong>.</p>
+<p><strong>The Siege Mechanisms:</strong></p>
+<ul>
+<li><strong>Reality Apathy:</strong> Flooding the information zone with so much contradictory noise that the population gives up on trying to know the truth whtsoever (The &quot;Firehose of Falsehood&quot;).</li>
+<li><strong>Hyper-Polarization:</strong> Weaponizing every social fault line (race, gender, class) to ensure the target nation is fighting a civil war in its own mind, rendering it incapable of external projection.</li>
+<li><strong>Epistemological Warfare:</strong> Breaking the &quot;chain of custody&quot; for facts. When institutions (CDC, FBI, Media) are successfully delegitimized, the population becomes unmoored and susceptible to &quot;Strongman&quot; narratives.</li>
+</ul>
+<p><strong>Operational Phases:</strong></p>
+<ol>
+<li><strong>Foundations of Convergence (2001-2021):</strong> Building the alliance infrastructure, securing resource independence, and infiltrating Western institutions while the US was distracted by the War on Terror.</li>
+<li><strong>Activation and Confrontation (2022-Present):</strong> Open execution of the plan, characterized by the invasion of Ukraine, aggressive de-dollarization, and the activation of internal political assets in the West.</li>
+</ol>
+<p><strong>Key Mechanisms:</strong></p>
+<ul>
+<li><strong>Strategic Exhaustion:</strong> Forcing the US to overextend itself responding to manufactured crises in multiple theaters (Ukraine, Gaza, Taiwan straits) simultaneously.</li>
+<li><strong>Reputation Flips:</strong> Systematically inverting the moral standing of the US, framing it as the agent of chaos and the CRINK Axis as the defenders of &quot;traditional values,&quot; &quot;sovereignty,&quot; and a &quot;multipolar world.&quot;</li>
+</ul>
+<hr />
+<h2>4. The Expanded Axis: The &quot;Authoritarian International&quot;</h2>
+<p>Beyond the core CRINK alliance, the Minimisation Plan has successfully cultivated a secondary ring of &quot;Vanguard Entities&quot; and co-opted states. This <strong>&quot;New Axis&quot;</strong> is defined not by formal treaties, but by ideological alignment with <strong>Illiberalism</strong> and a shared hostility toward Western liberal norms.</p>
+<h3>A. Israel: The Co-opted Resource Sink</h3>
+<p>Israel has been strategically manipulated to serve as a <strong>&quot;Resource Sink&quot;</strong> and a reputational albatross for the West.</p>
+<ul>
+<li><strong>The Trap:</strong> The October 7th attacks were a strategic &quot;catalyst&quot; designed by the Minimisation Plan (via Iran/Hamas) to derail the <strong>India-Middle East-Europe Economic Corridor (IMEC)</strong> and Saudi-Israeli normalization—initiatives that threatened Chinese economic dominance.</li>
+<li><strong>Internal Alignment:</strong> Under Benjamin Netanyahu, Israel's internal drift toward authoritarianism (judicial reforms, far-right coalitions) has aligned it ideologically with the &quot;Illiberal&quot; model, weakening its democratic resilience and distancing it from liberal Western populations.</li>
+<li><strong>Strategic Function:</strong> The ongoing conflict drains US political capital, isolates Washington at the UN, and forces the diversion of critical military assets away from Ukraine and the Indo-Pacific.</li>
+</ul>
+<h3>B. Hungary: The Ideological Bridgehead</h3>
+<p>Viktor Orbán’s Hungary serves as the &quot;Model Home&quot; for the Authoritarian International within the West.</p>
+<ul>
+<li><strong>The Function:</strong> Orbán provides the intellectual and political blueprint for &quot;Illiberal Democracy&quot;—demonstrating how to hollow out democratic institutions (judiciary, media) while maintaining the veneer of elections.</li>
+<li><strong>The Pivot:</strong> Hungary acts as a Chinese, Russian, and authoritarian proxy <em>inside</em> the European Union and NATO, frequently vetoing aid to Ukraine and blocking consensus.</li>
+<li><strong>The Link:</strong> Orbán actively networks with the American Right (CPAC Hungary), transmitting the &quot;Oligarchic OS&quot; virus directly into the US political bloodstream.</li>
+</ul>
+<h3>C. The Vanguard Network (Trump as &quot;The Great Distraction&quot;)</h3>
+<p>The plan utilizes &quot;Vanguard Entities&quot;—domestic leaders in Western democracies—not merely as allies, but as <strong>Strategic Distractions</strong>.</p>
+<ul>
+<li><strong>Donald Trump (The PR Ploy):</strong> Trump is analyzed here not as a &quot;Strongman,&quot; but as a <strong>Cinematic Distraction Engine</strong>. His primary function in the Minimisation Plan is to occupy 100% of the media ecosystem with &quot;Culture War&quot; noise, outrage, and theatrical chaos.
+<ul>
+<li><strong>The Bluff:</strong> While the media focuses on his tweets and rallies, the <em>structural</em> dismantling of US power occurs unnoticed. He acts as a &quot;Heat Shield,&quot; absorbing all critical energy while the state's administrative capacity is hollowed out behind him.</li>
+<li><strong>The Result:</strong> A paralyzed superpower. A nation obsessed with the &quot;Trump Show&quot; is a nation that cannot pay attention to the South China Sea or the loss of the dollar's reserve status.</li>
+</ul>
+</li>
+<li><strong>Jair Bolsonaro (The Southern Node):</strong> Represents the expansion of this model into the Global South, creating a hemispheric &quot;Illiberal Axis&quot; that challenges democratic norms across the Americas.</li>
+<li><strong>Modus Operandi:</strong> These leaders consistently praise CRINK dictators (Putin, Kim, Xi) as &quot;strong&quot; while attacking democratic institutions (press, courts, intelligence) as &quot;enemies of the people,&quot; effectively decapitating the state's immune system.</li>
+</ul>
+<h3>D. BRICS+: The Economic Bunker</h3>
+<p>While CRINK provides the military pressure, the expanded <strong>BRICS+</strong> bloc serves as the &quot;Economic Wing&quot; of the Minimisation Plan.</p>
+<ul>
+<li><strong>Sanctions Immunity:</strong> The primary strategic function of BRICS+ is to create a &quot;sanctions-proof bunker&quot;—a closed economic loop where authoritarian regimes can trade resources, technology, and weapons without touching the US dollar or Western banking systems (SWIFT).</li>
+<li><strong>The &quot;Multipolar Lure&quot;:</strong> The bloc is marketed to the Global South (and wavering Western allies) not as an anti-American alliance, but as a &quot;pragmatic&quot; alternative for nations tired of Western &quot;instability.&quot; This narrative is designed to peel away middle powers like India, Brazil, and potentially Australia.</li>
+</ul>
+<h3>E. The Australian Front: The &quot;High Impact&quot; Infiltration</h3>
+<p>Australia is not merely a passive ally but an active battlefield where the Minimisation Plan targets the structural pillars of national power: <strong>Capital, Security, and Executive Leadership</strong>.</p>
+<h4>1. The Billionaire Oligarchy (The Pressure)</h4>
+<p>The most potent vector for Minimisation influence is the &quot;Billionaire Class&quot;—specifically mining and media magnates (e.g., <strong>Gina Rinehart, Andrew Forrest, Kerry Stokes</strong>) whose fortunes are inextricably linked to Chinese resource demand.</p>
+<ul>
+<li><strong>The Mechanism:</strong> These actors function as &quot;Co-opted Integrationists.&quot; They leverage their immense political capital to aggressively lobby for &quot;stabilisation&quot; with Beijing, effectively neutralizing sovereign defense policy.</li>
+<li><strong>The Impact:</strong> By framing national security measures as &quot;economic suicide,&quot; they create a domestic veto block against any policy that antagonizes China, ensuring Australia remains economically tethered to the very power it seeks to deter.</li>
+</ul>
+<h4>2. The AUKUS Fracture (The Wedge)</h4>
+<p>AUKUS is not a monolithic shield; it is a fragile alliance being systematically fractured from two directions:</p>
+<ul>
+<li><strong>External Fracture:</strong> The Minimisation Plan exploits <strong>Donald Trump’s</strong> transactional &quot;America First&quot; rhetoric to portray the US as an unreliable partner, demanding protection money (2% GDP) or threatening withdrawal.</li>
+<li><strong>Internal Fracture:</strong> Domestic pressure from the <strong>Labor Left</strong> and trade unions (historically anti-nuclear) is amplified by Minimiser narratives, framing the pact as a &quot;sovereignty surrender&quot; and a &quot;US vassalage trap.&quot;</li>
+</ul>
+<h4>3. The Albanese Ambiguity (The Enabler)</h4>
+<p>Prime Minister <strong>Anthony Albanese</strong> is analyzed not as a passive observer but as a leader suffering from <strong>&quot;Ideological Capture.&quot;</strong></p>
+<ul>
+<li><strong>The Doctrine:</strong> His strategy of &quot;Stabilisation&quot;—prioritizing trade normalisation over security clarity—creates a permissive environment for Minimisation.</li>
+<li><strong>The Tell:</strong> While maintaining the <em>form</em> of the US alliance (AUKUS), the <em>substance</em> of his governance avoids defining China as a threat. This &quot;Strategic Ambiguity&quot; does not deter the enemy; it confuses the population and paralyzes national mobilization, effectively holding the door open for influence operations while claiming to guard it.</li>
+</ul>
+<hr />
+<h2>5. The Weapon: Delusionism &amp; Axiomatic Warfare</h2>
+<p><strong>Philosophy as a Weapon:</strong>
+The strategy exploits the philosophy of <strong>Gilles Deleuze</strong>, specifically the concepts of the <em>simulacrum</em> (a copy without an original) and the <em>rhizome</em> (a non-hierarchical, subterranean network).</p>
+<p><strong>Operational Doctrine:</strong></p>
+<ul>
+<li><strong>Axiomatic Warfare:</strong> Interpreting the enemy's foundational axioms (e.g., &quot;Democracy,&quot; &quot;Free Speech,&quot; &quot;Rule of Law&quot;) and weaponizing them against the host. For example, using &quot;Free Speech&quot; to protect bot-driven disinformation campaigns.</li>
+<li><strong>Unresolvable Ambiguity:</strong> Creating narratives that cannot be proven or disproven, trapping the target society in endless, energy-draining debates (e.g., the origins of COVID-19, election integrity).</li>
+<li><strong>Psochic Hegemony:</strong> A model used to quantify the degradation of a target's worldview. The goal is to lower the dominance of the target's &quot;Truth&quot; vector while inflating their &quot;Will&quot; (emotional reaction), leading to internal conflict and paralysis.</li>
+</ul>
+<hr />
+<h2>6. Conclusion: The Siege State</h2>
+<p>The United States is not merely facing external competition; it is being reformatted from the inside out. The <strong>Minimisation Plan</strong> has successfully:</p>
+<ol>
+<li><strong>Externalized</strong> US power into exhausting conflicts (Gaza/Ukraine).</li>
+<li><strong>Internalized</strong> authoritarian norms via the Vanguard Network.</li>
+<li><strong>Neutralized</strong> the truth-seeking capacity of the population via Delusionism.</li>
+</ol>
+<p>The &quot;New Axis&quot; is a global archipelago of authoritarianism, linking Beijing, Moscow, and Tehran with Budapest, Mar-a-Lago, and the Israeli Right. The siege is no longer at the gates; it is in the command center.</p>
+
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <button id="mobile-toc-pill"
+          type="button"
+          class="mobile-toc-pill"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="mobile-toc-sheet">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <line x1="4" y1="6" x2="20" y2="6"></line>
+      <line x1="4" y1="12" x2="15" y2="12"></line>
+      <line x1="4" y1="18" x2="18" y2="18"></line>
+    </svg>
+    <span>Sections</span>
+    <span id="mobile-toc-progress"
+          class="px-1.5 py-0.5 rounded text-[10px]"
+          style="background-color: var(--accent-quote-bg); color: var(--accent-amber);">
+      1/1
+    </span>
+  </button>
+
+  <div id="mobile-toc-backdrop" class="bottom-sheet-backdrop" aria-hidden="true"></div>
+  <div id="mobile-toc-sheet"
+       class="bottom-sheet-panel"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="mobile-toc-title"
+       aria-hidden="true">
+    <div class="flex justify-center pt-2.5 pb-1">
+      <span class="w-10 h-1 rounded-full" style="background-color: var(--border-strong);"></span>
+    </div>
+    <div class="px-5 py-3 flex items-center justify-between border-b"
+         style="border-color: var(--border-hairline);">
+      <div>
+        <h2 id="mobile-toc-title" class="font-mono-meta text-xs uppercase tracking-[0.12em] font-semibold"
+            style="color: var(--accent-amber);">
+          Contents
+        </h2>
+        <p id="mobile-sheet-meta" class="font-mono-meta text-[11px] mt-0.5" style="color: var(--text-muted);">
+          Jump to section
+        </p>
+      </div>
+      <button id="mobile-toc-close" type="button" class="utility-btn" aria-label="Close sections menu">Close ✕</button>
+    </div>
+    <nav id="mobile-toc-list" class="overflow-y-auto px-5 py-3 space-y-1"></nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      var themeLabel = document.getElementById('theme-label');
+
+      function applyThemeUI(theme) {
+        var isLight = theme === 'light';
+        htmlEl.setAttribute('data-theme', theme);
+        themeBtn.setAttribute('aria-pressed', String(isLight));
+        themeIcon.textContent = isLight ? '☾' : '☀';
+        themeLabel.textContent = isLight ? 'Charcoal' : 'Daylight';
+      }
+
+      applyThemeUI(htmlEl.getAttribute('data-theme') || 'dark');
+
+      themeBtn.addEventListener('click', function () {
+        var next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyThemeUI(next);
+        try { localStorage.setItem('wwsutru_broadsheet_theme', next); } catch (e) {}
+      });
+
+      var articleEl = document.getElementById('article-content');
+      var readingTimeEl = document.getElementById('meta-reading-time');
+      var wordCountEl = document.getElementById('meta-word-count');
+      var mobileSheetMeta = document.getElementById('mobile-sheet-meta');
+
+      if (articleEl) {
+        var rawText = (articleEl.innerText || articleEl.textContent || '').trim();
+        var words = rawText ? rawText.split(/\s+/).length : 0;
+        var minutes = Math.max(1, Math.ceil(words / 225));
+        var timeStr = minutes + ' min read';
+        var wordStr = words.toLocaleString() + ' words';
+        if (readingTimeEl) readingTimeEl.textContent = timeStr;
+        if (wordCountEl) wordCountEl.textContent = wordStr;
+        if (mobileSheetMeta) mobileSheetMeta.textContent = timeStr + ' · ' + wordStr;
+      }
+
+      var desktopToc = document.getElementById('desktop-toc');
+      var desktopRail = document.getElementById('desktop-toc-rail');
+      var mobileTocList = document.getElementById('mobile-toc-list');
+      var mobileProgressPill = document.getElementById('mobile-toc-progress');
+      var mobilePillBtn = document.getElementById('mobile-toc-pill');
+      var headings = articleEl ? Array.prototype.slice.call(articleEl.querySelectorAll('h2, h3')) : [];
+      var h2List = headings.filter(function (h) { return h.tagName === 'H2'; });
+
+      function slugify(text, idx) {
+        var base = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        return base || 'section-' + idx;
+      }
+
+      if (headings.length === 0) {
+        if (desktopRail) desktopRail.style.display = 'none';
+        if (mobilePillBtn) mobilePillBtn.style.display = 'none';
+      } else {
+        headings.forEach(function (heading, idx) {
+          if (!heading.id) heading.id = slugify(heading.textContent, idx + 1) + '-' + (idx + 1);
+          var isSub = heading.tagName === 'H3';
+
+          if (desktopToc) {
+            var dLink = document.createElement('a');
+            dLink.href = '#' + heading.id;
+            dLink.textContent = heading.textContent.trim();
+            dLink.className = 'toc-link' + (isSub ? ' is-sub' : '');
+            dLink.setAttribute('data-toc-target', heading.id);
+            desktopToc.appendChild(dLink);
+          }
+
+          if (mobileTocList) {
+            var mLink = document.createElement('a');
+            mLink.href = '#' + heading.id;
+            mLink.textContent = heading.textContent.trim();
+            mLink.className = 'block py-2.5 px-3 rounded text-sm transition-colors ' + (isSub ? 'pl-7 opacity-85' : 'font-semibold');
+            mLink.style.color = 'var(--text-primary)';
+            mLink.setAttribute('data-toc-target', heading.id);
+            mLink.addEventListener('click', function () { closeBottomSheet(); });
+            mobileTocList.appendChild(mLink);
+          }
+        });
+      }
+
+      var progressBar = document.getElementById('reading-progress');
+      var desktopLinks = desktopToc ? Array.prototype.slice.call(desktopToc.querySelectorAll('[data-toc-target]')) : [];
+
+      function updateScrollState() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(2) + '%';
+
+        var activeId = headings.length ? headings[0].id : null;
+        var offset = 120;
+        for (var i = 0; i < headings.length; i++) {
+          if (headings[i].getBoundingClientRect().top <= offset) {
+            activeId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+
+        desktopLinks.forEach(function (link) {
+          var isActive = link.getAttribute('data-toc-target') === activeId;
+          link.classList.toggle('is-active', isActive);
+          if (isActive && desktopRail && desktopRail.scrollHeight > desktopRail.clientHeight) {
+            var linkRect = link.getBoundingClientRect();
+            var railRect = desktopRail.getBoundingClientRect();
+            if (linkRect.top < railRect.top + 32 || linkRect.bottom > railRect.bottom - 32) {
+              link.scrollIntoView({ block: 'nearest' });
+            }
+          }
+        });
+
+        if (mobileProgressPill && h2List.length) {
+          var currentH2 = 1;
+          for (var j = 0; j < h2List.length; j++) {
+            if (h2List[j].getBoundingClientRect().top <= offset + 20) {
+              currentH2 = j + 1;
+            }
+          }
+          mobileProgressPill.textContent = currentH2 + '/' + h2List.length;
+        }
+      }
+
+      var scrollTicking = false;
+      window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(function () {
+            updateScrollState();
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      }, { passive: true });
+      updateScrollState();
+
+      var sheetBackdrop = document.getElementById('mobile-toc-backdrop');
+      var sheetPanel = document.getElementById('mobile-toc-sheet');
+      var sheetCloseBtn = document.getElementById('mobile-toc-close');
+
+      function openBottomSheet() {
+        sheetBackdrop.classList.add('is-open');
+        sheetPanel.classList.add('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'false');
+        sheetPanel.setAttribute('aria-hidden', 'false');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'true');
+        if (sheetCloseBtn) sheetCloseBtn.focus();
+      }
+
+      function closeBottomSheet() {
+        sheetBackdrop.classList.remove('is-open');
+        sheetPanel.classList.remove('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'true');
+        sheetPanel.setAttribute('aria-hidden', 'true');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (mobilePillBtn) mobilePillBtn.addEventListener('click', openBottomSheet);
+      if (sheetCloseBtn) sheetCloseBtn.addEventListener('click', closeBottomSheet);
+      if (sheetBackdrop) sheetBackdrop.addEventListener('click', closeBottomSheet);
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && sheetPanel && sheetPanel.classList.contains('is-open')) {
+          closeBottomSheet();
+          if (mobilePillBtn) mobilePillBtn.focus();
+        }
+      });
+
+      function initTables() {
+        if (!articleEl) return;
+        var rawTables = Array.prototype.slice.call(articleEl.querySelectorAll('table'));
+        rawTables.forEach(function (tbl, idx) {
+          if (tbl.closest('[data-broadsheet-table]')) return;
+          tbl.classList.add('broadsheet-table');
+          var shell = document.createElement('div');
+          shell.className = 'broadsheet-table-shell';
+          shell.setAttribute('data-broadsheet-table', '');
+          shell.innerHTML =
+            '<div class="broadsheet-table-toolbar">' +
+              '<span class="font-mono-meta text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Table ' + (idx + 1) + '</span>' +
+              '<button type="button" class="utility-btn sm:hidden table-mode-toggle" aria-pressed="false">Stack Rows</button>' +
+            '</div>' +
+            '<div class="table-scroll-container"><div class="table-scroll-viewport"></div></div>';
+          tbl.parentNode.insertBefore(shell, tbl);
+          shell.querySelector('.table-scroll-viewport').appendChild(tbl);
+        });
+
+        var shells = Array.prototype.slice.call(document.querySelectorAll('[data-broadsheet-table]'));
+        shells.forEach(function (shell) {
+          var container = shell.querySelector('.table-scroll-container');
+          var viewport = shell.querySelector('.table-scroll-viewport');
+          var table = shell.querySelector('table');
+          var toggleBtn = shell.querySelector('.table-mode-toggle');
+
+          if (table) {
+            var headers = Array.prototype.slice.call(table.querySelectorAll('thead th')).map(function (th) {
+              return th.textContent.trim();
+            });
+            var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+            rows.forEach(function (tr) {
+              Array.prototype.slice.call(tr.children).forEach(function (td, colIdx) {
+                if (headers[colIdx]) td.setAttribute('data-label', headers[colIdx]);
+              });
+            });
+          }
+
+          function syncScrollShadows() {
+            if (!viewport || !container) return;
+            var maxScroll = viewport.scrollWidth - viewport.clientWidth;
+            container.classList.toggle('can-scroll-left', viewport.scrollLeft > 4);
+            container.classList.toggle('can-scroll-right', maxScroll > 4 && viewport.scrollLeft < maxScroll - 4);
+          }
+
+          if (viewport) {
+            viewport.addEventListener('scroll', syncScrollShadows, { passive: true });
+            window.addEventListener('resize', syncScrollShadows, { passive: true });
+            syncScrollShadows();
+          }
+
+          if (toggleBtn) {
+            toggleBtn.addEventListener('click', function () {
+              var stacked = shell.classList.toggle('is-stacked');
+              toggleBtn.setAttribute('aria-pressed', String(stacked));
+              toggleBtn.textContent = stacked ? 'Table View' : 'Stack Rows';
+              syncScrollShadows();
+            });
+          }
+        });
+      }
+
+      initTables();
+
+      function renderAllMath() {
+        if (typeof window.renderMathInElement === 'function') {
+          window.renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        renderAllMath();
+      } else {
+        window.addEventListener('load', renderAllMath);
+      }
+    })();
+  </script>
+</body>
+
+</html>

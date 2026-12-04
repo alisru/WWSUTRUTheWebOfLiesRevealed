@@ -1,0 +1,2876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Australian Debt, Banking &amp; Housing Siege — Forensic Investigation Hub</title>
+  <meta name="description" content="Forensic collation mapping the Five-Node Extraction Engine, the 2020–2026 Australian Debt Trap, the Banking Hostage Crisis, and the 1996–2027 Cost of Living Siege &amp; CCP Capture Architecture." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-surface: #0e1525;
+      --bg-elevated: #141e33;
+      --bg-card: #101829;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --cyan: #22d3ee;
+      --cyan-dim: rgba(34, 211, 238, 0.14);
+      --crimson: #fb7185;
+      --crimson-strong: #e11d48;
+      --crimson-dim: rgba(244, 63, 94, 0.14);
+      --amber: #fbbf24;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --emerald: #34d399;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --violet: #a78bfa;
+      --violet-dim: rgba(139, 92, 246, 0.14);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 12px 30px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background: var(--bg-base);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(1200px 600px at 15% -10%, rgba(34, 211, 238, 0.08), transparent 60%),
+        radial-gradient(1000px 550px at 88% -5%, rgba(244, 63, 94, 0.08), transparent 55%),
+        var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Reading Progress Bar */
+    #progress-bar-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(15, 23, 42, 0.8);
+      z-index: 100;
+    }
+    #progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--amber), var(--crimson));
+      transition: width 0.08s linear;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.88);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      color: var(--cyan);
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .back-link:hover {
+      background: rgba(34, 211, 238, 0.16);
+      border-color: var(--cyan);
+      text-decoration: none;
+    }
+
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .coord-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--crimson-dim);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px 72px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 28px 0 22px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 4.2vw, 3.1rem);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .hero-sub {
+      margin: 0 0 22px;
+      max-width: 860px;
+      font-size: clamp(0.96rem, 1.5vw, 1.1rem);
+      color: var(--text-secondary);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 1120px) {
+      .kpi-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .kpi-val.cyan { color: var(--cyan); }
+    .kpi-val.crimson { color: var(--crimson); }
+    .kpi-val.amber { color: var(--amber); }
+    .kpi-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+    /* Primary 4-Tab Bar */
+    .tab-shell {
+      position: sticky;
+      top: 64px;
+      z-index: 70;
+      background: rgba(7, 11, 20, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      margin: 0 -16px;
+      padding: 10px 16px 0;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 10px;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 8px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover {
+      border-color: var(--border-strong);
+      color: #fff;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(59, 130, 246, 0.16));
+      border-color: var(--cyan);
+      color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25);
+    }
+    .tab-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--cyan);
+    }
+    .tab-btn.active .tab-num {
+      background: var(--cyan);
+      color: #070b14;
+      font-weight: 700;
+    }
+
+    /* Jump Bar inside Tab */
+    .jump-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 8px;
+      padding: 12px 0 4px;
+      scrollbar-width: none;
+    }
+    .jump-bar::-webkit-scrollbar { display: none; }
+    .jump-pill {
+      flex: 0 0 auto;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .jump-pill:hover {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    /* Tab Panels */
+    .tab-panel { display: none; padding-top: 18px; }
+    .tab-panel.active { display: block; animation: fadeIn 0.24s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Headings & Cards */
+    .section-block {
+      margin-top: 26px;
+      scroll-margin-top: 138px;
+    }
+    .section-header {
+      margin-bottom: 14px;
+    }
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 2.8vw, 2rem);
+      line-height: 1.2;
+      color: #fff;
+    }
+    .section-lead {
+      margin: 6px 0 0;
+      color: var(--text-secondary);
+      max-width: 880px;
+      font-size: 0.96rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+    @media (min-width: 768px) {
+      .card { padding: 24px; }
+    }
+
+    .quote-banner {
+      border-left: 3px solid var(--amber);
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.1), rgba(16, 24, 41, 0.6));
+      padding: 14px 18px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.08rem;
+      color: #fef3c7;
+      margin-bottom: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1080px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      font-size: 0.92rem;
+    }
+    .callout.crimson {
+      background: rgba(244, 63, 94, 0.08);
+      border-color: rgba(244, 63, 94, 0.3);
+    }
+    .callout.amber {
+      background: rgba(245, 158, 11, 0.08);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+    .callout.emerald {
+      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+    .callout.cyan {
+      background: rgba(34, 211, 238, 0.08);
+      border-color: rgba(34, 211, 238, 0.3);
+    }
+
+    /* Filter / Pill Controls */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover { border-color: var(--cyan); color: #fff; }
+    .filter-btn.active {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.18);
+    }
+
+    /* Interactive SVG Diagrams */
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: radial-gradient(circle at 50% 45%, rgba(34, 211, 238, 0.06), rgba(7, 11, 20, 0.9));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+    .svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-node { cursor: pointer; transition: transform 0.16s ease, opacity 0.16s ease; }
+    .svg-node:hover rect, .svg-node:hover circle { stroke-width: 2.5; }
+    .svg-node.selected rect { stroke: #22d3ee; stroke-width: 2.8; }
+
+    /* Node Detail Stage */
+    .node-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    @media (min-width: 768px) {
+      .node-cards-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+    .node-mini {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .node-mini:hover, .node-mini.active {
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.1);
+    }
+    .node-mini-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    .node-mini-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #fff;
+      margin: 2px 0 4px;
+    }
+    .node-mini-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* Responsive Tables + Mobile Card Fallbacks */
+    .table-desktop {
+      display: none;
+      width: 100%;
+      overflow-x: auto;
+    }
+    .cards-mobile { display: grid; gap: 12px; }
+    @media (min-width: 860px) {
+      .table-desktop { display: block; }
+      .cards-mobile { display: none; }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      background: rgba(15, 23, 42, 0.9);
+    }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    .m-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+    .m-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .m-kv { margin-bottom: 8px; font-size: 0.86rem; }
+    .m-k {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--cyan);
+      display: block;
+    }
+
+    /* Collapsible Deep Dives */
+    details.deep-dive {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.deep-dive summary {
+      list-style: none;
+      cursor: pointer;
+      min-height: 48px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    details.deep-dive summary::-webkit-details-marker { display: none; }
+    details.deep-dive summary::after {
+      content: '+';
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+    details.deep-dive[open] summary::after { content: '−'; }
+    details.deep-dive .dd-body {
+      padding: 14px 18px 18px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .badge.pump { background: var(--cyan-dim); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.35); }
+    .badge.trap { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge.dump { background: var(--crimson-dim); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+    .badge.remedy { background: var(--emerald-dim); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.35); }
+
+    /* Timeline Feed */
+    .timeline-list {
+      position: relative;
+      padding-left: 22px;
+      border-left: 2px solid rgba(148, 163, 184, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .tl-item {
+      position: relative;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -29px;
+      top: 18px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid var(--bg-base);
+    }
+    .tl-item.phase-trap::before { background: var(--amber); }
+    .tl-item.phase-dump::before { background: var(--crimson); }
+    .tl-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .tl-date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+    .tl-title {
+      margin: 0 0 6px;
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .tl-bullets {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    .tl-bullets li { margin-bottom: 5px; }
+
+    /* Citation Link Badges */
+    .cite-ref {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 5px;
+      margin: 0 2px;
+      border-radius: 4px;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      vertical-align: super;
+    }
+    .cite-ref:hover {
+      background: var(--cyan);
+      color: #070b14;
+      text-decoration: none;
+    }
+
+    .cite-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cite-card.highlight {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.28);
+    }
+
+    /* Interactive Sliders */
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+      height: 28px;
+    }
+
+    /* Footer */
+    .hub-footer {
+      margin-top: 48px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .mono { font-family: var(--font-mono); }
+    .text-cyan { color: var(--cyan); }
+    .text-crimson { color: var(--crimson); }
+    .text-amber { color: var(--amber); }
+    .text-emerald { color: var(--emerald); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="progress-bar-wrap"><div id="progress-bar"></div></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../index.html" class="back-link">&larr; Back to Economic Warfare</a>
+      <div class="topbar-meta">
+        <span>WWSUTRU // DEBT, BANKING &amp; HOUSING SIEGE HUB</span>
+        <span class="coord-pill" title="Overall System Morality Coordinate">(υ, ψ) = (-1.7, -1.6)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Forensic Synthesis &bull; Four-Dossier Economic Warfare Collation</div>
+      <h1>Australian Debt, Banking &amp; Housing Siege</h1>
+      <p class="hero-sub">
+        An integrated investigation mapping how a five-node scarcity engine, the 2020&ndash;2026 monetary pump-trap-dump cycle, Big Four bank collateral capture, and the 1996&ndash;2027 CGT/Negative Gearing &amp; resource dependency compact lock Australian shelter, solvency, and foreign policy into a single structural trap.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Price-to-Income</div>
+          <div class="kpi-val crimson">8.2&times;</div>
+          <div class="kpi-note">Nov 2025 median (up from 3&ndash;4&times; pre-2000)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Mortgage Stock</div>
+          <div class="kpi-val amber">$2.28T&ndash;$2.5T</div>
+          <div class="kpi-note">~88% GDP; 113.7% total household debt/GDP</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Bank Leverage</div>
+          <div class="kpi-val crimson">~20&times;</div>
+          <div class="kpi-note">4.7%&ndash;5.3% Tier 1 ratio (~5% drop wipes equity)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Peak Cash Rate</div>
+          <div class="kpi-val cyan">4.85%</div>
+          <div class="kpi-note">Late 2026; CPI 4.3% (14th qtr above 2&ndash;3% band)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Public Debt</div>
+          <div class="kpi-val amber">&gt;$1.00T</div>
+          <div class="kpi-note">Federal gross debt + &gt;$350B State debt</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Convergence</div>
+          <div class="kpi-val crimson">2027</div>
+          <div class="kpi-note">NWS 25-yr LNG expiry &amp; PLA Davidson Window</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tab-shell">
+      <nav class="tab-bar" role="tablist" aria-label="Investigation Pillars">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="five-node">
+          <span class="tab-num">01</span> The Five-Node Extraction Engine
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="debt-trap">
+          <span class="tab-num">02</span> The 2020&ndash;2026 Debt Trap Timeline
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="banking-hostage">
+          <span class="tab-num">03</span> The Banking Hostage Crisis
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="siege-1996-2027">
+          <span class="tab-num">04</span> Cost of Living Siege &amp; CCP Capture (1996&ndash;2027)
+        </button>
+      </nav>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: THE FIVE-NODE EXTRACTION ENGINE                              -->
+    <!-- =================================================================== -->
+    <section id="tab-five-node" class="tab-panel active" role="tabpanel">
+      <div class="jump-bar">
+        <a class="jump-pill" href="#fn-loop">Cybernetic Loop Diagram</a>
+        <a class="jump-pill" href="#fn-node5">Node 5: Loan Multiplier</a>
+        <a class="jump-pill" href="#fn-matrix">7-Sector Universal Matrix</a>
+        <a class="jump-pill" href="#fn-field">Field Deep-Dives</a>
+        <a class="jump-pill" href="#fn-litmus">Diagnostic Litmus Test</a>
+        <a class="jump-pill" href="#fn-remedy">5-Node Remedy Protocol</a>
+      </div>
+
+      <div class="section-block" id="fn-loop">
+        <div class="quote-banner">
+          &ldquo;When an identical set of gears produces an identical mechanical breakdown across completely unrelated systems, you are not witnessing a series of unfortunate accidents. You are observing a single, standardized industrial engine doing exactly what it was designed to do.&rdquo;
+        </div>
+
+        <div class="section-header">
+          <div class="section-kicker">Pillar 01 &bull; Invariant Scarcity Architecture</div>
+          <h2 class="section-title">The Five-Node Cybernetic Extraction Loop</h2>
+          <p class="section-lead">
+            Whenever a modern necessity—shelter, sustenance, health, power, care, or higher education—is financialized, private capital and captured regulators deploy an invariant five-node feedback engine that converts basic output into a guaranteed rent-extraction well. Click any node in the flow diagram below to inspect its thermodynamic &amp; economic function.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="svg-wrap" aria-label="Interactive Five-Node Extraction Loop Diagram">
+            <svg viewBox="0 0 980 340" xmlns="http://www.w3.org/2000/svg" role="img">
+              <defs>
+                <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
+                </marker>
+                <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185" />
+                </marker>
+              </defs>
+
+              <!-- Forward arrows -->
+              <line x1="176" y1="105" x2="212" y2="105" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrow-cyan)" />
+              <line x1="368" y1="105" x2="404" y2="105" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrow-cyan)" />
+              <line x1="560" y1="105" x2="596" y2="105" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrow-cyan)" />
+              <line x1="752" y1="105" x2="788" y2="105" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrow-cyan)" />
+
+              <!-- Feedback loop from Node 5 back to Node 1 -->
+              <path d="M 870 165 L 870 250 L 98 250 L 98 172" fill="none" stroke="#fb7185" stroke-width="2.8" stroke-dasharray="7 5" marker-end="url(#arrow-crimson)" />
+              <rect x="305" y="232" width="370" height="36" rx="18" fill="#1e1322" stroke="#fb7185" stroke-width="1.5" />
+              <text x="490" y="255" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">SURPLUS YIELDS &amp; DISTRESSED ASSETS &rarr; RE-ENCLOSE NODE 1</text>
+
+              <!-- Node 1 -->
+              <g class="svg-node selected" data-node="1">
+                <rect x="20" y="45" width="156" height="120" rx="12" fill="#111c33" stroke="#22d3ee" stroke-width="2" />
+                <text x="34" y="70" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">NODE 01</text>
+                <text x="34" y="94" fill="#ffffff" font-family="Inter, sans-serif" font-size="14" font-weight="700">Territory Banking</text>
+                <text x="34" y="116" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">Spatial &amp; Title Moats</text>
+                <text x="34" y="136" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">Eliminates entry at</text>
+                <text x="34" y="150" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">the base substrate</text>
+              </g>
+
+              <!-- Node 2 -->
+              <g class="svg-node" data-node="2">
+                <rect x="214" y="45" width="154" height="120" rx="12" fill="#111c33" stroke="#38bdf8" stroke-width="1.5" />
+                <text x="228" y="70" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">NODE 02</text>
+                <text x="228" y="94" fill="#ffffff" font-family="Inter, sans-serif" font-size="14" font-weight="700">Processing Rate</text>
+                <text x="228" y="116" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">Artificial Latency</text>
+                <text x="228" y="136" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">Uses time &amp; queues</text>
+                <text x="228" y="150" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">as a financial weapon</text>
+              </g>
+
+              <!-- Node 3 -->
+              <g class="svg-node" data-node="3">
+                <rect x="406" y="45" width="154" height="120" rx="12" fill="#111c33" stroke="#fbbf24" stroke-width="1.5" />
+                <text x="420" y="70" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">NODE 03</text>
+                <text x="420" y="94" fill="#ffffff" font-family="Inter, sans-serif" font-size="14" font-weight="700">Capacity Scarcity</text>
+                <text x="420" y="116" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">Defensive Under-supply</text>
+                <text x="420" y="136" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">Withholds volume to</text>
+                <text x="420" y="150" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">protect debt collateral</text>
+              </g>
+
+              <!-- Node 4 -->
+              <g class="svg-node" data-node="4">
+                <rect x="598" y="45" width="154" height="120" rx="12" fill="#111c33" stroke="#a78bfa" stroke-width="1.5" />
+                <text x="612" y="70" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">NODE 04</text>
+                <text x="612" y="94" fill="#ffffff" font-family="Inter, sans-serif" font-size="14" font-weight="700">Labor Attrition</text>
+                <text x="612" y="116" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">Workforce Exhaustion</text>
+                <text x="612" y="136" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">Casualization &amp; churn</text>
+                <text x="612" y="150" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">framed as shortage</text>
+              </g>
+
+              <!-- Node 5 -->
+              <g class="svg-node" data-node="5">
+                <rect x="790" y="45" width="170" height="120" rx="12" fill="#1b1222" stroke="#fb7185" stroke-width="1.8" />
+                <text x="804" y="70" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">NODE 05</text>
+                <text x="804" y="94" fill="#ffffff" font-family="Inter, sans-serif" font-size="14" font-weight="700">Interest Rates</text>
+                <text x="804" y="116" fill="#fda4af" font-family="Inter, sans-serif" font-size="11">Debt Carrying Siphon</text>
+                <text x="804" y="136" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">Blanket loan surcharge</text>
+                <text x="804" y="150" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">forces fire-sales</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="node-cards-grid" id="node-selector-strip">
+            <div class="node-mini active" data-node="1">
+              <div class="node-mini-num">NODE 01</div>
+              <div class="node-mini-title">Territory Banking</div>
+              <div class="node-mini-sub">Spatial &amp; Title Moats</div>
+            </div>
+            <div class="node-mini" data-node="2">
+              <div class="node-mini-num">NODE 02</div>
+              <div class="node-mini-title">Processing Rate</div>
+              <div class="node-mini-sub">Throughput Bottlenecks</div>
+            </div>
+            <div class="node-mini" data-node="3">
+              <div class="node-mini-num">NODE 03</div>
+              <div class="node-mini-title">Capacity Scarcity</div>
+              <div class="node-mini-sub">Defensive Under-supply</div>
+            </div>
+            <div class="node-mini" data-node="4">
+              <div class="node-mini-num">NODE 04</div>
+              <div class="node-mini-title">Labor Attrition</div>
+              <div class="node-mini-sub">Workforce Cannibalization</div>
+            </div>
+            <div class="node-mini" data-node="5">
+              <div class="node-mini-num">NODE 05</div>
+              <div class="node-mini-title">Interest Rates</div>
+              <div class="node-mini-sub">Blanket Loan Costs</div>
+            </div>
+          </div>
+
+          <div id="node-inspector" class="callout cyan" style="margin-top: 16px;"></div>
+
+          <div class="callout" style="margin-top: 14px;">
+            <strong class="text-amber">The Thermodynamic Loop (6-Step Lock):</strong>
+            <ol style="margin: 8px 0 0; padding-left: 18px; color: var(--text-secondary);">
+              <li><strong>Node 1 eliminates competition at the border:</strong> Independent operators are excluded before production begins.</li>
+              <li><strong>Node 2 uses latency as a financial weapon:</strong> Protracted approvals compound holding costs on land, equipment, and accreditations, bankrupting small entrants while incumbents amortize delay.</li>
+              <li><strong>Node 3 ensures asset valuations never decline:</strong> Restricting volume keeps existing collateral elevated; abundance is banned because it causes price deflation.</li>
+              <li><strong>Node 4 extracts margins from the human body:</strong> Workers are burned out to avoid capital investment; resulting capacity collapse is blamed on &ldquo;skills shortages.&rdquo;</li>
+              <li><strong>Node 5 applies a universal surcharge to every debt facility:</strong> Rising rates compound carrying costs across the supply chain, pushing smallholders, family farms, and subcontractors into insolvency.</li>
+              <li><strong>The Loop Closes:</strong> Cash-rich conglomerates, commercial banks, and unencumbered funds capture windfall yields from Node 5 and buy up discounted distressed assets from Nodes 4 &amp; 5, folding them straight back into <strong>Node 1</strong>.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- NODE 5 DEEP DIVE -->
+      <div class="section-block" id="fn-node5">
+        <div class="section-header">
+          <div class="section-kicker">Node 05 Mechanics &bull; Cost-Push vs. Liquidation</div>
+          <h2 class="section-title">The Blanket Multiplier on Every Loan</h2>
+          <p class="section-lead">
+            Because modern production, agriculture, and logistics are almost entirely debt-financed, central bank interest rate hikes do not merely cool retail spending—they apply a universal carrying-cost surcharge across every stage of physical production.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="svg-wrap" aria-label="Central Bank Rate Hike Three-Channel Loan Multiplier">
+            <svg viewBox="0 0 920 350" xmlns="http://www.w3.org/2000/svg" role="img">
+              <defs>
+                <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+                </marker>
+                <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185" />
+                </marker>
+              </defs>
+
+              <!-- Top box -->
+              <rect x="290" y="14" width="340" height="44" rx="10" fill="#231424" stroke="#fb7185" stroke-width="2" />
+              <text x="460" y="41" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">CENTRAL BANK CASH RATE RISES</text>
+
+              <!-- Branch lines -->
+              <path d="M 460 58 L 460 76 M 155 76 L 765 76 M 155 76 L 155 96 M 460 76 L 460 96 M 765 76 L 765 96" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arr-a)" />
+
+              <!-- 3 Middle Boxes -->
+              <rect x="25" y="98" width="260" height="106" rx="10" fill="#111c33" stroke="#22d3ee" stroke-width="1.5" />
+              <text x="155" y="121" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">PRODUCTION LOANS</text>
+              <text x="40" y="144" fill="#cbd5e1" font-size="11.5">&bull; Land Acquisition Debt</text>
+              <text x="40" y="162" fill="#cbd5e1" font-size="11.5">&bull; Builder Construction Finance</text>
+              <text x="40" y="180" fill="#cbd5e1" font-size="11.5">&bull; Equipment Capex Leases</text>
+              <text x="155" y="198" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">Unit Build Costs Jump +15% to 30%</text>
+
+              <rect x="330" y="98" width="260" height="106" rx="10" fill="#111c33" stroke="#22d3ee" stroke-width="1.5" />
+              <text x="460" y="121" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">WORKING CAPITAL</text>
+              <text x="345" y="144" fill="#cbd5e1" font-size="11.5">&bull; Farm Seasonal Overdraft</text>
+              <text x="345" y="162" fill="#cbd5e1" font-size="11.5">&bull; Retail Inventory Credit</text>
+              <text x="345" y="180" fill="#cbd5e1" font-size="11.5">&bull; Freight Fuel Lines</text>
+              <text x="460" y="198" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">Wholesale Margins Widen to Survive</text>
+
+              <rect x="635" y="98" width="260" height="106" rx="10" fill="#111c33" stroke="#22d3ee" stroke-width="1.5" />
+              <text x="765" y="121" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">CONSUMER DEBT</text>
+              <text x="650" y="144" fill="#cbd5e1" font-size="11.5">&bull; Residential Mortgages</text>
+              <text x="650" y="162" fill="#cbd5e1" font-size="11.5">&bull; Auto &amp; Credit Cards</text>
+              <text x="650" y="180" fill="#cbd5e1" font-size="11.5">&bull; Personal Overdrafts</text>
+              <text x="765" y="198" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">Rents Escalated &amp; Spending Crushed</text>
+
+              <!-- Converge -->
+              <path d="M 155 204 L 155 234 L 765 234 L 765 204 M 460 204 L 460 256" fill="none" stroke="#fb7185" stroke-width="2" marker-end="url(#arr-r)" />
+
+              <!-- Bottom Catch-22 -->
+              <rect x="140" y="258" width="640" height="76" rx="12" fill="#26111d" stroke="#fb7185" stroke-width="2" />
+              <text x="460" y="282" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">THE STRUCTURAL CATCH-22</text>
+              <text x="460" y="303" text-anchor="middle" fill="#ffffff" font-size="12.5">Cost of physical production rises (Cost-Push Inflation)</text>
+              <text x="460" y="322" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="700">WHILE leveraged debtors are forced into distressed liquidation</text>
+            </svg>
+          </div>
+
+          <div class="grid-2" style="margin-top: 16px;">
+            <div class="callout">
+              <strong class="text-cyan">1. Developer &amp; Builder Facility:</strong> Commercial construction lines jump from \(2\%\) to \(6\%\) (and \(8\%\text{–}10\%\) for builders), tripling land-holding and build servicing costs. Builders raise off-the-plan prices or mothball projects.
+            </div>
+            <div class="callout">
+              <strong class="text-cyan">2. Agricultural Working Overdraft:</strong> Farmers finance seed, fertilizer, diesel, and machinery parts months ahead of harvest; higher cash rates raise farmgate break-even costs before crops sprout.
+            </div>
+            <div class="callout">
+              <strong class="text-cyan">3. Retail Inventory &amp; Cold-Chain Credit:</strong> Fleet leases and bulk inventory run on floating-rate credit; freight operators add financing surcharges per pallet and retailers widen gross margins.
+            </div>
+            <div class="callout crimson">
+              <strong class="text-crimson">4. Leverage Asymmetry:</strong> Zero-debt multinationals, PE dry-powder funds, and cash-hoarders face zero rate penalty—they earn risk-free yields on reserves and buy distressed producers at fire-sale discounts.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7-SECTOR MATRIX -->
+      <div class="section-block" id="fn-matrix">
+        <div class="section-header">
+          <div class="section-kicker">Cross-Economy Audit &bull; 7 Sectors &times; 5 Nodes</div>
+          <h2 class="section-title">The Universal Sector Matrix</h2>
+          <p class="section-lead">
+            Filter or search across Housing, Retail Cost of Living, Farming &amp; Agriculture, Energy Grid, Healthcare, Childcare, and Higher Education to observe the identical five-node signature.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="controls-row">
+            <input type="text" id="sector-search" class="search-input" placeholder="Search mechanisms (e.g., AEMO, Pharmacy Guild, CCS, presales, water)..." aria-label="Search sector matrix" />
+            <button class="filter-btn active" data-sector="all">All 7 Sectors</button>
+            <button class="filter-btn" data-sector="Housing">Housing</button>
+            <button class="filter-btn" data-sector="Cost of Living (Retail)">Retail</button>
+            <button class="filter-btn" data-sector="Farming & Agriculture">Farming</button>
+            <button class="filter-btn" data-sector="Energy Grid">Energy</button>
+            <button class="filter-btn" data-sector="Healthcare">Healthcare</button>
+            <button class="filter-btn" data-sector="Childcare">Childcare</button>
+            <button class="filter-btn" data-sector="Higher Education">Higher Ed</button>
+          </div>
+
+          <div class="table-desktop">
+            <table id="sector-table">
+              <thead>
+                <tr>
+                  <th>Sector</th>
+                  <th>1. Territory Banking</th>
+                  <th>2. Processing Rate</th>
+                  <th>3. Capacity Scarcity</th>
+                  <th>4. Labor Attrition</th>
+                  <th>5. Interest Rates</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="cards-mobile" id="sector-cards-mobile"></div>
+        </div>
+      </div>
+
+      <!-- FIELD DEEP DIVES -->
+      <div class="section-block" id="fn-field">
+        <div class="section-header">
+          <div class="section-kicker">Field Analysis &bull; Ground-Level Mechanics</div>
+          <h2 class="section-title">Sector Field Deep-Dives</h2>
+        </div>
+
+        <details class="deep-dive" open>
+          <summary>A. The Housing Machine: From Land Holding to Loan Squeeze</summary>
+          <div class="dd-body">
+            <ol style="margin:0; padding-left:18px;">
+              <li><strong>Territory Banking (Land Reservoir):</strong> Oligopolistic developers purchase broadacre farmland decades ahead, secure rezoning via lobbying, and hold parcels vacant to choke city perimeters.</li>
+              <li><strong>Processing Rate (DA Holding Pen):</strong> Multi-year planning and utility reviews compound commercial interest on land loans before a foundation trench is dug.</li>
+              <li><strong>Capacity Scarcity (Presale Moat):</strong> Lenders mandate \(60\%\text{ to }80\%\) off-the-plan presales before unlocking construction finance. If sentiment cools, presales freeze and volume halts to protect collateral equity.</li>
+              <li><strong>Labor Attrition (Tier-3 Meatgrinder):</strong> Fixed-price tenders squeeze subcontractors, burning through apprentices and driving thousands of small trade firms into insolvency via cascading non-payment.</li>
+              <li><strong>Interest Rates (Carrying-Cost Wallop):</strong> Construction finance climbs to \(8\%\text{ or }10\%\); landlords pass mortgage interest onto tenants via rent hikes while owner-occupier borrowing capacity collapses.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="deep-dive">
+          <summary>B. The Food &amp; Agriculture Machine: The Working Capital Trap</summary>
+          <div class="dd-body">
+            <ol style="margin:0; padding-left:18px;">
+              <li><strong>Territory Banking (Water Rights &amp; Feedlot Hubs):</strong> Speculative funds and ag-majors purchase permanent water entitlements across river basins, divorcing water from agricultural dirt as a yield instrument.</li>
+              <li><strong>Processing Rate (Abattoir &amp; Elevator Queues):</strong> Corporate abattoirs and bulk grain terminals ration slot allocations, imposing handling fees and delays primary producers cannot bypass.</li>
+              <li><strong>Capacity Scarcity (Cold-Storage Rationing):</strong> Distributors hold cold storage below peak harvests; bumper crops are dumped or sold at negative margins to prevent retail deflation.</li>
+              <li><strong>Labor Attrition (Farmgate Exploitation):</strong> Reliance on temporary visa labor with piece-rate underpayment while skilled mechanics and technicians leave rural regions.</li>
+              <li><strong>Interest Rates (Overdraft Squeeze):</strong> Doubling seasonal overdraft rates tips family farms into technical default during downturns, triggering bank equity revaluations and fire-sales to corporate aggregators.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="deep-dive">
+          <summary>C. Childcare &amp; Care Services: Private Equity Leveraged Buyouts</summary>
+          <div class="dd-body">
+            <ol style="margin:0; padding-left:18px;">
+              <li><strong>Territory Banking (Catchment Radius Moats):</strong> PE trusts acquire commercial sites in dense commuter belts so parents within a 15-minute zone have zero alternative providers.</li>
+              <li><strong>Processing Rate (ACECQA Pipeline Delays):</strong> Two-year state/municipal licensing hurdles price out small community non-profits, reserving new centers for corporate conglomerates.</li>
+              <li><strong>Capacity Scarcity (Infant Slot Rationing):</strong> Deliberate restriction of \(0\text{ to }2\text{ year}\) infant places creates permanent waitlists and absolute pricing leverage.</li>
+              <li><strong>Labor Attrition (Wage Suppression):</strong> Near-minimum award pay drives \(&gt;30\%\) annual educator turnover; centers keep licensed rooms closed citing &ldquo;staff shortages&rdquo; while charging premium daily fees.</li>
+              <li><strong>Interest Rates (Debt-Servicing Pass-Through):</strong> LBO acquisition debt explodes as rates rise; centers hike daily fees, absorbing taxpayer Child Care Subsidies (CCS) to pay bank interest rather than staff wages.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <!-- DIAGNOSTIC LITMUS TEST -->
+      <div class="section-block" id="fn-litmus">
+        <div class="section-header">
+          <div class="section-kicker">Falsifiable Classification &bull; Physical Limit vs. Engineered Rent</div>
+          <h2 class="section-title">The Diagnostic Litmus Test</h2>
+        </div>
+
+        <div class="card">
+          <div class="callout cyan" style="text-align: center; margin-bottom: 18px;">
+            $$\text{Crisis Type} = \begin{cases} \textbf{Physical Limit:} & \text{Inputs are exhausted, technology has reached thermodynamic limits.} \\ \textbf{Engineered Rent:} & \text{Physical capacity exists, but output is blocked by paper covenants and debt.} \end{cases}$$
+          </div>
+
+          <p style="margin-top:0; color:var(--text-secondary);">Toggle each condition observed in a sector to classify whether the bottleneck is physical or engineered:</p>
+
+          <div class="grid-2" id="litmus-grid">
+            <label class="callout" style="display:flex; gap:12px; align-items:flex-start; cursor:pointer;">
+              <input type="checkbox" class="litmus-chk" checked style="width:20px; height:20px; margin-top:2px; accent-color:var(--crimson);" />
+              <span>
+                <strong>1. Does Abundance Threaten the Balance Sheet?</strong><br />
+                <small style="color:var(--text-muted);"><em>Physical:</em> Harvest of plenty celebrated. <em>Engineered:</em> Abundance degrades bank collateral, cancels developer contracts, and erodes duopoly margins.</small>
+              </span>
+            </label>
+            <label class="callout" style="display:flex; gap:12px; align-items:flex-start; cursor:pointer;">
+              <input type="checkbox" class="litmus-chk" checked style="width:20px; height:20px; margin-top:2px; accent-color:var(--crimson);" />
+              <span>
+                <strong>2. Are Alternatives Legally Prohibited or Strangled?</strong><br />
+                <small style="color:var(--text-muted);"><em>Physical:</em> Shallow canal physics. <em>Engineered:</em> Foreign doctors barred, carpenters blocked without extractive licensing, secondary dwellings banned by zoning.</small>
+              </span>
+            </label>
+            <label class="callout" style="display:flex; gap:12px; align-items:flex-start; cursor:pointer;">
+              <input type="checkbox" class="litmus-chk" checked style="width:20px; height:20px; margin-top:2px; accent-color:var(--crimson);" />
+              <span>
+                <strong>3. Is the Immediate Response Demand Destruction?</strong><br />
+                <small style="color:var(--text-muted);"><em>Physical:</em> Expand supply &amp; efficiency. <em>Engineered:</em> Hike rates to impoverish buyers, slash migration to mask stagnation, demand real wage cuts.</small>
+              </span>
+            </label>
+            <label class="callout" style="display:flex; gap:12px; align-items:flex-start; cursor:pointer;">
+              <input type="checkbox" class="litmus-chk" checked style="width:20px; height:20px; margin-top:2px; accent-color:var(--crimson);" />
+              <span>
+                <strong>4. Who Captures the Scarcity Rent?</strong><br />
+                <small style="color:var(--text-muted);"><em>Physical:</em> Nobody; shortages destroy total wealth. <em>Engineered:</em> Record bank net interest margins, supermarket gross margins, and energy cartel dividends.</small>
+              </span>
+            </label>
+          </div>
+
+          <div id="litmus-verdict" class="callout crimson" style="margin-top: 16px; font-weight: 600;"></div>
+        </div>
+      </div>
+
+      <!-- REMEDY PROTOCOL -->
+      <div class="section-block" id="fn-remedy">
+        <div class="section-header">
+          <div class="section-kicker">Synchronized Counter-Measures &bull; Beyond Single-Dial Politics</div>
+          <h2 class="section-title">The 5-Node Demolition &amp; Remedy Protocol</h2>
+          <p class="section-lead">
+            Slashing immigration without dismantling the five nodes merely lowers the temperature of the pot while the burner warps the foundation—shrinking the pool of hands available to repair the system. Authentic stabilization requires synchronized structural counter-measures:
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="badge remedy">BREAK NODE 1 &bull; SPATIAL DE-ENCLOSURE</span>
+            <h3 style="margin:10px 0 8px; color:#fff;">Universal Land Value Tax + Divestiture</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+              A broad unimproved Land Value Tax (e.g., \(6\%\) annual capital value holding cost with zero land-banker exemptions) turns hoarding empty dirt into a financial death sentence. Pair with statutory ACCC divestiture forcing auction of undeveloped commercial/retail/residential sites held \(&gt;3\) years without substantial build progress.
+            </p>
+          </div>
+          <div class="card">
+            <span class="badge remedy">BREAK NODE 2 &bull; END LATENCY</span>
+            <h3 style="margin:10px 0 8px; color:#fff;">60-Day Deemed Approval &amp; Mutual Recognition</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+              Enact strict statutory clocks on planning, environmental, and clinical approvals: code-compliant applications undetermined within <strong>60 business days</strong> are legally deemed approved. Instantly recognize medical, nursing, and trade credentials from peer democracies (UK, Canada, EU, NZ).
+            </p>
+          </div>
+          <div class="card">
+            <span class="badge remedy">BREAK NODE 3 &bull; PUBLIC CAPACITY FLOOR</span>
+            <h3 style="margin:10px 0 8px; color:#fff;">State Construction &amp; Production Utilities</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+              Establish non-market state housing corporations, public generic pharmaceutical labs, and municipal power utilities that do not borrow from commercial banks, require zero private presales, and build counter-cyclically at cost when private margins dip.
+            </p>
+          </div>
+          <div class="card">
+            <span class="badge remedy">BREAK NODE 4 &bull; LABOR RESTORATION</span>
+            <h3 style="margin:10px 0 8px; color:#fff;">Free Sovereign TAFE &amp; Anti-Casualization</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+              Wipe student debt for high-demand trades, nursing, teaching, and agriculture; pay living wages during apprenticeships via a corporate super-profits windfall tax. Mandate direct permanent staffing in core infrastructure and cap labor-hire/locum agency fees at \(\le 10\%\) above public award wages.
+            </p>
+          </div>
+          <div class="card">
+            <span class="badge remedy">BREAK NODE 5 &bull; NEUTRALIZE DEBT HAMMER</span>
+            <h3 style="margin:10px 0 8px; color:#fff;">Hard Credit Caps &amp; Sovereign Banking</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+              Mandate hard APRA underwriting ceilings (\(\text{DTI} \le 4.5\times\), \(\text{LVR} \le 70\%\)). Triple bank capital risk-weights on existing residential property while cutting risk-weights near zero for productive manufacturing, agriculture, and green tech. Re-establish a modern Commonwealth Public Bank.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: THE 2020-2026 DEBT TRAP TIMELINE                             -->
+    <!-- =================================================================== -->
+    <section id="tab-debt-trap" class="tab-panel" role="tabpanel">
+      <div class="jump-bar">
+        <a class="jump-pill" href="#dt-overview">Pump / Trap / Dump</a>
+        <a class="jump-pill" href="#dt-timeline">2020&ndash;2026 Chronology</a>
+        <a class="jump-pill" href="#dt-dynamics">Debt Expansion (2022&ndash;2026)</a>
+        <a class="jump-pill" href="#dt-failures">Failures &amp; Buffer Simulator</a>
+        <a class="jump-pill" href="#dt-squeezes">The Three Squeezes</a>
+      </div>
+
+      <div class="section-block" id="dt-overview">
+        <div class="section-header">
+          <div class="section-kicker">Pillar 02 &bull; Quarter-by-Quarter Macroeconomic Reconstruction</div>
+          <h2 class="section-title">The 2020&ndash;2026 Debt Trap: Pump, Trap &amp; Dump</h2>
+          <p class="section-lead">
+            From emergency pandemic credit expansion to 425+ bps of tightening and the stagflationary plateau of late 2026: how calendar-based forward guidance, APRA&rsquo;s 2.5% buffer blind spot, and public-private fiscal divergence turned a generation of 2020&ndash;2022 buyers into inflation shock absorbers.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card" style="border-top: 3px solid var(--cyan);">
+            <span class="badge pump">2020&ndash;2021 &bull; THE PUMP (LIQUIDITY FLOOD)</span>
+            <ul style="margin:12px 0 0; padding-left:18px; color:var(--text-secondary); font-size:0.92rem;">
+              <li><strong>Cash Rate:</strong> Cut to <span class="mono text-cyan">0.10%</span></li>
+              <li><strong>TFF:</strong> <span class="mono">$188B&ndash;$200B</span> at <span class="mono">0.10%</span> + <span class="mono">$350B</span> QE</li>
+              <li><strong>Fixed Mortgages:</strong> <span class="mono">~1.79%&ndash;1.95%</span> (&gt;40% new loans fixed)</li>
+              <li><strong>National Property:</strong> <span class="mono text-amber">+22%&ndash;25%</span> (Sydney &gt;25%)</li>
+            </ul>
+          </div>
+          <div class="card" style="border-top: 3px solid var(--amber);">
+            <span class="badge trap">2022&ndash;2023 &bull; THE TRAP (RATE SHOCK)</span>
+            <ul style="margin:12px 0 0; padding-left:18px; color:var(--text-secondary); font-size:0.92rem;">
+              <li><strong>Cash Rate:</strong> <span class="mono text-amber">0.10% &rarr; 4.35%</span></li>
+              <li><strong>Tightening:</strong> <span class="mono">425 bps</span> in 13 hikes (4&times;50 bps)</li>
+              <li><strong>CPI Peak:</strong> <span class="mono text-crimson">7.8% YoY</span> (Dec Qtr 2022)</li>
+              <li><strong>Fixed-Rate Cliff:</strong> <span class="mono">$30B&ndash;$40B/mo</span> (+$1,200&ndash;$1,800/mo)</li>
+            </ul>
+          </div>
+          <div class="card" style="border-top: 3px solid var(--crimson);">
+            <span class="badge dump">2024&ndash;2026 &bull; THE DUMP (DEMAND SQUEEZE)</span>
+            <ul style="margin:12px 0 0; padding-left:18px; color:var(--text-secondary); font-size:0.92rem;">
+              <li><strong>Cash Rate:</strong> <span class="mono text-crimson">4.35% &rarr; 4.85%</span> (diverging from US/UK)</li>
+              <li><strong>Sticky Domestic CPI:</strong> <span class="mono">4.3%</span> late 2026 (14th qtr &gt;2&ndash;3%)</li>
+              <li><strong>Retail Collapse:</strong> David Jones voluntary administration</li>
+              <li><strong>Public Debt:</strong> Federal breaches <span class="mono">$1T</span>; State &gt;$350B</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- SVG Rate & CPI Chart -->
+        <div class="card" style="margin-top: 16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <strong style="color:#fff;">RBA Cash Rate vs. Headline CPI Trajectory (2020&ndash;2026)</strong>
+            <span class="mono" style="font-size:0.78rem; color:var(--text-muted);">
+              <span style="color:var(--cyan);">&#9632; Cash Rate (%)</span> &nbsp;
+              <span style="color:var(--crimson);">&#9632; Headline CPI (%)</span> &nbsp;
+              <span style="color:var(--emerald);">&#9472; 2&ndash;3% Target Band</span>
+            </span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 880 260" xmlns="http://www.w3.org/2000/svg" role="img">
+              <!-- Target band 2-3% -->
+              <rect x="60" y="150" width="780" height="22" fill="rgba(52, 211, 153, 0.14)" />
+              <text x="68" y="165" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10">RBA TARGET BAND (2&ndash;3%)</text>
+
+              <!-- Grid lines -->
+              <line x1="60" y1="216" x2="840" y2="216" stroke="rgba(148,163,184,0.22)" />
+              <line x1="60" y1="128" x2="840" y2="128" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 4" />
+              <line x1="60" y1="84" x2="840" y2="84" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 4" />
+              <line x1="60" y1="40" x2="840" y2="40" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 4" />
+
+              <!-- Y labels (0% at 216, 8% at 40 => 22px per 1%) -->
+              <text x="48" y="220" text-anchor="end" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">0%</text>
+              <text x="48" y="175" text-anchor="end" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">2%</text>
+              <text x="48" y="132" text-anchor="end" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">4%</text>
+              <text x="48" y="88" text-anchor="end" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">6%</text>
+              <text x="48" y="44" text-anchor="end" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">8%</text>
+
+              <!-- X labels -->
+              <text x="80" y="238" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">2020</text>
+              <text x="200" y="238" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">2021</text>
+              <text x="325" y="238" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">2022</text>
+              <text x="450" y="238" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">2023</text>
+              <text x="575" y="238" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">2024</text>
+              <text x="700" y="238" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">2025</text>
+              <text x="820" y="238" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">2026</text>
+
+              <!-- CPI Polyline: Mar20 ~2.2 (168), Oct21 3.0 (150), Apr22(Q1) 5.1 (104), Dec22 7.8 (44.4), 2023 ~4.1 (126), 2024 ~3.5 (139), 2025 ~3.8 (132), Oct26 4.3 (121.4) -->
+              <polyline fill="none" stroke="#fb7185" stroke-width="3" points="80,168 200,150 285,104 355,44 450,120 575,138 700,132 820,121" />
+              <circle cx="355" cy="44" r="5" fill="#fb7185" />
+              <text x="355" y="32" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">CPI Peak 7.8% (Dec '22)</text>
+              <circle cx="820" cy="121" r="5" fill="#fb7185" />
+              <text x="780" y="106" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">CPI 4.3% (Late '26)</text>
+
+              <!-- Cash Rate Polyline: Nov20 0.10 (214), Nov21 0.10 (214), May22 0.35 (208), Dec22 3.10 (148), Nov23 4.35 (120), 2024 4.35 (120), 2025 4.35 (120), Nov26 4.85 (109) -->
+              <polyline fill="none" stroke="#22d3ee" stroke-width="3" points="80,211 120,214 240,214 295,208 355,148 450,120 575,120 700,120 820,109" />
+              <circle cx="145" cy="214" r="4.5" fill="#22d3ee" />
+              <text x="160" y="201" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10">0.10% Floor</text>
+              <circle cx="450" cy="120" r="4.5" fill="#22d3ee" />
+              <text x="465" y="138" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10">4.35% (Nov '23)</text>
+              <circle cx="820" cy="109" r="5" fill="#22d3ee" />
+              <text x="775" y="90" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">Rate 4.85% (Nov '26)</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE TIMELINE -->
+      <div class="section-block" id="dt-timeline">
+        <div class="section-header">
+          <div class="section-kicker">Interactive Chronological Scrubber &bull; 2020&ndash;2026</div>
+          <h2 class="section-title">Milestone Timeline Filter</h2>
+        </div>
+
+        <div class="card">
+          <div class="controls-row">
+            <button class="filter-btn active" data-era="all">All Phases (2020&ndash;2026)</button>
+            <button class="filter-btn" data-era="pump">The Pump (2020&ndash;2021)</button>
+            <button class="filter-btn" data-era="trap">The Trap (2022&ndash;2023)</button>
+            <button class="filter-btn" data-era="dump">The Dump (2024&ndash;2026)</button>
+          </div>
+          <div class="controls-row">
+            <button class="filter-btn active" data-dtyear="all">All Years</button>
+            <button class="filter-btn" data-dtyear="2020">2020</button>
+            <button class="filter-btn" data-dtyear="2021">2021</button>
+            <button class="filter-btn" data-dtyear="2022">2022</button>
+            <button class="filter-btn" data-dtyear="2023">2023</button>
+            <button class="filter-btn" data-dtyear="2024">2024</button>
+            <button class="filter-btn" data-dtyear="2025">2025</button>
+            <button class="filter-btn" data-dtyear="2026">2026</button>
+            <input type="text" id="dt-search" class="search-input" placeholder="Search events (e.g., TFF, YCC, Lowe, Bullock, David Jones, APRA)..." aria-label="Search 2020-2026 timeline" />
+          </div>
+
+          <div class="timeline-list" id="dt-timeline-list"></div>
+        </div>
+      </div>
+
+      <!-- DEBT DYNAMICS POST MAY 2022 -->
+      <div class="section-block" id="dt-dynamics">
+        <div class="section-header">
+          <div class="section-kicker">Demand Destruction Metrics &bull; May 2022 vs. Late 2026</div>
+          <h2 class="section-title">Why Nominal Debt Expanded During Rate Hikes</h2>
+          <p class="section-lead">
+            Contrary to textbook assumptions that rate hikes shrink debt stock, Australian nominal housing debt compounded at <strong>4.0% to 5.5% annually</strong> even as new originations fell ~30%—while interest servicing costs exploded at the fastest pace in OECD history.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="table-desktop">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>May 2022 (Start of Hikes)</th>
+                  <th>Late 2026 (Peak Squeeze)</th>
+                  <th>Structural Shift</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Total Residential Mortgage Debt</strong></td>
+                  <td class="mono">~$2.00 Trillion</td>
+                  <td class="mono text-crimson">~$2.28 Trillion</td>
+                  <td><span class="badge dump">+14% (4.0&ndash;5.5% annual growth)</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Household Debt-to-Income</strong></td>
+                  <td class="mono">~182%</td>
+                  <td class="mono text-amber">~188%</td>
+                  <td><span class="badge trap">+6 percentage points</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Mortgage Interest Servicing / Income</strong></td>
+                  <td class="mono">4.4% of disposable income</td>
+                  <td class="mono text-crimson">10.8% of disposable income</td>
+                  <td><span class="badge dump">&gt;2008 GFC peak (+140% in 18 mos)</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Commonwealth Gross Public Debt</strong></td>
+                  <td class="mono">~$895 Billion</td>
+                  <td class="mono text-amber">Breached $1.00 Trillion</td>
+                  <td><span class="badge trap">+ State debt &gt;$350B combined</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Average Variable Mortgage Rate</strong></td>
+                  <td class="mono">~2.35%</td>
+                  <td class="mono text-crimson">~7.10%</td>
+                  <td><span class="badge dump">+202% relative borrowing cost</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="cards-mobile">
+            <div class="m-card">
+              <div class="m-card-head"><strong>Total Residential Mortgage Debt</strong><span class="badge dump">+14%</span></div>
+              <div class="m-kv"><span class="m-k">May 2022</span>~$2.00 Trillion</div>
+              <div class="m-kv"><span class="m-k">Late 2026</span>~$2.28 Trillion (4.0&ndash;5.5% annual compounding)</div>
+            </div>
+            <div class="m-card">
+              <div class="m-card-head"><strong>Household Debt-to-Income</strong><span class="badge trap">~188%</span></div>
+              <div class="m-kv"><span class="m-k">May 2022</span>~182%</div>
+              <div class="m-kv"><span class="m-k">Late 2026</span>~188%</div>
+            </div>
+            <div class="m-card">
+              <div class="m-card-head"><strong>Mortgage Interest Servicing / Income</strong><span class="badge dump">10.8%</span></div>
+              <div class="m-kv"><span class="m-k">May 2022</span>4.4% of disposable income</div>
+              <div class="m-kv"><span class="m-k">Late 2026</span>10.8% (surpassed 2008 GFC peak; +140% in 18 mos)</div>
+            </div>
+            <div class="m-card">
+              <div class="m-card-head"><strong>Commonwealth Gross Public Debt</strong><span class="badge trap">&gt;$1.00T</span></div>
+              <div class="m-kv"><span class="m-k">May 2022</span>~$895 Billion</div>
+              <div class="m-kv"><span class="m-k">Late 2026</span>Breached $1.00T (+ &gt;$350B State debt)</div>
+            </div>
+            <div class="m-card">
+              <div class="m-card-head"><strong>Average Variable Mortgage Rate</strong><span class="badge dump">+202% Cost</span></div>
+              <div class="m-kv"><span class="m-k">May 2022</span>~2.35%</div>
+              <div class="m-kv"><span class="m-k">Late 2026</span>~7.10%</div>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top: 16px;">
+            <div class="callout">
+              <strong class="text-cyan">A. Why Nominal Debt Kept Rising</strong>
+              <p style="margin:6px 0 0; font-size:0.88rem; color:var(--text-secondary);">
+                (1) 30-year amortization lag slows principal paydown; (2) &gt;500k 2023 migration &amp; &lt;1% rental vacancy forced desperate buying; (3) Land scarcity kept dwelling prices elevated despite 30% lower borrowing capacity, forcing max-LVR loans.
+              </p>
+            </div>
+            <div class="callout crimson">
+              <strong class="text-crimson">B. Servicing Cost Extraction</strong>
+              <p style="margin:6px 0 0; font-size:0.88rem; color:var(--text-secondary);">
+                On a $600,000 variable mortgage: May 2022 repayment ~$2,320/mo (~2.3%) &rarr; Late 2026 ~$4,030/mo (~7.1%). That strips an extra <strong>$1,710/mo ($20,500+ after-tax/yr)</strong> out of household discretionary spend.
+              </p>
+            </div>
+            <div class="callout amber">
+              <strong class="text-amber">C. Public Debt Underwriting Inflation</strong>
+              <p style="margin:6px 0 0; font-size:0.88rem; color:var(--text-secondary);">
+                Federal debt crossed $1T while state debt (VIC &amp; NSW) surged past $350B combined via continuous infrastructure bond issuance competing directly with private builders for labour, materials, and credit.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARCHITECTURAL FAILURES & BUFFER SIMULATOR -->
+      <div class="section-block" id="dt-failures">
+        <div class="section-header">
+          <div class="section-kicker">Policy Blind Spots &bull; Interactive Repayment Simulator</div>
+          <h2 class="section-title">Architectural Failures &amp; The APRA Buffer Breach</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-top:0; color:#fff;">Three Core Design Failures</h3>
+            <div class="callout" style="margin-bottom:12px;">
+              <strong class="text-cyan">1. &ldquo;2024 at the Earliest&rdquo; Calendar Guidance:</strong> Instead of conditional guidance, the RBA put a calendar date on low rates. Households treated the forecast as an institutional guarantee, triggering FOMO leverage at sub-2% fixed rates.
+            </div>
+            <div class="callout crimson" style="margin-bottom:12px;">
+              <strong class="text-crimson">2. APRA&rsquo;s 2.5% Serviceability Blind Spot:</strong> Testing borrowers at <span class="mono">1.95% + 2.50% = 4.45%</span> assumed rates would never return to standard neutral levels. Reversion to <span class="mono">6.85%&ndash;7.10%</span> breached tested capacity by <span class="mono">+2.40%</span>, locking hundreds of thousands into &ldquo;mortgage prison.&rdquo;
+            </div>
+            <div class="callout amber">
+              <strong class="text-amber">3. The $188B TFF Liquidity Hangover:</strong> When 0.10%&ndash;0.25% Term Funding expired in 2023&ndash;2024, banks replaced cheap RBA cash with expensive wholesale &amp; deposit funding, widening mortgage margins independently of the cash rate.
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-top:0; color:#fff;">Interactive Household Cashflow Extraction</h3>
+            <label for="loan-slider" style="display:flex; justify-content:space-between; font-size:0.9rem; margin-bottom:6px;">
+              <span>Mortgage Principal (30-Yr P&amp;I):</span>
+              <strong id="loan-val" class="mono text-cyan">$600,000</strong>
+            </label>
+            <input type="range" id="loan-slider" min="300000" max="1500000" step="50000" value="600000" />
+
+            <div class="grid-2" style="margin-top:14px; gap:10px;">
+              <div class="callout">
+                <div class="kpi-label">May 2022 (~2.35%)</div>
+                <div id="sim-2022" class="kpi-val cyan">$2,324/mo</div>
+              </div>
+              <div class="callout crimson">
+                <div class="kpi-label">Late 2026 (~7.10%)</div>
+                <div id="sim-2026" class="kpi-val crimson">$4,032/mo</div>
+              </div>
+            </div>
+            <div class="callout amber" style="margin-top:10px;">
+              <div class="kpi-label">Annual After-Tax Discretionary Extraction</div>
+              <div id="sim-delta" class="mono" style="font-size:1.05rem; font-weight:700; color:#fef3c7;">+$1,708/mo (+$20,496/yr)</div>
+            </div>
+
+            <!-- Buffer Bar Visual -->
+            <div style="margin-top: 16px;">
+              <div class="kpi-label" style="margin-bottom:6px;">APRA 2021 Buffer Breach (1.95% Fixed + 2.50% Buffer vs 6.85% Reversion)</div>
+              <div style="background:#070b14; border:1px solid var(--border-subtle); border-radius:8px; padding:10px;">
+                <div style="display:flex; height:24px; border-radius:6px; overflow:hidden; font-family:var(--font-mono); font-size:0.7rem; font-weight:700;">
+                  <div style="width:28.5%; background:#22d3ee; color:#070b14; display:flex; align-items:center; justify-content:center;">1.95%</div>
+                  <div style="width:36.5%; background:#fbbf24; color:#070b14; display:flex; align-items:center; justify-content:center;">+2.50% (4.45%)</div>
+                  <div style="width:35%; background:#e11d48; color:#fff; display:flex; align-items:center; justify-content:center;">+2.40% BREACH</div>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-top:6px; font-size:0.75rem; color:var(--text-muted);" class="mono">
+                  <span>Max Tested: 4.45%</span>
+                  <span style="color:#fda4af;">Actual Reversion: 6.85%+</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- THREE SQUEEZES -->
+      <div class="section-block" id="dt-squeezes">
+        <div class="section-header">
+          <div class="section-kicker">Asymmetric Transmission &bull; 2020&ndash;2026 Legacy</div>
+          <h2 class="section-title">Structural Demand Destruction: The Three Squeezes</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="badge pump">SQUEEZE 1 &bull; CASHFLOW TRANSMISSION</span>
+            <h3 style="margin:10px 0 8px; color:#fff;">30&ndash;60 Day Variable Pass-Through</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+              Roughly <strong>70%</strong> of Australian mortgages are variable (or reset within 2&ndash;3 years), unlike the US 30-year fixed ~3% market. Every 100 bps hike strips ~$300/mo per $500k debt—draining $1,800&ndash;$2,000/mo on an $800k suburban loan within 30&ndash;60 days.
+            </p>
+          </div>
+          <div class="card">
+            <span class="badge dump">SQUEEZE 2 &bull; DEMOGRAPHIC SPLIT</span>
+            <h3 style="margin:10px 0 8px; color:#fff;">The Sacrificed vs. The Insulated</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+              <strong>Mortgagees &amp; Renters (&lt;45):</strong> Disposable income collapsed (-15%); discretionary spend slashed to zero; absorbing inflation shock.<br />
+              <strong>Outright Owners / Boomers (&gt;60, ~33% debt-free):</strong> Term deposits yielding 4.5%&ndash;5.25% (+400% interest income surge), sustaining sticky services/travel demand.
+            </p>
+          </div>
+          <div class="card">
+            <span class="badge trap">SQUEEZE 3 &bull; PUBLIC-PRIVATE WAR</span>
+            <h3 style="margin:10px 0 8px; color:#fff;">State Expansion vs. Retail Contraction</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+              Per-capita retail turnover fell across 2023&ndash;2026 while public sector payrolls grew &gt;7%/yr ($43B+ bill), state infrastructure pipelines expanded, and energy bill handouts blunted RBA price signals—leaving a <strong>4.3% domestic inflation plateau</strong> and a <strong>20%+ permanent cost-of-living step-up</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: THE BANKING HOSTAGE CRISIS                                   -->
+    <!-- =================================================================== -->
+    <section id="tab-banking-hostage" class="tab-panel" role="tabpanel">
+      <div class="jump-bar">
+        <a class="jump-pill" href="#bh-capture">Hostage Dynamic</a>
+        <a class="jump-pill" href="#bh-exposure">Big Four Loan Books</a>
+        <a class="jump-pill" href="#bh-leverage">Leverage Wipeout Sim</a>
+        <a class="jump-pill" href="#bh-subsidy">Implicit Guarantee &amp; NOM</a>
+        <a class="jump-pill" href="#bh-feudal">Feudal Exit (BTR)</a>
+        <a class="jump-pill" href="#bh-citations">24 Clickable Citations</a>
+      </div>
+
+      <div class="section-block" id="bh-capture">
+        <div class="section-header">
+          <div class="section-kicker">Pillar 03 &bull; D-SIB Solvency &amp; Collateral Capture</div>
+          <h2 class="section-title">A &ldquo;Bank Solvency Policy&rdquo; Disguised as a Housing Market</h2>
+          <p class="section-lead">
+            Australia&rsquo;s Big Four banks (CBA, Westpac, NAB, ANZ) are designated Domestically Systemically Important Banks (D-SIBs)
+            <a class="cite-ref" data-cite="1">[1]</a>—too big to fail. Having wagered collective loan books exceeding $3.3 trillion
+            <a class="cite-ref" data-cite="14">[14]</a> on residential mortgages, they operate as state-guaranteed real estate hedge funds. Affordability is mathematically incompatible with their solvency, forcing the state into a &ldquo;Social Bailout&rdquo; of bank collateral at citizens&rsquo; expense.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="callout crimson">
+            <strong class="text-crimson">The Hostage Binary</strong>
+            <p style="margin:6px 0 0; font-size:0.88rem; color:var(--text-secondary);">
+              Ensure housing collateral never contracts, or trigger systemic bank insolvency, credit freeze, and currency collapse. The IMF 2024 Article IV Consultation flags Australian housing and upside price risk as a unique systemic vulnerability <a class="cite-ref" data-cite="2">[2]</a>.
+            </p>
+          </div>
+          <div class="callout amber">
+            <strong class="text-amber">Collateral Management</strong>
+            <p style="margin:6px 0 0; font-size:0.88rem; color:var(--text-secondary);">
+              Immigration targets, negative gearing, and first-home grants operate as collateral-support mechanisms: gains are privatized by banks, while stagnation risk is socialized onto renters and wage earners.
+            </p>
+          </div>
+          <div class="callout cyan">
+            <strong class="text-cyan">The Feudal Exit Strategy</strong>
+            <p style="margin:6px 0 0; font-size:0.88rem; color:var(--text-secondary);">
+              Recognizing household borrower exhaustion, banks and policy are pivoting toward corporate Build-to-Rent (BTR) landlords—securing unbreakable institutional yields from a permanent rental class <a class="cite-ref" data-cite="3">[3]</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BIG FOUR LOAN BOOKS & CHART -->
+      <div class="section-block" id="bh-exposure">
+        <div class="section-header">
+          <div class="section-kicker">FY2024/2025 Reporting &bull; Residential vs. Business Lending</div>
+          <h2 class="section-title">Big Four Exposure &amp; Leverage Reality</h2>
+        </div>
+
+        <div class="card">
+          <div class="svg-wrap" aria-label="Big Four Banks Residential Mortgage vs Business Lending Exposure">
+            <svg viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img">
+              <text x="20" y="22" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">REPORTED MORTGAGE BOOKS vs. BUSINESS LENDING (A$ BILLIONS, FY2024/2025)</text>
+
+              <!-- Legend -->
+              <rect x="600" y="10" width="12" height="12" rx="2" fill="#fb7185" />
+              <text x="618" y="20" fill="#cbd5e1" font-size="11">Residential Mortgages</text>
+              <rect x="750" y="10" width="12" height="12" rx="2" fill="#22d3ee" />
+              <text x="768" y="20" fill="#cbd5e1" font-size="11">Business Lending</text>
+
+              <!-- Scale: 550B = 640px (1.1636 px per B) starting at x=165 -->
+              <!-- CBA: 523B mortgage vs 42B new business -->
+              <text x="155" y="64" text-anchor="end" fill="#fff" font-weight="700" font-size="12">CBA (4.7% Lev / ~21.2x)</text>
+              <rect x="165" y="48" width="608" height="18" rx="4" fill="#fb7185" />
+              <text x="780" y="61" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="11">$523B</text>
+              <rect x="165" y="70" width="49" height="14" rx="4" fill="#22d3ee" />
+              <text x="220" y="81" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10.5">$42B new biz</text>
+
+              <!-- Westpac: 497B vs 115B -->
+              <text x="155" y="116" text-anchor="end" fill="#fff" font-weight="700" font-size="12">Westpac (5.30% / ~18.8x)</text>
+              <rect x="165" y="100" width="578" height="18" rx="4" fill="#fb7185" />
+              <text x="750" y="113" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="11">$497B (excl. RAMS)</text>
+              <rect x="165" y="122" width="134" height="14" rx="4" fill="#22d3ee" />
+              <text x="305" y="133" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10.5">$115B biz book</text>
+
+              <!-- ANZ: 344B Retail (+60B Suncorp) vs 67B -->
+              <text x="155" y="168" text-anchor="end" fill="#fff" font-weight="700" font-size="12">ANZ (+$60B Suncorp)</text>
+              <rect x="165" y="152" width="400" height="18" rx="4" fill="#fb7185" />
+              <rect x="567" y="152" width="70" height="18" rx="4" fill="#fbbf24" />
+              <text x="644" y="165" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="11">$344B Retail + $60B Suncorp</text>
+              <rect x="165" y="174" width="78" height="14" rx="4" fill="#22d3ee" />
+              <text x="250" y="185" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10.5">$67B Aus Biz &amp; Private</text>
+
+              <!-- NAB: 254.7B Personal Banking (+19.8B grp growth) -->
+              <text x="155" y="218" text-anchor="end" fill="#fff" font-weight="700" font-size="12">NAB (4.92% / ~20.3x)</text>
+              <rect x="165" y="202" width="296" height="18" rx="4" fill="#fb7185" />
+              <text x="468" y="215" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="11">$254.7B Personal Banking (+$19.8B FY25 group growth)</text>
+            </svg>
+          </div>
+
+          <div class="table-desktop" style="margin-top: 16px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Bank</th>
+                  <th>Reported Leverage Ratio</th>
+                  <th>Implied Asset Multiplier</th>
+                  <th>Primary Exposure &amp; Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Commonwealth Bank (CBA)</strong></td>
+                  <td class="mono text-crimson">4.7% <a class="cite-ref" data-cite="10">[10]</a></td>
+                  <td class="mono">~21.2&times;</td>
+                  <td>$523B spot residential mortgages vs $42B new business funding; 52% market share / 66% proprietary home lending flow <a class="cite-ref" data-cite="5">[5]</a> <a class="cite-ref" data-cite="6">[6]</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Westpac (WBC)</strong></td>
+                  <td class="mono text-amber">5.30% <a class="cite-ref" data-cite="11">[11]</a></td>
+                  <td class="mono">~18.8&times;</td>
+                  <td>$497B residential mortgages (excl. RAMS) vs $115B business lending (&gt;4&times; ratio) <a class="cite-ref" data-cite="7">[7]</a></td>
+                </tr>
+                <tr>
+                  <td><strong>National Australia Bank (NAB)</strong></td>
+                  <td class="mono text-crimson">4.92% <a class="cite-ref" data-cite="8">[8]</a></td>
+                  <td class="mono">~20.3&times;</td>
+                  <td>$254.7B Personal Banking housing lending; +$19.8B group housing growth in FY25 <a class="cite-ref" data-cite="8">[8]</a></td>
+                </tr>
+                <tr>
+                  <td><strong>ANZ</strong></td>
+                  <td class="mono">N/A (Standardized)</td>
+                  <td class="mono">N/A</td>
+                  <td>$344B Australia Retail home loans vs $67B Aus Business &amp; Private Bank, plus +$60B via Suncorp Bank acquisition <a class="cite-ref" data-cite="9">[9]</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="cards-mobile" style="margin-top: 14px;">
+            <div class="m-card">
+              <div class="m-card-head"><strong>CBA</strong><span class="badge dump">4.7% Lev (~21.2&times;)</span></div>
+              <div class="m-kv"><span class="m-k">Exposure</span>$523B residential mortgages vs $42B new business lending; 52% share / 66% proprietary flow [5][10]</div>
+            </div>
+            <div class="m-card">
+              <div class="m-card-head"><strong>Westpac</strong><span class="badge trap">5.30% Lev (~18.8&times;)</span></div>
+              <div class="m-kv"><span class="m-k">Exposure</span>$497B mortgages (excl. RAMS) vs $115B business lending (&gt;4&times;) [7][11]</div>
+            </div>
+            <div class="m-card">
+              <div class="m-card-head"><strong>NAB</strong><span class="badge dump">4.92% Lev (~20.3&times;)</span></div>
+              <div class="m-kv"><span class="m-k">Exposure</span>$254.7B Personal Banking housing (+$19.8B group growth FY25) [8]</div>
+            </div>
+            <div class="m-card">
+              <div class="m-card-head"><strong>ANZ</strong><span class="badge pump">+$60B Suncorp</span></div>
+              <div class="m-kv"><span class="m-k">Exposure</span>$344B Aus Retail home loans vs $67B Business &amp; Private + $60B Suncorp [9]</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEVERAGE WIPEOUT SIMULATOR -->
+      <div class="section-block" id="bh-leverage">
+        <div class="section-header">
+          <div class="section-kicker">Section 2.2 &amp; 2.3 &bull; Equity Multiplier Mechanics</div>
+          <h2 class="section-title">Interactive Collateral Drop &amp; Insolvency Trigger Simulator</h2>
+        </div>
+
+        <div class="card">
+          <p style="margin-top:0; color:var(--text-secondary);">
+            At an effective Tier 1 leverage ratio of roughly <strong>5% (~20&times; multiplier)</strong>, every <strong>$1</strong> of shareholder equity supports <strong>$20</strong> in lent debt. Simulate an unhedged collateral valuation fall to observe why genuine housing affordability mathematically threatens bank equity:
+          </p>
+          <label for="shock-slider" style="display:flex; justify-content:space-between; font-size:0.92rem; margin-bottom:6px;">
+            <span>Simulated Collateral Valuation Shock:</span>
+            <strong id="shock-val" class="mono text-crimson">-5.0%</strong>
+          </label>
+          <input type="range" id="shock-slider" min="0" max="15" step="0.5" value="5" />
+
+          <div class="grid-3" style="margin-top:14px;">
+            <div class="callout">
+              <div class="kpi-label">CBA Remaining Buffer (4.7%)</div>
+              <div id="cba-buf" class="kpi-val crimson">0.0% (WIPED)</div>
+            </div>
+            <div class="callout">
+              <div class="kpi-label">NAB Remaining Buffer (4.92%)</div>
+              <div id="nab-buf" class="kpi-val crimson">0.0% (WIPED)</div>
+            </div>
+            <div class="callout">
+              <div class="kpi-label">Westpac Remaining Buffer (5.30%)</div>
+              <div id="wbc-buf" class="kpi-val amber">0.30% (CRITICAL)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IMPLICIT GUARANTEE & MIGRATION FLOOR -->
+      <div class="section-block" id="bh-subsidy">
+        <div class="section-header">
+          <div class="section-kicker">Sections 3 &amp; 4 &bull; Re-Insurance &amp; Collateral Floor</div>
+          <h2 class="section-title">The Implicit Subsidy &amp; Migration Demand Floor</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-top:0; color:#fff;">Table: The Implicit Bailout Subsidy</h3>
+            <table>
+              <thead>
+                <tr><th>Source</th><th>Valuation</th><th>Context</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>RBA (2015 FOI)</strong></td>
+                  <td class="mono text-cyan">$1.9B &ndash; $3.7B/yr</td>
+                  <td>Conservative estimate + two-notch ratings uplift <a class="cite-ref" data-cite="12">[12]</a> <a class="cite-ref" data-cite="15">[15]</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Analyst Est. (2025)</strong></td>
+                  <td class="mono text-amber">$5B &ndash; $10B/yr</td>
+                  <td>Adjusted for &gt;$3.3T book size &amp; volatility <a class="cite-ref" data-cite="13">[13]</a> <a class="cite-ref" data-cite="14">[14]</a></td>
+                </tr>
+                <tr>
+                  <td><strong>TFF Realized Cost</strong></td>
+                  <td class="mono text-crimson">$9B</td>
+                  <td>$188B pandemic 3-yr funding loss on RBA ledger <a class="cite-ref" data-cite="16">[16]</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-top:0; color:#fff;">Table: Net Overseas Migration Floor</h3>
+            <table>
+              <thead>
+                <tr><th>Period</th><th>Net Arrivals</th><th>Impact on Housing</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Year to May 2024</strong></td>
+                  <td class="mono text-crimson">482,450</td>
+                  <td>Record high inelastic shelter demand <a class="cite-ref" data-cite="18">[18]</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Year to May 2025</strong></td>
+                  <td class="mono text-amber">447,620</td>
+                  <td>Sustained floor under rents &amp; LVRs <a class="cite-ref" data-cite="18">[18]</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Budget Forecast</strong></td>
+                  <td class="mono">335,000</td>
+                  <td>Exceeded by ~27% (failure of planning) <a class="cite-ref" data-cite="18">[18]</a></td>
+                </tr>
+              </tbody>
+            </table>
+            <p style="margin:12px 0 0; font-size:0.86rem; color:var(--text-muted);">
+              RBA workshop modeling (Cho &amp; Li 2017) confirms abolishing negative gearing yields a <strong>1.5% GDP welfare gain</strong> and lowers house prices by <strong>~1.2%</strong> <a class="cite-ref" data-cite="19">[19]</a> <a class="cite-ref" data-cite="20">[20]</a>, while FHOG &amp; Home Guarantee Schemes push entry-level prices upward <a class="cite-ref" data-cite="21">[21]</a> <a class="cite-ref" data-cite="22">[22]</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEUDAL EXIT STRATEGY -->
+      <div class="section-block" id="bh-feudal">
+        <div class="section-header">
+          <div class="section-kicker">Section 5 &bull; Build-to-Rent (BTR) Corporatization</div>
+          <h2 class="section-title">The Feudal Exit Strategy: Permanent Corporate Rental Class</h2>
+        </div>
+
+        <div class="card">
+          <div class="grid-2">
+            <div>
+              <h3 style="margin-top:0; color:var(--amber);">Tax &amp; Legislative Architecture</h3>
+              <ul style="margin:0; padding-left:18px; color:var(--text-secondary); font-size:0.93rem;">
+                <li><strong>MIT Withholding Tax Halved:</strong> Cut from <span class="mono text-crimson">30% &rarr; 15%</span> for Managed Investment Trusts in Build-to-Rent, halving tax bills for foreign corporate landlords <a class="cite-ref" data-cite="3">[3]</a> <a class="cite-ref" data-cite="4">[4]</a>.</li>
+                <li><strong>Senate Hansard (26/08/2025):</strong> Explicitly names <strong>BlackRock</strong>, <strong>Vanguard</strong>, and <strong>State Street</strong>, warning of Australians living in &ldquo;shoebox apartments paying rent to BlackRock forever&rdquo; <a class="cite-ref" data-cite="3">[3]</a>.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 style="margin-top:0; color:var(--cyan);">Institutional Deployment</h3>
+              <ul style="margin:0; padding-left:18px; color:var(--text-secondary); font-size:0.93rem;">
+                <li><strong>Greystar &amp; AustralianSuper:</strong> Deploying billions across Melbourne and Sydney BTR precincts, including Greystar&rsquo;s <strong>$1.56 Billion</strong> Australian BTR portfolio <a class="cite-ref" data-cite="23">[23]</a> <a class="cite-ref" data-cite="24">[24]</a>.</li>
+                <li><strong>Bank Yield Pivot:</strong> Shifting mortgage exposure away from volatile individual households toward institutional corporate borrowers backed by perpetual rental cashflows.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 24 CITATIONS -->
+      <div class="section-block" id="bh-citations">
+        <div class="section-header">
+          <div class="section-kicker">Primary Evidentiary Ledger &bull; 24 Verified Sources</div>
+          <h2 class="section-title">Banking Hostage Crisis Bibliography</h2>
+        </div>
+        <div class="card">
+          <div class="controls-row">
+            <input type="text" id="bh-cite-search" class="search-input" placeholder="Filter 24 citations (e.g., CBA, Westpac, NAB, ANZ, RBA, IMF, Hansard, Greystar)..." aria-label="Search Banking Hostage Crisis citations" />
+          </div>
+          <div class="grid-2" id="bh-cite-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: COST OF LIVING SIEGE & CCP CAPTURE (1996-2027)               -->
+    <!-- =================================================================== -->
+    <section id="tab-siege-1996-2027" class="tab-panel" role="tabpanel">
+      <div class="jump-bar">
+        <a class="jump-pill" href="#cc-currency">6-Layer Currency Trap</a>
+        <a class="jump-pill" href="#cc-warnings">Suppressed Warnings</a>
+        <a class="jump-pill" href="#cc-timeline">1991&ndash;2027 Geopolitical Timeline</a>
+        <a class="jump-pill" href="#cc-dossiers">9 Architect Dossiers</a>
+        <a class="jump-pill" href="#cc-futurefund">Future Fund &amp; 2027 BRICS Offer</a>
+        <a class="jump-pill" href="#cc-bib">Full 54-URL Bibliography</a>
+      </div>
+
+      <!-- 6-LAYER CURRENCY TRAP -->
+      <div class="section-block" id="cc-currency">
+        <div class="section-header">
+          <div class="section-kicker">Pillar 04 &bull; 1999 Domestic Reform &rarr; 2027 Strategic Convergence</div>
+          <h2 class="section-title">The Housing Currency Trap: Six Conflicting Load-Bearing Layers</h2>
+          <p class="section-lead">
+            Buildings depreciate; only land appreciates under manufactured scarcity. Combining the 1999 <strong>50% CGT discount</strong> (for assets held &gt;12 months) with <strong>unrestricted negative gearing</strong> converted shelter into a currency performing six mutually incompatible functions. In 2023, landlords claimed <strong>$11 billion</strong> in annual rental losses (up from $219 million profit in 1999), while <strong>92%</strong> of investor finance flowed into established homes.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card" style="border-left: 3px solid var(--emerald);">
+            <span class="badge remedy">LAYER 1 &bull; SHELTER</span>
+            <h3 style="margin:8px 0 6px; color:#fff;">Habitation &amp; Affordability</h3>
+            <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">Requires prices within reach of median wages (3&ndash;4&times; pre-2000 vs 8.2&times; Nov 2025) and scarcity resolved. Destroyed by protecting Layers 2&ndash;6.</p>
+          </div>
+          <div class="card" style="border-left: 3px solid var(--amber);">
+            <span class="badge trap">LAYER 2 &bull; WEALTH STORAGE</span>
+            <h3 style="margin:8px 0 6px; color:#fff;">Intergenerational Class Line</h3>
+            <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">Owners&rsquo; children inherit equity; renters&rsquo; children inherit debt capacity. Drawn in 1999 and compounding annually.</p>
+          </div>
+          <div class="card" style="border-left: 3px solid var(--amber);">
+            <span class="badge trap">LAYER 3 &bull; RETIREMENT SUBSTITUTE</span>
+            <h3 style="margin:8px 0 6px; color:#fff;">De Facto Pension Plan</h3>
+            <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">Inadequate superannuation rates left housing equity as the retirement buffer; any genuine price fall threatens mass retirement poverty.</p>
+          </div>
+          <div class="card" style="border-left: 3px solid var(--crimson);">
+            <span class="badge dump">LAYER 4 &bull; BANKING COLLATERAL</span>
+            <h3 style="margin:8px 0 6px; color:#fff;">Systemic Solvency Constraint</h3>
+            <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">More mortgage-concentrated than 2008 US (Australia 2025 household debt 113.7% GDP, mortgages ~$2.5T / 88% GDP vs US 2008 98% / 4&times; income).</p>
+          </div>
+          <div class="card" style="border-left: 3px solid var(--crimson);">
+            <span class="badge dump">LAYER 5 &bull; SPECULATIVE GROWTH</span>
+            <h3 style="margin:8px 0 6px; color:#fff;">Momentum Exit Risk</h3>
+            <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">Investors endure rental losses solely for capital gains. Any halt in appreciation triggers rapid investor exit, compounding price drops.</p>
+          </div>
+          <div class="card" style="border-left: 3px solid var(--crimson);">
+            <span class="badge dump">LAYER 6 &bull; FISCAL REVENUE</span>
+            <h3 style="margin:8px 0 6px; color:#fff;">State Stamp Duty &amp; Land Tax</h3>
+            <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">State budgets depend on rising property turnover &amp; valuations; a correction slashes state revenue mid-cycle when counter-cyclical spending is needed.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUPPRESSED WARNINGS -->
+      <div class="section-block" id="cc-warnings">
+        <div class="section-header">
+          <div class="section-kicker">Part II &bull; Organised Silence</div>
+          <h2 class="section-title">The Warnings That Were Suppressed</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-top:0; color:#fff;">Key Whistleblowers &amp; Institutional Findings</h3>
+            <ul style="margin:0; padding-left:18px; color:var(--text-secondary); font-size:0.9rem;">
+              <li><strong>Productivity Commission (March 2004, Report No. 28):</strong> Warned CGT discount decoupled prices from wages. Howard &amp; Costello reclassified it as a Cabinet submission and buried it; NSW Treasury echoed the finding 20 years later.</li>
+              <li><strong>Steve Keen:</strong> Documented nominal house prices rising <strong>15&times;</strong> vs mortgage debt per house rising <strong>55&times;</strong> since 1976; mortgage debt/GDP jumped 50%&rarr;70% (1997&ndash;2001) and 85% by 2008 (from 20% in 1990). Called FHOG (doubled 2001) a &ldquo;First Home Vendor Scheme.&rdquo;</li>
+              <li><strong>Saul Eslake (ANZ Chief Economist):</strong> <em>50 Years of Housing Policy Failure</em>—proved Sydney vacancy was &lt;2% in 1985 despite 50 years of negative gearing.</li>
+              <li><strong>Prosper Australia &amp; Georgists:</strong> Exposed financialized land rents rewarding pure extraction over production.</li>
+              <li><strong>RBA Internal Awareness (Ian Macfarlane, 1996&ndash;2006):</strong> 2003+ Financial Stability Reviews logged 20% housing credit growth (half investor, half negatively geared) alongside 7 prime-time property enrichment TV shows—yet withheld aggressive rate restraint.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0; color:#fff;">The Four-Layer Suppression Mechanism</h3>
+            <div class="callout" style="margin-bottom:10px;">
+              <strong class="text-cyan">1. Media Layer:</strong> Property advertising is the largest single revenue category for metro newspapers and commercial TV; 7 prime-time property shows depended on the bubble.
+            </div>
+            <div class="callout" style="margin-bottom:10px;">
+              <strong class="text-amber">2. Political Donor Layer:</strong> Property Council of Australia (PCA), REIA, and the banks ranked among top donors to both major parties.
+            </div>
+            <div class="callout" style="margin-bottom:10px;">
+              <strong class="text-amber">3. Voter Capture Layer:</strong> By 2003, most voters owned property or lived in owner households; rising paper wealth enforced electoral pragmatism (Blunden 2016).
+            </div>
+            <div class="callout crimson">
+              <strong class="text-crimson">4. Institutional Risk Layer:</strong> After Howard &amp; Costello buried the 2004 PC report, RBA and Treasury learned frank structural warnings would be politically suppressed.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1991-2027 GEOPOLITICAL TIMELINE -->
+      <div class="section-block" id="cc-timeline">
+        <div class="section-header">
+          <div class="section-kicker">Parts III &amp; IV &bull; Asymmetric Entanglement &amp; Western Failure</div>
+          <h2 class="section-title">China&rsquo;s Strategic Timeline &amp; Australia&rsquo;s Compact (1991&ndash;2027)</h2>
+        </div>
+
+        <div class="card">
+          <div class="controls-row">
+            <button class="filter-btn active" data-ccera="all">Full Arc (1991&ndash;2027)</button>
+            <button class="filter-btn" data-ccera="formation">Compact Formation (1991&ndash;2002)</button>
+            <button class="filter-btn" data-ccera="entrench">Commit, Embed, Disarm (2003&ndash;2015)</button>
+            <button class="filter-btn" data-ccera="converge">Coercion &amp; 2027 Window (2020&ndash;2027)</button>
+          </div>
+          <div class="timeline-list" id="cc-timeline-list"></div>
+        </div>
+      </div>
+
+      <!-- 9 ARCHITECT DOSSIERS -->
+      <div class="section-block" id="cc-dossiers">
+        <div class="section-header">
+          <div class="section-kicker">Part V &bull; Conflict of Interest &amp; Revolving Door</div>
+          <h2 class="section-title">Individual Architect &amp; Actor Dossiers (9 Profiles)</h2>
+        </div>
+
+        <div class="card">
+          <div class="controls-row">
+            <button class="filter-btn active" data-role="all">All 9 Actors</button>
+            <button class="filter-btn" data-role="ralph">Ralph Review Trio</button>
+            <button class="filter-btn" data-role="ministers">PMs &amp; Ministers</button>
+            <button class="filter-btn" data-role="corporate">Corporate / China Nexus</button>
+          </div>
+          <div class="grid-3" id="actor-grid"></div>
+        </div>
+      </div>
+
+      <!-- FUTURE FUND & DAVIDSON WINDOW -->
+      <div class="section-block" id="cc-futurefund">
+        <div class="section-header">
+          <div class="section-kicker">Parts VI &amp; VII &bull; Capital Recycling &amp; The 2027 Offer</div>
+          <h2 class="section-title">Future Fund Cayman Recycling &amp; The Davidson Window</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-top:0; color:#fff;">The Future Fund Capital Recycling Loop ($252B AUM, June 2025)</h3>
+            <p style="font-size:0.9rem; color:var(--text-secondary);">
+              Funded in 2006 from China-driven commodity surpluses and chaired by Peter Costello (2014&ndash;2024), FOI disclosures revealed <strong>~A$790M</strong> in direct mainland/HK holdings plus <strong>~A$600M+</strong> in Chinese tech equities routed through <strong>Cayman Islands VIE opacity structures</strong> (globally, $1.24T flows via Cayman vs $534B direct):
+            </p>
+            <div class="svg-wrap" aria-label="Future Fund Cayman Tech Holdings">
+              <svg viewBox="0 0 500 185" xmlns="http://www.w3.org/2000/svg" role="img">
+                <text x="10" y="18" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">DISCLOSED CAYMAN VIE CHINESE TECH POSITIONS (A$ MILLIONS)</text>
+                <!-- Scale 160M = 300px -->
+                <text x="85" y="46" text-anchor="end" fill="#fff" font-size="11.5">Tencent</text>
+                <rect x="95" y="34" width="295" height="16" rx="4" fill="#fb7185" />
+                <text x="398" y="46" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="11">$157.5M</text>
+
+                <text x="85" y="72" text-anchor="end" fill="#fff" font-size="11.5">Alibaba</text>
+                <rect x="95" y="60" width="208" height="16" rx="4" fill="#fbbf24" />
+                <text x="310" y="72" fill="#fef3c7" font-family="JetBrains Mono, monospace" font-size="11">$110.9M</text>
+
+                <text x="85" y="98" text-anchor="end" fill="#fff" font-size="11.5">Meituan</text>
+                <rect x="95" y="86" width="100" height="16" rx="4" fill="#22d3ee" />
+                <text x="202" y="98" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="11">$53.1M</text>
+
+                <text x="85" y="124" text-anchor="end" fill="#fff" font-size="11.5">CK Asset</text>
+                <rect x="95" y="112" width="79" height="16" rx="4" fill="#22d3ee" />
+                <text x="181" y="124" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="11">$41.9M</text>
+
+                <text x="85" y="150" text-anchor="end" fill="#fff" font-size="11.5">Baidu</text>
+                <rect x="95" y="138" width="58" height="16" rx="4" fill="#a78bfa" />
+                <text x="160" y="150" fill="#ddd6fe" font-family="JetBrains Mono, monospace" font-size="11">$30.8M</text>
+
+                <text x="85" y="176" text-anchor="end" fill="#fff" font-size="11.5">NetEase</text>
+                <rect x="95" y="164" width="50" height="16" rx="4" fill="#a78bfa" />
+                <text x="152" y="176" fill="#ddd6fe" font-family="JetBrains Mono, monospace" font-size="11">$26.7M</text>
+              </svg>
+            </div>
+            <p style="margin:10px 0 0; font-size:0.86rem; color:var(--text-muted);">
+              Plus <strong>A$4&ndash;5.5B</strong> in implied China earnings exposure inside the A$27.2B Australian equity book (resources = 25&ndash;30% index weight), $6.3M News Corp &amp; $13.5M Fox Corp holdings, and the 2021 FOI exemption bill (passed House, lapsed in Senate).
+            </p>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-top:0; color:#fff;">2027 Convergence &amp; The BRICS Resolution Path</h3>
+            <div class="callout crimson" style="margin-bottom:12px;">
+              <strong>The Offer, Not an Invasion:</strong> In 2027, the 25-year NWS LNG contract expires simultaneously with the PLA&rsquo;s Davidson Window centenary milestone, Xi&rsquo;s 21st Party Congress, and Taiwan&rsquo;s presidential cycle—while a transactional second Trump term stresses Western alliance guarantees.
+            </div>
+            <p style="font-size:0.9rem; color:var(--text-secondary);">
+              Beijing need not demand formal BRICS accession: making LNG &amp; iron ore renegotiation contingent on Taiwan neutrality triggers an automatic domestic calculation across Australian banks, super funds, state treasuries, and property-indebted politicians—framing BRICS-compatible settlement as <strong>&ldquo;certain collapse vs. uncertain rescue.&rdquo;</strong>
+            </p>
+            <p style="font-size:0.9rem; color:var(--text-secondary);">
+              <strong>Precedents Run Twice:</strong> China&rsquo;s Nov 2008 4T RMB stimulus saved Australian bank collateral, proving Beijing holds the switch; in 2010, Kevin Rudd&rsquo;s 40% Resource Super Profits Tax saw mining interests remove a sitting PM, teaching Canberra never to tax or disrupt the dependency. <strong>AUKUS</strong> (announced Sept 2021) is racing to lock in security alignment in ~6 years against 30 years of commercial capture.
+            </p>
+            <div class="callout amber" style="margin-top:10px;">
+              <strong>System Morality Coordinate:</strong> <span class="mono text-crimson">(υ, ψ) = (-1.7, -1.6)</span> &mdash; Approaching Tyranny Corner (systemic extraction of unpropertied youth &amp; transfer of sovereign autonomy).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 54-URL BIBLIOGRAPHY -->
+      <div class="section-block" id="cc-bib">
+        <div class="section-header">
+          <div class="section-kicker">Full Source Ledger &bull; 27 Reference Entries &amp; All 54 Verifiable URLs</div>
+          <h2 class="section-title">Cost of Living Siege &amp; CCP Capture Bibliography</h2>
+        </div>
+
+        <div class="card">
+          <div class="controls-row">
+            <input type="text" id="bib-search" class="search-input" placeholder="Search all 27 references / 54 URLs (e.g., Ralph, Productivity Commission, Future Fund, CNOOC, Davidson, Robb)..." aria-label="Search 54-URL bibliography" />
+            <span id="bib-count" class="badge pump">27 Entries &bull; 54 URLs</span>
+          </div>
+          <div class="grid-2" id="bib-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="hub-footer">
+      <div>WWSUTRU Forensic Portal &bull; Collated from four primary research dossiers</div>
+      <div><a href="../index.html">&larr; Back to Economic Warfare</a></div>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA REGISTRIES (100% grounded in the four assigned source files)
+    // =========================================================================
+
+    const NODES_DATA = {
+      1: {
+        title: "Node 1: Territory Banking (Spatial & Title Moats)",
+        action: "Enclosure of the physical, legal, or digital substrate.",
+        purpose: "Eliminates market entry at the perimeter. Guarantees that no independent producer can stand without paying a private toll or acquiring licensed clearance.",
+        examples: "Broadacre land-banking, supermarket lease covenants, permanent water entitlement hoarding, grid easements, Pharmacy Guild location rules, 15-minute PE childcare catchments."
+      },
+      2: {
+        title: "Node 2: Processing Rate (Throughput Bottlenecks)",
+        action: "Insertion of administrative, physical, or technical latency.",
+        purpose: "Uses time as a financial weapon. Multi-year approval pipelines compound carrying costs on raw assets, bankrupting small competitors while incumbents amortize delay.",
+        examples: "Multi-year DA & utility bottlenecks, port-to-shelf delays, abattoir & grain terminal queues, AEMO connection queues, specialist training caps, 2-year ACECQA licensing."
+      },
+      3: {
+        title: "Node 3: Capacity Scarcity (Defensive Under-supply)",
+        action: "Deliberate restriction of finished volume to below equilibrium.",
+        purpose: "Margin and covenant preservation. Abundance triggers price deflation, which impairs debt-to-collateral ratios. Scarcity guarantees maximum extraction per unit delivered.",
+        examples: "60-80% presale moats & mothballing, shrinkflation, cold-storage rationing & dumping crops, strategic NEM & gas-peaker withholding, 0-2 yr infant slot rationing, capped CSPs."
+      },
+      4: {
+        title: "Node 4: Labor Attrition (Workforce Cannibalization)",
+        action: "Casualization, wage suppression, and exhaustion of human effort.",
+        purpose: "Treats productive labor as an operational expense to be minimized rather than capital to be cultivated. Burnout is weaponized as an excuse for degraded delivery.",
+        examples: "Tier-3 subcontractor insolvency, apprentice dropouts, casualized retail shifts, transient backpacker farm churn, junior doctor 80-hr weeks, >30% childcare educator turnover, sessional wage theft."
+      },
+      5: {
+        title: "Node 5: Interest Rates (Blanket Loan Carrying Costs)",
+        action: "Blanket escalation of debt carrying costs across all loan facilities.",
+        purpose: "Universal cost multiplier on anything financed by borrowed capital (working credit, construction debt, machinery leases, mortgages), forcing price rises while transferring distressed assets to cash-rich entities.",
+        examples: "8-10% construction finance, floating retail inventory credit, farm seasonal overdraft defaults & receiver sales, RAB power tariffs, PE LBO childcare debt passed to CCS & fees."
+      }
+    };
+
+    const SECTOR_MATRIX = [
+      {
+        sector: "Housing",
+        n1: "Master-planned estate land-banking; commercial zonings.",
+        n2: "Multi-year DA bottlenecks; council planning cartels.",
+        n3: "Drip-fed releases; mothballing projects when margins dip.",
+        n4: "Trade bullying; apprentice dropouts; subcontractor insolvency.",
+        n5: "Construction loan rate spikes; mortgage pass-through; rent bidding."
+      },
+      {
+        sector: "Cost of Living (Retail)",
+        n1: "Supermarket retail site hoarding; restrictive lease covenants.",
+        n2: "Port-to-shelf clearance bottlenecks; supplier onboarding delays.",
+        n3: "Margin defense; spot discounting purged; shrinkflation.",
+        n4: "Casualized warehouse shifts; automated self-checkouts; shelf-stacker burnout.",
+        n5: "Working-capital inventory debt costs; commercial lease loan pass-through."
+      },
+      {
+        sector: "Farming & Agriculture",
+        n1: "Water entitlement hoarding; institutional ag-fund aggregation.",
+        n2: "Abattoir slaughter delays; grain terminal access queues.",
+        n3: "Throttling cold storage; dumping produce over baseline quotas.",
+        n4: "Farmgate wage cuts; transient backpacker churn; rural depopulation.",
+        n5: "Seasonal overdraft interest rates; machinery lease spikes; receiver sales."
+      },
+      {
+        sector: "Energy Grid",
+        n1: "Grid transmission corridor easements; REZ land monopolies.",
+        n2: "AEMO connection approval queues; network access modeling.",
+        n3: "Strategic NEM bidding; gas-peaker capacity withholding.",
+        n4: "High-voltage linesmen shortages; offshore engineering drain.",
+        n5: "Regulated Asset Base (RAB) debt yields passed straight to retail power tariffs."
+      },
+      {
+        sector: "Healthcare",
+        n1: "Pharmacy Guild location rules; private hospital bed licenses.",
+        n2: "Specialist training caps; elective surgery waitlist queues.",
+        n3: "Royal College fellowship quotas; public bed rationing.",
+        n4: "Junior doctor 80-hour weeks; nurse-to-patient churn; agency gouging.",
+        n5: "Clinical practice debt servicing; diagnostic equipment lease rate inflation."
+      },
+      {
+        sector: "Childcare",
+        n1: "Private equity catchment banking; commercial zoning permits.",
+        n2: "ACECQA center certification pipelines; compliance latency.",
+        n3: "Slot rationing (infants); under-capacity room utilization.",
+        n4: "Award wage suppression; 30%+ annual educator turnover.",
+        n5: "Leveraged PE acquisition debt servicing funded by fee hikes and CCS absorption."
+      },
+      {
+        sector: "Higher Education",
+        n1: "University campus precinct zoning; CRICOS student visa quotas.",
+        n2: "Multi-tier curriculum accreditation; ARC research grant cycles.",
+        n3: "Capped Commonwealth Supported Places (CSP); permanent chair freezes.",
+        n4: "Sessional wage theft (marking hours); administrative bloat.",
+        n5: "Statutory student debt indexation (HECS-HELP); campus capital loan servicing."
+      }
+    ];
+
+    const DEBT_TRAP_TIMELINE = [
+      {
+        year: "2020",
+        era: "pump",
+        date: "March 2020",
+        title: "The Covid Shock & Emergency Liquidity Architecture",
+        bullets: [
+          "RBA cuts official cash rate in two emergency meetings (Mar 3 & Mar 19) from 0.75% down to 0.25%.",
+          "First-ever Yield Curve Control (YCC) pins the 3-year Australian Government Bond yield at 0.25%.",
+          "Term Funding Facility (TFF) unveiled: initial $90B 3-year commercial bank credit line at 0.25%.",
+          "Federal Government launches JobKeeper ($89B), doubled JobSeeker supplements, and early superannuation withdrawals up to $20,000 ($38B injected)."
+        ]
+      },
+      {
+        year: "2020",
+        era: "pump",
+        date: "June – September 2020",
+        title: "HomeBuilder Stimulus & TFF Expansion",
+        bullets: [
+          "June: Morrison Government launches HomeBuilder ($25,000 grants for new builds/renovations) alongside state stamp duty concessions, unleashing an artificial construction boom and locking builders into fixed-price contracts.",
+          "September: RBA expands the TFF to roughly $200B ($188B drawn) and extends the drawdown window, flooding bank balance sheets with near-zero-cost capital."
+        ]
+      },
+      {
+        year: "2020",
+        era: "pump",
+        date: "November 2020",
+        title: "The 0.10% Floor, QE & The Infamous '2024' Guidance",
+        bullets: [
+          "RBA slashes cash rate, 3-year YCC target, and TFF rate to an all-time low of 0.10%.",
+          "QE launches with $100B in 5-to-10-year bond purchases (expanded by another $100B in early 2021; $350B total program).",
+          "Governor Philip Lowe states the Board 'does not expect to increase the cash rate for at least three years'—anchoring public expectation of no hikes until 2024 at the earliest."
+        ]
+      },
+      {
+        year: "2021",
+        era: "pump",
+        date: "Q1 – Q2 2021",
+        title: "The Sub-2% Fixed Rate Frenzy & DTI Blowout",
+        bullets: [
+          "TFF-funded mortgage price wars drive 2-to-3-year fixed rates to ~1.79%–1.95%. Over 40% of new lending shifts to fixed (vs >80% historically variable).",
+          "National dwelling values jump +22% in 2021 (Sydney >25%). Mortgages with Debt-to-Income (DTI) >= 6x surge to nearly 24% of all new lending."
+        ]
+      },
+      {
+        year: "2021",
+        era: "pump",
+        date: "June – November 2021",
+        title: "Delta Lockdowns, Late APRA Buffer & YCC Collapse",
+        bullets: [
+          "Jun–Aug: Sydney & Melbourne lockdowns; Covid Disaster Payments rolled out while cheap credit keeps driving home prices higher.",
+          "October: APRA lifts minimum serviceability buffer from 2.5 to 3.0 percentage points—after over $400B in ultra-cheap mortgages were already written under the 2.5% assumption.",
+          "Oct 27 – Nov 2: Q3 CPI prints 3.0% headline / 2.1% core; bond markets revolt and dump April 2024 AGBs. RBA abandons YCC on Nov 2 in disarray while still claiming a 2022 hike is 'extremely unlikely.'"
+        ]
+      },
+      {
+        year: "2022",
+        era: "trap",
+        date: "February – May 2022",
+        title: "QE Ends, Ukraine Shock & The Trap Slams Shut",
+        bullets: [
+          "Feb: RBA ends $350B QE program; Russia invades Ukraine, shocking crude oil, gas, wheat, and fertilizer markets.",
+          "Apr 27: Q1 2022 CPI hits 5.1% YoY (3.7% underlying), shattering RBA models.",
+          "May 3: First cash rate hike in >11 years (+25 bps to 0.35%) during the election campaign—killing the '2024 guarantee' two years early.",
+          "May 21: Anthony Albanese & Labor win the Federal Election just as the inflation wave breaks."
+        ]
+      },
+      {
+        year: "2022",
+        era: "trap",
+        date: "June – December 2022",
+        title: "Four Consecutive 50bps Hikes & 7.8% Peak Inflation",
+        bullets: [
+          "Jun–Sep: Fastest tightening run in RBA history—four consecutive 50 bps hikes (0.85%, 1.35%, 1.85%, 2.35%).",
+          "Oct–Dec: 25 bps increments lift cash rate to 3.10% by December.",
+          "Dec Quarter 2022: Headline CPI peaks at 7.8% YoY (highest since 1990); builders like Probuild and Condev collapse under fixed-price contracts."
+        ]
+      },
+      {
+        year: "2023",
+        era: "trap",
+        date: "February – June 2023",
+        title: "RBA Review & Arrival of the Fixed-Rate Cliff",
+        bullets: [
+          "Feb–Mar: Cash rate raised to 3.35% then 3.60%. April: Chalmers releases Independent RBA Review calling for a separate monetary policy board.",
+          "May–Jun: Rate reaches 3.85% then 4.10%. The Fixed-Rate Cliff begins as $30B–$40B/month in ~1.95% loans expire onto >6.20% rates (+$1,200 to $1,800/month repayment jumps)."
+        ]
+      },
+      {
+        year: "2023",
+        era: "trap",
+        date: "July – Late 2023",
+        title: "Lowe Replaced, 4.35% Cup Hike & >500k Migration Offset",
+        bullets: [
+          "Jul–Sep: Philip Lowe not renewed; Michele Bullock takes office Sept 18 with hawkish services-inflation warning.",
+          "Nov 2023: Melbourne Cup hike lifts cash rate to 4.35%.",
+          "Late 2023: Record >500,000 net overseas migration props up aggregate GDP (avoiding technical recession) while driving rental vacancy below 1.0% and double-digit rent inflation."
+        ]
+      },
+      {
+        year: "2024",
+        era: "dump",
+        date: "February – Late 2024",
+        title: "Stage 3 Re-Write, Per-Capita Recession & Mortgage Prison",
+        bullets: [
+          "Feb: Albanese breaks election pledge and rewrites Stage 3 tax cuts toward low/middle earners.",
+          "Mid-2024: Australia logs 5th and 6th consecutive quarters of negative per-capita GDP; real per-capita disposable income drops to 2018 levels; bottom 60% pandemic savings wiped out.",
+          "APRA Refinancing Wall: 425 bps of hikes exceed original 2.5%–3.0% buffers, locking hundreds of thousands into 'mortgage prison' while state/federal public payrolls expand."
+        ]
+      },
+      {
+        year: "2025",
+        era: "dump",
+        date: "Throughout 2025",
+        title: "Global Peers Cut While Sticky Domestic Inflation Locks In",
+        bullets: [
+          "Fed, BoE, and ECB cut rates as headline CPI nears 2.5%, while RBA remains stuck.",
+          "Productivity growth stays flat/negative (-0.5% to 0.0%); IR changes ('Same Job, Same Pay', multi-employer bargaining) spike unit labour costs and homegrown services inflation (insurance, council rates, health, education, utilities).",
+          "Hospitality & retail record widespread closures; discretionary spending enters sustained contraction."
+        ]
+      },
+      {
+        year: "2026",
+        era: "dump",
+        date: "Early – November 2026",
+        title: "$1T Public Debt, 4.85% Cash Rate & David Jones Collapse",
+        bullets: [
+          "Early–Mid 2026: Commonwealth gross debt breaches $1 Trillion for the second time; public sector wage bill rises +7% YoY past $43 Billion.",
+          "Oct–Nov 2026: Headline CPI prints 4.3% (14th quarter outside 2–3% band). Bullock hikes cash rate to 4.85% (diverging from UK 4.0% and US/Canada cuts).",
+          "Major department store chain David Jones enters voluntary administration, underscoring private consumer demand exhaustion."
+        ]
+      }
+    ];
+
+    const BH_CITATIONS = [
+      { id: 1, title: "Review into Small and Medium-sized Banks — Council of Financial Regulators", url: "https://www.cfr.gov.au/publications/consultations/2024/review-into-small-and-medium-sized-banks/review-into-small-and-medium-sized-banks.html" },
+      { id: 2, title: "Australia: 2024 Article IV Consultation — IMF Staff Report", url: "https://www.imf.org/en/publications/cr/issues/2024/12/20/australia-2024-article-iv-consultation-press-release-and-staff-report-559811" },
+      { id: 3, title: "Hansard — Senate 26/08/2025 Parliament of Australia (BTR / BlackRock / MIT)", url: "https://www.aph.gov.au/Parliamentary_Business/Hansard/Hansard_Display?bid=chamber/hansards/28834/&sid=0222" },
+      { id: 4, title: "Mirvac — Submission on Build-to-Rent Tax Concessions (Treasury)", url: "https://treasury.gov.au/sites/default/files/2024-05/c2024-487657-mirvac.pdf" },
+      { id: 5, title: "CBA 2025 Full Year Results Presentation ($523B Mortgages / $42B Business)", url: "https://www.commbank.com.au/content/dam/commbank-assets/investors/docs/results/fy25/full-year-profit-presentation.pdf" },
+      { id: 6, title: "CBA 2025 Annual Report — CommBank", url: "https://www.commbank.com.au/content/dam/commbank-assets/investors/docs/results/fy25/2025-annual-report.pdf" },
+      { id: 7, title: "Westpac 2025 Full Year Financial Results (Ended 30 Sept 2025)", url: "https://www.westpac.com.au/content/dam/public/wbc/documents/pdf/aw/ic/wbc-full-year-presentation-and-IDP-2025.pdf" },
+      { id: 8, title: "NAB 2025 Full Year Results Management Discussion & Analysis (4.92% Lev)", url: "https://www.nab.com.au/content/dam/nab/documents/reports/corporate/2025-full-year-results-management-discussion-and-analysis.pdf" },
+      { id: 9, title: "ANZ 2025 Full Year Results Investor Discussion Pack (10 Nov 2025)", url: "https://www.anz.com/content/dam/anzcom/shareholder/full-year-results-announcement/2025-full-year-results-investor-discussion-pack.pdf" },
+      { id: 10, title: "CBA Basel III Pillar 3 — Capital Adequacy & Risk Disclosures (30 June 2025, 4.7% Lev)", url: "https://www.commbank.com.au/content/dam/commbank-assets/investors/docs/results/fy25/basel-iii-pillar-3%E2%80%93capital-adequacy-risk-disclosures-30-june-2025.pdf" },
+      { id: 11, title: "Westpac 2024 Annual Report (5.30% Leverage Ratio)", url: "https://www.westpac.com.au/content/dam/public/wbc/documents/pdf/aw/ic/wbc-annual-report-2024.pdf" },
+      { id: 12, title: "Do taxpayers subsidise the banks? — ANZ Bluenotes (May 2016)", url: "https://www.anz.com.au/bluenotes/2016/05/do-taxpayers-subsidise-the-banks/" },
+      { id: 13, title: "Fixing a flawed levy on the banks — The Guardian (23 Mar 2025, $5B–$10B Est.)", url: "https://www.theguardian.com/australia-news/2025/mar/23/how-fixing-one-flawed-tax-on-the-banks-could-leave-australias-budget-billions-of-dollars-better-off" },
+      { id: 14, title: "Australian Big Four Banks: Full Year 2024 Results Analysis — KPMG", url: "https://kpmg.com/au/en/insights/industry/australian-big-4-major-banks-full-year-results-2024.html" },
+      { id: 15, title: "Review of the Four Major Banks: First Report — Parliament of Australia", url: "https://www.aph.gov.au/-/media/02_Parliamentary_Business/24_Committees/243_Reps_Committees/Economics/45p/Four_Major_Banks_-_First_Report/Final_-_Review_of_the_Four_Major_Banks_First_Report.pdf" },
+      { id: 16, title: "Bank Funding in 2024 | RBA Bulletin — April 2025 ($188B TFF / $9B Loss)", url: "https://www.rba.gov.au/publications/bulletin/2025/apr/bank-funding-in-2024.html" },
+      { id: 17, title: "An RBA fit for the future — Review of the Reserve Bank of Australia (2023)", url: "https://rbareview.gov.au/sites/rbareview.gov.au/files/2023-06/rbareview-report-at_0.pdf" },
+      { id: 18, title: "Living standards and housing crisis worsen after record unplanned migration — IPA", url: "https://ipa.org.au/read/living-standards-and-housing-crisis-worsen-after-another-record-month-of-unplanned-migration" },
+      { id: 19, title: "Negative Gearing and Welfare: Quantitative Study — RBA Workshop (Cho & Li 2017)", url: "https://www.rba.gov.au/publications/workshops/research/2017/pdf/rba-workshop-2017-simon-cho-may-li.pdf" },
+      { id: 20, title: "Home ownership would rise if negative gearing is scrapped — The Guardian (Jan 2018)", url: "https://www.theguardian.com/australia-news/2018/jan/13/australian-house-prices-will-fall-if-negative-gearing-goes-study-says" },
+      { id: 21, title: "Factors Behind the Recent Rise in House Prices — RBA Submission to PC", url: "https://www.rba.gov.au/publications/submissions/housing-and-housing-finance/inquiry-productivity-commission-on-first-home/factors-behind-recent-rise-in-house-prices.html" },
+      { id: 22, title: "Home Guarantee Scheme Expansion — Insurance Council of Australia (Aug 2025)", url: "https://insurancecouncil.com.au/wp-content/uploads/2025/08/HGS-and-LMI-report-Lateral-Economics-final.pdf" },
+      { id: 23, title: "The Developers Who Led the Way for BtR in 2025 — The Urban Developer", url: "https://www.theurbandeveloper.com/articles/australian-build-to-rent-top-developers-2025" },
+      { id: 24, title: "Greystar's $1.56 Billion Investment in Australian Rental Housing Market", url: "https://www.greystar.com/business/about-greystar/newsroom/greystars-investment-in-australian-rental-housing" }
+    ];
+
+    const CC_TIMELINE = [
+      { era: "formation", date: "1991", title: "The Gulf War Signal", bullets: ["China observes US precision-guided & stealth obliteration of Iraqi forces in six weeks.", "Strategic conclusion: direct military confrontation is premature; pivot to asymmetric deterrence via deep Western economic entanglement."] },
+      { era: "formation", date: "March 1996", title: "Taiwan Strait Crisis Humiliation", bullets: ["PLA fires ballistic missiles near Taiwan ports ahead of Taiwan's first democratic presidential election.", "US deploys two carrier battle groups; China backs down and Lee Teng-hui wins with increased majority.", "Beijing launches dual track: long-term PLA modernization + rapid economic dependency building in Western-aligned states."] },
+      { era: "formation", date: "1996", title: "Howard Government's Disaster Year", bullets: ["Three weeks post-crisis, Howard wins office; backs US carrier deployment, signs Sydney Statement (AUSMIN), cancels 19 DIFF China projects (~$140M), condemns PRC nuclear test, and authorizes uranium-to-Taiwan talks alongside Pauline Hanson's maiden speech.", "Beijing freezes ministerial visits and business talks; Chinese media dubs Australia a 'bat' and 'parrot'."] },
+      { era: "formation", date: "1997", title: "The Shanghai Repair Mission & Compact Birth", bullets: ["Howard leads Australia's largest-ever business delegation to Shanghai (March 1997), reframing government and business as joint partners in China.", "Ministerial ban lifted; two-way trade more than doubles from A$6.9B (1996) to $15B (2000)."] },
+      { era: "formation", date: "1998 – 1999", title: "Ralph Review, Belgrade Bombing & WTO Framework", bullets: ["Aug 1998–Jul 1999: Ralph Review (John Ralph, Bob Joss of Shanghai Commercial Bank, Rick Allert) designs 50% CGT discount.", "May 1999: NATO bombs Chinese Belgrade embassy; Dec 1999: China WTO framework concludes—matching offshore Chinese capital demand with tax-advantaged Australian housing."] },
+      { era: "formation", date: "2001 – Nov 2002", title: "WTO Accession, PCA Division & 9/11 Exploitation Window", bullets: ["2001: China joins WTO (Dec); Property Council of Australia creates International & Capital Markets division.", "Post-9/11 Five Eyes counterterrorism pivot leaves zero scrutiny as Howard & Costello lock in the A$25B 25-year North West Shelf LNG contract to Guangdong (Nov 2002)—expiring 2027."] },
+      { era: "entrench", date: "2003 – 2004", title: "Consolidation & The ANZUS Test", bullets: ["2003 DFAT White Paper elevates China to 'strategic economic relationship'; FTA talks open.", "Aug 2004: Foreign Minister Alexander Downer states in Beijing no one should assume Australia would automatically aid the US over Taiwan; US State Dept demands clarification."] },
+      { era: "entrench", date: "2005", title: "Market Economy Status Concession (Commit, Embed, Disarm)", bullets: ["Australia unilaterally grants China WTO Market Economy Status ahead of US & EU refusal, surrendering surrogate anti-dumping benchmarks after 2002 LNG & 2004 Fortescue SOE lock-ins with zero reciprocal concessions."] },
+      { era: "entrench", date: "2006 – 2009", title: "Future Fund Loop, 4T RMB GFC Rescue & Gorgon Stakes", bullets: ["2006: First NWS LNG ships sail; Future Fund seeded from China boom surpluses.", "2008: Yuan peg savings glut fuels US CDO crisis, then Beijing's Nov 2008 4T RMB stimulus rescues Australian iron ore & bank collateral (mortgage debt at 85% GDP)—showing Beijing holds the switch.", "2009: PetroChina signs A$50B 20-yr Gorgon deal; CNOOC holds 5.3% NWS & 25% China LNG JV equity."] },
+      { era: "entrench", date: "2010 – 2015", title: "Rudd RSPT Removal, ChAFTA & Donor Penetration", bullets: ["2010: Kevin Rudd proposes 40% Resource Super Profits Tax; mining campaign ousts sitting PM.", "Nov 2014–Dec 2015: Xi Jinping addresses Parliament; ChAFTA enters force; ASIO chief Duncan Lewis warns parties of CCP-linked donors (>A$5.5M in 2013–15; foreign donations ban delayed to 2018)."] },
+      { era: "converge", date: "2020 – 2023", title: "Coercion Bans & LNG Renegotiation Carrot", bullets: ["2020: Beijing hits coal, barley, wine, beef, cotton, lobster, timber after COVID inquiry call; 45 coal vessels stranded.", "2023: Coal ban lifted precisely as 2027 NWS LNG renegotiations begin."] },
+      { era: "converge", date: "2025 – 2027", title: "The Davidson Window Convergence & AUKUS Race", bullets: ["Second Trump term transactional alliance posture collides with peak Australian cost-of-living crisis.", "2027: NWS 25-yr LNG expiry + PLA centenary Taiwan readiness milestone + 21st Party Congress + Taiwan election season. AUKUS races to lock in Western security before the commercial trap closes."] }
+    ];
+
+    const ACTORS = [
+      { group: "ministers", name: "John Howard", role: "Prime Minister (1996–2007)", summary: "Signed 1999 50% CGT discount; led 1997 Shanghai compact mission; announced A$25B NWS LNG deal (Aug 2002); granted China MES (2005); buried 2004 Productivity Commission housing report as Cabinet paper." },
+      { group: "ministers", name: "Peter Costello", role: "Treasurer (1996–2007) & Future Fund Chair (2014–2024)", summary: "Countersigned CGT discount across 12 budgets; signed NWS LNG ceremony (2002); created Future Fund (2006) & chaired it while holding ~A$790M direct China/HK + ~A$600M+ Cayman tech equities; chaired Nine Entertainment (2016–2024)." },
+      { group: "ralph", name: "John Ralph AO", role: "Chair, Review of Business Taxation (1998–1999)", summary: "Former CRA/Rio Tinto CEO feeding Asian steel mills, BCA President (1993), CBA Deputy Chair, BHP/Telstra/Comalco director. Chaired panel designing the 50% CGT discount." },
+      { group: "ralph", name: "Bob Joss", role: "Westpac CEO (1993–1999) & Ralph Review Panel", summary: "Sat simultaneously on the board of Hong Kong's Shanghai Commercial Bank Limited (deep PRC ties) while serving as Westpac CEO and one of three architects of the 1999 CGT reform; later Stanford GSB Dean." },
+      { group: "ralph", name: "Rick Allert", role: "Ralph Review Panel & AXA Asia Pacific Chair", summary: "Chaired AXA Asia Pacific Holdings managing institutional capital across China, HK, Japan, Korea, and SE Asia while designing tax rules making Australian housing the region's premier tax-advantaged asset; AMP Bank director." },
+      { group: "ministers", name: "Alexander Downer", role: "Foreign Minister (1996–2007)", summary: "Oversaw 2003 DFAT White Paper and opened FTA talks; told Beijing press conference (Aug 2004) Australia would not automatically join US over Taiwan, testing ANZUS under commercial pressure; later UK High Commissioner (2014–2018)." },
+      { group: "ministers", name: "Andrew Robb", role: "Trade Minister (2013–2016) • (υ, ψ) = (-2, -1.5)", summary: "Signed ChAFTA (2015), resigned May 2016 and immediately took an A$880,000/yr consulting role with Landbridge Group—holder of the 99-year Port of Darwin lease (~5x ministerial salary)." },
+      { group: "ministers", name: "Scott Morrison", role: "PCA Policy Manager (1989–1995) & PM (2018–2022)", summary: "Formation-era operative of the Property Council of Australia. Despite adversarial diplomatic rhetoric toward Beijing, left Darwin Port lease, CGT discount, negative gearing, and donor structures intact." },
+      { group: "corporate", name: "Andrew Forrest", role: "Chair, Fortescue Metals Group", summary: "85–90% of Fortescue iron ore shipped to China; rescued in 2012 debt crisis by Chinese steel mill prepayments; 7-yr Boao Forum Diamond Sponsor; inserted PRC consul-general Zhou Long into an unauthorized Australian government COVID press conference in April 2020." }
+    ];
+
+    const BIBLIOGRAPHY_54 = [
+      { id: 1, title: "Kohler, A. (2023). The Great Divide: Australia's Housing Mess and How to Fix It. Quarterly Essay 92.", links: [
+        { label: "The Conversation Review", url: "https://theconversation.com/australias-deeply-unfair-housing-system-is-in-crisis-and-our-politicians-are-failing-us-219001" },
+        { label: "UNSW BusinessThink", url: "https://www.businessthink.unsw.edu.au/articles/australian-housing-crisis-affordability-prices" },
+        { label: "Michael West Review", url: "https://michaelwest.com.au/the-housing-crisis-we-didnt-have-to-have-and-how-to-fix-it/" }
+      ]},
+      { id: 2, title: "Grattan Institute. (2016). Hot Property: Negative Gearing and Capital Gains Tax Reform (Report No. 2016-8).", links: [
+        { label: "Grattan Report", url: "https://grattan.edu.au/report/hot-property/" }
+      ]},
+      { id: 3, title: "ATO Taxation Statistics 2020-21 & MacroBusiness (2023) Negative Gearing Losses ($11B).", links: [
+        { label: "ATO Taxation Statistics", url: "https://www.ato.gov.au/about-ato/research-and-statistics/in-detail/taxation-statistics/taxation-statistics-previous-editions/taxation-statistics-2020-21" },
+        { label: "MacroBusiness Analysis", url: "https://www.macrobusiness.com.au/2023/06/negative-gearing-losses-soar-on-record-mortgage-repayments" }
+      ]},
+      { id: 4, title: "Productivity Commission. (2004). First Home Ownership (Report No. 28) & Cabinet Reclassification.", links: [
+        { label: "PC Report No. 28 PDF", url: "https://assets.pc.gov.au/inquiries/completed/first-home-ownership/report/housing.pdf" },
+        { label: "SBS News (2025 Cabinet Papers)", url: "https://www.sbs.com.au/news/article/back-to-2004-cabinet-papers-reveal-government-inaction-on-housing-and-cost-of-living-woes/c8e3bzo50" },
+        { label: "Costello Govt Response", url: "https://ministers.treasury.gov.au/ministers/peter-costello-1996/publications/government-response-productivity-commission-inquiry" }
+      ]},
+      { id: 5, title: "Review of Business Taxation (Ralph Review, 1999). A Tax System Redesigned.", links: [
+        { label: "Costello Announcement", url: "https://ministers.treasury.gov.au/ministers/peter-costello-1996/media-releases/new-business-tax-system" },
+        { label: "ATO Legal Database", url: "https://www.ato.gov.au/law/view/print?DocID=BTR/preface&PiT=99991231235958" },
+        { label: "ParlInfo Catalogue", url: "https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id:%22library/lcatalog/10148126%22" }
+      ]},
+      { id: 6, title: "Joss, R.L. Biography & Westpac 1999 Annual Report (Shanghai Commercial Bank Board).", links: [
+        { label: "Wikipedia: Robert L. Joss", url: "https://en.wikipedia.org/wiki/Robert_L._Joss" },
+        { label: "Westpac 1999 Annual Report PDF", url: "https://www.westpac.com.au/docs/pdf/aw/ic/p2wbc99.pdf" }
+      ]},
+      { id: 7, title: "Allert, R. Biography & AXA Asia Pacific Holdings Chairmanship (2000–2011).", links: [
+        { label: "Wikipedia: Rick Allert", url: "https://en.wikipedia.org/wiki/Rick_Allert" },
+        { label: "SEC Filing Confirming AXA Tenure", url: "https://www.sec.gov/Archives/edgar/data/1012620/000118143111042942/rrd318596_35539.htm" }
+      ]},
+      { id: 8, title: "Macfarlane, I. RBA Statements & Housing Credit Risk Monitoring (2004 / 2020).", links: [
+        { label: "MacroBusiness: Permanent High Plateau", url: "https://www.macrobusiness.com.au/2020/01/ian-macfarlane-house-prices-at-permanent-high-plateau" },
+        { label: "RBA Speech (April 2004)", url: "https://www.rba.gov.au/speeches/2004/sp-gov-140404.html" }
+      ]},
+      { id: 9, title: "Grattan Institute Response to Kohler Essay on Housing Policy Inflection Points.", links: [
+        { label: "Grattan Institute Commentary", url: "https://grattan.edu.au/news/setting-alan-kohler-straight-on-housing-policy/" }
+      ]},
+      { id: 10, title: "Blunden, H. (2016). Discourses Around Negative Gearing of Residential Investment Property. Housing Studies, 31(3).", links: [
+        { label: "Taylor & Francis Abstract", url: "https://www.tandfonline.com/doi/abs/10.1080/02673037.2015.1080820" }
+      ]},
+      { id: 11, title: "Keen, S. (2012/2022). The Debtwatch Manifesto & Australia's Housing Bubble Analysis.", links: [
+        { label: "MacroBusiness Archive", url: "https://www.macrobusiness.com.au/2016/02/how-steve-keen-got-the-housing-bust-wrong/" },
+        { label: "Apartments.com.au (2022)", url: "https://www.apartments.com.au/expert-insights/investing/australias-housing-bubble-is-finally-ending-steve-keen" }
+      ]},
+      { id: 12, title: "Eslake, S. (2013). 50 Years of Housing Policy Failure (Henry George Dinner Address).", links: [
+        { label: "MacroBusiness Full Text", url: "https://www.macrobusiness.com.au/2013/09/saul-eslake-50-years-of-housing-policy-failure/" },
+        { label: "Prosper Australia", url: "https://www.prosper.org.au/2013/09/saul-eslake-50-years-of-housing-policy-failure/" }
+      ]},
+      { id: 13, title: "Eslake, S. (2016). The Case Against Negative Gearing.", links: [
+        { label: "Saul Eslake Website", url: "https://www.sauleslake.info/case-negative-gearing/" }
+      ]},
+      { id: 14, title: "CSIS (2022) & Ross, R.S. (1996). The 1996 Taiwan Strait Crisis & One China.", links: [
+        { label: "CSIS: Collapse of One China", url: "https://www.csis.org/analysis/collapse-one-china" },
+        { label: "PRIO: Security Dialogue 27(4)", url: "https://www.prio.org/publications/2613" }
+      ]},
+      { id: 15, title: "Howard, J. (2002). PM Media Release: Australia Wins China LNG Contract (8 Aug 2002).", links: [
+        { label: "PM Transcripts ID 12872", url: "https://pmtranscripts.pmc.gov.au/release/transcript-12872" },
+        { label: "CNN Business Report", url: "https://edition.cnn.com/2002/BUSINESS/asia/08/08/aust.chinalng.biz/index.html" }
+      ]},
+      { id: 16, title: "Costello, P. (2002). LNG Signing Ceremony Statement as Acting PM (18 Oct 2002).", links: [
+        { label: "Peter Costello Archive", url: "https://petercostello.com.au/lng-signing-ceremony-released-by-the-treasurer-as-acting-prime-minister" }
+      ]},
+      { id: 17, title: "BHP Billiton & CNOOC North West Shelf Equity Agreements (2003).", links: [
+        { label: "BHP Media Release (May 2003)", url: "https://www.bhp.com/news/media-centre/releases/2003/05/bhp-billiton-signs-agreements-with-cnooc" },
+        { label: "Energy News Bulletin", url: "https://www.energynewsbulletin.net/lng-liquified-natural-gas/news/1053909/cnooc-finalises-nws-acquisition" },
+        { label: "CNOOC Australia Ops", url: "https://cnoocinternational.com/operations/australia/" }
+      ]},
+      { id: 18, title: "Joske, A. (2020) ASIO/United Front Report & Dastyari Political Donation Figures.", links: [
+        { label: "ASPI Policy Brief No. 27", url: "https://www.aspi.org.au/report/party-speaks-you" },
+        { label: "CNN Report (2017)", url: "https://www.cnn.com/2017/12/12/asia/australia-sam-dastyari-resignation-intl" },
+        { label: "Wikipedia: Sam Dastyari", url: "https://en.wikipedia.org/wiki/Sam_Dastyari" }
+      ]},
+      { id: 19, title: "Patrick, R. & Dorling, P. (2023). Future Fund FOI Disclosures (China Tech & Murdoch).", links: [
+        { label: "MWM: Future Fund China Investments", url: "https://michaelwest.com.au/rex-patricks-foi-lifts-the-lid-on-future-funds-china-investments/" },
+        { label: "MWM: Future Fund Vault", url: "https://michaelwest.com.au/big-tech-weapons-tax-havens-even-rupert-murdoch-secrets-from-the-future-fund-investment-vault/" }
+      ]},
+      { id: 20, title: "Clayton, C. et al. (2023). China's Growing Presence in Tax Havens (Cayman VIE $1.24T).", links: [
+        { label: "VoxChina Research", url: "https://voxchina.org/show-3-319.html" },
+        { label: "NBER Digest Summary", url: "https://www.nber.org/digest/20233/chinese-firms-access-foreign-capital-international-tax-havens" },
+        { label: "Cayman Compass Report", url: "https://www.caymancompass.com/2023/01/11/new-research-highlights-caymans-role-in-directing-investment-flows-to-china/" }
+      ]},
+      { id: 21, title: "Investment Funds Legislation Amendment Bill 2021 (Cth) — Schedule 2 FOI Exemption.", links: [
+        { label: "Senate Committee Report", url: "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Finance_and_Public_Administration/InvestmentFunds/Report" },
+        { label: "OpenAustralia House Debate", url: "https://www.openaustralia.org.au/debate/?id=2021-12-01.157.1" }
+      ]},
+      { id: 22, title: "Future Fund Management Agency (2025). Portfolio Updates (A$252B AUM).", links: [
+        { label: "Portfolio Updates Page", url: "https://www.futurefund.gov.au/en/investment/investment-performance/portfolio-updates" },
+        { label: "June 2025 Update PDF", url: "https://www.futurefund.gov.au/-/media/5E3A6B25A8D54C9482FB4121C7158CD6.ashx" }
+      ]},
+      { id: 23, title: "Davidson, Adm. P. (2021). Senate Armed Services Committee Testimony (2027 Window).", links: [
+        { label: "SASC Hearing Page", url: "https://www.armed-services.senate.gov/hearings/21-03-09-united-states-indo-pacific-command" },
+        { label: "Written Statement PDF", url: "https://www.armed-services.senate.gov/imo/media/doc/Davidson_03-09-21.pdf" },
+        { label: "USNI News Report", url: "https://news.usni.org/2021/03/09/davidson-china-could-try-to-take-control-of-taiwan-in-next-six-years" }
+      ]},
+      { id: 24, title: "Dept. of Industry, Science and Resources (2023). Resources and Energy Quarterly (Dec 2023).", links: [
+        { label: "DISR Quarterly Report", url: "https://www.industry.gov.au/publications/resources-and-energy-quarterly-december-2023" }
+      ]},
+      { id: 25, title: "Dziedzic, S. & Tlozek, E. (2016). Andrew Robb $880,000/yr Chinese Consulting Role.", links: [
+        { label: "ABC News (May 2016)", url: "https://www.abc.net.au/news/2016-05-31/andrew-robb-to-leave-parliament-take-up-chinese-consulting-role/7461794" }
+      ]},
+      { id: 26, title: "Ker, P. (2021). Andrew Forrest's China Relationship.", links: [
+        { label: "Australian Financial Review", url: "https://www.afr.com/companies/mining/andrew-forrest-s-china-ties-run-deep-20210915-p58ruu" },
+        { label: "Wikipedia: Andrew Forrest", url: "https://en.wikipedia.org/wiki/Andrew_Forrest" }
+      ]},
+      { id: 27, title: "Forrest Consul-General Press Conference Incident (April 2020).", links: [
+        { label: "SBS News Report", url: "https://www.sbs.com.au/news/article/take-a-chill-pill-andrew-forrest-defends-inviting-chinese-consul-general-to-greg-hunt-press-conference/lo9nby65u" },
+        { label: "ABC News Video Report", url: "https://www.youtube.com/watch?v=x4a05hvrQfc" }
+      ]}
+    ];
+
+    // =========================================================================
+    // TAB SWITCHING & HASH ROUTING
+    // =========================================================================
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    function activateTab(tabId, updateHash = true) {
+      tabBtns.forEach(b => {
+        const match = b.dataset.tab === tabId;
+        b.classList.toggle('active', match);
+        b.setAttribute('aria-selected', match ? 'true' : 'false');
+      });
+      tabPanels.forEach(p => {
+        p.classList.toggle('active', p.id === `tab-${tabId}`);
+      });
+      if (updateHash) history.replaceState(null, '', `#${tabId}`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+    });
+
+    const initialHash = window.location.hash.replace('#', '');
+    if (['five-node', 'debt-trap', 'banking-hostage', 'siege-1996-2027'].includes(initialHash)) {
+      activateTab(initialHash, false);
+    }
+
+    // Reading Progress Bar
+    const progressBar = document.getElementById('progress-bar');
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+      progressBar.style.width = `${pct}%`;
+    }, { passive: true });
+
+    // =========================================================================
+    // TAB 1: NODE INSPECTOR, MATRIX & LITMUS TEST
+    // =========================================================================
+    const nodeInspector = document.getElementById('node-inspector');
+    function selectNode(num) {
+      document.querySelectorAll('.svg-node, .node-mini').forEach(el => {
+        el.classList.toggle('selected', el.dataset.node === String(num));
+        el.classList.toggle('active', el.dataset.node === String(num));
+      });
+      const d = NODES_DATA[num];
+      nodeInspector.innerHTML = `
+        <strong class="text-cyan" style="font-size:1rem;">${d.title}</strong>
+        <p style="margin:6px 0 4px;"><strong>Mechanical Action:</strong> ${d.action}</p>
+        <p style="margin:0 0 4px;"><strong>Economic Purpose:</strong> ${d.purpose}</p>
+        <p style="margin:0; color:var(--text-muted); font-size:0.86rem;"><strong>Cross-Sector Manifestations:</strong> ${d.examples}</p>
+      `;
+    }
+    document.querySelectorAll('.svg-node, .node-mini').forEach(el => {
+      el.addEventListener('click', () => selectNode(el.dataset.node));
+    });
+    selectNode(1);
+
+    // Sector Matrix Rendering
+    let currentSector = 'all';
+    const sectorSearch = document.getElementById('sector-search');
+    const sectorTbody = document.querySelector('#sector-table tbody');
+    const sectorCardsMobile = document.getElementById('sector-cards-mobile');
+
+    function renderSectorMatrix() {
+      const q = (sectorSearch.value || '').toLowerCase().trim();
+      const rows = SECTOR_MATRIX.filter(r => {
+        const sectorMatch = currentSector === 'all' || r.sector === currentSector;
+        const text = `${r.sector} ${r.n1} ${r.n2} ${r.n3} ${r.n4} ${r.n5}`.toLowerCase();
+        return sectorMatch && (!q || text.includes(q));
+      });
+
+      sectorTbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong style="color:#fff;">${r.sector}</strong></td>
+          <td>${r.n1}</td>
+          <td>${r.n2}</td>
+          <td>${r.n3}</td>
+          <td>${r.n4}</td>
+          <td>${r.n5}</td>
+        </tr>
+      `).join('') || `<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">No matching sector entries found.</td></tr>`;
+
+      sectorCardsMobile.innerHTML = rows.map(r => `
+        <div class="m-card">
+          <div class="m-card-head"><strong style="color:#fff;">${r.sector}</strong><span class="badge pump">5 Nodes</span></div>
+          <div class="m-kv"><span class="m-k">1. Territory Banking</span>${r.n1}</div>
+          <div class="m-kv"><span class="m-k">2. Processing Rate</span>${r.n2}</div>
+          <div class="m-kv"><span class="m-k">3. Capacity Scarcity</span>${r.n3}</div>
+          <div class="m-kv"><span class="m-k">4. Labor Attrition</span>${r.n4}</div>
+          <div class="m-kv"><span class="m-k">5. Interest Rates</span>${r.n5}</div>
+        </div>
+      `).join('') || `<div class="callout">No matching sector entries found.</div>`;
+    }
+
+    document.querySelectorAll('[data-sector]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-sector]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentSector = btn.dataset.sector;
+        renderSectorMatrix();
+      });
+    });
+    sectorSearch.addEventListener('input', renderSectorMatrix);
+    renderSectorMatrix();
+
+    // Litmus Test Interactive Classifier
+    const litmusChks = document.querySelectorAll('.litmus-chk');
+    const litmusVerdict = document.getElementById('litmus-verdict');
+    function updateLitmus() {
+      const count = Array.from(litmusChks).filter(c => c.checked).length;
+      if (count >= 3) {
+        litmusVerdict.className = 'callout crimson';
+        litmusVerdict.innerHTML = `VERDICT (${count}/4 Indicators Active): <strong class="text-crimson">ENGINEERED RENT EXTRACTION</strong> &mdash; Physical capacity exists, but output is throttled by paper covenants, regulatory latency, and debt collateral defense.`;
+      } else if (count >= 1) {
+        litmusVerdict.className = 'callout amber';
+        litmusVerdict.innerHTML = `VERDICT (${count}/4 Indicators Active): <strong class="text-amber">HYBRID / PARTIAL CAPTURE</strong> &mdash; Scarcity rent mechanisms are present alongside potential physical supply constraints.`;
+      } else {
+        litmusVerdict.className = 'callout emerald';
+        litmusVerdict.innerHTML = `VERDICT (0/4 Indicators Active): <strong class="text-emerald">GENUINE PHYSICAL LIMIT</strong> &mdash; Output constrained by thermodynamic inputs rather than paper moats or demand destruction.`;
+      }
+    }
+    litmusChks.forEach(c => c.addEventListener('change', updateLitmus));
+    updateLitmus();
+
+    // =========================================================================
+    // TAB 2: DEBT TRAP TIMELINE & REPAYMENT SIMULATOR
+    // =========================================================================
+    let currentEra = 'all';
+    let currentDtYear = 'all';
+    const dtSearch = document.getElementById('dt-search');
+    const dtList = document.getElementById('dt-timeline-list');
+
+    const eraLabel = { pump: 'THE PUMP', trap: 'THE TRAP', dump: 'THE DUMP' };
+
+    function renderDebtTimeline() {
+      const q = (dtSearch.value || '').toLowerCase().trim();
+      const items = DEBT_TRAP_TIMELINE.filter(item => {
+        const eraOk = currentEra === 'all' || item.era === currentEra;
+        const yrOk = currentDtYear === 'all' || item.year === currentDtYear;
+        const text = `${item.year} ${item.date} ${item.title} ${item.bullets.join(' ')}`.toLowerCase();
+        return eraOk && yrOk && (!q || text.includes(q));
+      });
+
+      dtList.innerHTML = items.map(item => `
+        <article class="tl-item phase-${item.era}">
+          <div class="tl-head">
+            <span class="tl-date">${item.date}</span>
+            <span class="badge ${item.era}">${eraLabel[item.era]}</span>
+          </div>
+          <h3 class="tl-title">${item.title}</h3>
+          <ul class="tl-bullets">
+            ${item.bullets.map(b => `<li>${b}</li>`).join('')}
+          </ul>
+        </article>
+      `).join('') || `<div class="callout">No timeline milestones match your filter.</div>`;
+    }
+
+    document.querySelectorAll('[data-era]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-era]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentEra = btn.dataset.era;
+        renderDebtTimeline();
+      });
+    });
+    document.querySelectorAll('[data-dtyear]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-dtyear]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentDtYear = btn.dataset.dtyear;
+        renderDebtTimeline();
+      });
+    });
+    dtSearch.addEventListener('input', renderDebtTimeline);
+    renderDebtTimeline();
+
+    // Mortgage Repayment Simulator (Standard 30-year P&I formula)
+    const loanSlider = document.getElementById('loan-slider');
+    const loanVal = document.getElementById('loan-val');
+    const sim2022 = document.getElementById('sim-2022');
+    const sim2026 = document.getElementById('sim-2026');
+    const simDelta = document.getElementById('sim-delta');
+
+    function calcMonthlyPI(principal, annualRate) {
+      const r = annualRate / 12;
+      const n = 360;
+      return principal * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    }
+
+    function updateMortgageSim() {
+      const p = Number(loanSlider.value);
+      const m22 = Math.round(calcMonthlyPI(p, 0.0235));
+      const m26 = Math.round(calcMonthlyPI(p, 0.0710));
+      const diff = m26 - m22;
+      loanVal.textContent = `$${p.toLocaleString('en-AU')}`;
+      sim2022.textContent = `$${m22.toLocaleString('en-AU')}/mo`;
+      sim2026.textContent = `$${m26.toLocaleString('en-AU')}/mo`;
+      simDelta.textContent = `+$${diff.toLocaleString('en-AU')}/mo (+$${(diff * 12).toLocaleString('en-AU')}/yr)`;
+    }
+    loanSlider.addEventListener('input', updateMortgageSim);
+    updateMortgageSim();
+
+    // =========================================================================
+    // TAB 3: BANKING HOSTAGE LEVERAGE SIM & 24 CITATIONS
+    // =========================================================================
+    const shockSlider = document.getElementById('shock-slider');
+    const shockVal = document.getElementById('shock-val');
+    const cbaBuf = document.getElementById('cba-buf');
+    const nabBuf = document.getElementById('nab-buf');
+    const wbcBuf = document.getElementById('wbc-buf');
+
+    function fmtBuf(el, ratio, shock) {
+      const rem = ratio - shock;
+      if (rem <= 0) {
+        el.className = 'kpi-val crimson';
+        el.textContent = `0.00% (INSOLVENT: ${rem.toFixed(2)}%)`;
+      } else if (rem < 1.5) {
+        el.className = 'kpi-val amber';
+        el.textContent = `${rem.toFixed(2)}% (CRITICAL)`;
+      } else {
+        el.className = 'kpi-val cyan';
+        el.textContent = `${rem.toFixed(2)}%`;
+      }
+    }
+
+    function updateShockSim() {
+      const s = Number(shockSlider.value);
+      shockVal.textContent = `-${s.toFixed(1)}%`;
+      fmtBuf(cbaBuf, 4.70, s);
+      fmtBuf(nabBuf, 4.92, s);
+      fmtBuf(wbcBuf, 5.30, s);
+    }
+    shockSlider.addEventListener('input', updateShockSim);
+    updateShockSim();
+
+    const bhCiteSearch = document.getElementById('bh-cite-search');
+    const bhCiteList = document.getElementById('bh-cite-list');
+
+    function renderBhCitations() {
+      const q = (bhCiteSearch.value || '').toLowerCase().trim();
+      const filtered = BH_CITATIONS.filter(c => !q || `${c.id} ${c.title} ${c.url}`.toLowerCase().includes(q));
+      bhCiteList.innerHTML = filtered.map(c => `
+        <div class="cite-card" id="bh-cite-${c.id}">
+          <div class="mono text-cyan" style="font-size:0.75rem; font-weight:700; margin-bottom:4px;">CITATION [${c.id}]</div>
+          <div style="font-size:0.88rem; color:#fff; font-weight:600; margin-bottom:6px;">${c.title}</div>
+          <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="mono" style="font-size:0.74rem; word-break:break-all;">${c.url}</a>
+        </div>
+      `).join('') || `<div class="callout">No citations match your query.</div>`;
+    }
+    bhCiteSearch.addEventListener('input', renderBhCitations);
+    renderBhCitations();
+
+    // Make inline [n] badges scroll to and highlight the citation
+    document.querySelectorAll('.cite-ref').forEach(badge => {
+      badge.addEventListener('click', () => {
+        const id = badge.dataset.cite;
+        bhCiteSearch.value = '';
+        renderBhCitations();
+        const target = document.getElementById(`bh-cite-${id}`);
+        if (target) {
+          document.querySelectorAll('.cite-card').forEach(c => c.classList.remove('highlight'));
+          target.classList.add('highlight');
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    });
+
+    // =========================================================================
+    // TAB 4: 1991-2027 TIMELINE, 9 ACTORS & 54-URL BIBLIOGRAPHY
+    // =========================================================================
+    let currentCcEra = 'all';
+    const ccTimelineList = document.getElementById('cc-timeline-list');
+    function renderCcTimeline() {
+      const items = CC_TIMELINE.filter(i => currentCcEra === 'all' || i.era === currentCcEra);
+      ccTimelineList.innerHTML = items.map(i => `
+        <article class="tl-item ${i.era === 'converge' ? 'phase-dump' : i.era === 'entrench' ? 'phase-trap' : ''}">
+          <div class="tl-head">
+            <span class="tl-date">${i.date}</span>
+            <span class="badge ${i.era === 'converge' ? 'dump' : i.era === 'entrench' ? 'trap' : 'pump'}">${i.era.toUpperCase()}</span>
+          </div>
+          <h3 class="tl-title">${i.title}</h3>
+          <ul class="tl-bullets">${i.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        </article>
+      `).join('');
+    }
+    document.querySelectorAll('[data-ccera]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-ccera]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCcEra = btn.dataset.ccera;
+        renderCcTimeline();
+      });
+    });
+    renderCcTimeline();
+
+    let currentRole = 'all';
+    const actorGrid = document.getElementById('actor-grid');
+    function renderActors() {
+      const list = ACTORS.filter(a => currentRole === 'all' || a.group === currentRole);
+      actorGrid.innerHTML = list.map(a => `
+        <div class="card" style="padding:16px;">
+          <span class="badge ${a.group === 'ralph' ? 'trap' : a.group === 'corporate' ? 'dump' : 'pump'}">${a.role}</span>
+          <h3 style="margin:10px 0 8px; color:#fff; font-size:1.08rem;">${a.name}</h3>
+          <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">${a.summary}</p>
+        </div>
+      `).join('');
+    }
+    document.querySelectorAll('[data-role]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-role]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentRole = btn.dataset.role;
+        renderActors();
+      });
+    });
+    renderActors();
+
+    const bibSearch = document.getElementById('bib-search');
+    const bibList = document.getElementById('bib-list');
+    const bibCount = document.getElementById('bib-count');
+
+    function renderBib() {
+      const q = (bibSearch.value || '').toLowerCase().trim();
+      const filtered = BIBLIOGRAPHY_54.filter(entry => {
+        const text = `${entry.id} ${entry.title} ${entry.links.map(l => `${l.label} ${l.url}`).join(' ')}`.toLowerCase();
+        return !q || text.includes(q);
+      });
+      const urlTotal = filtered.reduce((acc, e) => acc + e.links.length, 0);
+      bibCount.textContent = `${filtered.length} Entries • ${urlTotal} URLs`;
+
+      bibList.innerHTML = filtered.map(entry => `
+        <div class="cite-card">
+          <div class="mono text-cyan" style="font-size:0.75rem; font-weight:700; margin-bottom:4px;">REFERENCE [${entry.id}] &bull; ${entry.links.length} URL${entry.links.length > 1 ? 's' : ''}</div>
+          <div style="font-size:0.89rem; color:#fff; font-weight:600; margin-bottom:8px;">${entry.title}</div>
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            ${entry.links.map(l => `
+              <div>
+                <a href="${l.url}" target="_blank" rel="noopener noreferrer" style="font-size:0.82rem; font-weight:600;">${l.label} &nearr;</a>
+                <div class="mono" style="font-size:0.7rem; color:var(--text-muted); word-break:break-all;">${l.url}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('') || `<div class="callout">No bibliography entries match your search.</div>`;
+    }
+    bibSearch.addEventListener('input', renderBib);
+    renderBib();
+
+    // =========================================================================
+    // KATEX INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\(', right: '\\)', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

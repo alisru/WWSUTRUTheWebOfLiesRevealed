@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Spectrum of Patriotism and Nationalism | WWSUTRU</title>
+  <meta name="description" content="The Spectrum of Patriotism and Nationalism">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('wwsutru_broadsheet_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root,
+    html[data-theme="dark"] {
+      --bg-paper: #111215;
+      --bg-surface: #181a1f;
+      --bg-elevated: #20232b;
+      --bg-topbar: rgba(17, 18, 21, 0.90);
+      --text-primary: #ede9df;
+      --text-secondary: #b4b8c2;
+      --text-muted: #828794;
+      --border-hairline: rgba(237, 233, 223, 0.13);
+      --border-strong: rgba(237, 233, 223, 0.30);
+      --accent-crimson: #e04f47;
+      --accent-amber: #e2a43b;
+      --accent-quote-bg: rgba(224, 79, 71, 0.08);
+      --table-stripe: rgba(237, 233, 223, 0.03);
+      --shadow-scroll-rgb: 17, 18, 21;
+      --sheet-backdrop: rgba(8, 9, 12, 0.72);
+      --pill-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    html[data-theme="light"] {
+      --bg-paper: #f4f1ea;
+      --bg-surface: #eae5da;
+      --bg-elevated: #fbf9f4;
+      --bg-topbar: rgba(244, 241, 234, 0.92);
+      --text-primary: #17181b;
+      --text-secondary: #40444e;
+      --text-muted: #646975;
+      --border-hairline: rgba(23, 24, 27, 0.14);
+      --border-strong: rgba(23, 24, 27, 0.34);
+      --accent-crimson: #a8241e;
+      --accent-amber: #9e6208;
+      --accent-quote-bg: rgba(168, 36, 30, 0.06);
+      --table-stripe: rgba(23, 24, 27, 0.035);
+      --shadow-scroll-rgb: 244, 241, 234;
+      --sheet-backdrop: rgba(23, 24, 27, 0.48);
+      --pill-shadow: 0 10px 28px rgba(23, 24, 27, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-editorial { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; }
+    .font-mono-meta { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--accent-crimson) 0%, var(--accent-amber) 100%);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    .broadsheet-topbar {
+      background-color: var(--bg-topbar);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .masthead-double-rule {
+      border-top: 3px solid var(--text-primary);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .masthead-bottom-rule {
+      border-bottom: 2px solid var(--text-primary);
+    }
+
+    .broadsheet-prose {
+      max-width: 68ch;
+      width: 100%;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(1.0625rem, 0.3vw + 0.98rem, 1.125rem);
+      line-height: 1.72;
+      color: var(--text-primary);
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .broadsheet-prose > :first-child { margin-top: 0; }
+
+    .broadsheet-prose p {
+      margin-top: 0;
+      margin-bottom: 1.35rem;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose strong { font-weight: 700; color: var(--text-primary); }
+    .broadsheet-prose em { font-style: italic; }
+
+    .broadsheet-prose a {
+      color: var(--accent-crimson);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      word-break: break-word;
+      transition: color 0.15s ease;
+    }
+    .broadsheet-prose a:hover { color: var(--accent-amber); }
+
+    .broadsheet-prose h1,
+    .broadsheet-prose h2,
+    .broadsheet-prose h3,
+    .broadsheet-prose h4 {
+      font-family: 'Newsreader', Georgia, serif;
+      color: var(--text-primary);
+      scroll-margin-top: 5.25rem;
+      letter-spacing: -0.015em;
+    }
+
+    .broadsheet-prose h2 {
+      font-size: clamp(1.45rem, 1.8vw + 1.0rem, 1.92rem);
+      font-weight: 600;
+      line-height: 1.22;
+      margin-top: 2.75rem;
+      margin-bottom: 1.05rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-strong);
+      position: relative;
+    }
+
+    .broadsheet-prose h2::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 3.25rem;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-crimson), var(--accent-amber));
+    }
+
+    .broadsheet-prose h3 {
+      font-size: clamp(1.2rem, 1vw + 0.92rem, 1.44rem);
+      font-weight: 600;
+      line-height: 1.28;
+      margin-top: 2.0rem;
+      margin-bottom: 0.72rem;
+    }
+
+    .broadsheet-prose h4 {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.35;
+      margin-top: 1.55rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent-amber);
+    }
+
+    #article-content > p:first-of-type::first-letter,
+    #article-content > h2:first-of-type + p::first-letter {
+      font-family: 'Newsreader', Georgia, serif;
+      float: left;
+      font-size: 3.75rem;
+      line-height: 0.82;
+      font-weight: 700;
+      padding-top: 0.25rem;
+      padding-right: 0.65rem;
+      padding-bottom: 0.1rem;
+      color: var(--accent-crimson);
+    }
+
+    .broadsheet-prose ul,
+    .broadsheet-prose ol {
+      margin-top: 0.25rem;
+      margin-bottom: 1.4rem;
+      padding-left: 1.45rem;
+    }
+
+    .broadsheet-prose ul { list-style: none; }
+
+    .broadsheet-prose ul > li {
+      position: relative;
+      margin-bottom: 0.68rem;
+      padding-left: 0.25rem;
+    }
+
+    .broadsheet-prose ul > li::before {
+      content: "";
+      position: absolute;
+      left: -1.15rem;
+      top: 0.68em;
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-crimson);
+      transform: rotate(45deg);
+    }
+
+    .broadsheet-prose ul ul { margin-top: 0.5rem; margin-bottom: 0.45rem; }
+    .broadsheet-prose ul ul > li::before {
+      background-color: transparent;
+      border: 1.5px solid var(--accent-amber);
+      width: 6px;
+      height: 6px;
+      transform: none;
+      border-radius: 9999px;
+    }
+
+    .broadsheet-prose ol { list-style-type: decimal; }
+    .broadsheet-prose ol > li { margin-bottom: 0.68rem; padding-left: 0.25rem; }
+    .broadsheet-prose ol > li::marker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose hr {
+      border: 0;
+      height: 1px;
+      background: var(--border-hairline);
+      margin: 2.3rem 0;
+      position: relative;
+      overflow: visible;
+    }
+
+    .broadsheet-prose hr::after {
+      content: "◆";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 0 0.75rem;
+      background-color: var(--bg-paper);
+      color: var(--accent-amber);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      transition: background-color 0.25s ease;
+    }
+
+    .broadsheet-prose blockquote {
+      margin: 1.9rem 0;
+      padding: 1.1rem 1.35rem;
+      background-color: var(--accent-quote-bg);
+      border-left: 4px solid var(--accent-crimson);
+      border-top: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.08rem, 0.6vw + 0.96rem, 1.25rem);
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose blockquote p:last-child { margin-bottom: 0; }
+
+    .broadsheet-prose code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.87em;
+      padding: 0.14em 0.38em;
+      border-radius: 3px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose pre {
+      margin: 1.65rem 0;
+      padding: 1rem 1.15rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-amber);
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-prose pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table-shell {
+      margin: 1.8rem 0;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .broadsheet-table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+    }
+
+    .table-scroll-container { position: relative; width: 100%; }
+    .table-scroll-viewport { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    .table-scroll-container::before,
+    .table-scroll-container::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 2;
+    }
+    .table-scroll-container::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container.can-scroll-left::before { opacity: 1; }
+    .table-scroll-container.can-scroll-right::after { opacity: 1; }
+
+    .broadsheet-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-table thead th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-amber);
+      background-color: var(--bg-elevated);
+      padding: 0.75rem 0.9rem;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .broadsheet-table tbody td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table tbody tr:nth-child(even) { background-color: var(--table-stripe); }
+    .broadsheet-table tbody tr:last-child td { border-bottom: none; }
+
+    @media (max-width: 639px) {
+      .broadsheet-table-shell.is-stacked .table-scroll-container::before,
+      .broadsheet-table-shell.is-stacked .table-scroll-container::after { display: none; }
+      .broadsheet-table-shell.is-stacked .table-scroll-viewport { overflow-x: visible; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table { min-width: 0; display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table thead { display: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody { display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody tr {
+        display: block;
+        padding: 0.75rem 0.9rem;
+        border-bottom: 1px solid var(--border-strong);
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td {
+        display: grid;
+        grid-template-columns: 7.5rem 1fr;
+        gap: 0.65rem;
+        padding: 0.35rem 0;
+        border-bottom: 1px dashed var(--border-hairline);
+        font-size: 0.9rem;
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td:last-child { border-bottom: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td::before {
+        content: attr(data-label);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--accent-amber);
+        padding-top: 0.15rem;
+      }
+    }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.5rem 0.25rem;
+      margin: 1rem 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 0.36rem 0 0.36rem 0.75rem;
+      border-left: 2px solid var(--border-hairline);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      line-height: 1.38;
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .toc-link:hover { color: var(--text-primary); border-left-color: var(--border-strong); }
+    .toc-link.is-sub { padding-left: 1.3rem; font-size: 0.79rem; }
+    .toc-link.is-active { color: var(--text-primary); font-weight: 600; border-left-color: var(--accent-crimson); }
+
+    .mobile-toc-pill {
+      position: fixed;
+      right: 1rem;
+      bottom: max(1.15rem, env(safe-area-inset-bottom));
+      z-index: 45;
+      min-height: 44px;
+      padding: 0.55rem 0.95rem;
+      border-radius: 9999px;
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--pill-shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    @media (min-width: 1024px) { .mobile-toc-pill { display: none; } }
+
+    .bottom-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: var(--sheet-backdrop);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .bottom-sheet-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+    .bottom-sheet-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 55;
+      max-height: 76vh;
+      background-color: var(--bg-elevated);
+      border-top: 2px solid var(--accent-crimson);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.45);
+      transform: translateY(105%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    .bottom-sheet-panel.is-open { transform: translateY(0); }
+
+    .utility-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+    .utility-btn:hover { border-color: var(--accent-amber); }
+
+    @media print {
+      .broadsheet-topbar, #reading-progress, .mobile-toc-pill, .bottom-sheet-backdrop, .bottom-sheet-panel, aside#desktop-toc-rail { display: none !important; }
+      html, body { background: #ffffff !important; color: #000000 !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <header class="broadsheet-topbar sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html"
+           class="font-mono-meta text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border transition-colors shrink-0"
+           style="border-color: var(--border-hairline); color: var(--text-primary); background-color: var(--bg-surface);">
+          <span aria-hidden="true">←</span>
+          <span>Core Tools</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle"
+                type="button"
+                class="utility-btn"
+                aria-label="Toggle daylight print or dark charcoal reading mode"
+                aria-pressed="false">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span id="theme-label">Daylight</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-24">
+    <section aria-label="Article Masthead" class="mb-10 sm:mb-12">
+      <div class="masthead-double-rule py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono-meta text-[11px] sm:text-xs uppercase tracking-[0.12em]">
+        <span style="color: var(--accent-crimson); font-weight: 600;">Core Tools</span>
+        <span class="flex items-center gap-2" style="color: var(--text-secondary);">
+          
+          <span id="meta-reading-time">— min read</span>
+          <span aria-hidden="true">·</span>
+          <span id="meta-word-count">— words</span>
+        </span>
+      </div>
+
+      <div class="py-6 sm:py-8 masthead-bottom-rule">
+        <h1 class="font-editorial font-bold tracking-tight"
+            style="font-size: clamp(1.9rem, 4vw + 0.75rem, 3.05rem); line-height: 1.12; color: var(--text-primary);">
+          The Spectrum of Patriotism and Nationalism
+        </h1>
+        
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-10 xl:gap-14 items-start">
+      <aside id="desktop-toc-rail"
+             aria-label="Table of Contents"
+             class="hidden lg:block sticky top-20 self-start max-h-[calc(100vh-6rem)] overflow-y-auto pr-2">
+        <div class="font-mono-meta text-[11px] uppercase tracking-[0.14em] mb-3 pb-2 border-b"
+             style="color: var(--accent-amber); border-color: var(--border-hairline);">
+          Contents
+        </div>
+        <nav id="desktop-toc" class="space-y-0.5"></nav>
+      </aside>
+
+      <main class="min-w-0">
+        <article id="article-content" class="broadsheet-prose">
+          <p>Defining a spectrum for abstract political concepts like patriotism and nationalism requires a careful delineation of definitions, as the two are frequently conflated in casual discourse yet possess distinct theoretical roots in political science and sociology.</p>
+<p>Patriotism is generally defined as an emotional attachment to a nation which an individual recognizes as their homeland. It is characterized by affection, identification, and a desire for the well-being of the community. It is often described as <em>ad hoc</em> and defensive: a love for &quot;home.&quot;</p>
+<p>Nationalism, conversely, is an ideology based on the premise that the individual's loyalty and devotion to the nation-state surpass other individual or group interests. It emphasizes the unity of culture, language, and politics, often defining the nation in opposition to &quot;others.&quot; While patriotism is a feeling of affection accommodating the existence of other nations, nationalism is often a comparative ideology rooted in competition and perceived superiority.</p>
+<p>The following sections detail two distinct 7-point spectrums ranging from &quot;Ideal/Constructive&quot; (Good) to &quot;Destructive/Malignant&quot; (Bad). Crucially, this analysis tracks the &quot;Shrinking Circle&quot; phenomenon: as the ideology moves from good to bad, the definition of the &quot;in-group&quot; shifts from a large, inclusive population to a small, exclusive elite.</p>
+<h2>Part 1: The Spectrum of Patriotism (From Critical Affection to Aggressive Jingoism)</h2>
+<p>This spectrum moves from a high-engagement, accountability-focused love of country toward a passive, uncritical, and eventually aggressive obsession with national superiority.</p>
+<h3>1. Constructive (Critical) Patriotism</h3>
+<p>This form of patriotism is widely considered the most &quot;healthy&quot; manifestation because it combines affection with accountability. It is rooted in the belief that loving one's country means desiring it to be the best version of itself, which inherently requires identifying and correcting its flaws. The adherent supports the country's enduring core values or constitutional principles, remaining loyal to the 'idea' of the nation even when opposing the specific government or administration in power.</p>
+<ul>
+<li>
+<p><strong>Active Engagement:</strong> Citizens in this stage view dissent not as treason, but as a supreme act of loyalty. They protest, critique policies, and demand reform because they believe the state is capable of improvement.</p>
+</li>
+<li>
+<p><strong>Universal Values:</strong> The attachment is often to the &quot;idea&quot; of the country (e.g., liberty, equality) rather than just the blood-and-soil reality.</p>
+</li>
+<li>
+<p><strong>Inclusion:</strong> It welcomes new members who subscribe to these shared civic values, regardless of ethnic origin.</p>
+</li>
+</ul>
+<h3>2. Civic (Constitutional) Patriotism</h3>
+<p>Slightly less active than Constructive Patriotism, Civic Patriotism focuses on a loyalty to the political institutions and the constitution that bind the society together. It is abstract and rational rather than emotional or visceral. This form acts as a stabilizing force in diverse, multi-ethnic societies where a shared &quot;culture&quot; might be hard to define.</p>
+<ul>
+<li>
+<p><strong>Institutional Trust:</strong> Loyalty is directed toward the laws, the judiciary, and the democratic process.</p>
+</li>
+<li>
+<p><strong>Rule of Law:</strong> The &quot;Good&quot; of the nation is measured by how well it adheres to its legal frameworks.</p>
+</li>
+<li>
+<p><strong>Rational Attachment:</strong> It lacks the fervor of ethnic patriotism, making it less prone to volatility, but potentially less capable of mobilizing people during crises.</p>
+</li>
+</ul>
+<h3>3. Cultural Patriotism</h3>
+<p>This is the affection for the &quot;flavor&quot; of the nation: its language, history, landscapes, literature, and customs. It is generally benign and focuses on preservation rather than exclusion. It celebrates the unique texture of life in that specific region without necessarily claiming it is superior to others, merely that it is <em>theirs</em> and worth keeping.</p>
+<ul>
+<li>
+<p><strong>Celebratory:</strong> Manifests in festivals, preservation of historical sites, and the enjoyment of national sports or arts.</p>
+</li>
+<li>
+<p><strong>Defensive Preservation:</strong> The motivation is to stop the culture from disappearing (e.g., protecting a dying language), not to impose it on others.</p>
+</li>
+<li>
+<p><strong>Non-Political:</strong> It often exists separately from state power; one can love the land and culture while disliking the government.</p>
+</li>
+</ul>
+<h3>4. Symbolic (Flag-Waving) Patriotism</h3>
+<p>This represents the <strong>passive</strong> or <strong>performative</strong> midpoint of the spectrum. It is characterized by superficial displays of loyalty: flying flags, singing anthems, and wearing national colors. While harmless in moderation, it represents a shift from <em>substantive</em> engagement (values/culture) to <em>performative</em> signaling. It requires little effort or critical thought.</p>
+<ul>
+<li>
+<p><strong>Ritualistic:</strong> Participation is based on habit and social pressure rather than deep ideological conviction.</p>
+</li>
+<li>
+<p><strong>Susceptibility:</strong> Because it is shallow, this group is easily manipulated by political actors who wrap themselves in symbols to avoid substantive critique.</p>
+</li>
+<li>
+<p><strong>Binary Thinking:</strong> It begins to introduce a binary of &quot;us&quot; (who wave the flag) vs. &quot;them&quot; (who do not), though it is not yet violent.</p>
+</li>
+</ul>
+<h3>5. Blind Patriotism</h3>
+<p>Here, the spectrum shifts into negative territory. Blind patriotism is defined by an uncritical allegiance to the state and its policies. The guiding maxim becomes &quot;My country, right or wrong.&quot; This stage suppresses dissent and equates criticism of the government with disloyalty to the nation.</p>
+<ul>
+<li>
+<p><strong>Unquestioning Obedience:</strong> Adherents defer to authority figures and resist information that contradicts a positive national image.</p>
+</li>
+<li>
+<p><strong>Intolerance of Dissent:</strong> Critics, journalists, and protestors are viewed as enemies of the state.</p>
+</li>
+<li>
+<p><strong>Moral Relativism:</strong> Actions that would be condemned if committed by another nation (e.g., war crimes, espionage) are excused or denied when committed by one's own nation.</p>
+</li>
+</ul>
+<h3>6. Chauvinistic Patriotism</h3>
+<p>This is a militant form of patriotism where love for the country is inextricably linked to a sense of superiority over others. It is no longer enough to be unique; the nation must be <em>better</em> than all others. This stage often involves rewriting history to create a myth of national infallibility and dominance.</p>
+<ul>
+<li>
+<p><strong>Dominance Hierarchy:</strong> The nation is viewed as the rightful hegemon of its region or the world.</p>
+</li>
+<li>
+<p><strong>External Scapegoating:</strong> Internal problems are blamed on foreign interference or international conspiracies.</p>
+</li>
+<li>
+<p><strong>Aggressive Posturing:</strong> Diplomatic cooperation is viewed as weakness; unilateral action is viewed as strength.</p>
+</li>
+</ul>
+<h3>7. Jingoism (Malignant Patriotism)</h3>
+<p>The most extreme and destructive end of the spectrum. Jingoism is aggressive, warlike patriotism that actively seeks conflict to validate national superiority. It advocates for the use of threats or actual force against other countries to safeguard what it perceives as its national interests.</p>
+<ul>
+<li>
+<p><strong>War Fever:</strong> A collective psychological state where the populace is whipped into a frenzy for violence.</p>
+</li>
+<li>
+<p><strong>Dehumanization:</strong> Foreigners are viewed as sub-human obstacles to the nation's glory.</p>
+</li>
+<li>
+<p><strong>Totalitarian Drift:</strong> Domestic liberty is readily sacrificed for the sake of &quot;national security&quot; and military victory.</p>
+</li>
+</ul>
+<h2>Part 2: The Spectrum of Nationalism (From Self-Determination to Genocidal Expansion)</h2>
+<p>While patriotism focuses on affection, nationalism focuses on the alignment of the political unit (state) with the cultural unit (nation). The &quot;Good&quot; end of this spectrum emphasizes freedom and autonomy; the &quot;Bad&quot; end emphasizes purity and domination.</p>
+<h3>1. Liberal (Civic) Nationalism</h3>
+<p>This is the most benign form, often synonymous with the concept of &quot;Self-Determination.&quot; It holds that distinct groups of people have the right to govern themselves without external imperial interference. It is inclusive, defining the &quot;nation&quot; by citizenship and adherence to law rather than bloodline.</p>
+<ul>
+<li>
+<p><strong>Anti-Imperialist:</strong> Historically used by colonies to gain independence from empires.</p>
+</li>
+<li>
+<p><strong>Voluntaristic:</strong> Membership in the nation is a choice; anyone can become a member of the nation by naturalization and adopting its values.</p>
+</li>
+<li>
+<p><strong>Rights-Based:</strong> The nation exists to protect the individual rights of its citizens.</p>
+</li>
+</ul>
+<h3>2. Cultural Protectionism (Defensive Nationalism)</h3>
+<p>This form arises when a nation feels its unique identity is threatened by globalization or a hegemonic neighbor. It seeks to preserve the language, religion, and traditions of the group. While it can become exclusionary, its primary motivation is survival, not supremacy.</p>
+<ul>
+<li>
+<p><strong>Cultural Safety:</strong> Policies focus on language rights (e.g., Quebec, Wales) and funding for local arts.</p>
+</li>
+<li>
+<p><strong>Resistance to Homogenization:</strong> It opposes the &quot;flattening&quot; of culture by global corporate or political forces.</p>
+</li>
+<li>
+<p><strong>Solidarity:</strong> Fosters a strong sense of community and mutual aid among the in-group.</p>
+</li>
+</ul>
+<h3>3. Economic Nationalism</h3>
+<p>Moving toward the middle, this form prioritizes the economic interests of the nation above efficiency or global cooperation. It views trade not as a positive-sum game (everyone wins) but as a zero-sum game (for us to win, they must lose).</p>
+<ul>
+<li>
+<p><strong>Protectionist Policies:</strong> Uses tariffs, subsidies, and capital controls to shield domestic industries.</p>
+</li>
+<li>
+<p><strong>Resource Sovereignty:</strong> Insists that the nation's natural resources must be owned and exploited by nationals only.</p>
+</li>
+<li>
+<p><strong>Labor Focus:</strong> Often appeals to the working class by promising to protect jobs from outsourcing, though the long-term economic efficacy is often debated.</p>
+</li>
+</ul>
+<h3>4. Integral Nationalism</h3>
+<p>This is the tipping point into the &quot;Bad&quot; side of the spectrum. Integral nationalism demands the total subordination of the individual to the nation. The nation is viewed as an organic, living entity, and the individual is merely a cell in that body, dispensable if they do not serve the organism's immediate needs. It rejects liberalism and individualism entirely.</p>
+<ul>
+<li>
+<p><strong>Anti-Individualist:</strong> Personal interests, privacy, and rights are irrelevant if they conflict with the &quot;national interest.&quot;</p>
+</li>
+<li>
+<p><strong>Unity through Force:</strong> Social divisions (class, religion, politics) are forcibly suppressed to create a facade of total unity.</p>
+</li>
+<li>
+<p><strong>The &quot;Traitor&quot; Narrative:</strong> Anyone who does not fully conform to the national ethos is labeled an internal enemy.</p>
+</li>
+</ul>
+<h3>5. Exclusionary (Ethnic) Nationalism</h3>
+<p>This stage defines the nation strictly by shared heritage, which usually includes a common language, a common faith, and a common ethnic ancestry. It explicitly states that those who do not share these blood ties can never truly belong to the nation, regardless of citizenship or legal status.</p>
+<ul>
+<li>
+<p><strong>Second-Class Citizens:</strong> Minorities are legally or socially marginalized.</p>
+</li>
+<li>
+<p><strong>Myth of Purity:</strong> Obsession with preserving the &quot;purity&quot; of the national bloodline or culture from &quot;contamination.&quot;</p>
+</li>
+<li>
+<p><strong>Xenophobia:</strong> Fear and hatred of the &quot;Other&quot; become central organizing principles of politics.</p>
+</li>
+</ul>
+<h3>6. Expansionist (Irredentist) Nationalism</h3>
+<p>This form combines ethnic superiority with territorial aggression. It claims that the nation is not whole because parts of it (land or people) are under the control of other states. It seeks to &quot;reclaim&quot; lost territory (Irredentism) or expand living space (Lebensraum) for the superior nation.</p>
+<ul>
+<li>
+<p><strong>Revisionist History:</strong> Historical grievances are amplified to justify invading neighbors.</p>
+</li>
+<li>
+<p><strong>Militarism:</strong> The entire society is organized around the military to prepare for the inevitable conquest.</p>
+</li>
+<li>
+<p><strong>Disregard for Sovereignty:</strong> International borders are viewed as temporary obstacles to the nation's destiny.</p>
+</li>
+</ul>
+<h3>7. Genocidal (Exterminationist) Nationalism</h3>
+<p>The absolute bottom of the spectrum. This is the implementation of the belief that the nation can only flourish if specific &quot;alien&quot; groups are physically annihilated. It is the logic of the &quot;Final Solution.&quot;</p>
+<ul>
+<li>
+<p><strong>Systematic Elimination:</strong> The state apparatus is repurposed for industrial-scale murder or ethnic cleansing.</p>
+</li>
+<li>
+<p><strong>Apocalyptic Rhetoric:</strong> The survival of the nation is framed as a &quot;kill or be killed&quot; struggle against a demonic enemy.</p>
+</li>
+<li>
+<p><strong>Total Moral Collapse:</strong> All ethical norms are suspended; murder, theft, and cruelty become virtues if they serve the nation.</p>
+</li>
+</ul>
+<h2>Part 3: The Mechanics of Contraction (The Shrinking Circle)</h2>
+<p>A precise and critical observation of the above spectrums identifies the fundamental mechanism driving the slide toward authoritarianism and malignancy. The trajectory from &quot;Good&quot; to &quot;Bad&quot; on both spectrums is almost perfectly correlated with the transition from <strong>Universalism</strong> (the group is defined by broad, abstract principles accessible to anyone) to <strong>Particularism</strong> (the group is defined by narrow, specific traits accessible only to a few).</p>
+<p>This phenomenon is often described in political science and sociology as the &quot;Purity Spiral&quot; or the &quot;Shrinking Circle of Concern.&quot; As the ideology becomes more extreme, the criteria for membership become more rigid, creating a self-perpetuating cycle of exclusion that eventually expels even the movement's own original adherents.</p>
+<h3>The Structural Shift: From &quot;Doing&quot; to &quot;Being&quot;</h3>
+<p>The shift from inclusive to exclusive is not accidental; it is a structural necessity of radicalization. As an ideology moves away from reality-based governance (Constructive/Civic) toward myth-based dominance (Jingoism/Genocidal), it requires an increasing level of conformity that a broad, diverse population simply cannot provide.</p>
+<ul>
+<li>
+<p><strong>Inclusion via Action (The &quot;Good&quot; End):</strong> At the &quot;Good&quot; end (Constructive Patriotism/Liberal Nationalism), membership is based on <strong>Action</strong>: Do you obey the law? Do you contribute to the community? Do you pay taxes? These are things anyone can <em>do</em>, regardless of their race, religion, or background. Therefore, the group is potentially infinite.</p>
+</li>
+<li>
+<p><strong>Exclusion via Essence (The &quot;Bad&quot; End):</strong> At the &quot;Bad&quot; end (Chauvinism/Ethnic Nationalism), membership is based on <strong>Essence</strong>: Are you of the &quot;correct&quot; bloodline? Is your faith &quot;pure&quot;? Do you truly &quot;believe&quot;? These are things you <em>are</em>, not things you do. You cannot &quot;do&quot; your way into a bloodline. Therefore, the group is finite and closed.</p>
+</li>
+</ul>
+<h3>The Trajectory of Exclusion: A Step-by-Step Pruning</h3>
+<p>Tracing the &quot;Shrinking Circle&quot; through the 7-point spectrum reveals how the definition of &quot;The People&quot; is systematically pruned at each stage.</p>
+<p><strong>Phase 1: The Open Circle (Constructive &amp; Civic Stages)</strong></p>
+<ul>
+<li>
+<p><strong>The In-Group:</strong> All Citizens and Residents.</p>
+</li>
+<li>
+<p><strong>The Criterion:</strong> Legal status and adherence to civic values.</p>
+</li>
+<li>
+<p><strong>The Dynamic:</strong> This is the maximum level of inclusion. The group includes people who disagree with the government, people of different religions, and people of different ethnicities. The &quot;We&quot; is defined by a shared future, not a shared past. Friction is viewed as a feature of democracy, not a bug.</p>
+</li>
+<li>
+<p><strong>Exclusion Factor:</strong> Only those who actively seek to destroy the democratic framework (e.g., violent terrorists) are excluded.</p>
+</li>
+</ul>
+<p><strong>Phase 2: The Cultural Filter (Cultural &amp; Symbolic Stages)</strong></p>
+<ul>
+<li>
+<p><strong>The In-Group:</strong> The &quot;Mainstream.&quot;</p>
+</li>
+<li>
+<p><strong>The Criterion:</strong> Cultural assimilation and visible participation.</p>
+</li>
+<li>
+<p><strong>The Dynamic:</strong> The circle begins to tighten. It is no longer enough to just obey the law; one must now &quot;fit in.&quot; This stage often excludes those who are legally citizens but culturally distinct (e.g., religious minorities who wear different clothing, linguistic minorities).</p>
+</li>
+<li>
+<p><strong>Exclusion Factor:</strong> &quot;They are here, but they aren't <em>like</em> us.&quot; The group shrinks to exclude the &quot;weird&quot; or the &quot;unassimilated,&quot; creating a soft tier of second-class citizenship.</p>
+</li>
+</ul>
+<p><strong>Phase 3: The Loyalty Test (Blind &amp; Integral Stages)</strong></p>
+<ul>
+<li>
+<p><strong>The In-Group:</strong> The Loyalists.</p>
+</li>
+<li>
+<p><strong>The Criterion:</strong> Unquestioning obedience to the state/party.</p>
+</li>
+<li>
+<p><strong>The Dynamic:</strong> The circle shrinks dramatically here. It no longer matters if you look like the majority or speak the language; if you criticize the leadership, you are out. This stage expels intellectuals, journalists, and conscientious objectors.</p>
+</li>
+<li>
+<p><strong>Exclusion Factor:</strong> The &quot;Internal Enemy.&quot; The definition of a traitor expands from &quot;someone who helps a foreign power&quot; to &quot;someone who disagrees with domestic policy.&quot; The group now excludes a significant portion of its own natural-born population.</p>
+</li>
+</ul>
+<p><strong>Phase 4: The Blood and Faith Purge (Chauvinistic &amp; Exclusionary Stages)</strong></p>
+<ul>
+<li>
+<p><strong>The In-Group:</strong> The <em>Volk</em> (The People as an ethnic unit).</p>
+</li>
+<li>
+<p><strong>The Criterion:</strong> Genetic or sectarian purity.</p>
+</li>
+<li>
+<p><strong>The Dynamic:</strong> The circle becomes rigid. Loyalty is no longer enough; you must have the right ancestors. A loyal citizen who belongs to the &quot;wrong&quot; race is expelled. A patriot of the &quot;wrong&quot; religion is stripped of rights.</p>
+</li>
+<li>
+<p><strong>Exclusion Factor:</strong> The &quot;Alien.&quot; Large swathes of the population who may have lived in the territory for centuries are suddenly redefined as foreign contaminants. The group shrinks to a specific ethno-religious core.</p>
+</li>
+</ul>
+<p><strong>Phase 5: The Singularity of Terror (Jingoistic &amp; Genocidal Stages)</strong></p>
+<ul>
+<li>
+<p><strong>The In-Group:</strong> The Vanguard (and ultimately, only the Leader).</p>
+</li>
+<li>
+<p><strong>The Criterion:</strong> Fanatical devotion and total moral surrender.</p>
+</li>
+<li>
+<p><strong>The Dynamic:</strong> This is the terminal stage of exclusion. Even the &quot;pure&quot; are no longer safe. The demand for purity becomes cannibalistic. Factions within the ruling party accuse each other of being &quot;too soft&quot; or &quot;secretly compromising.&quot;</p>
+</li>
+<li>
+<p><strong>Exclusion Factor:</strong> The &quot;Counter-Revolutionary.&quot; In this phase, the movement eats its own children. The circle shrinks until it technically contains only the dictator, whose will is the only valid representation of the nation. Everyone else is a potential victim.</p>
+</li>
+</ul>
+<h3>The Psychological Mechanism: The &quot;Near Enemy&quot;</h3>
+<p>A critical aspect of this shrinking circle is the psychological concept of the &quot;Near Enemy.&quot; As a group becomes more exclusive, it tends to hate those <em>closest</em> to it (who differ slightly) more than those <em>furthest</em> away (who differ totally).</p>
+<ul>
+<li>
+<p><strong>Differentiation:</strong> A nationalist movement might dislike a foreign enemy, but they will <em>loathe</em> a moderate patriot within their own borders. The moderate threatens the extremist's worldview by offering a viable alternative.</p>
+</li>
+<li>
+<p><strong>The Narcissism of Small Differences:</strong> As the group shrinks, small differences become magnified. Once the &quot;foreigners&quot; are gone, the group will find reasons to exclude people based on region. Once the regions are purified, they will exclude based on class. The mechanism of exclusion never turns off; it just refines its target resolution.</p>
+</li>
+</ul>
+<h3>The Paradox of Purity</h3>
+<p>The ultimate irony of this progression is that the drive to &quot;save&quot; the group through exclusion eventually destroys the group entirely.</p>
+<ul>
+<li>
+<p><strong>Brain Drain:</strong> By excluding the critical (Constructive Patriotism), the group loses its corrective mechanisms. Errors compound because no one dares to point them out.</p>
+</li>
+<li>
+<p><strong>Competence Drain:</strong> By excluding based on loyalty or blood (Blind/Ethnic Nationalism), the group fills positions of power with sycophants rather than experts. The systems of the state (economy, military, infrastructure) degrade.</p>
+</li>
+<li>
+<p><strong>Social Entropy:</strong> The constant hunt for &quot;traitors&quot; destroys social trust. A society where everyone is watching their neighbor for signs of impurity is a society that cannot innovate, cooperate, or thrive.</p>
+</li>
+</ul>
+<p>The transition from Good to Bad is a transition from the <strong>Universal</strong> (Principles that can hold many) to the <strong>Singular</strong> (A dogma that can hold very few). The &quot;Bad&quot; end of the spectrum is a black hole: it possesses immense gravity and crushing weight, but it eventually collapses the entire society into a singular, lifeless point.</p>
+
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <button id="mobile-toc-pill"
+          type="button"
+          class="mobile-toc-pill"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="mobile-toc-sheet">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <line x1="4" y1="6" x2="20" y2="6"></line>
+      <line x1="4" y1="12" x2="15" y2="12"></line>
+      <line x1="4" y1="18" x2="18" y2="18"></line>
+    </svg>
+    <span>Sections</span>
+    <span id="mobile-toc-progress"
+          class="px-1.5 py-0.5 rounded text-[10px]"
+          style="background-color: var(--accent-quote-bg); color: var(--accent-amber);">
+      1/1
+    </span>
+  </button>
+
+  <div id="mobile-toc-backdrop" class="bottom-sheet-backdrop" aria-hidden="true"></div>
+  <div id="mobile-toc-sheet"
+       class="bottom-sheet-panel"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="mobile-toc-title"
+       aria-hidden="true">
+    <div class="flex justify-center pt-2.5 pb-1">
+      <span class="w-10 h-1 rounded-full" style="background-color: var(--border-strong);"></span>
+    </div>
+    <div class="px-5 py-3 flex items-center justify-between border-b"
+         style="border-color: var(--border-hairline);">
+      <div>
+        <h2 id="mobile-toc-title" class="font-mono-meta text-xs uppercase tracking-[0.12em] font-semibold"
+            style="color: var(--accent-amber);">
+          Contents
+        </h2>
+        <p id="mobile-sheet-meta" class="font-mono-meta text-[11px] mt-0.5" style="color: var(--text-muted);">
+          Jump to section
+        </p>
+      </div>
+      <button id="mobile-toc-close" type="button" class="utility-btn" aria-label="Close sections menu">Close ✕</button>
+    </div>
+    <nav id="mobile-toc-list" class="overflow-y-auto px-5 py-3 space-y-1"></nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      var themeLabel = document.getElementById('theme-label');
+
+      function applyThemeUI(theme) {
+        var isLight = theme === 'light';
+        htmlEl.setAttribute('data-theme', theme);
+        themeBtn.setAttribute('aria-pressed', String(isLight));
+        themeIcon.textContent = isLight ? '☾' : '☀';
+        themeLabel.textContent = isLight ? 'Charcoal' : 'Daylight';
+      }
+
+      applyThemeUI(htmlEl.getAttribute('data-theme') || 'dark');
+
+      themeBtn.addEventListener('click', function () {
+        var next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyThemeUI(next);
+        try { localStorage.setItem('wwsutru_broadsheet_theme', next); } catch (e) {}
+      });
+
+      var articleEl = document.getElementById('article-content');
+      var readingTimeEl = document.getElementById('meta-reading-time');
+      var wordCountEl = document.getElementById('meta-word-count');
+      var mobileSheetMeta = document.getElementById('mobile-sheet-meta');
+
+      if (articleEl) {
+        var rawText = (articleEl.innerText || articleEl.textContent || '').trim();
+        var words = rawText ? rawText.split(/\s+/).length : 0;
+        var minutes = Math.max(1, Math.ceil(words / 225));
+        var timeStr = minutes + ' min read';
+        var wordStr = words.toLocaleString() + ' words';
+        if (readingTimeEl) readingTimeEl.textContent = timeStr;
+        if (wordCountEl) wordCountEl.textContent = wordStr;
+        if (mobileSheetMeta) mobileSheetMeta.textContent = timeStr + ' · ' + wordStr;
+      }
+
+      var desktopToc = document.getElementById('desktop-toc');
+      var desktopRail = document.getElementById('desktop-toc-rail');
+      var mobileTocList = document.getElementById('mobile-toc-list');
+      var mobileProgressPill = document.getElementById('mobile-toc-progress');
+      var mobilePillBtn = document.getElementById('mobile-toc-pill');
+      var headings = articleEl ? Array.prototype.slice.call(articleEl.querySelectorAll('h2, h3')) : [];
+      var h2List = headings.filter(function (h) { return h.tagName === 'H2'; });
+
+      function slugify(text, idx) {
+        var base = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        return base || 'section-' + idx;
+      }
+
+      if (headings.length === 0) {
+        if (desktopRail) desktopRail.style.display = 'none';
+        if (mobilePillBtn) mobilePillBtn.style.display = 'none';
+      } else {
+        headings.forEach(function (heading, idx) {
+          if (!heading.id) heading.id = slugify(heading.textContent, idx + 1) + '-' + (idx + 1);
+          var isSub = heading.tagName === 'H3';
+
+          if (desktopToc) {
+            var dLink = document.createElement('a');
+            dLink.href = '#' + heading.id;
+            dLink.textContent = heading.textContent.trim();
+            dLink.className = 'toc-link' + (isSub ? ' is-sub' : '');
+            dLink.setAttribute('data-toc-target', heading.id);
+            desktopToc.appendChild(dLink);
+          }
+
+          if (mobileTocList) {
+            var mLink = document.createElement('a');
+            mLink.href = '#' + heading.id;
+            mLink.textContent = heading.textContent.trim();
+            mLink.className = 'block py-2.5 px-3 rounded text-sm transition-colors ' + (isSub ? 'pl-7 opacity-85' : 'font-semibold');
+            mLink.style.color = 'var(--text-primary)';
+            mLink.setAttribute('data-toc-target', heading.id);
+            mLink.addEventListener('click', function () { closeBottomSheet(); });
+            mobileTocList.appendChild(mLink);
+          }
+        });
+      }
+
+      var progressBar = document.getElementById('reading-progress');
+      var desktopLinks = desktopToc ? Array.prototype.slice.call(desktopToc.querySelectorAll('[data-toc-target]')) : [];
+
+      function updateScrollState() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(2) + '%';
+
+        var activeId = headings.length ? headings[0].id : null;
+        var offset = 120;
+        for (var i = 0; i < headings.length; i++) {
+          if (headings[i].getBoundingClientRect().top <= offset) {
+            activeId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+
+        desktopLinks.forEach(function (link) {
+          var isActive = link.getAttribute('data-toc-target') === activeId;
+          link.classList.toggle('is-active', isActive);
+          if (isActive && desktopRail && desktopRail.scrollHeight > desktopRail.clientHeight) {
+            var linkRect = link.getBoundingClientRect();
+            var railRect = desktopRail.getBoundingClientRect();
+            if (linkRect.top < railRect.top + 32 || linkRect.bottom > railRect.bottom - 32) {
+              link.scrollIntoView({ block: 'nearest' });
+            }
+          }
+        });
+
+        if (mobileProgressPill && h2List.length) {
+          var currentH2 = 1;
+          for (var j = 0; j < h2List.length; j++) {
+            if (h2List[j].getBoundingClientRect().top <= offset + 20) {
+              currentH2 = j + 1;
+            }
+          }
+          mobileProgressPill.textContent = currentH2 + '/' + h2List.length;
+        }
+      }
+
+      var scrollTicking = false;
+      window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(function () {
+            updateScrollState();
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      }, { passive: true });
+      updateScrollState();
+
+      var sheetBackdrop = document.getElementById('mobile-toc-backdrop');
+      var sheetPanel = document.getElementById('mobile-toc-sheet');
+      var sheetCloseBtn = document.getElementById('mobile-toc-close');
+
+      function openBottomSheet() {
+        sheetBackdrop.classList.add('is-open');
+        sheetPanel.classList.add('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'false');
+        sheetPanel.setAttribute('aria-hidden', 'false');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'true');
+        if (sheetCloseBtn) sheetCloseBtn.focus();
+      }
+
+      function closeBottomSheet() {
+        sheetBackdrop.classList.remove('is-open');
+        sheetPanel.classList.remove('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'true');
+        sheetPanel.setAttribute('aria-hidden', 'true');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (mobilePillBtn) mobilePillBtn.addEventListener('click', openBottomSheet);
+      if (sheetCloseBtn) sheetCloseBtn.addEventListener('click', closeBottomSheet);
+      if (sheetBackdrop) sheetBackdrop.addEventListener('click', closeBottomSheet);
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && sheetPanel && sheetPanel.classList.contains('is-open')) {
+          closeBottomSheet();
+          if (mobilePillBtn) mobilePillBtn.focus();
+        }
+      });
+
+      function initTables() {
+        if (!articleEl) return;
+        var rawTables = Array.prototype.slice.call(articleEl.querySelectorAll('table'));
+        rawTables.forEach(function (tbl, idx) {
+          if (tbl.closest('[data-broadsheet-table]')) return;
+          tbl.classList.add('broadsheet-table');
+          var shell = document.createElement('div');
+          shell.className = 'broadsheet-table-shell';
+          shell.setAttribute('data-broadsheet-table', '');
+          shell.innerHTML =
+            '<div class="broadsheet-table-toolbar">' +
+              '<span class="font-mono-meta text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Table ' + (idx + 1) + '</span>' +
+              '<button type="button" class="utility-btn sm:hidden table-mode-toggle" aria-pressed="false">Stack Rows</button>' +
+            '</div>' +
+            '<div class="table-scroll-container"><div class="table-scroll-viewport"></div></div>';
+          tbl.parentNode.insertBefore(shell, tbl);
+          shell.querySelector('.table-scroll-viewport').appendChild(tbl);
+        });
+
+        var shells = Array.prototype.slice.call(document.querySelectorAll('[data-broadsheet-table]'));
+        shells.forEach(function (shell) {
+          var container = shell.querySelector('.table-scroll-container');
+          var viewport = shell.querySelector('.table-scroll-viewport');
+          var table = shell.querySelector('table');
+          var toggleBtn = shell.querySelector('.table-mode-toggle');
+
+          if (table) {
+            var headers = Array.prototype.slice.call(table.querySelectorAll('thead th')).map(function (th) {
+              return th.textContent.trim();
+            });
+            var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+            rows.forEach(function (tr) {
+              Array.prototype.slice.call(tr.children).forEach(function (td, colIdx) {
+                if (headers[colIdx]) td.setAttribute('data-label', headers[colIdx]);
+              });
+            });
+          }
+
+          function syncScrollShadows() {
+            if (!viewport || !container) return;
+            var maxScroll = viewport.scrollWidth - viewport.clientWidth;
+            container.classList.toggle('can-scroll-left', viewport.scrollLeft > 4);
+            container.classList.toggle('can-scroll-right', maxScroll > 4 && viewport.scrollLeft < maxScroll - 4);
+          }
+
+          if (viewport) {
+            viewport.addEventListener('scroll', syncScrollShadows, { passive: true });
+            window.addEventListener('resize', syncScrollShadows, { passive: true });
+            syncScrollShadows();
+          }
+
+          if (toggleBtn) {
+            toggleBtn.addEventListener('click', function () {
+              var stacked = shell.classList.toggle('is-stacked');
+              toggleBtn.setAttribute('aria-pressed', String(stacked));
+              toggleBtn.textContent = stacked ? 'Table View' : 'Stack Rows';
+              syncScrollShadows();
+            });
+          }
+        });
+      }
+
+      initTables();
+
+      function renderAllMath() {
+        if (typeof window.renderMathInElement === 'function') {
+          window.renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        renderAllMath();
+      } else {
+        window.addEventListener('load', renderAllMath);
+      }
+    })();
+  </script>
+</body>
+
+</html>

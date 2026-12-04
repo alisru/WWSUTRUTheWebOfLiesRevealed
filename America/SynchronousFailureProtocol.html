@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Synchronous Failure Protocol: A Diachronic Analysis of State Collapse Vectors and their Convergent Application to the United States (2025–2026) | WWSUTRU</title>
+  <meta name="description" content="The Synchronous Failure Protocol: A Diachronic Analysis of State Collapse Vectors and their Convergent Application to the United States (2025–2026)">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('wwsutru_broadsheet_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root,
+    html[data-theme="dark"] {
+      --bg-paper: #111215;
+      --bg-surface: #181a1f;
+      --bg-elevated: #20232b;
+      --bg-topbar: rgba(17, 18, 21, 0.90);
+      --text-primary: #ede9df;
+      --text-secondary: #b4b8c2;
+      --text-muted: #828794;
+      --border-hairline: rgba(237, 233, 223, 0.13);
+      --border-strong: rgba(237, 233, 223, 0.30);
+      --accent-crimson: #e04f47;
+      --accent-amber: #e2a43b;
+      --accent-quote-bg: rgba(224, 79, 71, 0.08);
+      --table-stripe: rgba(237, 233, 223, 0.03);
+      --shadow-scroll-rgb: 17, 18, 21;
+      --sheet-backdrop: rgba(8, 9, 12, 0.72);
+      --pill-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    html[data-theme="light"] {
+      --bg-paper: #f4f1ea;
+      --bg-surface: #eae5da;
+      --bg-elevated: #fbf9f4;
+      --bg-topbar: rgba(244, 241, 234, 0.92);
+      --text-primary: #17181b;
+      --text-secondary: #40444e;
+      --text-muted: #646975;
+      --border-hairline: rgba(23, 24, 27, 0.14);
+      --border-strong: rgba(23, 24, 27, 0.34);
+      --accent-crimson: #a8241e;
+      --accent-amber: #9e6208;
+      --accent-quote-bg: rgba(168, 36, 30, 0.06);
+      --table-stripe: rgba(23, 24, 27, 0.035);
+      --shadow-scroll-rgb: 244, 241, 234;
+      --sheet-backdrop: rgba(23, 24, 27, 0.48);
+      --pill-shadow: 0 10px 28px rgba(23, 24, 27, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-editorial { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; }
+    .font-mono-meta { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--accent-crimson) 0%, var(--accent-amber) 100%);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    .broadsheet-topbar {
+      background-color: var(--bg-topbar);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .masthead-double-rule {
+      border-top: 3px solid var(--text-primary);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .masthead-bottom-rule {
+      border-bottom: 2px solid var(--text-primary);
+    }
+
+    .broadsheet-prose {
+      max-width: 68ch;
+      width: 100%;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(1.0625rem, 0.3vw + 0.98rem, 1.125rem);
+      line-height: 1.72;
+      color: var(--text-primary);
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .broadsheet-prose > :first-child { margin-top: 0; }
+
+    .broadsheet-prose p {
+      margin-top: 0;
+      margin-bottom: 1.35rem;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose strong { font-weight: 700; color: var(--text-primary); }
+    .broadsheet-prose em { font-style: italic; }
+
+    .broadsheet-prose a {
+      color: var(--accent-crimson);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      word-break: break-word;
+      transition: color 0.15s ease;
+    }
+    .broadsheet-prose a:hover { color: var(--accent-amber); }
+
+    .broadsheet-prose h1,
+    .broadsheet-prose h2,
+    .broadsheet-prose h3,
+    .broadsheet-prose h4 {
+      font-family: 'Newsreader', Georgia, serif;
+      color: var(--text-primary);
+      scroll-margin-top: 5.25rem;
+      letter-spacing: -0.015em;
+    }
+
+    .broadsheet-prose h2 {
+      font-size: clamp(1.45rem, 1.8vw + 1.0rem, 1.92rem);
+      font-weight: 600;
+      line-height: 1.22;
+      margin-top: 2.75rem;
+      margin-bottom: 1.05rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-strong);
+      position: relative;
+    }
+
+    .broadsheet-prose h2::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 3.25rem;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-crimson), var(--accent-amber));
+    }
+
+    .broadsheet-prose h3 {
+      font-size: clamp(1.2rem, 1vw + 0.92rem, 1.44rem);
+      font-weight: 600;
+      line-height: 1.28;
+      margin-top: 2.0rem;
+      margin-bottom: 0.72rem;
+    }
+
+    .broadsheet-prose h4 {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.35;
+      margin-top: 1.55rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent-amber);
+    }
+
+    #article-content > p:first-of-type::first-letter,
+    #article-content > h2:first-of-type + p::first-letter {
+      font-family: 'Newsreader', Georgia, serif;
+      float: left;
+      font-size: 3.75rem;
+      line-height: 0.82;
+      font-weight: 700;
+      padding-top: 0.25rem;
+      padding-right: 0.65rem;
+      padding-bottom: 0.1rem;
+      color: var(--accent-crimson);
+    }
+
+    .broadsheet-prose ul,
+    .broadsheet-prose ol {
+      margin-top: 0.25rem;
+      margin-bottom: 1.4rem;
+      padding-left: 1.45rem;
+    }
+
+    .broadsheet-prose ul { list-style: none; }
+
+    .broadsheet-prose ul > li {
+      position: relative;
+      margin-bottom: 0.68rem;
+      padding-left: 0.25rem;
+    }
+
+    .broadsheet-prose ul > li::before {
+      content: "";
+      position: absolute;
+      left: -1.15rem;
+      top: 0.68em;
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-crimson);
+      transform: rotate(45deg);
+    }
+
+    .broadsheet-prose ul ul { margin-top: 0.5rem; margin-bottom: 0.45rem; }
+    .broadsheet-prose ul ul > li::before {
+      background-color: transparent;
+      border: 1.5px solid var(--accent-amber);
+      width: 6px;
+      height: 6px;
+      transform: none;
+      border-radius: 9999px;
+    }
+
+    .broadsheet-prose ol { list-style-type: decimal; }
+    .broadsheet-prose ol > li { margin-bottom: 0.68rem; padding-left: 0.25rem; }
+    .broadsheet-prose ol > li::marker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose hr {
+      border: 0;
+      height: 1px;
+      background: var(--border-hairline);
+      margin: 2.3rem 0;
+      position: relative;
+      overflow: visible;
+    }
+
+    .broadsheet-prose hr::after {
+      content: "◆";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 0 0.75rem;
+      background-color: var(--bg-paper);
+      color: var(--accent-amber);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      transition: background-color 0.25s ease;
+    }
+
+    .broadsheet-prose blockquote {
+      margin: 1.9rem 0;
+      padding: 1.1rem 1.35rem;
+      background-color: var(--accent-quote-bg);
+      border-left: 4px solid var(--accent-crimson);
+      border-top: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.08rem, 0.6vw + 0.96rem, 1.25rem);
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose blockquote p:last-child { margin-bottom: 0; }
+
+    .broadsheet-prose code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.87em;
+      padding: 0.14em 0.38em;
+      border-radius: 3px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose pre {
+      margin: 1.65rem 0;
+      padding: 1rem 1.15rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-amber);
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-prose pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table-shell {
+      margin: 1.8rem 0;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .broadsheet-table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+    }
+
+    .table-scroll-container { position: relative; width: 100%; }
+    .table-scroll-viewport { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    .table-scroll-container::before,
+    .table-scroll-container::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 2;
+    }
+    .table-scroll-container::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container.can-scroll-left::before { opacity: 1; }
+    .table-scroll-container.can-scroll-right::after { opacity: 1; }
+
+    .broadsheet-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-table thead th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-amber);
+      background-color: var(--bg-elevated);
+      padding: 0.75rem 0.9rem;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .broadsheet-table tbody td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table tbody tr:nth-child(even) { background-color: var(--table-stripe); }
+    .broadsheet-table tbody tr:last-child td { border-bottom: none; }
+
+    @media (max-width: 639px) {
+      .broadsheet-table-shell.is-stacked .table-scroll-container::before,
+      .broadsheet-table-shell.is-stacked .table-scroll-container::after { display: none; }
+      .broadsheet-table-shell.is-stacked .table-scroll-viewport { overflow-x: visible; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table { min-width: 0; display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table thead { display: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody { display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody tr {
+        display: block;
+        padding: 0.75rem 0.9rem;
+        border-bottom: 1px solid var(--border-strong);
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td {
+        display: grid;
+        grid-template-columns: 7.5rem 1fr;
+        gap: 0.65rem;
+        padding: 0.35rem 0;
+        border-bottom: 1px dashed var(--border-hairline);
+        font-size: 0.9rem;
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td:last-child { border-bottom: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td::before {
+        content: attr(data-label);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--accent-amber);
+        padding-top: 0.15rem;
+      }
+    }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.5rem 0.25rem;
+      margin: 1rem 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 0.36rem 0 0.36rem 0.75rem;
+      border-left: 2px solid var(--border-hairline);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      line-height: 1.38;
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .toc-link:hover { color: var(--text-primary); border-left-color: var(--border-strong); }
+    .toc-link.is-sub { padding-left: 1.3rem; font-size: 0.79rem; }
+    .toc-link.is-active { color: var(--text-primary); font-weight: 600; border-left-color: var(--accent-crimson); }
+
+    .mobile-toc-pill {
+      position: fixed;
+      right: 1rem;
+      bottom: max(1.15rem, env(safe-area-inset-bottom));
+      z-index: 45;
+      min-height: 44px;
+      padding: 0.55rem 0.95rem;
+      border-radius: 9999px;
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--pill-shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    @media (min-width: 1024px) { .mobile-toc-pill { display: none; } }
+
+    .bottom-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: var(--sheet-backdrop);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .bottom-sheet-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+    .bottom-sheet-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 55;
+      max-height: 76vh;
+      background-color: var(--bg-elevated);
+      border-top: 2px solid var(--accent-crimson);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.45);
+      transform: translateY(105%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    .bottom-sheet-panel.is-open { transform: translateY(0); }
+
+    .utility-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+    .utility-btn:hover { border-color: var(--accent-amber); }
+
+    @media print {
+      .broadsheet-topbar, #reading-progress, .mobile-toc-pill, .bottom-sheet-backdrop, .bottom-sheet-panel, aside#desktop-toc-rail { display: none !important; }
+      html, body { background: #ffffff !important; color: #000000 !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <header class="broadsheet-topbar sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html"
+           class="font-mono-meta text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border transition-colors shrink-0"
+           style="border-color: var(--border-hairline); color: var(--text-primary); background-color: var(--bg-surface);">
+          <span aria-hidden="true">←</span>
+          <span>America</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle"
+                type="button"
+                class="utility-btn"
+                aria-label="Toggle daylight print or dark charcoal reading mode"
+                aria-pressed="false">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span id="theme-label">Daylight</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-24">
+    <section aria-label="Article Masthead" class="mb-10 sm:mb-12">
+      <div class="masthead-double-rule py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono-meta text-[11px] sm:text-xs uppercase tracking-[0.12em]">
+        <span style="color: var(--accent-crimson); font-weight: 600;">America</span>
+        <span class="flex items-center gap-2" style="color: var(--text-secondary);">
+          
+          <span id="meta-reading-time">— min read</span>
+          <span aria-hidden="true">·</span>
+          <span id="meta-word-count">— words</span>
+        </span>
+      </div>
+
+      <div class="py-6 sm:py-8 masthead-bottom-rule">
+        <h1 class="font-editorial font-bold tracking-tight"
+            style="font-size: clamp(1.9rem, 4vw + 0.75rem, 3.05rem); line-height: 1.12; color: var(--text-primary);">
+          The Synchronous Failure Protocol: A Diachronic Analysis of State Collapse Vectors and their Convergent Application to the United States (2025–2026)
+        </h1>
+        
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-10 xl:gap-14 items-start">
+      <aside id="desktop-toc-rail"
+             aria-label="Table of Contents"
+             class="hidden lg:block sticky top-20 self-start max-h-[calc(100vh-6rem)] overflow-y-auto pr-2">
+        <div class="font-mono-meta text-[11px] uppercase tracking-[0.14em] mb-3 pb-2 border-b"
+             style="color: var(--accent-amber); border-color: var(--border-hairline);">
+          Contents
+        </div>
+        <nav id="desktop-toc" class="space-y-0.5"></nav>
+      </aside>
+
+      <main class="min-w-0">
+        <article id="article-content" class="broadsheet-prose">
+          <h2>Executive Summary: The Mechanics of Ruin</h2>
+<p>The disintegration of a nation-state is rarely a singular event; rather, it is a process of phase transition where the accumulation of structural stress exceeds the cohesive forces binding the polity. Throughout history, from the systemic collapse of the Late Bronze Age to the fragmentation of the Soviet sphere, the terminal velocity of this transition has often been accelerated by foreign actors who identify, cultivate, and weaponize internal fissures. This report, &quot;The Synchronous Failure Protocol,&quot; establishes a taxonomy of these historical collapse vectors—the specific mechanisms by which empires are dismantled—and abstracts them into a unified theory of state failure. It then applies this theoretical framework to the current operational reality of the United States in the 2025–2026 timeframe, modeling a scenario in which every identified historical vector is activated simultaneously.</p>
+<p>Central to this analysis is the integration of &quot;Vector Field Theory,&quot; a framework that conceptualizes the state not as a static entity but as a dynamic harmonic field. Stability is defined as &quot;Phase Space Cohesion,&quot; maintained by a shared consensus of reality and institutional legitimacy. Collapse, therefore, is the result of &quot;Moral Strain&quot; (\(\\sigma\)) exceeding the system's capacity for resistance (\(k\)), often induced by foreign &quot;Minimisers&quot; who employ &quot;Delusionism&quot;—the strategic destruction of objective truth—to induce &quot;Strategic Exhaustion&quot; in the target population.<sup>1</sup> This report demonstrates that the United States is currently the target of a rhizomatic, multi-domain destabilization campaign that replicates the exact conditions of historical failures, from the supply chain fragility of 1200 BCE to the hyperinflationary psychology of 1923 Weimar, all synchronized through the speed of modern digital warfare.</p>
+<h2>Part I: The Historical Autopsy of State Failure</h2>
+<p>To forecast the trajectory of the American superpower, we must first perform a forensic audit of the empires that preceded it. The mechanism of collapse is rarely unique; history provides a catalogue of specific &quot;kill chains&quot; or vectors that exploit the inherent fragility of complex systems.</p>
+<h3>1.1 The Late Bronze Age Collapse: Systemic Interdependence as a Threat Vector (c. 1200 BCE)</h3>
+<p>The Late Bronze Age (LBA) in the Eastern Mediterranean represents the premier historical example of &quot;Systems Collapse&quot; driven by hyper-interdependence. The civilizations of the era—the Hittites, Mycenaeans, Egyptians, and Babylonians—were not isolated entities but nodes in a tightly coupled diplomatic and economic network. This &quot;globalized&quot; world relied fundamentally on the bronze alloy, a strategic material requiring the amalgamation of copper from Cyprus and tin from as far afield as Afghanistan or Cornwall.</p>
+<p>The Mechanism of Failure: Supply Chain Decoupling</p>
+<p>The collapse was not precipitated by a single conquering army but by a &quot;perfect storm&quot; of stressors that exploited the rigidity of this international system. The primary vector was the disruption of the &quot;tin routes.&quot; When migratory groups known as the &quot;Sea Peoples&quot; began raiding the littoral trade networks, they did not need to conquer the great palace centers immediately; they merely had to disrupt the Just-in-Time delivery of strategic resources.3 The cessation of the tin trade rendered the high-tech military apparatus of the chariotry useless, as bronze could no longer be produced to maintain weapons systems.5</p>
+<p>Climatic Multipliers and Migration</p>
+<p>This logistical fragility was compounded by a climate shift. Evidence from pollen records and tree rings indicates a &quot;mega-drought&quot; lasting decades, which reduced agricultural surplus—the primary energy currency of the palace economies.7 As crop yields fell, the central authority lost its &quot;mandate&quot; to feed the populace, leading to internal revolts. The &quot;Sea Peoples&quot; themselves were likely climate refugees, weaponized by desperation, creating a wave of migration that overwhelmed the static defenses of the established powers.9</p>
+<p>Abstraction of Vector:</p>
+<p>The LBA collapse teaches that efficiency is the enemy of resilience. A state that relies on extended, unsecured supply chains for its critical survival technologies (strategic metals, energy) is vulnerable to &quot;logistical strangulation.&quot; An adversary need not defeat the military in the field; they need only sever the connections that sustain the military-industrial base to induce a cascading systems failure.</p>
+<h3>1.2 The Fall of the Roman Republic: Elite Capture and the Privatization of Violence (133–27 BCE)</h3>
+<p>While the fall of the Roman <em>Empire</em> is often attributed to barbarian invasions, the collapse of the Roman <em>Republic</em> offers a more precise parallel to the internal institutional decay of modern democracies. The Republic died not by foreign conquest, but by the internal weaponization of foreign wealth and the privatization of the state’s monopoly on violence.</p>
+<p>The Wealth Pump and Elite Overproduction</p>
+<p>The influx of massive wealth from foreign conquests, particularly from the East, destabilized the Roman economy. This wealth was captured almost exclusively by the Senatorial elite, who used it to buy up land and create latifundia (mega-plantations) worked by slaves.11 This displaced the free Roman peasantry—the backbone of the legions—forcing them into the cities as an immiserated proletariat. This dynamic aligns with Peter Turchin’s theory of the &quot;Wealth Pump,&quot; where wealth flows upward, creating extreme inequality and a surplus of elites competing for a fixed number of power positions.12</p>
+<p>The Privatization of Loyalty</p>
+<p>As the state failed to provide for its citizens, generals like Marius, Sulla, and Caesar stepped into the void. They began paying their soldiers directly from the spoils of their foreign campaigns rather than relying on the state treasury. This shifted the &quot;Phase Space Cohesion&quot; of the military: the legionary’s loyalty transferred from the Senate (the abstraction of the State) to the General (the provider of loot).14 The army became a private tool for intra-elite conflict, eventually crossing the Rubicon to dismantle the Republic itself.</p>
+<p>Abstraction of Vector:</p>
+<p>The Roman vector is &quot;Elite Fracture and Mercenarism.&quot; When the state fails to ensure equitable distribution of resources, &quot;Counter-Elites&quot; arise who use private wealth to capture state institutions or build parallel power structures. Foreign wealth acts as a destabilizer, fueling the corruption that severs the bond between the citizen-soldier and the constitution.</p>
+<h3>1.3 The Aztec and Inca Collapses: The Technological and Biological Shock (1519–1533)</h3>
+<p>The rapid destruction of the Aztec and Inca empires by small bands of Spanish conquistadors illustrates the devastating impact of &quot;Out-of-Context Problems&quot;—threats for which a society has no ideological or immunological defense.</p>
+<p>The Mechanism of Failure: Biological and Technological Asymmetry</p>
+<p>The primary vector here was biological. Smallpox arrived before the main Spanish forces in many areas, decimating the leadership structures and the warrior class. In the Inca Empire, the emperor Huayna Capac died of smallpox before ever seeing a Spaniard, sparking a civil war of succession that the Spanish then exploited.15 This &quot;biological softening&quot; was coupled with a technological shock (steel, gunpowder, horses) that shattered the psychological cohesion of the indigenous armies.</p>
+<p>Diplomatic Weaponization of Dissent</p>
+<p>Crucially, the Spanish did not conquer alone. They utilized a strategy of &quot;divide and conquer,&quot; allying with subjugated tribes (like the Tlaxcalans against the Aztecs) who viewed the empire as oppressive.16 The foreign invader presented themselves as a liberator to the internal disaffected populations, turning the empire’s own periphery against its center.</p>
+<p>Abstraction of Vector:</p>
+<p>The Aztec/Inca vector is &quot;The Alien Shock.&quot; It involves the introduction of a disruptive agent (biological pathogen or revolutionary technology) that bypasses traditional defenses, combined with the diplomatic weaponization of internal grievances. It demonstrates that a monolithic empire can be shattered if a foreign actor can successfully align with its internal enemies during a moment of biological or leadership crisis.</p>
+<h3>1.4 The Qing Dynasty: Narcotic Warfare and Economic Extraction (1839–1912)</h3>
+<p>The collapse of the Qing Dynasty serves as the definitive case study in foreign-induced destabilization via the weaponization of trade and public health. Facing a chronic trade deficit due to British demand for tea, the British Empire engineered a reversal of fortune by flooding China with Indian opium.<sup>17</sup></p>
+<p>The Mechanism of Failure: The Silver Famine</p>
+<p>Because opium trade was illegal, it was conducted on the black market using silver, which then flowed out of China in massive quantities. This &quot;Silver Famine&quot; caused a deflationary spiral in the domestic economy. The peasantry, who paid taxes in copper (which had devalued relative to the scarce silver), effectively saw their tax burden double, leading to mass destitution.19</p>
+<p>Societal Liquefaction and Strategic Exhaustion</p>
+<p>By 1838, millions of Chinese, including government officials and soldiers, were addicted. This created a state of &quot;Strategic Exhaustion&quot; where the human capital of the nation was physically and cognitively incapacitated. The addiction epidemic dissolved the social fabric and the administrative competence of the state.17 The resulting Opium Wars forced China to sign &quot;Unequal Treaties,&quot; ceding territory (Hong Kong) and granting extraterritoriality, which permanently delegitimized the Qing mandate and paved the way for the Taiping Rebellion—a civil war that claimed 20 million lives.22</p>
+<p>Abstraction of Vector:</p>
+<p>The Qing model demonstrates &quot;Chemical Warfare by Trade.&quot; An adversary can bypass military defenses by introducing a highly addictive, destructive substance that reverses trade surpluses, drains national wealth, and incapacitates the workforce, all while funding criminal networks that erode state sovereignty.</p>
+<h3>1.5 The Weimar Republic: Hyperinflation and the Death of Reality (1918–1933)</h3>
+<p>The Weimar Republic’s collapse illustrates how financial instability can be weaponized to destroy the &quot;psychological contract&quot; between the citizen and the state. The imposition of crushing reparations by foreign powers (Treaty of Versailles) necessitated economic measures that destroyed the currency.<sup>24</sup></p>
+<p>The Mechanism of Failure: Hyperinflation as Reality Distortion</p>
+<p>The French and Belgian occupation of the Ruhr (Germany's industrial heartland) in 1923 paralyzed the economy. The Weimar government, attempting to fund &quot;passive resistance&quot; (strikes), resorted to printing the Papiermark. The resulting hyperinflation saw prices doubling every few days. This was not merely an economic crisis; it was a psychological event. It destroyed the concept of &quot;value&quot; itself, creating a precursor to &quot;Delusionism&quot; where objective reality (the price of bread) became malleable and terrifying.26</p>
+<p>Radicalization of the Middle Class</p>
+<p>The destruction of savings radicalized the stable middle class against the democratic center. Having lost their stake in the system, they turned toward extremists (Nazis and Communists) who promised to restore order and defy foreign powers. The inflation severed the link between hard work and reward, creating a &quot;moral vacuum&quot; filled by radical ideology.28</p>
+<p>Abstraction of Vector:</p>
+<p>The Weimar vector is the &quot;Currency Event.&quot; When a state loses control of its currency value due to foreign debt pressure or external economic warfare, the resulting social chaos delegitimizes democratic institutions faster than any ideology. It is the economic equivalent of &quot;epistemic nihilism.&quot;</p>
+<h3>1.6 The Cold War Coups: The Hybrid Warfare Prototype (1953–1973)</h3>
+<p>The United States’ own operations during the Cold War provide a blueprint for modern destabilization. The coups in Iran (1953) and Chile (1973) were not random uprisings but carefully engineered systems collapses designed to protect economic interests and geopolitical spheres of influence.<sup>30</sup></p>
+<p>The Mechanism of Failure: The &quot;Strategy of Tension&quot;</p>
+<p>In Chile, President Nixon ordered the CIA to &quot;make the economy scream.&quot; This involved cutting off international credit, funding trucker strikes to paralyze logistics, and inducing artificial shortages of basic goods to incite middle-class panic.32 Simultaneously, the CIA funded opposition media (e.g., El Mercurio) to spread propaganda and manufacture scandals, creating a narrative of inevitable collapse.31</p>
+<p>Orchestrated Violence</p>
+<p>In Iran, the CIA hired mobsters to stage pro-Shah and anti-Mossadegh riots, creating a visual impression of anarchy. Agents provocateurs bombed religious leaders' homes to turn the clergy against the government.35 In Chile, key stabilizing figures like General Schneider were assassinated to radicalize the military.31</p>
+<p>Abstraction of Vector:</p>
+<p>This is the &quot;Hybrid Coup&quot; model. It combines economic pain (sanctions/strikes) with information warfare (propaganda/riots) to create a &quot;demand&quot; for authoritarian intervention. It weaponizes the population’s desire for stability against their own democratic choices.</p>
+<h3>1.7 The Soviet Union: Imperial Overstretch and Information Contagion (1980–1991)</h3>
+<p>The collapse of the USSR was a case of &quot;Suicide by Overextension,&quot; accelerated by foreign pressure that targeted its economic inefficiencies and ethnic fault lines.<sup>37</sup></p>
+<p>The Mechanism of Failure: Economic Exhaustion</p>
+<p>The US strategy (Reagan Doctrine) forced the USSR to spend unsustainable amounts on defense (Star Wars) and foreign adventures (Afghanistan), while simultaneously working to drive down the price of oil, the Soviets' main hard currency earner.39 This &quot;cost-incurring strategy&quot; bankrupted the state.</p>
+<p>Information Contagion and Elite Fracture</p>
+<p>Gorbachev’s Glasnost (openness) backfired. Instead of strengthening the system, it allowed &quot;Idea Vectors&quot; of nationalism and anti-corruption to spread unchecked, delegitimizing the central party. Simultaneously, the Nomenklatura (elite) realized they could gain more wealth by cannibalizing the state’s assets than by preserving the union, leading to a fracture where the elites themselves dismantled the state.40</p>
+<p>Abstraction of Vector:</p>
+<p>The Soviet vector is &quot;Imperial Overstretch.&quot; When a state’s commitments exceed its resources, and its elites lose faith in the ideology, the state becomes brittle. Foreign pressure need only &quot;nudge&quot; commodity prices or support peripheral separatist movements to shatter the whole.</p>
+<h3>1.8 The Breakup of Yugoslavia: Ethnic Weaponization and Foreign Recognition (1991–1999)</h3>
+<p>Yugoslavia's dissolution demonstrates how federal structures can be dismantled through the weaponization of ethnic identity and the strategic use of diplomatic recognition by foreign powers.</p>
+<p>The Mechanism of Failure: Differential Recognition</p>
+<p>As internal economic crisis weakened the federal center, nationalist leaders in Slovenia and Croatia sought independence. Crucially, foreign powers (Germany, followed by the EU) offered rapid diplomatic recognition to these breakaway republics, internationalizing what was a domestic constitutional crisis.42 This foreign endorsement delegitimized the federal army (JNA) as an &quot;occupying force&quot; in its own country.</p>
+<p>Economic Warfare and Sanctions</p>
+<p>The US and international bodies imposed an arms embargo and economic sanctions that crippled the federal government while covertly allowing arms to flow to separatist forces. This imbalance ensured the federal state could not maintain its monopoly on violence, leading to a brutal civil war and total Balkanization.44</p>
+<p>Abstraction of Vector:</p>
+<p>The Yugoslav vector is &quot;Balkanization via Recognition.&quot; Foreign powers can dismantle a federation by selectively recognizing the sovereignty of its constituent parts and economically isolating the center, transforming a domestic political dispute into an international war of independence.</p>
+<h2>Part II: Abstracting the Collapse Vectors (The Theory of Ruin)</h2>
+<p>Drawing from the historical autopsy and the theoretical frameworks of &quot;Vector Field Theory&quot; and &quot;The Psochic Hegemony,&quot; we can distill the chaos of history into specific, weaponizable vectors of collapse. Within the VFT framework, a nation-state is a &quot;stable harmonic,&quot; a cohesion of millions of individual vectors (people) aligned by a shared &quot;Phase Space&quot; (reality/culture). Destabilization is the introduction of &quot;destructive interference&quot; to break this harmonic.</p>
+<h3>2.1 The Universal Force Equation of State Failure</h3>
+<p>According to Vector Field Theory, the force acting on a system is \(F = k \\times \\sigma \\times V\).<sup>2</sup></p>
+<ul>
+<li>
+<p><strong>\(V\) (Volume):</strong> The potential energy or resources of the state.</p>
+</li>
+<li>
+<p><strong>\(\\sigma\) (Moral Strain):</strong> The internal tension or contradiction within the state’s ideology and institutions.</p>
+</li>
+<li>
+<p><strong>\(k\) (Resistance):</strong> The structural integrity or &quot;immune system&quot; of the state (trust, shared truth, military readiness).</p>
+</li>
+</ul>
+<p>Collapse occurs when Strain (\(\\sigma\)) &gt; Resistance (\(k\)).</p>
+<p>Foreign destabilization works by simultaneously maximizing \(\\sigma\) (injecting divisive narratives, economic pain) and minimizing \(k\) (eroding trust, corrupting elites).</p>
+<h3>2.2 The Four Primary Collapse Vectors</h3>
+<p>We identify four primary vectors that foreign adversaries use to induce this critical instability:</p>
+<h4>Vector A: The Economic-Logistical Vector (The Body)</h4>
+<ul>
+<li>
+<p><strong>Historical Precedents:</strong> Late Bronze Age (Supply Chain), Weimar (Currency), Qing (Silver Drain).</p>
+</li>
+<li>
+<p><strong>Mechanism:</strong> Severing access to strategic inputs (energy, chips, rare earths), debasing the national currency through debt traps or rival reserve currencies, and inducing resource scarcity to break the social contract.</p>
+</li>
+<li>
+<p><strong>Goal:</strong> To make the physical sustenance of life difficult, thereby destroying the &quot;mandate of heaven&quot; (legitimacy) of the ruling class.</p>
+</li>
+</ul>
+<h4>Vector B: The Cognitive-Informational Vector (The Mind)</h4>
+<ul>
+<li>
+<p><strong>Historical Precedents:</strong> Soviet Active Measures (Bezmenov), Cold War Coups (CIA Propaganda), Yugoslavia (Nationalist Rhetoric).</p>
+</li>
+<li>
+<p><strong>Mechanism:</strong> Injecting &quot;Delusionism&quot; via disinformation to create &quot;Strategic Exhaustion&quot;.<sup>1</sup> Exploiting algorithmic amplification to fracture the &quot;Shared Reality&quot; necessary for democratic governance.</p>
+</li>
+<li>
+<p><strong>Goal:</strong> To induce &quot;epistemic nihilism,&quot; where factions cannot communicate or compromise because they inhabit different realities.</p>
+</li>
+</ul>
+<h4>Vector C: The Institutional-Elite Vector (The Will)</h4>
+<ul>
+<li>
+<p><strong>Historical Precedents:</strong> Roman Republic (Counter-Elites), Soviet Union (Nomenklatura fracture), Chile (Military Subversion).</p>
+</li>
+<li>
+<p><strong>Mechanism:</strong> Facilitating &quot;Elite Overproduction&quot; to create a surplus of disaffected power-seekers.<sup>13</sup> Using corruption and &quot;Lawfare&quot; to hollow out institutions.</p>
+</li>
+<li>
+<p><strong>Goal:</strong> To create &quot;Counter-Elites&quot; who view the destruction of the state as the only path to power, and to paralyze the state's decision-making apparatus.</p>
+</li>
+</ul>
+<h4>Vector D: The Biological-Territorial Vector (The Environment)</h4>
+<ul>
+<li>
+<p><strong>Historical Precedents:</strong> Aztec (Smallpox), Qing (Opium), Belarus/Poland (Weaponized Migration).</p>
+</li>
+<li>
+<p><strong>Mechanism:</strong> Weaponized migration to overwhelm borders and social services. Biological debilitation (narcotics/pandemics) to degrade human capital. Attacks on critical infrastructure (Water/Power) to induce survival panic.</p>
+</li>
+<li>
+<p><strong>Goal:</strong> To overwhelm the state's immune system, creating a sensation of invasion and helplessness.</p>
+</li>
+</ul>
+<h2>Part III: The American Convergence (2024–2026)</h2>
+<p>This section applies the abstracted vectors to the United States, utilizing specific data points from the 2024–2026 period. The analysis reveals that the US is currently experiencing a &quot;Synchronous Failure&quot; event, where all four vectors are being activated simultaneously by a coalition of foreign adversaries (CRINK: China, Russia, Iran, North Korea) and internal systemic decay.</p>
+<h3>3.1 Vector A: The New Opium War and Chemical Asymmetry</h3>
+<p>Historical Parallel: The Qing Dynasty (1839)</p>
+<p>Modern Manifestation: The Fentanyl Crisis and Asymmetric Chemical Warfare.</p>
+<p>Just as the British Empire reversed its trade deficit with China using opium, the People’s Republic of China (PRC) is currently leveraging the fentanyl crisis to conduct &quot;unrestricted warfare&quot; against the US population and economy.<sup>45</sup></p>
+<p>The Mechanism:</p>
+<p>China subsidizes the production of fentanyl precursors and exports them to Mexican Transnational Criminal Organizations (TCOs), who manufacture and traffic the opioid into the US.46 This is not merely a criminal enterprise but a strategic operation to &quot;win without fighting&quot; by degrading the adversary's human capital. The DOJ has indicted Chinese companies in Florida for distributing these precursors, revealing a direct presence within US borders.46</p>
+<p><strong>The Impact:</strong></p>
+<ul>
+<li>
+<p><strong>Human Cost:</strong> Over 74,000 deaths in 2023 alone from synthetic opioids.<sup>46</sup> This mass casualty event targets the working-age population, replicating the &quot;societal liquefaction&quot; of the Qing opium addicts.</p>
+</li>
+<li>
+<p><strong>Economic Drain:</strong> The epidemic cost the US economy an estimated <strong>$2.7 trillion</strong> in 2023.<sup>46</sup> This is a massive extraction of wealth, comparable to the silver drain of the 19th century.</p>
+</li>
+<li>
+<p><strong>Strategic Effect:</strong> It forces the US to expend vast resources on law enforcement and healthcare, diverting attention from geopolitical competition.</p>
+</li>
+</ul>
+<h3>3.2 Vector B: The Sovereign Debt Spiral and De-Dollarization</h3>
+<p>Historical Parallel: The Weimar Republic &amp; The Late Roman Empire</p>
+<p>Modern Manifestation: Debt Service Exceeding Defense and BRICS De-Dollarization.</p>
+<p>The US financial system is entering a phase of critical instability, mirroring the debt dynamics of Weimar Germany.</p>
+<p>The Interest Crossing Point:</p>
+<p>In FY 2024, the US spent $882 billion on net interest payments, surpassing national defense spending ($874 billion) for the first time.48 By FY 2025, interest payments reached $970 billion, effectively crowding out discretionary spending.50 Projections for FY 2026 suggest interest payments will exceed $1 trillion, consuming 23% of all federal revenue.51</p>
+<p>De-Dollarization (The Anti-Hegemony):</p>
+<p>BRICS nations are actively reducing their holdings of US Treasuries. China’s holdings have dropped from a peak of $1.3 trillion to roughly $759 billion.53 Central banks added 1,045 metric tons of gold in 2024, signaling a loss of faith in the dollar.54 This creates a vulnerability: if China were to dump its remaining Treasuries during a crisis, it could spike US interest rates, triggering a sovereign default or hyperinflationary panic.55 This is the &quot;Financial Nuke.&quot;</p>
+<h3>3.3 Vector C: Infrastructure Decapitation and Cyber Pre-Positioning</h3>
+<p>Historical Parallel: Late Bronze Age Supply Chain Collapse</p>
+<p>Modern Manifestation: Volt Typhoon, Transformer Shortages, and Water Sector Vulnerabilities.</p>
+<p>The US critical infrastructure is brittle, reliant on &quot;Just-in-Time&quot; components from adversaries, and heavily infiltrated by pre-positioned cyber assets.</p>
+<p>Pre-Positioning (Volt Typhoon):</p>
+<p>The Chinese state-sponsored group &quot;Volt Typhoon&quot; has compromised US critical infrastructure (water, energy, transport) not for espionage, but for disruption. They are &quot;living off the land&quot; (using built-in system tools) to evade detection, maintaining access for up to five years in some networks.56</p>
+<p>The Water Sector Vulnerability:</p>
+<p>The EPA and CISA have warned of imminent threats to water systems. Iranian hacktivists (CyberAv3ngers) have targeted Israeli-made Unitronics PLCs in US water facilities, while the Russian &quot;Cyber Army of Russia Reborn&quot; (CARR) has manipulated controls to cause tank overflows in Texas.59</p>
+<p>The Hardware Choke Point:</p>
+<p>The US faces a critical shortage of Large Power Transformers (LPTs), with lead times extending to 2-4 years and dependency on imports reaching 80% by 2025.63 A coordinated physical or cyber attack destroying a dozen LPTs could leave parts of the US without power for years, replicating the Bronze Age collapse of the copper/tin trade.</p>
+<h3>3.4 Vector D: The Cognitive Battlefield and Secessionist Amplification</h3>
+<p>Historical Parallel: Soviet Active Measures / Cold War Iran / Yugoslavia</p>
+<p>Modern Manifestation: Algorithmic Cognitive Warfare, &quot;Spamouflage,&quot; and Secessionist Narratives.</p>
+<p>Adversaries are utilizing advanced AI and social media algorithms to fracture the US social fabric, employing &quot;Delusionism&quot; to create &quot;Strategic Exhaustion.&quot;</p>
+<p>Algorithmic Cognitive Warfare:</p>
+<p>China has evolved from simple propaganda to &quot;algorithmic cognitive warfare,&quot; using data harvested from platforms like TikTok to target individuals with tailored psychological triggers.65 Chinese &quot;Spamouflage&quot; networks mimic US voters (e.g., &quot;MAGAflage&quot;) to stoke division on reproductive rights, homelessness, and race.67</p>
+<p>Amplifying Secession:</p>
+<p>Russian &quot;Active Measures&quot; have pivoted to promoting US civil war and secession, mirroring their strategy in Ukraine and Georgia. Bot farms (e.g., &quot;Heart of Texas&quot; and &quot;California Rep&quot;) aggressively push narratives of &quot;Texit&quot; and &quot;Calexit.&quot; The &quot;Heart of Texas&quot; Facebook page, run by the Russian Internet Research Agency, amassed more followers than the official Texas Democrat and Republican pages combined, organizing real-world protests.69</p>
+<p>Foreign Funding of Discord:</p>
+<p>Foreign entities are funneling billions into US nonprofits to radicalize policy. The &quot;Berger Action Fund&quot; and others have poured money into groups like the &quot;Sixteen Thirty Fund&quot; and &quot;Community Change,&quot; which organize protests and push extreme environmental or social agendas.72 This &quot;Dark Money&quot; weaponizes the US non-profit sector against its own stability.</p>
+<h3>3.5 Vector E: Elite Overproduction and Institutional Decay</h3>
+<p>Historical Parallel: Late Roman Republic / French Revolution</p>
+<p>Modern Manifestation: Turchin’s &quot;Counter-Elites&quot; and The Crisis of Legitimacy.</p>
+<p>Internal structural dynamics are creating the fertile soil for foreign destabilization to take root.</p>
+<p>Elite Overproduction:</p>
+<p>As defined by Peter Turchin, the US is producing far more credentialed elites (law degrees, advanced degrees) than there are positions of power. This creates a class of &quot;Counter-Elites&quot;—frustrated, ambitious, and influential individuals who turn against the system to gain power.12 The number of candidates for House seats increased by 54% from 2000 to 2010, and the cost of winning has skyrocketed, indicating intense intra-elite competition.75</p>
+<p>Institutional Collapse:</p>
+<p>Trust in the federal government has collapsed to roughly 33% by 2025.76 The military, once the most trusted institution, has seen confidence drop to 49%, with deep partisan divides (Republicans 67%, Democrats 33%).77 This loss of legitimacy means the state lacks the &quot;Phase Space Cohesion&quot; to withstand external shocks. The &quot;MEGOBARI Act&quot; and other legislative attempts to counter foreign influence in Georgia show an awareness of these tactics abroad, but the domestic US response remains fragmented.78</p>
+<h2>Part IV: The Simulation of Synchronous Failure</h2>
+<p>We now apply the &quot;historical abstract&quot; to the present. The &quot;Minimisation Plan&quot; does not rely on a single strike (like a nuclear launch) but on the <strong>simultaneous actuation of all vectors</strong> to induce a system-wide resonant collapse.</p>
+<h3>4.1 Phase I: The Cognitive Prep-Fire (Delusionism)</h3>
+<p>Action: Deepfake AI content (Russian/Chinese origin) floods social media depicting election fraud, localized martial law, or a banking collapse.79</p>
+<p>Mechanism: &quot;Spamouflage&quot; and &quot;Doppelganger&quot; networks amplify these narratives to both far-left and far-right bubbles simultaneously. Russian &quot;cybersquatted&quot; domains (e.g., washingtonpost.pm) publish fake articles verifying the chaos.81</p>
+<p>Result: Strategic Exhaustion. The public cannot discern truth; trust in federal announcements hits zero. The &quot;Psochic Hegemony&quot; fractures into competing, irreconcilable narratives.</p>
+<h3>4.2 Phase II: The Infrastructure Kill Switch (Logistical Severance)</h3>
+<p>Action: Volt Typhoon actors execute their pre-positioned &quot;logic bombs&quot; in the US power and water sectors.57</p>
+<p>Mechanism: Targeted disabling of Large Power Transformers (LPTs) in key political swing states. Cyberattacks on water treatment plants (manipulating chemical levels) in major urban centers.62</p>
+<p>Result: Regional blackouts and water crises. Because of the transformer shortage (2-4 year lead time) and dependence on foreign imports 64, power cannot be quickly restored. The &quot;Just-in-Time&quot; food supply chain breaks within 72 hours.</p>
+<h3>4.3 Phase III: The Financial Asphyxiation (Economic Warfare)</h3>
+<p>Action: Coinciding with the blackout, China dumps $500 billion in US Treasuries.</p>
+<p>Mechanism: This spikes interest rates. The US government, already paying nearly $1 trillion in interest, faces a liquidity crisis. It must print trillions to buy its own debt, triggering an immediate hyperinflationary panic similar to Weimar 1923.55</p>
+<p>Result: The dollar loses value rapidly. Import costs (for spare parts, medicine, oil) skyrocket. The &quot;Currency Event&quot; destroys the savings of the middle class, radicalizing them instantly.</p>
+<h3>4.4 Phase IV: The Counter-Elite Mobilization (Civil Conflict)</h3>
+<p>Action: Amidst blackouts and inflation, disaffected Counter-Elites (local politicians, radicalized influencers) declare the federal government illegitimate.</p>
+<p>Mechanism: Leveraging the &quot;Secessionist Narratives&quot; planted by Russian active measures (Texit/Calexit), governors or local leaders mobilize National Guard units to &quot;secure&quot; their borders and resources, defying federal orders.71</p>
+<p>Result: The monopoly on violence fractures. The US enters a state of &quot;Feral City&quot; conflict and balkanization.85</p>
+<h3>4.5 Phase V: The Biological/Border Overwhelm (Total Saturation)</h3>
+<p>Action: Cartels, coordinated with foreign intelligence, push massive waves of migrants and fentanyl across the border.</p>
+<p>Mechanism: &quot;Weaponized Migration&quot; overwhelms border patrol.47 Fentanyl distribution spikes, incapacitating military-aged males.</p>
+<p>Result: The federal government is forced to deploy the military domestically, further degrading readiness and validating the &quot;tyranny&quot; narratives of the separatists.</p>
+<h3>4.6 The Aftermath: The Psochic Collapse</h3>
+<p>In this scenario, the US does not &quot;fall&quot; to an invading army. It collapses because its <strong>Phase Space Cohesion</strong>—the unifying gravity of the American Idea—is negated by the <strong>Moral Strain</strong> of internal division and the <strong>Kinetic Stress</strong> of infrastructure failure. The state dissolves into smaller, lower-energy configurations (balkanized regions), effectively ending the US as a global superpower.</p>
+<h2>Part V: Conclusion</h2>
+<p>The analysis of historical collapse vectors reveals a terrifying coherence when applied to the modern United States. The mechanisms that felled Rome (elite fracture), the Qing Dynasty (chemical warfare), Weimar Germany (inflation), and the Bronze Age civilizations (supply chain fragility) are not merely present in the US—they are being actively accelerated by foreign adversaries.</p>
+<p>The United States is currently in the advanced stages of a &quot;Gray Zone&quot; war where the battlespace is ubiquitous. The adversary's goal is not military conquest but <strong>Systemic Disintegration</strong>. By synchronizing economic pressure, infrastructure sabotage, and cognitive warfare, foreign powers aim to trigger a self-sustaining collapse loop that the US political system, paralyzed by elite overproduction and polarization, is structurally incapable of arresting.</p>
+<p>The collapse, if it comes, will not look like an invasion. It will look like a seizure—a simultaneous failure of the body (grid/economy) and the mind (consensus/trust), induced by a thousand foreign cuts.</p>
+<p><strong>End of Report</strong></p>
+<h4>Works cited</h4>
+<ol>
+<li>
+<p>The Minimisation Plan: An Investigative Primer</p>
+</li>
+<li>
+<p>Vector_Field_Theory__The_Theory_of_Everything (33).pdf</p>
+</li>
+<li>
+<p>THE LATE BRONZE AGE COLLAPSE. How Environmental Factors Felled… | by Adam Robertson | Medium, accessed January 11, 2026, <a href="https://medium.com/@adamjohnrobertson/the-late-bronze-age-collapse-4105385af77b">https://medium.com/@adamjohnrobertson/the-late-bronze-age-collapse-4105385af77b</a></p>
+</li>
+<li>
+<p>What is the most widely accepted explanation for the Late Bronze Age collapse? : r/AskHistorians - Reddit, accessed January 11, 2026, <a href="https://www.reddit.com/r/AskHistorians/comments/3ornqs/what_is_the_most_widely_accepted_explanation_for/">https://www.reddit.com/r/AskHistorians/comments/3ornqs/what_is_the_most_widely_accepted_explanation_for/</a></p>
+</li>
+<li>
+<p>When Civilizations Collapse (Part One): Lessons from the Bronze Age Decline, accessed January 11, 2026, <a href="https://thinkingwest.com/2022/02/20/lessons-from-the-bronze-age-decline/">https://thinkingwest.com/2022/02/20/lessons-from-the-bronze-age-decline/</a></p>
+</li>
+<li>
+<p>The Bronze Age Energy Crisis - Quillette, accessed January 11, 2026, <a href="https://quillette.com/2025/08/26/the-bronze-age-energy-crisis-logistics-collapse/">https://quillette.com/2025/08/26/the-bronze-age-energy-crisis-logistics-collapse/</a></p>
+</li>
+<li>
+<p>Bronze Age Collapse - World History Encyclopedia, accessed January 11, 2026, <a href="https://www.worldhistory.org/Bronze_Age_Collapse/">https://www.worldhistory.org/Bronze_Age_Collapse/</a></p>
+</li>
+<li>
+<p>How Disease Affected the End of the Bronze Age - PMC - PubMed Central, accessed January 11, 2026, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7123324/">https://pmc.ncbi.nlm.nih.gov/articles/PMC7123324/</a></p>
+</li>
+<li>
+<p>Late Bronze Age collapse - Wikipedia, accessed January 11, 2026, <a href="https://en.wikipedia.org/wiki/Late_Bronze_Age_collapse">https://en.wikipedia.org/wiki/Late_Bronze_Age_collapse</a></p>
+</li>
+<li>
+<p>Echoes of Collapse - Parallels Between the Bronze Age and Modern Civilizations - Reddit, accessed January 11, 2026, <a href="https://www.reddit.com/r/collapse/comments/1eixv64/echoes_of_collapse_parallels_between_the_bronze/">https://www.reddit.com/r/collapse/comments/1eixv64/echoes_of_collapse_parallels_between_the_bronze/</a></p>
+</li>
+<li>
+<p>6 Stunning Similarities Between Ancient Rome and the United States | TheCollector, accessed January 11, 2026, <a href="https://www.thecollector.com/ancient-rome-united-states-similarities/">https://www.thecollector.com/ancient-rome-united-states-similarities/</a></p>
+</li>
+<li>
+<p>Peter Turchin on End Times: Counter-Elites and the Path of Political Disintegration, accessed January 11, 2026, <a href="https://fairnessfoundation.com/posts/end-times">https://fairnessfoundation.com/posts/end-times</a></p>
+</li>
+<li>
+<p>End Times: Elites, Counter-Elites and the Path of Political Disintegration by Peter Turchin | Dublin City Council, accessed January 11, 2026, <a href="https://www.dublincity.ie/library/blog/end-times-elites-counter-elites-and-path-political-disintegration-peter-turchin">https://www.dublincity.ie/library/blog/end-times-elites-counter-elites-and-path-political-disintegration-peter-turchin</a></p>
+</li>
+<li>
+<p>The Parallels of the fall of the Roman Republic and US recent history : r/USHistory - Reddit, accessed January 11, 2026, <a href="https://www.reddit.com/r/USHistory/comments/1itd9lu/the_parallels_of_the_fall_of_the_roman_republic/">https://www.reddit.com/r/USHistory/comments/1itd9lu/the_parallels_of_the_fall_of_the_roman_republic/</a></p>
+</li>
+<li>
+<p>The history of biological warfare - PMC - NIH, accessed January 11, 2026, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1326439/">https://pmc.ncbi.nlm.nih.gov/articles/PMC1326439/</a></p>
+</li>
+<li>
+<p>Top 15 Times Power Structures Collapsed in Chaos - History Collection, accessed January 11, 2026, <a href="https://historycollection.com/top-15-times-power-structures-collapsed-in-chaos/">https://historycollection.com/top-15-times-power-structures-collapsed-in-chaos/</a></p>
+</li>
+<li>
+<p>The Tragic Death of China's Gardens; A Triumphant Invasion of the Poppy, accessed January 11, 2026, <a href="https://clas.ucdenver.edu/nhdc/sites/default/files/attached-files/entry_447.pdf">https://clas.ucdenver.edu/nhdc/sites/default/files/attached-files/entry_447.pdf</a></p>
+</li>
+<li>
+<p>The Mechanics of Opium Wars - The Australian Museum, accessed January 11, 2026, <a href="https://australian.museum/learn/cultures/international-collection/chinese/the-mechanics-of-opium-wars/">https://australian.museum/learn/cultures/international-collection/chinese/the-mechanics-of-opium-wars/</a></p>
+</li>
+<li>
+<p>The Opium Wars of 1839–1860 (Chapter 10) - East Asia in the World, accessed January 11, 2026, <a href="https://www.cambridge.org/core/books/east-asia-in-the-world/opium-wars-of-18391860/AD17DC6F9A101C669032E9913B24ADCA">https://www.cambridge.org/core/books/east-asia-in-the-world/opium-wars-of-18391860/AD17DC6F9A101C669032E9913B24ADCA</a></p>
+</li>
+<li>
+<p>The Third Opium War? - Understanding China Through History - CIRSD, accessed January 11, 2026, <a href="https://www.cirsd.org/en/horizons/horizons-winter-2019-issue-no-13/the-third-opium-war">https://www.cirsd.org/en/horizons/horizons-winter-2019-issue-no-13/the-third-opium-war</a></p>
+</li>
+<li>
+<p>The Opium Wars in China | Asia Pacific Curriculum, accessed January 11, 2026, <a href="https://asiapacificcurriculum.ca/learning-module/opium-wars-china">https://asiapacificcurriculum.ca/learning-module/opium-wars-china</a></p>
+</li>
+<li>
+<p>The Opening to China Part I: the First Opium War, the United States, and the Treaty of Wangxia, 1839–1844, accessed January 11, 2026, <a href="https://history.state.gov/milestones/1830-1860/china-1">https://history.state.gov/milestones/1830-1860/china-1</a></p>
+</li>
+<li>
+<p>The Fall of Qing Dynasty | History &amp; Rebellion - Lesson - Study.com, accessed January 11, 2026, <a href="https://study.com/academy/lesson/the-fall-of-chinas-qing-dynasty.html">https://study.com/academy/lesson/the-fall-of-chinas-qing-dynasty.html</a></p>
+</li>
+<li>
+<p>Hyperinflation in the Weimar Republic - ResearchOnline@JCU, accessed January 11, 2026, <a href="https://researchonline.jcu.edu.au/21599/3/21599.pdf">https://researchonline.jcu.edu.au/21599/3/21599.pdf</a></p>
+</li>
+<li>
+<p>Hyperinflation in the Weimar Republic - Wikipedia, accessed January 11, 2026, <a href="https://en.wikipedia.org/wiki/Hyperinflation_in_the_Weimar_Republic">https://en.wikipedia.org/wiki/Hyperinflation_in_the_Weimar_Republic</a></p>
+</li>
+<li>
+<p>Enduring lessons from the German hyperinflation 1923-2023, accessed January 11, 2026, <a href="https://safe-frankfurt.de/news-latest/safe-finance-blog/details/enduring-lessons-from-the-german-hyperinflation-1923-2023.html">https://safe-frankfurt.de/news-latest/safe-finance-blog/details/enduring-lessons-from-the-german-hyperinflation-1923-2023.html</a></p>
+</li>
+<li>
+<p>Hyperinflation and the invasion of the Ruhr - The Holocaust Explained, accessed January 11, 2026, <a href="https://www.theholocaustexplained.org/the-nazi-rise-to-power/the-weimar-republic/invasion-of-the-ruhr/">https://www.theholocaustexplained.org/the-nazi-rise-to-power/the-weimar-republic/invasion-of-the-ruhr/</a></p>
+</li>
+<li>
+<p>Weimar Republic - Nazi Rise, Hyperinflation, Collapse | Britannica, accessed January 11, 2026, <a href="https://www.britannica.com/place/Weimar-Republic/The-end-of-the-Weimar-Republic">https://www.britannica.com/place/Weimar-Republic/The-end-of-the-Weimar-Republic</a></p>
+</li>
+<li>
+<p>Germany Drew the Wrong Lessons From Its 1923 Hyperinflation, accessed January 11, 2026, <a href="https://studentreview.hks.harvard.edu/germany-drew-the-wrong-lessons-from-its-1923-hyperinflation/">https://studentreview.hks.harvard.edu/germany-drew-the-wrong-lessons-from-its-1923-hyperinflation/</a></p>
+</li>
+<li>
+<p>The dark legacy of foreign interventions: Lessons from history ..., accessed January 11, 2026, <a href="https://insightuk.org/the-dark-legacy-of-foreign-interventions-lessons-from-history/">https://insightuk.org/the-dark-legacy-of-foreign-interventions-lessons-from-history/</a></p>
+</li>
+<li>
+<p>COVERT ACTION IN CHILE 1963-1973 - Senate Select Committee on Intelligence |, accessed January 11, 2026, <a href="https://www.intelligence.senate.gov/wp-content/uploads/2024/08/sites-default-files-94chile.pdf">https://www.intelligence.senate.gov/wp-content/uploads/2024/08/sites-default-files-94chile.pdf</a></p>
+</li>
+<li>
+<p>Chile 1973, September 11 (Chapter 6) - Coups d'État in Cold War Latin America, 1964–1982, accessed January 11, 2026, <a href="https://www.cambridge.org/core/books/coups-detat-in-cold-war-latin-america-19641982/chile-1973-september-11/02FA301853B045E1674EAD0ADA159CD0">https://www.cambridge.org/core/books/coups-detat-in-cold-war-latin-america-19641982/chile-1973-september-11/02FA301853B045E1674EAD0ADA159CD0</a></p>
+</li>
+<li>
+<p>1973 Chilean coup d'état - Wikipedia, accessed January 11, 2026, <a href="https://en.wikipedia.org/wiki/1973_Chilean_coup_d%27%C3%A9tat">https://en.wikipedia.org/wiki/1973_Chilean_coup_d%27%C3%A9tat</a></p>
+</li>
+<li>
+<p>Covert Action in Chile 1963-1973 - Transnational Institute (TNI), accessed January 11, 2026, <a href="https://www.tni.org/en/article/covert-action-in-chile-1963-1973">https://www.tni.org/en/article/covert-action-in-chile-1963-1973</a></p>
+</li>
+<li>
+<p>Aug. 19, 1953: U.S. and Britain Topple Democratically Elected Government of Iran, accessed January 11, 2026, <a href="https://www.zinnedproject.org/news/tdih/iran-coup/">https://www.zinnedproject.org/news/tdih/iran-coup/</a></p>
+</li>
+<li>
+<p>1953 Iranian coup d'état - Wikipedia, accessed January 11, 2026, <a href="https://en.wikipedia.org/wiki/1953_Iranian_coup_d%27%C3%A9tat">https://en.wikipedia.org/wiki/1953_Iranian_coup_d%27%C3%A9tat</a></p>
+</li>
+<li>
+<p>The Collapse of the Soviet Union - 1989-1992 - Milestones - History State Gov, accessed January 11, 2026, <a href="https://history.state.gov/milestones/1989-1992/collapse-soviet-union">https://history.state.gov/milestones/1989-1992/collapse-soviet-union</a></p>
+</li>
+<li>
+<p>Why Did the Soviet Union Collapse? - Britannica, accessed January 11, 2026, <a href="https://www.britannica.com/story/why-did-the-soviet-union-collapse">https://www.britannica.com/story/why-did-the-soviet-union-collapse</a></p>
+</li>
+<li>
+<p>Lessons from the Cold War - Foreign Policy Research Institute, accessed January 11, 2026, <a href="https://www.fpri.org/article/2014/07/lessons-from-the-cold-war/">https://www.fpri.org/article/2014/07/lessons-from-the-cold-war/</a></p>
+</li>
+<li>
+<p>Consequences of the Collapse of the Soviet Union - Norwich University - Online, accessed January 11, 2026, <a href="https://online.norwich.edu/online/about/resource-library/consequences-collapse-soviet-union">https://online.norwich.edu/online/about/resource-library/consequences-collapse-soviet-union</a></p>
+</li>
+<li>
+<p>Ideological Subversion and the Strategic Logic of Influence | GEOpolitics, accessed January 11, 2026, <a href="https://politicsgeo.com/wp-content/uploads/wpallimport/files/media/geopolitics/articles/July2025/Ideological%20Subversion%20and%20the%20Strategic%20Logic%20of%20Influence%20-%20Shota%20Gvineria.pdf">https://politicsgeo.com/wp-content/uploads/wpallimport/files/media/geopolitics/articles/July2025/Ideological%20Subversion%20and%20the%20Strategic%20Logic%20of%20Influence%20-%20Shota%20Gvineria.pdf</a></p>
+</li>
+<li>
+<p>The Conflicts | International Criminal Tribunal for the former Yugoslavia, accessed January 11, 2026, <a href="https://www.icty.org/en/about/what-former-yugoslavia/conflicts">https://www.icty.org/en/about/what-former-yugoslavia/conflicts</a></p>
+</li>
+<li>
+<p>Breakup of Yugoslavia - Wikipedia, accessed January 11, 2026, <a href="https://en.wikipedia.org/wiki/Breakup_of_Yugoslavia">https://en.wikipedia.org/wiki/Breakup_of_Yugoslavia</a></p>
+</li>
+<li>
+<p>What were the main US involvements in the dissolution of Yugo? : r/Yugoslavia - Reddit, accessed January 11, 2026, <a href="https://www.reddit.com/r/Yugoslavia/comments/1foacev/what_were_the_main_us_involvements_in_the/">https://www.reddit.com/r/Yugoslavia/comments/1foacev/what_were_the_main_us_involvements_in_the/</a></p>
+</li>
+<li>
+<p>The Domestic Fentanyl Crisis in Strategic Context: - Modern War Institute -, accessed January 11, 2026, <a href="https://mwi.westpoint.edu/wp-content/uploads/2025/04/Domestic-Fentanyl-Crisis-Strategic-Context_Responding-China-Drug-Warfare.pdf">https://mwi.westpoint.edu/wp-content/uploads/2025/04/Domestic-Fentanyl-Crisis-Strategic-Context_Responding-China-Drug-Warfare.pdf</a></p>
+</li>
+<li>
+<p>Today's Opium Wars: The Unrestricted Warfare Playbook in the U.S. Illicit Drug Market, accessed January 11, 2026, <a href="https://irregularwarfarecenter.org/publications/insights/todays-opium-wars-the-unrestricted-warfare-playbook-in-the-u-s-illicit-drug-market/">https://irregularwarfarecenter.org/publications/insights/todays-opium-wars-the-unrestricted-warfare-playbook-in-the-u-s-illicit-drug-market/</a></p>
+</li>
+<li>
+<p>How America's Foreign Enemies Use The Border Crisis As A Weapon Of War - Texas Public Policy Foundation, accessed January 11, 2026, <a href="https://www.texaspolicy.com/how-americas-foreign-enemies-use-the-border-crisis-as-a-weapon-of-war/">https://www.texaspolicy.com/how-americas-foreign-enemies-use-the-border-crisis-as-a-weapon-of-war/</a></p>
+</li>
+<li>
+<p>Debt Surpasses Defense - State Treasury of Mississippi - | MS.GOV, accessed January 11, 2026, <a href="https://treasury.ms.gov/2025/04/25/debt-surpasses-defense/">https://treasury.ms.gov/2025/04/25/debt-surpasses-defense/</a></p>
+</li>
+<li>
+<p>Why the National Debt Matters for National Security - Bipartisan Policy Center, accessed January 11, 2026, <a href="https://bipartisanpolicy.org/explainer/why-the-national-debt-matters-for-national-security/">https://bipartisanpolicy.org/explainer/why-the-national-debt-matters-for-national-security/</a></p>
+</li>
+<li>
+<p>Sizing Up Interest Payments on the National Debt - AAF - The American Action Forum, accessed January 11, 2026, <a href="https://www.americanactionforum.org/insight/sizing-up-interest-payments-on-the-national-debt/">https://www.americanactionforum.org/insight/sizing-up-interest-payments-on-the-national-debt/</a></p>
+</li>
+<li>
+<p>Climbing US government debt casts a fiscal shadow - Deloitte, accessed January 11, 2026, <a href="https://www.deloitte.com/us/en/insights/topics/economy/spotlight/us-national-debt-fiscal-effects.html">https://www.deloitte.com/us/en/insights/topics/economy/spotlight/us-national-debt-fiscal-effects.html</a></p>
+</li>
+<li>
+<p>What Is the National Debt Costing Us? - Peterson Foundation, accessed January 11, 2026, <a href="https://www.pgpf.org/article/what-is-the-national-debt-costing-us/">https://www.pgpf.org/article/what-is-the-national-debt-costing-us/</a></p>
+</li>
+<li>
+<p>Why China Buys U.S. Debt With Treasury Bonds - Investopedia, accessed January 11, 2026, <a href="https://www.investopedia.com/articles/investing/040115/reasons-why-china-buys-us-treasury-bonds.asp">https://www.investopedia.com/articles/investing/040115/reasons-why-china-buys-us-treasury-bonds.asp</a></p>
+</li>
+<li>
+<p>BRICS 2025: Expansion, De-Dollarization, and the Shift Toward a Multipolar World, accessed January 11, 2026, <a href="https://thedailyeconomy.org/article/brics-2025-expansion-de-dollarization-and-the-shift-toward-a-multipolar-world/">https://thedailyeconomy.org/article/brics-2025-expansion-de-dollarization-and-the-shift-toward-a-multipolar-world/</a></p>
+</li>
+<li>
+<p>China's trade war weapons: Rare earth ban and US debt dump could cripple American economy and defense - Fox Business, accessed January 11, 2026, <a href="https://www.foxbusiness.com/politics/chinas-trade-war-weapons-rare-earth-ban-us-debt-dump-could-cripple-american-economy-defense">https://www.foxbusiness.com/politics/chinas-trade-war-weapons-rare-earth-ban-us-debt-dump-could-cripple-american-economy-defense</a></p>
+</li>
+<li>
+<p>PRC State-Sponsored Cyber Activity: Actions for Critical Infrastructure Leaders - CISA, accessed January 11, 2026, <a href="https://www.cisa.gov/sites/default/files/2024-03/Fact-Sheet-PRC-State-Sponsored-Cyber-Activity-Actions-for-Critical-Infrastructure-Leaders-508c_0.pdf">https://www.cisa.gov/sites/default/files/2024-03/Fact-Sheet-PRC-State-Sponsored-Cyber-Activity-Actions-for-Critical-Infrastructure-Leaders-508c_0.pdf</a></p>
+</li>
+<li>
+<p>PRC State-Sponsored Actors Compromise and Maintain Persistent Access to U.S. Critical Infrastructure | CISA, accessed January 11, 2026, <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a">https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a</a></p>
+</li>
+<li>
+<p>Are attackers already embedded in U.S. critical infrastructure networks? - IBM, accessed January 11, 2026, <a href="https://www.ibm.com/think/insights/are-attackers-already-embedded-in-us-critical-infrastructure-networks">https://www.ibm.com/think/insights/are-attackers-already-embedded-in-us-critical-infrastructure-networks</a></p>
+</li>
+<li>
+<p>Recent Cyber Attacks on US Infrastructure Underscore Vulnerability of Critical US Systems, November 2023–April 2024 - DNI.gov, accessed January 11, 2026, <a href="https://www.dni.gov/files/CTIIC/documents/products/Recent_Cyber_Attacks_on_US_Infrastructure_Underscore_Vulnerability_of_Critical_US_Systems-June2024.pdf">https://www.dni.gov/files/CTIIC/documents/products/Recent_Cyber_Attacks_on_US_Infrastructure_Underscore_Vulnerability_of_Critical_US_Systems-June2024.pdf</a></p>
+</li>
+<li>
+<p>IRGC-Affiliated Cyber Actors Exploit PLCs in Multiple Sectors, Including US Water and Wastewater Systems Facilities | CISA, accessed January 11, 2026, <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a">https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a</a></p>
+</li>
+<li>
+<p>Opportunistic Pro-Russia Hacktivists Attack US and Global Critical Infrastructure - CISA, accessed January 11, 2026, <a href="https://www.cisa.gov/news-events/alerts/2025/12/09/opportunistic-pro-russia-hacktivists-attack-us-and-global-critical-infrastructure">https://www.cisa.gov/news-events/alerts/2025/12/09/opportunistic-pro-russia-hacktivists-attack-us-and-global-critical-infrastructure</a></p>
+</li>
+<li>
+<p>Slashing EPA funding may have downstream cybersecurity impacts on an already vulnerable water sector - CLTC Berkeley, accessed January 11, 2026, <a href="https://cltc.berkeley.edu/publication/slashing-epa-funding-may-have-downstream-cybersecurity-impacts-on-an-already-vulnerable-water-sector/">https://cltc.berkeley.edu/publication/slashing-epa-funding-may-have-downstream-cybersecurity-impacts-on-an-already-vulnerable-water-sector/</a></p>
+</li>
+<li>
+<p>Can the US catch up to transformer demand? - Renewable Energy World, accessed January 11, 2026, <a href="https://www.renewableenergyworld.com/power-grid/can-the-us-catch-up-to-transformer-demand/">https://www.renewableenergyworld.com/power-grid/can-the-us-catch-up-to-transformer-demand/</a></p>
+</li>
+<li>
+<p>Power transformers and distribution transformers will face supply deficits of 30% and 10% in 2025 - Wood Mackenzie, accessed January 11, 2026, <a href="https://www.woodmac.com/press-releases/power-transformers-and-distribution-transformers-will-face-supply-deficits-of-30-and-10-in-2025/">https://www.woodmac.com/press-releases/power-transformers-and-distribution-transformers-will-face-supply-deficits-of-30-and-10-in-2025/</a></p>
+</li>
+<li>
+<p>Decoding-Chinas-AI-Powered-'Algorithmic-Cognitive-Warfare-Final.pdf, accessed January 11, 2026, <a href="https://www.scsp.ai/wp-content/uploads/2024/11/Decoding-Chinas-AI-Powered-%E2%80%98Algorithmic-Cognitive-Warfare-Final.pdf">https://www.scsp.ai/wp-content/uploads/2024/11/Decoding-Chinas-AI-Powered-%E2%80%98Algorithmic-Cognitive-Warfare-Final.pdf</a></p>
+</li>
+<li>
+<ol start="547">
+<li>Challenging Reality: Chinese Cognitive Warfare and the Fight to Hack Your Brain, accessed January 11, 2026, <a href="https://madsciblog.tradoc.army.mil/547-challenging-reality-chinese-cognitive-warfare-and-the-fight-to-hack-your-brain/">https://madsciblog.tradoc.army.mil/547-challenging-reality-chinese-cognitive-warfare-and-the-fight-to-hack-your-brain/</a></li>
+</ol>
+</li>
+<li>
+<p>Chinese interference in the 2024 United States elections - Wikipedia, accessed January 11, 2026, <a href="https://en.wikipedia.org/wiki/Chinese_interference_in_the_2024_United_States_elections">https://en.wikipedia.org/wiki/Chinese_interference_in_the_2024_United_States_elections</a></p>
+</li>
+<li>
+<p>Investigating China's online efforts to influence the 2024 election - YouTube, accessed January 11, 2026, <a href="https://www.youtube.com/watch?v=dPhcgxMhPk8">https://www.youtube.com/watch?v=dPhcgxMhPk8</a></p>
+</li>
+<li>
+<p>Texas secession key theme in Russian disinformation campaign, report says, accessed January 11, 2026, <a href="https://www.texastribune.org/2018/12/17/texas-secession-russia-disinformation-2016-social-media-new-knowledge/">https://www.texastribune.org/2018/12/17/texas-secession-russia-disinformation-2016-social-media-new-knowledge/</a></p>
+</li>
+<li>
+<p>Russian trolls pushed the California and Texas secession movements - Mashable, accessed January 11, 2026, <a href="https://mashable.com/article/calexit-texit-russia-internet-research-agency">https://mashable.com/article/calexit-texit-russia-internet-research-agency</a></p>
+</li>
+<li>
+<p>Russian propaganda promotes civil war over Texas border dispute, accessed January 11, 2026, <a href="https://www.texasstandard.org/stories/russian-propaganda-texas-border-dispute-secession-civil-war/">https://www.texasstandard.org/stories/russian-propaganda-texas-border-dispute-secession-civil-war/</a></p>
+</li>
+<li>
+<p>THE PROBLEM OF FOREIGN MONEY IN POLITICS - American Promise, accessed January 11, 2026, <a href="https://americanpromise.net/wp-content/uploads/2024/12/Foreign-Money-Report-2024.pdf">https://americanpromise.net/wp-content/uploads/2024/12/Foreign-Money-Report-2024.pdf</a></p>
+</li>
+<li>
+<p>THE PROBLEM OF FOREIGN MONEY IN POLITICS - American Promise, accessed January 11, 2026, <a href="https://americanpromise.net/wp-content/uploads/2025/03/Foriegn-Money-Report-2024-update-3.25.pdf">https://americanpromise.net/wp-content/uploads/2025/03/Foriegn-Money-Report-2024-update-3.25.pdf</a></p>
+</li>
+<li>
+<p>Bombshell report shows foreign charities dumped billions into US political advocacy groups, 'erode' democracy - Fox News, accessed January 11, 2026, <a href="https://www.foxnews.com/politics/bombshell-report-shows-foreign-charities-dumped-billions-us-political-advocacy-groups-erode-democracy">https://www.foxnews.com/politics/bombshell-report-shows-foreign-charities-dumped-billions-us-political-advocacy-groups-erode-democracy</a></p>
+</li>
+<li>
+<p>Modeling Social Pressures Toward Political Instability - eScholarship.org, accessed January 11, 2026, <a href="https://escholarship.org/content/qt6qp8x28p/qt6qp8x28p.pdf">https://escholarship.org/content/qt6qp8x28p/qt6qp8x28p.pdf</a></p>
+</li>
+<li>
+<p>The State of Public Trust in Government 2025, accessed January 11, 2026, <a href="https://ourpublicservice.org/publications/the-state-of-public-trust-in-government-2025/">https://ourpublicservice.org/publications/the-state-of-public-trust-in-government-2025/</a></p>
+</li>
+<li>
+<p>Americans' Confidence in Military Lowest Since 2018 As Support ..., accessed January 11, 2026, <a href="https://www.military.com/daily-news/2025/12/03/americans-confidence-military-lowest-2018-support-grows-nato-ukraine-national-defense-survey.html">https://www.military.com/daily-news/2025/12/03/americans-confidence-military-lowest-2018-support-grows-nato-ukraine-national-defense-survey.html</a></p>
+</li>
+<li>
+<p>Why Losing Local Voices in Foreign Aid–Diplomacy Mergers Threatens National Security, accessed January 11, 2026, <a href="https://www.csis.org/analysis/why-losing-local-voices-foreign-aid-diplomacy-mergers-threatens-national-security">https://www.csis.org/analysis/why-losing-local-voices-foreign-aid-diplomacy-mergers-threatens-national-security</a></p>
+</li>
+<li>
+<p>Justice Department Disrupts Covert Russian Government-Sponsored Foreign Malign Influence Operation Targeting Audiences in the United States and Elsewhere, accessed January 11, 2026, <a href="https://www.justice.gov/archives/opa/pr/justice-department-disrupts-covert-russian-government-sponsored-foreign-malign-influence">https://www.justice.gov/archives/opa/pr/justice-department-disrupts-covert-russian-government-sponsored-foreign-malign-influence</a></p>
+</li>
+<li>
+<p>Information Bedlam: Russian and Chinese Information Operations During the Covid-19 Pandemic - CEPA, accessed January 11, 2026, <a href="https://cepa.org/comprehensive-reports/information-bedlam-russian-and-chinese-information-operations-during-the-covid-19-pandemic/">https://cepa.org/comprehensive-reports/information-bedlam-russian-and-chinese-information-operations-during-the-covid-19-pandemic/</a></p>
+</li>
+<li>
+<p>DOJ vs. Doppelganger: Four Takeaways From the US Government's Action Against Russian Election Interference - German Marshall Fund, accessed January 11, 2026, <a href="https://www.gmfus.org/news/doj-vs-doppelganger-four-takeaways-us-governments-action-against-russian-election-interference">https://www.gmfus.org/news/doj-vs-doppelganger-four-takeaways-us-governments-action-against-russian-election-interference</a></p>
+</li>
+<li>
+<p>Disarming Disinformation - United States Department of State, accessed January 11, 2026, <a href="https://2021-2025.state.gov/disarming-disinformation/">https://2021-2025.state.gov/disarming-disinformation/</a></p>
+</li>
+<li>
+<p>If China Stops Buying our Debt, Will Calamity Follow? | Brookings, accessed January 11, 2026, <a href="https://www.brookings.edu/articles/if-china-stops-buying-our-debt-will-calamity-follow/">https://www.brookings.edu/articles/if-china-stops-buying-our-debt-will-calamity-follow/</a></p>
+</li>
+<li>
+<p>State to State Secession Movements - Mises Institute, accessed January 11, 2026, <a href="https://mises.org/power-market/state-state-secession-movements">https://mises.org/power-market/state-state-secession-movements</a></p>
+</li>
+<li>
+<p>Civil War Comes to the West, Part II: Strategic Realities - Military Strategy Magazine, accessed January 11, 2026, <a href="https://www.militarystrategymagazine.com/article/civil-war-comes-to-the-west-part-ii-strategic-realities/">https://www.militarystrategymagazine.com/article/civil-war-comes-to-the-west-part-ii-strategic-realities/</a></p>
+</li>
+<li>
+<p>CONGRESSIONAL TESTIMONY - Congress.gov, accessed January 11, 2026, <a href="https://www.congress.gov/119/meeting/house/118004/witnesses/HHRG-119-GO33-Wstate-HumireJ-20250311.pdf">https://www.congress.gov/119/meeting/house/118004/witnesses/HHRG-119-GO33-Wstate-HumireJ-20250311.pdf</a></p>
+</li>
+</ol>
+
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <button id="mobile-toc-pill"
+          type="button"
+          class="mobile-toc-pill"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="mobile-toc-sheet">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <line x1="4" y1="6" x2="20" y2="6"></line>
+      <line x1="4" y1="12" x2="15" y2="12"></line>
+      <line x1="4" y1="18" x2="18" y2="18"></line>
+    </svg>
+    <span>Sections</span>
+    <span id="mobile-toc-progress"
+          class="px-1.5 py-0.5 rounded text-[10px]"
+          style="background-color: var(--accent-quote-bg); color: var(--accent-amber);">
+      1/1
+    </span>
+  </button>
+
+  <div id="mobile-toc-backdrop" class="bottom-sheet-backdrop" aria-hidden="true"></div>
+  <div id="mobile-toc-sheet"
+       class="bottom-sheet-panel"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="mobile-toc-title"
+       aria-hidden="true">
+    <div class="flex justify-center pt-2.5 pb-1">
+      <span class="w-10 h-1 rounded-full" style="background-color: var(--border-strong);"></span>
+    </div>
+    <div class="px-5 py-3 flex items-center justify-between border-b"
+         style="border-color: var(--border-hairline);">
+      <div>
+        <h2 id="mobile-toc-title" class="font-mono-meta text-xs uppercase tracking-[0.12em] font-semibold"
+            style="color: var(--accent-amber);">
+          Contents
+        </h2>
+        <p id="mobile-sheet-meta" class="font-mono-meta text-[11px] mt-0.5" style="color: var(--text-muted);">
+          Jump to section
+        </p>
+      </div>
+      <button id="mobile-toc-close" type="button" class="utility-btn" aria-label="Close sections menu">Close ✕</button>
+    </div>
+    <nav id="mobile-toc-list" class="overflow-y-auto px-5 py-3 space-y-1"></nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      var themeLabel = document.getElementById('theme-label');
+
+      function applyThemeUI(theme) {
+        var isLight = theme === 'light';
+        htmlEl.setAttribute('data-theme', theme);
+        themeBtn.setAttribute('aria-pressed', String(isLight));
+        themeIcon.textContent = isLight ? '☾' : '☀';
+        themeLabel.textContent = isLight ? 'Charcoal' : 'Daylight';
+      }
+
+      applyThemeUI(htmlEl.getAttribute('data-theme') || 'dark');
+
+      themeBtn.addEventListener('click', function () {
+        var next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyThemeUI(next);
+        try { localStorage.setItem('wwsutru_broadsheet_theme', next); } catch (e) {}
+      });
+
+      var articleEl = document.getElementById('article-content');
+      var readingTimeEl = document.getElementById('meta-reading-time');
+      var wordCountEl = document.getElementById('meta-word-count');
+      var mobileSheetMeta = document.getElementById('mobile-sheet-meta');
+
+      if (articleEl) {
+        var rawText = (articleEl.innerText || articleEl.textContent || '').trim();
+        var words = rawText ? rawText.split(/\s+/).length : 0;
+        var minutes = Math.max(1, Math.ceil(words / 225));
+        var timeStr = minutes + ' min read';
+        var wordStr = words.toLocaleString() + ' words';
+        if (readingTimeEl) readingTimeEl.textContent = timeStr;
+        if (wordCountEl) wordCountEl.textContent = wordStr;
+        if (mobileSheetMeta) mobileSheetMeta.textContent = timeStr + ' · ' + wordStr;
+      }
+
+      var desktopToc = document.getElementById('desktop-toc');
+      var desktopRail = document.getElementById('desktop-toc-rail');
+      var mobileTocList = document.getElementById('mobile-toc-list');
+      var mobileProgressPill = document.getElementById('mobile-toc-progress');
+      var mobilePillBtn = document.getElementById('mobile-toc-pill');
+      var headings = articleEl ? Array.prototype.slice.call(articleEl.querySelectorAll('h2, h3')) : [];
+      var h2List = headings.filter(function (h) { return h.tagName === 'H2'; });
+
+      function slugify(text, idx) {
+        var base = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        return base || 'section-' + idx;
+      }
+
+      if (headings.length === 0) {
+        if (desktopRail) desktopRail.style.display = 'none';
+        if (mobilePillBtn) mobilePillBtn.style.display = 'none';
+      } else {
+        headings.forEach(function (heading, idx) {
+          if (!heading.id) heading.id = slugify(heading.textContent, idx + 1) + '-' + (idx + 1);
+          var isSub = heading.tagName === 'H3';
+
+          if (desktopToc) {
+            var dLink = document.createElement('a');
+            dLink.href = '#' + heading.id;
+            dLink.textContent = heading.textContent.trim();
+            dLink.className = 'toc-link' + (isSub ? ' is-sub' : '');
+            dLink.setAttribute('data-toc-target', heading.id);
+            desktopToc.appendChild(dLink);
+          }
+
+          if (mobileTocList) {
+            var mLink = document.createElement('a');
+            mLink.href = '#' + heading.id;
+            mLink.textContent = heading.textContent.trim();
+            mLink.className = 'block py-2.5 px-3 rounded text-sm transition-colors ' + (isSub ? 'pl-7 opacity-85' : 'font-semibold');
+            mLink.style.color = 'var(--text-primary)';
+            mLink.setAttribute('data-toc-target', heading.id);
+            mLink.addEventListener('click', function () { closeBottomSheet(); });
+            mobileTocList.appendChild(mLink);
+          }
+        });
+      }
+
+      var progressBar = document.getElementById('reading-progress');
+      var desktopLinks = desktopToc ? Array.prototype.slice.call(desktopToc.querySelectorAll('[data-toc-target]')) : [];
+
+      function updateScrollState() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(2) + '%';
+
+        var activeId = headings.length ? headings[0].id : null;
+        var offset = 120;
+        for (var i = 0; i < headings.length; i++) {
+          if (headings[i].getBoundingClientRect().top <= offset) {
+            activeId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+
+        desktopLinks.forEach(function (link) {
+          var isActive = link.getAttribute('data-toc-target') === activeId;
+          link.classList.toggle('is-active', isActive);
+          if (isActive && desktopRail && desktopRail.scrollHeight > desktopRail.clientHeight) {
+            var linkRect = link.getBoundingClientRect();
+            var railRect = desktopRail.getBoundingClientRect();
+            if (linkRect.top < railRect.top + 32 || linkRect.bottom > railRect.bottom - 32) {
+              link.scrollIntoView({ block: 'nearest' });
+            }
+          }
+        });
+
+        if (mobileProgressPill && h2List.length) {
+          var currentH2 = 1;
+          for (var j = 0; j < h2List.length; j++) {
+            if (h2List[j].getBoundingClientRect().top <= offset + 20) {
+              currentH2 = j + 1;
+            }
+          }
+          mobileProgressPill.textContent = currentH2 + '/' + h2List.length;
+        }
+      }
+
+      var scrollTicking = false;
+      window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(function () {
+            updateScrollState();
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      }, { passive: true });
+      updateScrollState();
+
+      var sheetBackdrop = document.getElementById('mobile-toc-backdrop');
+      var sheetPanel = document.getElementById('mobile-toc-sheet');
+      var sheetCloseBtn = document.getElementById('mobile-toc-close');
+
+      function openBottomSheet() {
+        sheetBackdrop.classList.add('is-open');
+        sheetPanel.classList.add('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'false');
+        sheetPanel.setAttribute('aria-hidden', 'false');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'true');
+        if (sheetCloseBtn) sheetCloseBtn.focus();
+      }
+
+      function closeBottomSheet() {
+        sheetBackdrop.classList.remove('is-open');
+        sheetPanel.classList.remove('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'true');
+        sheetPanel.setAttribute('aria-hidden', 'true');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (mobilePillBtn) mobilePillBtn.addEventListener('click', openBottomSheet);
+      if (sheetCloseBtn) sheetCloseBtn.addEventListener('click', closeBottomSheet);
+      if (sheetBackdrop) sheetBackdrop.addEventListener('click', closeBottomSheet);
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && sheetPanel && sheetPanel.classList.contains('is-open')) {
+          closeBottomSheet();
+          if (mobilePillBtn) mobilePillBtn.focus();
+        }
+      });
+
+      function initTables() {
+        if (!articleEl) return;
+        var rawTables = Array.prototype.slice.call(articleEl.querySelectorAll('table'));
+        rawTables.forEach(function (tbl, idx) {
+          if (tbl.closest('[data-broadsheet-table]')) return;
+          tbl.classList.add('broadsheet-table');
+          var shell = document.createElement('div');
+          shell.className = 'broadsheet-table-shell';
+          shell.setAttribute('data-broadsheet-table', '');
+          shell.innerHTML =
+            '<div class="broadsheet-table-toolbar">' +
+              '<span class="font-mono-meta text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Table ' + (idx + 1) + '</span>' +
+              '<button type="button" class="utility-btn sm:hidden table-mode-toggle" aria-pressed="false">Stack Rows</button>' +
+            '</div>' +
+            '<div class="table-scroll-container"><div class="table-scroll-viewport"></div></div>';
+          tbl.parentNode.insertBefore(shell, tbl);
+          shell.querySelector('.table-scroll-viewport').appendChild(tbl);
+        });
+
+        var shells = Array.prototype.slice.call(document.querySelectorAll('[data-broadsheet-table]'));
+        shells.forEach(function (shell) {
+          var container = shell.querySelector('.table-scroll-container');
+          var viewport = shell.querySelector('.table-scroll-viewport');
+          var table = shell.querySelector('table');
+          var toggleBtn = shell.querySelector('.table-mode-toggle');
+
+          if (table) {
+            var headers = Array.prototype.slice.call(table.querySelectorAll('thead th')).map(function (th) {
+              return th.textContent.trim();
+            });
+            var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+            rows.forEach(function (tr) {
+              Array.prototype.slice.call(tr.children).forEach(function (td, colIdx) {
+                if (headers[colIdx]) td.setAttribute('data-label', headers[colIdx]);
+              });
+            });
+          }
+
+          function syncScrollShadows() {
+            if (!viewport || !container) return;
+            var maxScroll = viewport.scrollWidth - viewport.clientWidth;
+            container.classList.toggle('can-scroll-left', viewport.scrollLeft > 4);
+            container.classList.toggle('can-scroll-right', maxScroll > 4 && viewport.scrollLeft < maxScroll - 4);
+          }
+
+          if (viewport) {
+            viewport.addEventListener('scroll', syncScrollShadows, { passive: true });
+            window.addEventListener('resize', syncScrollShadows, { passive: true });
+            syncScrollShadows();
+          }
+
+          if (toggleBtn) {
+            toggleBtn.addEventListener('click', function () {
+              var stacked = shell.classList.toggle('is-stacked');
+              toggleBtn.setAttribute('aria-pressed', String(stacked));
+              toggleBtn.textContent = stacked ? 'Table View' : 'Stack Rows';
+              syncScrollShadows();
+            });
+          }
+        });
+      }
+
+      initTables();
+
+      function renderAllMath() {
+        if (typeof window.renderMathInElement === 'function') {
+          window.renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        renderAllMath();
+      } else {
+        window.addEventListener('load', renderAllMath);
+      }
+    })();
+  </script>
+</body>
+
+</html>

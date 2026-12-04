@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Epistemic Nihilism and the Inverse Coup: A Strategic Phenomenology of the &#x27;Pedo Jesus&#x27; Narrative and the Weaponization of Democratic Collapse | WWSUTRU</title>
+  <meta name="description" content="Epistemic Nihilism and the Inverse Coup: A Strategic Phenomenology of the &#x27;Pedo Jesus&#x27; Narrative and the Weaponization of Democratic Collapse">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('wwsutru_broadsheet_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root,
+    html[data-theme="dark"] {
+      --bg-paper: #111215;
+      --bg-surface: #181a1f;
+      --bg-elevated: #20232b;
+      --bg-topbar: rgba(17, 18, 21, 0.90);
+      --text-primary: #ede9df;
+      --text-secondary: #b4b8c2;
+      --text-muted: #828794;
+      --border-hairline: rgba(237, 233, 223, 0.13);
+      --border-strong: rgba(237, 233, 223, 0.30);
+      --accent-crimson: #e04f47;
+      --accent-amber: #e2a43b;
+      --accent-quote-bg: rgba(224, 79, 71, 0.08);
+      --table-stripe: rgba(237, 233, 223, 0.03);
+      --shadow-scroll-rgb: 17, 18, 21;
+      --sheet-backdrop: rgba(8, 9, 12, 0.72);
+      --pill-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    html[data-theme="light"] {
+      --bg-paper: #f4f1ea;
+      --bg-surface: #eae5da;
+      --bg-elevated: #fbf9f4;
+      --bg-topbar: rgba(244, 241, 234, 0.92);
+      --text-primary: #17181b;
+      --text-secondary: #40444e;
+      --text-muted: #646975;
+      --border-hairline: rgba(23, 24, 27, 0.14);
+      --border-strong: rgba(23, 24, 27, 0.34);
+      --accent-crimson: #a8241e;
+      --accent-amber: #9e6208;
+      --accent-quote-bg: rgba(168, 36, 30, 0.06);
+      --table-stripe: rgba(23, 24, 27, 0.035);
+      --shadow-scroll-rgb: 244, 241, 234;
+      --sheet-backdrop: rgba(23, 24, 27, 0.48);
+      --pill-shadow: 0 10px 28px rgba(23, 24, 27, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-editorial { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; }
+    .font-mono-meta { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--accent-crimson) 0%, var(--accent-amber) 100%);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    .broadsheet-topbar {
+      background-color: var(--bg-topbar);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .masthead-double-rule {
+      border-top: 3px solid var(--text-primary);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .masthead-bottom-rule {
+      border-bottom: 2px solid var(--text-primary);
+    }
+
+    .broadsheet-prose {
+      max-width: 68ch;
+      width: 100%;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(1.0625rem, 0.3vw + 0.98rem, 1.125rem);
+      line-height: 1.72;
+      color: var(--text-primary);
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .broadsheet-prose > :first-child { margin-top: 0; }
+
+    .broadsheet-prose p {
+      margin-top: 0;
+      margin-bottom: 1.35rem;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose strong { font-weight: 700; color: var(--text-primary); }
+    .broadsheet-prose em { font-style: italic; }
+
+    .broadsheet-prose a {
+      color: var(--accent-crimson);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      word-break: break-word;
+      transition: color 0.15s ease;
+    }
+    .broadsheet-prose a:hover { color: var(--accent-amber); }
+
+    .broadsheet-prose h1,
+    .broadsheet-prose h2,
+    .broadsheet-prose h3,
+    .broadsheet-prose h4 {
+      font-family: 'Newsreader', Georgia, serif;
+      color: var(--text-primary);
+      scroll-margin-top: 5.25rem;
+      letter-spacing: -0.015em;
+    }
+
+    .broadsheet-prose h2 {
+      font-size: clamp(1.45rem, 1.8vw + 1.0rem, 1.92rem);
+      font-weight: 600;
+      line-height: 1.22;
+      margin-top: 2.75rem;
+      margin-bottom: 1.05rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-strong);
+      position: relative;
+    }
+
+    .broadsheet-prose h2::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 3.25rem;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-crimson), var(--accent-amber));
+    }
+
+    .broadsheet-prose h3 {
+      font-size: clamp(1.2rem, 1vw + 0.92rem, 1.44rem);
+      font-weight: 600;
+      line-height: 1.28;
+      margin-top: 2.0rem;
+      margin-bottom: 0.72rem;
+    }
+
+    .broadsheet-prose h4 {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.35;
+      margin-top: 1.55rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent-amber);
+    }
+
+    #article-content > p:first-of-type::first-letter,
+    #article-content > h2:first-of-type + p::first-letter {
+      font-family: 'Newsreader', Georgia, serif;
+      float: left;
+      font-size: 3.75rem;
+      line-height: 0.82;
+      font-weight: 700;
+      padding-top: 0.25rem;
+      padding-right: 0.65rem;
+      padding-bottom: 0.1rem;
+      color: var(--accent-crimson);
+    }
+
+    .broadsheet-prose ul,
+    .broadsheet-prose ol {
+      margin-top: 0.25rem;
+      margin-bottom: 1.4rem;
+      padding-left: 1.45rem;
+    }
+
+    .broadsheet-prose ul { list-style: none; }
+
+    .broadsheet-prose ul > li {
+      position: relative;
+      margin-bottom: 0.68rem;
+      padding-left: 0.25rem;
+    }
+
+    .broadsheet-prose ul > li::before {
+      content: "";
+      position: absolute;
+      left: -1.15rem;
+      top: 0.68em;
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-crimson);
+      transform: rotate(45deg);
+    }
+
+    .broadsheet-prose ul ul { margin-top: 0.5rem; margin-bottom: 0.45rem; }
+    .broadsheet-prose ul ul > li::before {
+      background-color: transparent;
+      border: 1.5px solid var(--accent-amber);
+      width: 6px;
+      height: 6px;
+      transform: none;
+      border-radius: 9999px;
+    }
+
+    .broadsheet-prose ol { list-style-type: decimal; }
+    .broadsheet-prose ol > li { margin-bottom: 0.68rem; padding-left: 0.25rem; }
+    .broadsheet-prose ol > li::marker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose hr {
+      border: 0;
+      height: 1px;
+      background: var(--border-hairline);
+      margin: 2.3rem 0;
+      position: relative;
+      overflow: visible;
+    }
+
+    .broadsheet-prose hr::after {
+      content: "◆";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 0 0.75rem;
+      background-color: var(--bg-paper);
+      color: var(--accent-amber);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      transition: background-color 0.25s ease;
+    }
+
+    .broadsheet-prose blockquote {
+      margin: 1.9rem 0;
+      padding: 1.1rem 1.35rem;
+      background-color: var(--accent-quote-bg);
+      border-left: 4px solid var(--accent-crimson);
+      border-top: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.08rem, 0.6vw + 0.96rem, 1.25rem);
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose blockquote p:last-child { margin-bottom: 0; }
+
+    .broadsheet-prose code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.87em;
+      padding: 0.14em 0.38em;
+      border-radius: 3px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose pre {
+      margin: 1.65rem 0;
+      padding: 1rem 1.15rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-amber);
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-prose pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table-shell {
+      margin: 1.8rem 0;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .broadsheet-table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+    }
+
+    .table-scroll-container { position: relative; width: 100%; }
+    .table-scroll-viewport { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    .table-scroll-container::before,
+    .table-scroll-container::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 2;
+    }
+    .table-scroll-container::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container.can-scroll-left::before { opacity: 1; }
+    .table-scroll-container.can-scroll-right::after { opacity: 1; }
+
+    .broadsheet-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-table thead th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-amber);
+      background-color: var(--bg-elevated);
+      padding: 0.75rem 0.9rem;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .broadsheet-table tbody td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table tbody tr:nth-child(even) { background-color: var(--table-stripe); }
+    .broadsheet-table tbody tr:last-child td { border-bottom: none; }
+
+    @media (max-width: 639px) {
+      .broadsheet-table-shell.is-stacked .table-scroll-container::before,
+      .broadsheet-table-shell.is-stacked .table-scroll-container::after { display: none; }
+      .broadsheet-table-shell.is-stacked .table-scroll-viewport { overflow-x: visible; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table { min-width: 0; display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table thead { display: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody { display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody tr {
+        display: block;
+        padding: 0.75rem 0.9rem;
+        border-bottom: 1px solid var(--border-strong);
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td {
+        display: grid;
+        grid-template-columns: 7.5rem 1fr;
+        gap: 0.65rem;
+        padding: 0.35rem 0;
+        border-bottom: 1px dashed var(--border-hairline);
+        font-size: 0.9rem;
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td:last-child { border-bottom: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td::before {
+        content: attr(data-label);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--accent-amber);
+        padding-top: 0.15rem;
+      }
+    }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.5rem 0.25rem;
+      margin: 1rem 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 0.36rem 0 0.36rem 0.75rem;
+      border-left: 2px solid var(--border-hairline);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      line-height: 1.38;
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .toc-link:hover { color: var(--text-primary); border-left-color: var(--border-strong); }
+    .toc-link.is-sub { padding-left: 1.3rem; font-size: 0.79rem; }
+    .toc-link.is-active { color: var(--text-primary); font-weight: 600; border-left-color: var(--accent-crimson); }
+
+    .mobile-toc-pill {
+      position: fixed;
+      right: 1rem;
+      bottom: max(1.15rem, env(safe-area-inset-bottom));
+      z-index: 45;
+      min-height: 44px;
+      padding: 0.55rem 0.95rem;
+      border-radius: 9999px;
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--pill-shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    @media (min-width: 1024px) { .mobile-toc-pill { display: none; } }
+
+    .bottom-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: var(--sheet-backdrop);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .bottom-sheet-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+    .bottom-sheet-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 55;
+      max-height: 76vh;
+      background-color: var(--bg-elevated);
+      border-top: 2px solid var(--accent-crimson);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.45);
+      transform: translateY(105%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    .bottom-sheet-panel.is-open { transform: translateY(0); }
+
+    .utility-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+    .utility-btn:hover { border-color: var(--accent-amber); }
+
+    @media print {
+      .broadsheet-topbar, #reading-progress, .mobile-toc-pill, .bottom-sheet-backdrop, .bottom-sheet-panel, aside#desktop-toc-rail { display: none !important; }
+      html, body { background: #ffffff !important; color: #000000 !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <header class="broadsheet-topbar sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html"
+           class="font-mono-meta text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border transition-colors shrink-0"
+           style="border-color: var(--border-hairline); color: var(--text-primary); background-color: var(--bg-surface);">
+          <span aria-hidden="true">←</span>
+          <span>InfoWar &amp; PsyOps</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle"
+                type="button"
+                class="utility-btn"
+                aria-label="Toggle daylight print or dark charcoal reading mode"
+                aria-pressed="false">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span id="theme-label">Daylight</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-24">
+    <section aria-label="Article Masthead" class="mb-10 sm:mb-12">
+      <div class="masthead-double-rule py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono-meta text-[11px] sm:text-xs uppercase tracking-[0.12em]">
+        <span style="color: var(--accent-crimson); font-weight: 600;">InfoWar &amp; PsyOps</span>
+        <span class="flex items-center gap-2" style="color: var(--text-secondary);">
+          
+          <span id="meta-reading-time">— min read</span>
+          <span aria-hidden="true">·</span>
+          <span id="meta-word-count">— words</span>
+        </span>
+      </div>
+
+      <div class="py-6 sm:py-8 masthead-bottom-rule">
+        <h1 class="font-editorial font-bold tracking-tight"
+            style="font-size: clamp(1.9rem, 4vw + 0.75rem, 3.05rem); line-height: 1.12; color: var(--text-primary);">
+          Epistemic Nihilism and the Inverse Coup: A Strategic Phenomenology of the &#x27;Pedo Jesus&#x27; Narrative and the Weaponization of Democratic Collapse
+        </h1>
+        
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-10 xl:gap-14 items-start">
+      <aside id="desktop-toc-rail"
+             aria-label="Table of Contents"
+             class="hidden lg:block sticky top-20 self-start max-h-[calc(100vh-6rem)] overflow-y-auto pr-2">
+        <div class="font-mono-meta text-[11px] uppercase tracking-[0.14em] mb-3 pb-2 border-b"
+             style="color: var(--accent-amber); border-color: var(--border-hairline);">
+          Contents
+        </div>
+        <nav id="desktop-toc" class="space-y-0.5"></nav>
+      </aside>
+
+      <main class="min-w-0">
+        <article id="article-content" class="broadsheet-prose">
+          <h2>Executive Strategic Assessment</h2>
+<p>The contemporary security architecture of the Western democratic order is currently undergoing a stress test of unprecedented complexity, characterized not by conventional kinetic engagement but by a &quot;Rhizomatic War&quot; of narrative attrition. This report posits that the phenomena colloquially identified as the 'Pedo Jesus' narrative and the 'Inverse Citizens Coup' are not disparate cultural curiosities or isolated political anomalies. Rather, they represent the interlocking tactical arms of a unified, adversarial grand strategy designated in intelligence circles as the &quot;Minimisation Plan.&quot;</p>
+<p>Attributed to a Sino-Russian axis of revisionist powers, this strategy operates on a doctrine of &quot;Delusionism,&quot; seeking to induce a state of &quot;Epistemic Nihilism&quot; within the target population.<sup>1</sup> The ultimate objective is the dismantlement of the United States' moral and institutional hegemony, achieved not through external conquest, but through the internal weaponization of the citizenry against the state itself. This analysis, synthesizing the geopolitical statecraft assessments of the &quot;Vane&quot; persona with the psychosocial dynamics of the &quot;Reed&quot; persona, deconstructs the mechanisms of this operation. It reveals how long-term foreign cultivation, the strategic weaponization of the Epstein kompromat files, and the exploitation of cognitive vulnerabilities like &quot;Identity Fusion&quot; and &quot;Sacred Values&quot; have converged to create a &quot;Fifth Column&quot; of unwitting domestic proxies.<sup>2</sup> These actors, driven by a messianic narrative of saving children from a satanic elite, are being maneuvered via &quot;Reflexive Control&quot; to dismantle the constitutional order they believe they are saving.<sup>3</sup></p>
+<h2>Section 1: The Geopolitical Substrate – The Minimisation Plan and Rhizomatic War</h2>
+<p>To understand the specific mechanics of the 'Pedo Jesus' and 'Inverse Coup' narratives, one must first understand the strategic theatre in which they operate. The conflict is defined by the doctrine of &quot;Rhizomatic War,&quot; a concept adapted from post-structuralist philosophy to military strategy.<sup>4</sup> Unlike hierarchical, state-on-state warfare, rhizomatic conflict is non-linear, decentralized, and subterranean. It spreads horizontally through networks of influence, exploiting existing societal fissures—economic inequality, racial tension, and the erosion of trust in elites—much like a root system permeates soil.<sup>1</sup></p>
+<h3>1.1 The &quot;Minimisation Plan&quot; and the Sino-Russian Axis</h3>
+<p>The overarching grand strategy driving these phenomena is the &quot;Minimisation Plan.&quot; This multi-domain approach is attributed to a strategic convergence between Moscow and Beijing, united by a shared objective: to render the Western democratic model &quot;chaotic, corrupt, and unworkable in the public imagination&quot;.<sup>1</sup> The goal is not necessarily to prove the superiority of authoritarianism, but to destroy the viability of its alternative.</p>
+<p>This strategy inverts the Gramscian concept of hegemony. Where Gramsci described how a ruling class maintains power by manufacturing consent, the Minimisation Plan seeks to establish &quot;anti-hegemony&quot; by manufacturing dissent and poisoning the epistemological foundations of society.<sup>1</sup> The primary weapon is the &quot;Reputation Flip,&quot; a campaign of ideological warfare designed to transform the United States from the &quot;leader of the free world&quot; into the &quot;objective evil&quot; in the eyes of its own citizens and the global community.<sup>1</sup></p>
+<h3>1.2 Delusionism: The Philosophical Engine of Chaos</h3>
+<p>The operational core of this strategy is &quot;Delusionism.&quot; Traditional propaganda seeks to replace one truth with another. Delusionism, however, seeks to annihilate the concept of truth itself. It actively rejects the existence of a single, verifiable objective reality in favor of multiple, competing, and malleable narratives.<sup>1</sup></p>
+<p>The desired end-state is &quot;Epistemic Nihilism&quot;.<sup>5</sup> In this cognitive condition, the target populace becomes so overwhelmed by contradictory data, sensationalist claims, and the blurring of fact and fiction that they abandon the search for objective truth entirely. They retreat into tribalism, accepting narratives based on emotional resonance rather than empirical evidence. This state of epistemic exhaustion is the prerequisite for the 'Inverse Citizens Coup,' as a citizenry that cannot agree on the basic facts of reality cannot coordinate to defend its institutions.<sup>6</sup> The strategy weaponizes &quot;narrative gravity,&quot; pulling disparate and often contradictory conspiracy theories into a dense, self-sustaining &quot;memeplex&quot; that becomes impervious to external fact-checking.<sup>7</sup></p>
+<h2>Section 2: The Russian Nexus – A Four-Decade Cultivation of Vulnerability</h2>
+<p>The susceptibility of the American political landscape to these narratives is not accidental; it is the result of a persistent, four-decade engagement between the subject of the 'Pedo Jesus' narrative—Donald Trump—and Russian intelligence services. This relationship provides the structural &quot;Sovereignty Void&quot; that allows the Minimisation Plan to operate.</p>
+<h3>2.1 Phase I: The Soviet Gambit and Initial Cultivation (1986-1987)</h3>
+<p>The genesis of this entanglement traces back to the late Cold War. In 1986, Soviet Ambassador Yuri Dubinin actively courted Trump, flattering his ego with praise for his building prowess.<sup>8</sup> This was followed by a 1987 trip to Moscow, arranged by Intourist—a known KGB front organization used for surveillance and recruitment.<sup>8</sup></p>
+<p>During this trip, Trump was treated as a visiting dignitary, stayed in the KGB-monitored &quot;Lenin Suite,&quot; and met with high-level officials.<sup>8</sup> Intelligence assessments suggest this visit functioned as a classic cultivation operation. The return on investment was immediate: within weeks of his return, Trump published a full-page &quot;open letter&quot; in major US newspapers attacking US alliances and military commitments—a primary foreign policy objective of the Soviet Union.<sup>8</sup> This established the &quot;transactional&quot; view of alliances that would later define his presidency and align perfectly with the &quot;Multipolar Lure&quot; of the Minimisation Plan.</p>
+<h3>2.2 Phase II: The Financial Lifeline (1990s-2000s)</h3>
+<p>Following the collapse of the Soviet Union and Trump’s own financial near-ruin in the 1990s, the relationship shifted from ideological cultivation to financial symbiosis. As Western banks blacklisted the Trump Organization, opaque capital from the former Soviet Union became a critical lifeline.<sup>8</sup></p>
+<p>This period saw the integration of figures like Felix Sater—a convict with Russian mob ties—and the Bayrock Group into the Trump business orbit.<sup>8</sup> The &quot;Trump SoHo&quot; project and the sale of the Maison de L'Amitié to oligarch Dmitry Rybolovlev for a massive profit ($95 million) exemplify the flow of Russian capital that sustained the Trump brand.<sup>8</sup> This financial dependency created a &quot;Sovereignty Audit&quot; failure, establishing deep vectors for leverage that would later be activated during his political ascent.</p>
+<h3>2.3 Phase III: The 2013 Inflection and the 2016 Convergence</h3>
+<p>The 2013 Miss Universe pageant in Moscow served as a critical nexus event. It solidified Trump's relationship with the Agalarov family—&quot;Putin's builders&quot;—and established a direct channel to the Kremlin.<sup>8</sup> This trip also introduced the specter of <em>kompromat</em>, with the Steele Dossier alleging the collection of compromising material during this visit.<sup>8</sup></p>
+<p>By the 2016 election, these threads converged. The Trump campaign's interactions with Russian intermediaries—from the Trump Tower meeting to the secret negotiations for a Trump Tower Moscow—demonstrated a willingness to accept foreign assistance.<sup>8</sup> The &quot;Gerasimov Doctrine&quot; of non-linear warfare was fully deployed, using cyberattacks and disinformation to destabilize the US electorate.<sup>9</sup> This history is crucial because the 'Pedo Jesus' narrative relies on dismissing all evidence of this cultivation as a &quot;hoax&quot; or &quot;Deep State conspiracy,&quot; a defense mechanism that protects the leader's messianic status.</p>
+<h3>2.4 Phase IV: The Second Term and Sovereign Compromise (2025)</h3>
+<p>The vulnerability has deepened in the current era (2025). The &quot;Sovereignty Audit&quot; reveals that the Executive Branch is now structurally compromised by direct financial flows from foreign sovereigns.<sup>10</sup></p>
+<ul>
+<li>
+<p><strong>The Gulf Nexus:</strong> The $2 billion investment by the Saudi Public Investment Fund (PIF) in Jared Kushner's Affinity Partners and the $5.5 billion deal for a Trump golf club in Qatar via proxies like Dar Global represent a massive transfer of wealth to the First Family.<sup>10</sup></p>
+</li>
+<li>
+<p><strong>The Chinese Nexus:</strong> Despite public &quot;trade war&quot; rhetoric, Eric Trump’s American Bitcoin Corporation (ABTC) secured a &quot;sweetheart deal&quot; with Chinese crypto-mining giant Bitmain, creating a direct vector for Chinese influence over US critical energy infrastructure.<sup>10</sup></p>
+</li>
+</ul>
+<p>These entanglements generate &quot;Strategic Incoherence,&quot; where US foreign policy vacillates based on private financial interests rather than national security.<sup>10</sup> This validates the &quot;Multipolar Lure,&quot; signaling to allies that the US is a transactional power for sale, further eroding the Western alliance structure.<sup>10</sup></p>
+<hr />
+<p><strong>Phase</strong>         <strong>Key Actors</strong>               <strong>Mechanism of Influence</strong>              <strong>Strategic Outcome</strong></p>
+<hr />
+<p><strong>1987</strong>          Dubinin, KGB, Intourist      Flattery, VIP Treatment                 &quot;Open Letter&quot; attacking NATO/Alliances.</p>
+<p><strong>1990s-2000s</strong>   Bayrock, Sater, Rybolovlev   Capital Injection (Money Laundering)    Financial survival of Trump Org; Dependency.</p>
+<p><strong>2013-2016</strong>     Agalarovs, Manafort, Cohen   Business Deals, Election Interference   Political alignment; &quot;Active Measures&quot; success.</p>
+<h2><strong>2025</strong>          PIF, Bitmain, Dar Global     Direct Financial Transfer to Family     Policy Capture; &quot;Strategic Incoherence.&quot;</h2>
+<h2>Section 3: The Weaponization of the Epstein Files – The &quot;Dirty Bomb&quot; Scenario</h2>
+<p>Within this geopolitical context, the Jeffrey Epstein scandal serves as the primary tactical weapon of the Minimisation Plan. It is the &quot;kernel of truth&quot; around which the &quot;Reputation Flip&quot; is constructed.<sup>1</sup> The structure of the Epstein network was not merely a criminal enterprise; it was designed as a &quot;Poison Pill&quot; for the democratic establishment.<sup>11</sup></p>
+<h3>3.1 The &quot;Human Shield&quot; Mechanism and the Democratic Paradox</h3>
+<p>The specific genius of the Epstein operation was the creation of a &quot;Human Shield&quot; through the inclusion of &quot;Incidentals.&quot; By mixing legitimate scientists (e.g., Stephen Hawking), academics, and non-criminal celebrities (e.g., Naomi Campbell) with actual predators in the same &quot;Black Book&quot; and social milieu, the network created a trap.<sup>1</sup></p>
+<ul>
+<li>
+<p><strong>The Trap:</strong> To expose the predators, one must release the files. However, a &quot;data dump&quot; indiscriminately exposes the innocents to reputational ruin through &quot;guilt by association&quot;.<sup>1</sup></p>
+</li>
+<li>
+<p><strong>The Paradox:</strong> Democratic institutions, adhering to legal norms and due process, hesitate to release unredacted files to protect the &quot;Incidentals.&quot; This hesitation is then weaponized by the 'Pedo Jesus' narrative as definitive proof of a &quot;Deep State cover-up&quot;.<sup>11</sup></p>
+</li>
+</ul>
+<p>This creates a &quot;Democratic Non-Release Paradox.&quot; The government's adherence to ethical standards becomes the very evidence used to indict it of complicity. The delay validates the conspiracy theory that the government is protecting a pedophilic cabal, fueling the 'Inverse Coup' sentiment.<sup>11</sup></p>
+<h3>3.2 The &quot;Donny Don't&quot; Strategy and Chaos Protocol</h3>
+<p>In a hypothetical scenario where Trump or his allies release the files, the analysis suggests they would utilize the &quot;Chaos Protocol&quot; rather than a &quot;Contextual Release&quot;.<sup>11</sup> This strategy leverages &quot;Weaponized Populism&quot; to induce Epistemic Nihilism.</p>
+<ul>
+<li>
+<p><strong>The Narrative:</strong> &quot;Look at these names. They are all the same. The Science is fake (Hawking). The Royals are fake (Andrew). The Democrats are fake (Clinton).&quot;.<sup>11</sup></p>
+</li>
+<li>
+<p><strong>The Objective:</strong> The goal is not justice for victims but the total destruction of institutional credibility. By smearing <em>everyone</em>—conflating the presence of a physicist at a conference with the crimes of a predator—the narrative validates the &quot;Deep State&quot; theory that the <em>entire system</em> is rotten.<sup>11</sup></p>
+</li>
+<li>
+<p><strong>The Relativization of Guilt:</strong> If the public is convinced that the entire elite class is comprised of monsters, the specific transgressions of the leader (Trump) become relative and forgivable. His &quot;willingness to burn the house down&quot; is reframed as a necessary act of purification, reinforcing his &quot;Sin Eater&quot; status.<sup>11</sup></p>
+</li>
+</ul>
+<h3>3.3 The &quot;Russian Release&quot; and Mutually Assured Destruction</h3>
+<p>A critical vulnerability is the &quot;Russian Release&quot; vector. If the US legal system attempts a &quot;Clean Release&quot; (redacting innocents to protect them), Russian intelligence—which likely possesses the unredacted materials via the 2013 operations or hacking—can leak the originals.<sup>11</sup></p>
+<ul>
+<li>
+<p><strong>The Effect:</strong> Russia can claim, &quot;See? The American government hid these names from you.&quot; This destroys trust in the US &quot;Clean Release&quot; and positions Russia as the &quot;truth-teller&quot;.<sup>11</sup></p>
+</li>
+<li>
+<p><strong>The Result:</strong> &quot;Mutually Assured Destruction&quot; of Western institutional credibility. The public, primed to distrust their own government, will accept the Russian leak as the &quot;True Version,&quot; further accelerating societal paralysis.<sup>11</sup></p>
+</li>
+</ul>
+<h2>Section 4: The 'Pedo Jesus' Narrative – The Psychology of the Savior-Predator</h2>
+<p>The 'Pedo Jesus' narrative is the psychological software running on the hardware of the 'Inverse Coup.' It is a paradoxical construct that positions a leader—who has documented ties to the Epstein network—as the messianic savior chosen to destroy that very network.<sup>12</sup> This section utilizes the &quot;Reed&quot; persona to deconstruct the psychosocial mechanisms that sustain this belief system.</p>
+<h3>4.1 The &quot;Sin Eater&quot; Archetype and Political Martyrdom</h3>
+<p>Anthropologically, the narrative draws upon the ancient archetype of the &quot;Sin Eater&quot; or &quot;Sacrificial King&quot;.<sup>13</sup> In this framework, the leader is not expected to be pure; rather, he absorbs the sins and corruption of the realm to purify it.</p>
+<ul>
+<li>
+<p><strong>The Mechanism:</strong> Evidence of the leader's &quot;sins&quot; (e.g., sexual misconduct, corruption) does not disqualify him. Instead, it is reinterpreted as evidence of his sacrifice. He has &quot;gone undercover&quot; into the belly of the beast, dirtying his soul to save the children.<sup>15</sup></p>
+</li>
+<li>
+<p><strong>Political Martyrdom:</strong> The legal prosecutions and investigations against the leader are reframed as the &quot;Passion&quot; of the Christ-figure. Every indictment is a station of the cross; every attack by the &quot;Deep State&quot; is proof of his threat to their power.<sup>16</sup> This transforms the leader from a politician into a martyr, triggering &quot;Identity Fusion&quot; among his followers.<sup>18</sup></p>
+</li>
+</ul>
+<h3>4.2 Identity Fusion and Devoted Actors</h3>
+<p>The resilience of the 'Pedo Jesus' narrative is underpinned by &quot;Identity Fusion,&quot; a psychological state where the individual's personal identity becomes fully permeable with the group and leader identity.<sup>19</sup></p>
+<ul>
+<li>
+<p><strong>The Visceral Bond:</strong> For the &quot;fused&quot; individual, an attack on the leader is processed neurobiologically as an attack on the self. This bypasses rational cognitive processing and triggers a defensive, visceral reaction.<sup>21</sup></p>
+</li>
+<li>
+<p><strong>Devoted Actors:</strong> Fused individuals become &quot;Devoted Actors&quot; who are willing to make costly sacrifices (including violence) for &quot;Sacred Values&quot;.<sup>22</sup> In this narrative, &quot;Saving the Children&quot; is the ultimate Sacred Value. It is non-negotiable and justifies any action, including insurrection, to protect it.<sup>23</sup></p>
+</li>
+</ul>
+<h3>4.3 Cognitive Dissonance and the &quot;Deep Cover&quot; Rationalization</h3>
+<p>When reality conflicts with the narrative (e.g., Trump wishing Ghislaine Maxwell well, or the DOJ finding no &quot;client list&quot; <sup>1</sup>), followers experience severe &quot;Cognitive Dissonance&quot;.<sup>24</sup></p>
+<ul>
+<li>
+<p><strong>Resolution:</strong> To resolve this pain without abandoning the fused identity, the follower creates elaborate rationalizations. The &quot;Deep Cover&quot; theory posits that the leader's apparent complicity is actually 5D chess; he is keeping his enemies close to destroy them.<sup>26</sup></p>
+</li>
+<li>
+<p><strong>The &quot;White Hat&quot; Narrative:</strong> This theory asserts that the &quot;White Hats&quot; (military loyalists) are in control and that the apparent chaos is a &quot;movie&quot; designed to wake up the &quot;normies&quot; before the &quot;Storm&quot; of mass arrests begins.<sup>12</sup> This belief system allows the follower to interpret <em>any</em> event, even contradictory ones, as &quot;part of the plan&quot;.<sup>12</sup></p>
+</li>
+</ul>
+<h3>4.4 &quot;Pastel QAnon&quot; and the Expansion of the Base</h3>
+<p>The narrative has expanded beyond the traditional militant right through the &quot;Pastel QAnon&quot; phenomenon. By infiltrating &quot;natural parenting,&quot; wellness, and lifestyle communities on platforms like Instagram, the narrative soft-pedals the hard political conspiracy with the &quot;Save the Children&quot; aesthetic.<sup>12</sup></p>
+<ul>
+<li>
+<p><strong>The Mechanism:</strong> This vector utilizes &quot;Stigmatized Knowledge&quot;—the idea that &quot;official&quot; sources (doctors, government) are lying about health and safety—as a gateway drug to political conspiracy.<sup>29</sup></p>
+</li>
+<li>
+<p><strong>The Outcome:</strong> It radicalizes a demographic (suburban women, mothers) that is typically resistant to militant rhetoric, creating a broader, more sympathetic base for the 'Inverse Coup'.<sup>30</sup></p>
+</li>
+</ul>
+<h2>Section 5: The 'Inverse Citizens Coup' – Reflexive Control and the Fifth Column</h2>
+<p>The 'Inverse Citizens Coup' is the kinetic manifestation of these narratives. It is not a traditional military coup, but a &quot;Reflexive Control&quot; operation where the citizenry is weaponized to dismantle the state from below.<sup>3</sup></p>
+<h3>5.1 Defining the Inverse Coup</h3>
+<p>A traditional coup involves a faction of the state (military/intelligence) seizing power from the civilian government. An 'Inverse Coup' is a &quot;bottom-up&quot; insurrection driven by a weaponized citizenry acting <em>against</em> the institutions of the state, under the false belief that they are saving the state from a &quot;Deep State&quot; cabal.<sup>31</sup></p>
+<ul>
+<li>
+<p><strong>The Trigger:</strong> The coup is triggered by the &quot;Epstein Bomb&quot; or similar &quot;revelations&quot; that delegitimize the government.<sup>11</sup></p>
+</li>
+<li>
+<p><strong>The Motivation:</strong> The citizenry, viewing the government as a &quot;satanic pedophile ring&quot; (via the 'Pedo Jesus' narrative), views insurrection not as treason, but as a patriotic duty—a &quot;Second American Revolution&quot; or &quot;Civil War&quot; to restore the Republic.<sup>31</sup></p>
+</li>
+</ul>
+<h3>5.2 Reflexive Control: The Soviet Doctrine of Manipulation</h3>
+<p>The mechanism driving this is &quot;Reflexive Control,&quot; a Soviet/Russian military doctrine. It is defined as &quot;conveying specially prepared information to an opponent to incline them to voluntarily make the predetermined decision desired by the initiator&quot;.<sup>3</sup></p>
+<ul>
+<li>
+<p><strong>The Opponent:</strong> The American electorate.</p>
+</li>
+<li>
+<p><strong>The Predetermined Decision:</strong> To reject the legitimacy of US institutions, distrust the electoral process, and engage in civil conflict.<sup>32</sup></p>
+</li>
+<li>
+<p><strong>The Execution:</strong> Adversarial actors (Russia/China) use &quot;Active Measures&quot;—disinformation, forgeries, and amplification of domestic grievances—to shape the information environment so that the target population <em>chooses</em> self-destruction.<sup>33</sup></p>
+</li>
+</ul>
+<h3>5.3 The Unwitting Fifth Column</h3>
+<p>This strategy relies on an &quot;Unwitting Fifth Column&quot;.<sup>2</sup> These are domestic actors—influencers, politicians, and activists—who genuinely believe they are acting in the national interest but are effectively functioning as proxies for a foreign adversary.<sup>35</sup></p>
+<ul>
+<li>
+<p><strong>The Role of Proxies:</strong> Russian doctrine explicitly identifies the &quot;Fifth Column&quot; as the main instrument of hybrid war, used to destabilize the target state from within.<sup>37</sup></p>
+</li>
+<li>
+<p><strong>The &quot;Useful Idiot&quot;:</strong> In the context of the 'Pedo Jesus' narrative, well-meaning anti-trafficking activists are co-opted into spreading disinformation that erodes trust in the very justice system needed to prosecute traffickers.<sup>28</sup></p>
+</li>
+</ul>
+<h3>5.4 Project 2025: The Institutional Decapitation</h3>
+<p>The 'Inverse Coup' is consolidated not by tanks, but by administrative lawfare. &quot;Project 2025&quot; represents the institutional mechanism for this takeover.</p>
+<ul>
+<li>
+<p><strong>Schedule F:</strong> The reclassification of tens of thousands of civil servants as political appointees allows for a mass purge of the &quot;Deep State&quot; (i.e., the non-partisan expert class).<sup>10</sup></p>
+</li>
+<li>
+<p><strong>Institutional Memory Wipe:</strong> By removing the &quot;institutional guardrails&quot;—the career officials in the DOJ, FBI, and intelligence agencies—the plan creates a &quot;Sovereignty Void&quot;.<sup>10</sup></p>
+</li>
+<li>
+<p><strong>The &quot;Department of War&quot;:</strong> The rebranding of the Defense Department signals a shift from collective security to unilateral, nationalist aggression, aligning with the &quot;America First&quot; rhetoric cultivated by Russian influence since 1987.<sup>8</sup></p>
+</li>
+</ul>
+<p>This administrative purge renders the state incapable of resisting either the external pressure of the Minimisation Plan or the internal pressure of the 'Inverse Coup.' It is the bureaucratic finalization of the revolution.</p>
+<h2>Section 6: Strategic Analysis of Vulnerabilities and Endgame</h2>
+<h3>6.1 The Convergence of Vectors</h3>
+<p>The analysis identifies three converging vectors that create a &quot;Perfect Storm&quot; for democratic collapse:</p>
+<ol>
+<li>
+<p><strong>The Narrative Vector ('Pedo Jesus'):</strong> A resilient, anti-fragile belief system that immunizes the leader from accountability and demonizes the opposition as &quot;satanic,&quot; making compromise impossible.<sup>12</sup></p>
+</li>
+<li>
+<p><strong>The Information Vector (Epstein Files):</strong> A &quot;dirty bomb&quot; of kompromat designed to induce Epistemic Nihilism and destroy the credibility of all mediating institutions.<sup>11</sup></p>
+</li>
+<li>
+<p><strong>The Institutional Vector (Project 2025):</strong> A blueprint for the systematic dismantling of the administrative state, removing the checks and balances that protect the republic.<sup>10</sup></p>
+</li>
+</ol>
+<h3>6.2 The &quot;Multipolar Lure&quot; and the Great Unravelling</h3>
+<p>The ultimate beneficiary of this collapse is the Sino-Russian axis. The chaos in the US validates their &quot;Multipolar Lure&quot;—the argument that the American-led order is unstable and that the future belongs to authoritarian stability.<sup>1</sup></p>
+<ul>
+<li>
+<p><strong>Strategic Incoherence:</strong> The US, consumed by internal strife and &quot;Inverse Coup&quot; dynamics, becomes an unreliable ally. This forces Europe and Asia to hedge their bets, moving closer to China and Russia.<sup>10</sup></p>
+</li>
+<li>
+<p><strong>The End of Hegemony:</strong> The Minimisation Plan achieves its goal: the US is not defeated militarily, but it &quot;unravels&quot; from within, ceasing to function as a global superpower due to domestic paralysis.<sup>1</sup></p>
+</li>
+</ul>
+<h3>6.3 Conclusion: The Death of Shared Reality</h3>
+<p>The 'Pedo Jesus' and 'Inverse Citizens Coup' narratives are not merely political slogans; they are advanced weapons of &quot;Cognitive Warfare.&quot; They target the mind of the citizen, transforming their patriotism into a tool for state disintegration. By leveraging the &quot;Human Shield&quot; ambiguity of the Epstein scandal and the psychological power of the &quot;Sin Eater&quot; archetype, this strategy has successfully eroded the epistemological foundation of American democracy.</p>
+<p>The &quot;Inverse Coup&quot; is already in its advanced stages. Its soldiers are the &quot;fused&quot; citizens, its ammunition is the &quot;weaponized narrative,&quot; and its victory condition is the death of the shared reality that binds the nation together. The defense against such an operation requires more than fact-checking; it requires a &quot;Radical Truth&quot; campaign <sup>11</sup> that restores the moral authority of institutions—a task that may now be impossible given the depth of the &quot;Reputation Flip.&quot;</p>
+<h2>Table 1: The Strategic Architecture of the Inverse Coup</h2>
+<hr />
+<p><strong>Strategic Component</strong>      <strong>Mechanism</strong>                             <strong>Psychological Hook</strong>                 <strong>Target Outcome</strong></p>
+<hr />
+<p><strong>Minimisation Plan</strong>        Rhizomatic War / Narrative Laundering     Distrust of Elites                     Multipolar World Order; US Paralysis.</p>
+<p><strong>Epstein Weaponization</strong>    &quot;Human Shield&quot; / &quot;Chaos Protocol&quot;         Curiosity / Disgust                    Epistemic Nihilism; &quot;MAD&quot; of Credibility.</p>
+<p><strong>'Pedo Jesus' Narrative</strong>   Identity Fusion / &quot;Sin Eater&quot; Archetype   &quot;Save the Children&quot; (Sacred Value)     Immunity for Leader; Demonization of State.</p>
+<p><strong>Inverse Citizens Coup</strong>    Reflexive Control / Fifth Column          Patriotism / &quot;1776&quot; Sentiment          Rejection of Constitutional Order; Insurrection.</p>
+<h2><strong>Project 2025</strong>             Schedule F / Institutional Purge          Anti-Bureaucracy / &quot;Drain the Swamp&quot;   Institutional Decapitation; State Capture.</h2>
+<h2>Table 2: Psychological Mechanisms of Narrative Resilience</h2>
+<hr />
+<p><strong>Concept</strong>                 <strong>Definition</strong>                                     <strong>Application in 'Pedo Jesus' Narrative</strong></p>
+<hr />
+<p><strong>Identity Fusion</strong>         Porous boundary between personal and group self.   Attack on Trump = Attack on Self; visceral defense.</p>
+<p><strong>Cognitive Dissonance</strong>    Discomfort from conflicting beliefs.               Resolved by &quot;Deep Cover&quot; / &quot;5D Chess&quot; rationalizations.</p>
+<p><strong>Sacred Values</strong>           Moral imperatives that transcend trade-offs.       &quot;Saving Children&quot; justifies suspending rule of law/democracy.</p>
+<p><strong>Reflexive Control</strong>       Manipulating opponent's decision-making.           Citizenry <em>chooses</em> to attack the state, believing it is &quot;saving&quot; it.</p>
+<h2><strong>Stigmatized Knowledge</strong>   Validation of rejected/fringe beliefs.             &quot;Official&quot; denials (DOJ) are proof of the conspiracy; &quot;Fringe&quot; is Truth.</h2>
+<h4>Works cited</h4>
+<ol>
+<li>
+<p>Epstein Scandal Research and Framing Analysis</p>
+</li>
+<li>
+<p>NATO Defense College. &quot;Russia's Renewed Military Thinking - OCR of the Document | National Security Archive, accessed November 24, 2025, <a href="https://nsarchive.gwu.edu/media/16337/ocr">https://nsarchive.gwu.edu/media/16337/ocr</a></p>
+</li>
+<li>
+<p>Disinformation and Reflexive Control: The New Cold War, accessed November 24, 2025, <a href="https://georgetownsecuritystudiesreview.org/2017/02/01/disinformation-and-reflexive-control-the-new-cold-war/">https://georgetownsecuritystudiesreview.org/2017/02/01/disinformation-and-reflexive-control-the-new-cold-war/</a></p>
+</li>
+<li>
+<p>Policing the Favelas of Rio de Janeiro: Cosmologies of War and the Far-Right. By Tomas Salem. Cham, Switzerland: Palgrave Macmillan, 2024. - Digital Commons @ USF - University of South Florida, accessed November 24, 2025, <a href="https://digitalcommons.usf.edu/cgi/viewcontent.cgi?article=2601&amp;context=jss">https://digitalcommons.usf.edu/cgi/viewcontent.cgi?article=2601&amp;context=jss</a></p>
+</li>
+<li>
+<p>Epistemic Scarcity: The Economics of Unresolvable Unknowns - arXiv, accessed November 24, 2025, <a href="https://arxiv.org/html/2507.01483v1">https://arxiv.org/html/2507.01483v1</a></p>
+</li>
+<li>
+<p>Review of Alison MacKenzie, Jennifer Rose, and Ibrar Bhatt (Eds.). (2021). The Epistemology of Deceit in a Postdigital Era: Dupery by Design: Cham: Springer. 312 pp. ISBN 9783030721534 (Hardcover) - PMC - PubMed Central, accessed November 24, 2025, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8561356/">https://pmc.ncbi.nlm.nih.gov/articles/PMC8561356/</a></p>
+</li>
+<li>
+<p>Memetics, accessed November 24, 2025, <a href="https://memetics.miraheze.org/wiki/Main_Page">https://memetics.miraheze.org/wiki/Main_Page</a></p>
+</li>
+<li>
+<p>The Russian Nexus: A Four-Decade Analysis of Donald Trump's Business and Political Entanglements</p>
+</li>
+<li>
+<p>New generation warfare - Wikipedia, accessed November 24, 2025, <a href="https://en.wikipedia.org/wiki/New_generation_warfare">https://en.wikipedia.org/wiki/New_generation_warfare</a></p>
+</li>
+<li>
+<p>The Russian Nexus 2: A Geopolitical Assessment of Donald Trump's Strategic Vulnerabilities (2017-2025)</p>
+</li>
+<li>
+<p>The Epstein File Weaponization Scenario</p>
+</li>
+<li>
+<p>QAnon - Wikipedia, accessed November 24, 2025, <a href="https://en.wikipedia.org/wiki/QAnon">https://en.wikipedia.org/wiki/QAnon</a></p>
+</li>
+<li>
+<p>Satire - Wikipedia, accessed November 24, 2025, <a href="https://en.wikipedia.org/wiki/Satire">https://en.wikipedia.org/wiki/Satire</a></p>
+</li>
+<li>
+<p>The Sacrificial King - Charles Eisenstein, accessed November 24, 2025, <a href="https://charleseisenstein.org/essays/the-sacrificial-king-2/">https://charleseisenstein.org/essays/the-sacrificial-king-2/</a></p>
+</li>
+<li>
+<p>Jeffrey Epstein client list - Wikipedia, accessed November 24, 2025, <a href="https://en.wikipedia.org/wiki/Jeffrey_Epstein_client_list">https://en.wikipedia.org/wiki/Jeffrey_Epstein_client_list</a></p>
+</li>
+<li>
+<p>Spectacle, Sacrifice and the State: The Legacy of European Fascism and the Revival of Martyrdom in the Modern World - Digital Commons @ DU, accessed November 24, 2025, <a href="https://digitalcommons.du.edu/cgi/viewcontent.cgi?referer&amp;httpsredir=1&amp;article=1492&amp;context=etd">https://digitalcommons.du.edu/cgi/viewcontent.cgi?referer=&amp;httpsredir=1&amp;article=1492&amp;context=etd</a></p>
+</li>
+<li>
+<p>The Overblown Fear of the 'Deep State' | American Enterprise Institute - AEI, accessed November 24, 2025, <a href="https://www.aei.org/articles/the-overblown-fear-of-the-deep-state/">https://www.aei.org/articles/the-overblown-fear-of-the-deep-state/</a></p>
+</li>
+<li>
+<p>Transatlantic Convergence or Divergence? QAnon after January Twentieth | Wilson Center, accessed November 24, 2025, <a href="https://www.wilsoncenter.org/article/transatlantic-convergence-or-divergence-qanon-after-january-twentieth">https://www.wilsoncenter.org/article/transatlantic-convergence-or-divergence-qanon-after-january-twentieth</a></p>
+</li>
+<li>
+<p>Identity fusion: a systematic review - Redalyc, accessed November 24, 2025, <a href="https://www.redalyc.org/journal/798/79864707015/html/">https://www.redalyc.org/journal/798/79864707015/html/</a></p>
+</li>
+<li>
+<p>Radicalized Trump Supporters: Construing, Identity Fusion, and Hypothetical and Actual Extremism - Taylor &amp; Francis Online, accessed November 24, 2025, <a href="https://www.tandfonline.com/doi/full/10.1080/10720537.2024.2394075">https://www.tandfonline.com/doi/full/10.1080/10720537.2024.2394075</a></p>
+</li>
+<li>
+<p>What motivates devoted actors to extreme sacrifice, identity fusion, or sacred values? | Behavioral and Brain Sciences - Cambridge University Press &amp; Assessment, accessed November 24, 2025, <a href="https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/what-motivates-devoted-actors-to-extreme-sacrifice-identity-fusion-or-sacred-values/9C4C879FEC599F3EE665C2BF8689FD79">https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/what-motivates-devoted-actors-to-extreme-sacrifice-identity-fusion-or-sacred-values/9C4C879FEC599F3EE665C2BF8689FD79</a></p>
+</li>
+<li>
+<p>The Devoted Actor : Unconditional Commitment and Intractable Conflict across Cultures | Current Anthropology: Vol 57, No S13 - The University of Chicago Press: Journals, accessed November 24, 2025, <a href="https://www.journals.uchicago.edu/doi/full/10.1086/685495">https://www.journals.uchicago.edu/doi/full/10.1086/685495</a></p>
+</li>
+<li>
+<p>accessed November 24, 2025, <a href="https://jspp.psychopen.eu/index.php/jspp/article/view/11255/11255.html#:~:text=Sacred%20Values%20Hypothesis&amp;text=In%20the%20extremism%20literature%2C%20the,group%20values%20they%20deem%20sacred.">https://jspp.psychopen.eu/index.php/jspp/article/view/11255/11255.html#:~:text=Sacred%20Values%20Hypothesis&amp;text=In%20the%20extremism%20literature%2C%20the,group%20values%20they%20deem%20sacred.</a></p>
+</li>
+<li>
+<p>Why Cult Beliefs Don't Stop When Proved Wrong - New Discourses, accessed November 24, 2025, <a href="https://newdiscourses.com/2025/08/why-cult-beliefs-dont-stop-when-proved-wrong/">https://newdiscourses.com/2025/08/why-cult-beliefs-dont-stop-when-proved-wrong/</a></p>
+</li>
+<li>
+<p>Why Do Doomsday Believers Double-Down When Prophecy Fails? - Psychology Today, accessed November 24, 2025, <a href="https://www.psychologytoday.com/us/blog/freedom-of-mind/202506/why-do-doomsday-believers-double-down-when-prophecy-fails">https://www.psychologytoday.com/us/blog/freedom-of-mind/202506/why-do-doomsday-believers-double-down-when-prophecy-fails</a></p>
+</li>
+<li>
+<p>Conspiracies in Revolutionary Times - Center for the American Way of Life, accessed November 24, 2025, <a href="https://dc.claremont.org/conspiracies-in-revolutionary-times/">https://dc.claremont.org/conspiracies-in-revolutionary-times/</a></p>
+</li>
+<li>
+<p>Checked by reality, some QAnon supporters seek a way out | PBS News, accessed November 24, 2025, <a href="https://www.pbs.org/newshour/nation/checked-by-reality-some-qanon-supporters-seek-a-way-out">https://www.pbs.org/newshour/nation/checked-by-reality-some-qanon-supporters-seek-a-way-out</a></p>
+</li>
+<li>
+<p>Pastels and Pedophiles | Stanford University Press, accessed November 24, 2025, <a href="https://www.sup.org/books/politics/pastels-and-pedophiles">https://www.sup.org/books/politics/pastels-and-pedophiles</a></p>
+</li>
+<li>
+<p>Conspiracy Theories as Stigmatized Knowledge | Cairn.info, accessed November 24, 2025, <a href="https://shs.cairn.info/journal-diogene-2015-1-page-168?lang=en">https://shs.cairn.info/journal-diogene-2015-1-page-168?lang=en</a></p>
+</li>
+<li>
+<p>\[PDF\] Paved with Bad Intentions: QAnon's Save the Children Campaign - Semantic Scholar, accessed November 24, 2025, <a href="https://www.semanticscholar.org/paper/Paved-with-Bad-Intentions%3A-QAnon%E2%80%99s-Save-the-Buntain-Barlow/6cd4b53738066f5440e2a08a374a30ac71757a27">https://www.semanticscholar.org/paper/Paved-with-Bad-Intentions%3A-QAnon%E2%80%99s-Save-the-Buntain-Barlow/6cd4b53738066f5440e2a08a374a30ac71757a27</a></p>
+</li>
+<li>
+<p>MAGA's vision of a Second Civil War dangerously misreads America's fragmented political geography | Milwaukee Independent, accessed November 24, 2025, <a href="https://www.milwaukeeindependent.com/explainers/magas-vision-second-civil-war-dangerously-misreads-americas-fragmented-political-geography/">https://www.milwaukeeindependent.com/explainers/magas-vision-second-civil-war-dangerously-misreads-americas-fragmented-political-geography/</a></p>
+</li>
+<li>
+<p>From Consensus to Conflict: Understanding Foreign Measures Targeting U.S. Elections, accessed November 24, 2025, <a href="https://www.rand.org/pubs/research_reports/RRA704-1.html">https://www.rand.org/pubs/research_reports/RRA704-1.html</a></p>
+</li>
+<li>
+<p>Lenczowski, John: Files, RAC Box 1, Active Measures (8) - Ronald Reagan Library, accessed November 24, 2025, <a href="https://www.reaganlibrary.gov/public/2023-08/40-324-R01-008-2023.pdf">https://www.reaganlibrary.gov/public/2023-08/40-324-R01-008-2023.pdf</a></p>
+</li>
+<li>
+<p>Trollfare: Russia's Disinformation Campaign During Military Conflict in Ukraine - International Journal of Communication, accessed November 24, 2025, <a href="https://ijoc.org/index.php/ijoc/article/download/16895/3587">https://ijoc.org/index.php/ijoc/article/download/16895/3587</a></p>
+</li>
+<li>
+<p>Active measures - Grokipedia, accessed November 24, 2025, <a href="https://grokipedia.com/page/Active_measures">https://grokipedia.com/page/Active_measures</a></p>
+</li>
+<li>
+<p>Globalization and Civil Society in East Asian Space - OAPEN Library, accessed November 24, 2025, <a href="https://library.oapen.org/bitstream/handle/20.500.12657/103152/9781000830422.pdf?sequence=1&amp;isAllowed=y">https://library.oapen.org/bitstream/handle/20.500.12657/103152/9781000830422.pdf?sequence=1&amp;isAllowed=y</a></p>
+</li>
+<li>
+<p>The Ghost of Hybrid War, accessed November 24, 2025, <a href="http://scharap.fastmail.net.user.fm/files/Ghost%20of%20Hybrid%20War.pdf">http://scharap.fastmail.net.user.fm/files/Ghost%20of%20Hybrid%20War.pdf</a></p>
+</li>
+</ol>
+
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <button id="mobile-toc-pill"
+          type="button"
+          class="mobile-toc-pill"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="mobile-toc-sheet">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <line x1="4" y1="6" x2="20" y2="6"></line>
+      <line x1="4" y1="12" x2="15" y2="12"></line>
+      <line x1="4" y1="18" x2="18" y2="18"></line>
+    </svg>
+    <span>Sections</span>
+    <span id="mobile-toc-progress"
+          class="px-1.5 py-0.5 rounded text-[10px]"
+          style="background-color: var(--accent-quote-bg); color: var(--accent-amber);">
+      1/1
+    </span>
+  </button>
+
+  <div id="mobile-toc-backdrop" class="bottom-sheet-backdrop" aria-hidden="true"></div>
+  <div id="mobile-toc-sheet"
+       class="bottom-sheet-panel"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="mobile-toc-title"
+       aria-hidden="true">
+    <div class="flex justify-center pt-2.5 pb-1">
+      <span class="w-10 h-1 rounded-full" style="background-color: var(--border-strong);"></span>
+    </div>
+    <div class="px-5 py-3 flex items-center justify-between border-b"
+         style="border-color: var(--border-hairline);">
+      <div>
+        <h2 id="mobile-toc-title" class="font-mono-meta text-xs uppercase tracking-[0.12em] font-semibold"
+            style="color: var(--accent-amber);">
+          Contents
+        </h2>
+        <p id="mobile-sheet-meta" class="font-mono-meta text-[11px] mt-0.5" style="color: var(--text-muted);">
+          Jump to section
+        </p>
+      </div>
+      <button id="mobile-toc-close" type="button" class="utility-btn" aria-label="Close sections menu">Close ✕</button>
+    </div>
+    <nav id="mobile-toc-list" class="overflow-y-auto px-5 py-3 space-y-1"></nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      var themeLabel = document.getElementById('theme-label');
+
+      function applyThemeUI(theme) {
+        var isLight = theme === 'light';
+        htmlEl.setAttribute('data-theme', theme);
+        themeBtn.setAttribute('aria-pressed', String(isLight));
+        themeIcon.textContent = isLight ? '☾' : '☀';
+        themeLabel.textContent = isLight ? 'Charcoal' : 'Daylight';
+      }
+
+      applyThemeUI(htmlEl.getAttribute('data-theme') || 'dark');
+
+      themeBtn.addEventListener('click', function () {
+        var next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyThemeUI(next);
+        try { localStorage.setItem('wwsutru_broadsheet_theme', next); } catch (e) {}
+      });
+
+      var articleEl = document.getElementById('article-content');
+      var readingTimeEl = document.getElementById('meta-reading-time');
+      var wordCountEl = document.getElementById('meta-word-count');
+      var mobileSheetMeta = document.getElementById('mobile-sheet-meta');
+
+      if (articleEl) {
+        var rawText = (articleEl.innerText || articleEl.textContent || '').trim();
+        var words = rawText ? rawText.split(/\s+/).length : 0;
+        var minutes = Math.max(1, Math.ceil(words / 225));
+        var timeStr = minutes + ' min read';
+        var wordStr = words.toLocaleString() + ' words';
+        if (readingTimeEl) readingTimeEl.textContent = timeStr;
+        if (wordCountEl) wordCountEl.textContent = wordStr;
+        if (mobileSheetMeta) mobileSheetMeta.textContent = timeStr + ' · ' + wordStr;
+      }
+
+      var desktopToc = document.getElementById('desktop-toc');
+      var desktopRail = document.getElementById('desktop-toc-rail');
+      var mobileTocList = document.getElementById('mobile-toc-list');
+      var mobileProgressPill = document.getElementById('mobile-toc-progress');
+      var mobilePillBtn = document.getElementById('mobile-toc-pill');
+      var headings = articleEl ? Array.prototype.slice.call(articleEl.querySelectorAll('h2, h3')) : [];
+      var h2List = headings.filter(function (h) { return h.tagName === 'H2'; });
+
+      function slugify(text, idx) {
+        var base = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        return base || 'section-' + idx;
+      }
+
+      if (headings.length === 0) {
+        if (desktopRail) desktopRail.style.display = 'none';
+        if (mobilePillBtn) mobilePillBtn.style.display = 'none';
+      } else {
+        headings.forEach(function (heading, idx) {
+          if (!heading.id) heading.id = slugify(heading.textContent, idx + 1) + '-' + (idx + 1);
+          var isSub = heading.tagName === 'H3';
+
+          if (desktopToc) {
+            var dLink = document.createElement('a');
+            dLink.href = '#' + heading.id;
+            dLink.textContent = heading.textContent.trim();
+            dLink.className = 'toc-link' + (isSub ? ' is-sub' : '');
+            dLink.setAttribute('data-toc-target', heading.id);
+            desktopToc.appendChild(dLink);
+          }
+
+          if (mobileTocList) {
+            var mLink = document.createElement('a');
+            mLink.href = '#' + heading.id;
+            mLink.textContent = heading.textContent.trim();
+            mLink.className = 'block py-2.5 px-3 rounded text-sm transition-colors ' + (isSub ? 'pl-7 opacity-85' : 'font-semibold');
+            mLink.style.color = 'var(--text-primary)';
+            mLink.setAttribute('data-toc-target', heading.id);
+            mLink.addEventListener('click', function () { closeBottomSheet(); });
+            mobileTocList.appendChild(mLink);
+          }
+        });
+      }
+
+      var progressBar = document.getElementById('reading-progress');
+      var desktopLinks = desktopToc ? Array.prototype.slice.call(desktopToc.querySelectorAll('[data-toc-target]')) : [];
+
+      function updateScrollState() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(2) + '%';
+
+        var activeId = headings.length ? headings[0].id : null;
+        var offset = 120;
+        for (var i = 0; i < headings.length; i++) {
+          if (headings[i].getBoundingClientRect().top <= offset) {
+            activeId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+
+        desktopLinks.forEach(function (link) {
+          var isActive = link.getAttribute('data-toc-target') === activeId;
+          link.classList.toggle('is-active', isActive);
+          if (isActive && desktopRail && desktopRail.scrollHeight > desktopRail.clientHeight) {
+            var linkRect = link.getBoundingClientRect();
+            var railRect = desktopRail.getBoundingClientRect();
+            if (linkRect.top < railRect.top + 32 || linkRect.bottom > railRect.bottom - 32) {
+              link.scrollIntoView({ block: 'nearest' });
+            }
+          }
+        });
+
+        if (mobileProgressPill && h2List.length) {
+          var currentH2 = 1;
+          for (var j = 0; j < h2List.length; j++) {
+            if (h2List[j].getBoundingClientRect().top <= offset + 20) {
+              currentH2 = j + 1;
+            }
+          }
+          mobileProgressPill.textContent = currentH2 + '/' + h2List.length;
+        }
+      }
+
+      var scrollTicking = false;
+      window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(function () {
+            updateScrollState();
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      }, { passive: true });
+      updateScrollState();
+
+      var sheetBackdrop = document.getElementById('mobile-toc-backdrop');
+      var sheetPanel = document.getElementById('mobile-toc-sheet');
+      var sheetCloseBtn = document.getElementById('mobile-toc-close');
+
+      function openBottomSheet() {
+        sheetBackdrop.classList.add('is-open');
+        sheetPanel.classList.add('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'false');
+        sheetPanel.setAttribute('aria-hidden', 'false');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'true');
+        if (sheetCloseBtn) sheetCloseBtn.focus();
+      }
+
+      function closeBottomSheet() {
+        sheetBackdrop.classList.remove('is-open');
+        sheetPanel.classList.remove('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'true');
+        sheetPanel.setAttribute('aria-hidden', 'true');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (mobilePillBtn) mobilePillBtn.addEventListener('click', openBottomSheet);
+      if (sheetCloseBtn) sheetCloseBtn.addEventListener('click', closeBottomSheet);
+      if (sheetBackdrop) sheetBackdrop.addEventListener('click', closeBottomSheet);
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && sheetPanel && sheetPanel.classList.contains('is-open')) {
+          closeBottomSheet();
+          if (mobilePillBtn) mobilePillBtn.focus();
+        }
+      });
+
+      function initTables() {
+        if (!articleEl) return;
+        var rawTables = Array.prototype.slice.call(articleEl.querySelectorAll('table'));
+        rawTables.forEach(function (tbl, idx) {
+          if (tbl.closest('[data-broadsheet-table]')) return;
+          tbl.classList.add('broadsheet-table');
+          var shell = document.createElement('div');
+          shell.className = 'broadsheet-table-shell';
+          shell.setAttribute('data-broadsheet-table', '');
+          shell.innerHTML =
+            '<div class="broadsheet-table-toolbar">' +
+              '<span class="font-mono-meta text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Table ' + (idx + 1) + '</span>' +
+              '<button type="button" class="utility-btn sm:hidden table-mode-toggle" aria-pressed="false">Stack Rows</button>' +
+            '</div>' +
+            '<div class="table-scroll-container"><div class="table-scroll-viewport"></div></div>';
+          tbl.parentNode.insertBefore(shell, tbl);
+          shell.querySelector('.table-scroll-viewport').appendChild(tbl);
+        });
+
+        var shells = Array.prototype.slice.call(document.querySelectorAll('[data-broadsheet-table]'));
+        shells.forEach(function (shell) {
+          var container = shell.querySelector('.table-scroll-container');
+          var viewport = shell.querySelector('.table-scroll-viewport');
+          var table = shell.querySelector('table');
+          var toggleBtn = shell.querySelector('.table-mode-toggle');
+
+          if (table) {
+            var headers = Array.prototype.slice.call(table.querySelectorAll('thead th')).map(function (th) {
+              return th.textContent.trim();
+            });
+            var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+            rows.forEach(function (tr) {
+              Array.prototype.slice.call(tr.children).forEach(function (td, colIdx) {
+                if (headers[colIdx]) td.setAttribute('data-label', headers[colIdx]);
+              });
+            });
+          }
+
+          function syncScrollShadows() {
+            if (!viewport || !container) return;
+            var maxScroll = viewport.scrollWidth - viewport.clientWidth;
+            container.classList.toggle('can-scroll-left', viewport.scrollLeft > 4);
+            container.classList.toggle('can-scroll-right', maxScroll > 4 && viewport.scrollLeft < maxScroll - 4);
+          }
+
+          if (viewport) {
+            viewport.addEventListener('scroll', syncScrollShadows, { passive: true });
+            window.addEventListener('resize', syncScrollShadows, { passive: true });
+            syncScrollShadows();
+          }
+
+          if (toggleBtn) {
+            toggleBtn.addEventListener('click', function () {
+              var stacked = shell.classList.toggle('is-stacked');
+              toggleBtn.setAttribute('aria-pressed', String(stacked));
+              toggleBtn.textContent = stacked ? 'Table View' : 'Stack Rows';
+              syncScrollShadows();
+            });
+          }
+        });
+      }
+
+      initTables();
+
+      function renderAllMath() {
+        if (typeof window.renderMathInElement === 'function') {
+          window.renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        renderAllMath();
+      } else {
+        window.addEventListener('load', renderAllMath);
+      }
+    })();
+  </script>
+</body>
+
+</html>

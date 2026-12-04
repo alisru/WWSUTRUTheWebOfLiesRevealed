@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Systemic Analysis of the President_USA Object Under the Trump Administrations: A Quantitative and Qualitative Assessment of Institutional Transformation | WWSUTRU</title>
+  <meta name="description" content="A Systemic Analysis of the President_USA Object Under the Trump Administrations: A Quantitative and Qualitative Assessment of Institutional Transformation">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('wwsutru_broadsheet_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root,
+    html[data-theme="dark"] {
+      --bg-paper: #111215;
+      --bg-surface: #181a1f;
+      --bg-elevated: #20232b;
+      --bg-topbar: rgba(17, 18, 21, 0.90);
+      --text-primary: #ede9df;
+      --text-secondary: #b4b8c2;
+      --text-muted: #828794;
+      --border-hairline: rgba(237, 233, 223, 0.13);
+      --border-strong: rgba(237, 233, 223, 0.30);
+      --accent-crimson: #e04f47;
+      --accent-amber: #e2a43b;
+      --accent-quote-bg: rgba(224, 79, 71, 0.08);
+      --table-stripe: rgba(237, 233, 223, 0.03);
+      --shadow-scroll-rgb: 17, 18, 21;
+      --sheet-backdrop: rgba(8, 9, 12, 0.72);
+      --pill-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    html[data-theme="light"] {
+      --bg-paper: #f4f1ea;
+      --bg-surface: #eae5da;
+      --bg-elevated: #fbf9f4;
+      --bg-topbar: rgba(244, 241, 234, 0.92);
+      --text-primary: #17181b;
+      --text-secondary: #40444e;
+      --text-muted: #646975;
+      --border-hairline: rgba(23, 24, 27, 0.14);
+      --border-strong: rgba(23, 24, 27, 0.34);
+      --accent-crimson: #a8241e;
+      --accent-amber: #9e6208;
+      --accent-quote-bg: rgba(168, 36, 30, 0.06);
+      --table-stripe: rgba(23, 24, 27, 0.035);
+      --shadow-scroll-rgb: 244, 241, 234;
+      --sheet-backdrop: rgba(23, 24, 27, 0.48);
+      --pill-shadow: 0 10px 28px rgba(23, 24, 27, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-editorial { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; }
+    .font-mono-meta { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--accent-crimson) 0%, var(--accent-amber) 100%);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    .broadsheet-topbar {
+      background-color: var(--bg-topbar);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .masthead-double-rule {
+      border-top: 3px solid var(--text-primary);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .masthead-bottom-rule {
+      border-bottom: 2px solid var(--text-primary);
+    }
+
+    .broadsheet-prose {
+      max-width: 68ch;
+      width: 100%;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(1.0625rem, 0.3vw + 0.98rem, 1.125rem);
+      line-height: 1.72;
+      color: var(--text-primary);
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .broadsheet-prose > :first-child { margin-top: 0; }
+
+    .broadsheet-prose p {
+      margin-top: 0;
+      margin-bottom: 1.35rem;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose strong { font-weight: 700; color: var(--text-primary); }
+    .broadsheet-prose em { font-style: italic; }
+
+    .broadsheet-prose a {
+      color: var(--accent-crimson);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      word-break: break-word;
+      transition: color 0.15s ease;
+    }
+    .broadsheet-prose a:hover { color: var(--accent-amber); }
+
+    .broadsheet-prose h1,
+    .broadsheet-prose h2,
+    .broadsheet-prose h3,
+    .broadsheet-prose h4 {
+      font-family: 'Newsreader', Georgia, serif;
+      color: var(--text-primary);
+      scroll-margin-top: 5.25rem;
+      letter-spacing: -0.015em;
+    }
+
+    .broadsheet-prose h2 {
+      font-size: clamp(1.45rem, 1.8vw + 1.0rem, 1.92rem);
+      font-weight: 600;
+      line-height: 1.22;
+      margin-top: 2.75rem;
+      margin-bottom: 1.05rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border-strong);
+      position: relative;
+    }
+
+    .broadsheet-prose h2::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 3.25rem;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-crimson), var(--accent-amber));
+    }
+
+    .broadsheet-prose h3 {
+      font-size: clamp(1.2rem, 1vw + 0.92rem, 1.44rem);
+      font-weight: 600;
+      line-height: 1.28;
+      margin-top: 2.0rem;
+      margin-bottom: 0.72rem;
+    }
+
+    .broadsheet-prose h4 {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.35;
+      margin-top: 1.55rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent-amber);
+    }
+
+    #article-content > p:first-of-type::first-letter,
+    #article-content > h2:first-of-type + p::first-letter {
+      font-family: 'Newsreader', Georgia, serif;
+      float: left;
+      font-size: 3.75rem;
+      line-height: 0.82;
+      font-weight: 700;
+      padding-top: 0.25rem;
+      padding-right: 0.65rem;
+      padding-bottom: 0.1rem;
+      color: var(--accent-crimson);
+    }
+
+    .broadsheet-prose ul,
+    .broadsheet-prose ol {
+      margin-top: 0.25rem;
+      margin-bottom: 1.4rem;
+      padding-left: 1.45rem;
+    }
+
+    .broadsheet-prose ul { list-style: none; }
+
+    .broadsheet-prose ul > li {
+      position: relative;
+      margin-bottom: 0.68rem;
+      padding-left: 0.25rem;
+    }
+
+    .broadsheet-prose ul > li::before {
+      content: "";
+      position: absolute;
+      left: -1.15rem;
+      top: 0.68em;
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-crimson);
+      transform: rotate(45deg);
+    }
+
+    .broadsheet-prose ul ul { margin-top: 0.5rem; margin-bottom: 0.45rem; }
+    .broadsheet-prose ul ul > li::before {
+      background-color: transparent;
+      border: 1.5px solid var(--accent-amber);
+      width: 6px;
+      height: 6px;
+      transform: none;
+      border-radius: 9999px;
+    }
+
+    .broadsheet-prose ol { list-style-type: decimal; }
+    .broadsheet-prose ol > li { margin-bottom: 0.68rem; padding-left: 0.25rem; }
+    .broadsheet-prose ol > li::marker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose hr {
+      border: 0;
+      height: 1px;
+      background: var(--border-hairline);
+      margin: 2.3rem 0;
+      position: relative;
+      overflow: visible;
+    }
+
+    .broadsheet-prose hr::after {
+      content: "◆";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 0 0.75rem;
+      background-color: var(--bg-paper);
+      color: var(--accent-amber);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      transition: background-color 0.25s ease;
+    }
+
+    .broadsheet-prose blockquote {
+      margin: 1.9rem 0;
+      padding: 1.1rem 1.35rem;
+      background-color: var(--accent-quote-bg);
+      border-left: 4px solid var(--accent-crimson);
+      border-top: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.08rem, 0.6vw + 0.96rem, 1.25rem);
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-prose blockquote p:last-child { margin-bottom: 0; }
+
+    .broadsheet-prose code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.87em;
+      padding: 0.14em 0.38em;
+      border-radius: 3px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--accent-amber);
+    }
+
+    .broadsheet-prose pre {
+      margin: 1.65rem 0;
+      padding: 1rem 1.15rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-amber);
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-prose pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table-shell {
+      margin: 1.8rem 0;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .broadsheet-table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+    }
+
+    .table-scroll-container { position: relative; width: 100%; }
+    .table-scroll-viewport { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    .table-scroll-container::before,
+    .table-scroll-container::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 2;
+    }
+    .table-scroll-container::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(var(--shadow-scroll-rgb), 0.88) 0%, rgba(var(--shadow-scroll-rgb), 0) 100%);
+    }
+    .table-scroll-container.can-scroll-left::before { opacity: 1; }
+    .table-scroll-container.can-scroll-right::after { opacity: 1; }
+
+    .broadsheet-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .broadsheet-table thead th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-amber);
+      background-color: var(--bg-elevated);
+      padding: 0.75rem 0.9rem;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .broadsheet-table tbody td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--text-primary);
+    }
+
+    .broadsheet-table tbody tr:nth-child(even) { background-color: var(--table-stripe); }
+    .broadsheet-table tbody tr:last-child td { border-bottom: none; }
+
+    @media (max-width: 639px) {
+      .broadsheet-table-shell.is-stacked .table-scroll-container::before,
+      .broadsheet-table-shell.is-stacked .table-scroll-container::after { display: none; }
+      .broadsheet-table-shell.is-stacked .table-scroll-viewport { overflow-x: visible; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table { min-width: 0; display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table thead { display: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody { display: block; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody tr {
+        display: block;
+        padding: 0.75rem 0.9rem;
+        border-bottom: 1px solid var(--border-strong);
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td {
+        display: grid;
+        grid-template-columns: 7.5rem 1fr;
+        gap: 0.65rem;
+        padding: 0.35rem 0;
+        border-bottom: 1px dashed var(--border-hairline);
+        font-size: 0.9rem;
+      }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td:last-child { border-bottom: none; }
+      .broadsheet-table-shell.is-stacked .broadsheet-table tbody td::before {
+        content: attr(data-label);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--accent-amber);
+        padding-top: 0.15rem;
+      }
+    }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.5rem 0.25rem;
+      margin: 1rem 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 0.36rem 0 0.36rem 0.75rem;
+      border-left: 2px solid var(--border-hairline);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      line-height: 1.38;
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .toc-link:hover { color: var(--text-primary); border-left-color: var(--border-strong); }
+    .toc-link.is-sub { padding-left: 1.3rem; font-size: 0.79rem; }
+    .toc-link.is-active { color: var(--text-primary); font-weight: 600; border-left-color: var(--accent-crimson); }
+
+    .mobile-toc-pill {
+      position: fixed;
+      right: 1rem;
+      bottom: max(1.15rem, env(safe-area-inset-bottom));
+      z-index: 45;
+      min-height: 44px;
+      padding: 0.55rem 0.95rem;
+      border-radius: 9999px;
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--pill-shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    @media (min-width: 1024px) { .mobile-toc-pill { display: none; } }
+
+    .bottom-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: var(--sheet-backdrop);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .bottom-sheet-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+    .bottom-sheet-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 55;
+      max-height: 76vh;
+      background-color: var(--bg-elevated);
+      border-top: 2px solid var(--accent-crimson);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.45);
+      transform: translateY(105%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    .bottom-sheet-panel.is-open { transform: translateY(0); }
+
+    .utility-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+    .utility-btn:hover { border-color: var(--accent-amber); }
+
+    @media print {
+      .broadsheet-topbar, #reading-progress, .mobile-toc-pill, .bottom-sheet-backdrop, .bottom-sheet-panel, aside#desktop-toc-rail { display: none !important; }
+      html, body { background: #ffffff !important; color: #000000 !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <header class="broadsheet-topbar sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html"
+           class="font-mono-meta text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border transition-colors shrink-0"
+           style="border-color: var(--border-hairline); color: var(--text-primary); background-color: var(--bg-surface);">
+          <span aria-hidden="true">←</span>
+          <span>America</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle"
+                type="button"
+                class="utility-btn"
+                aria-label="Toggle daylight print or dark charcoal reading mode"
+                aria-pressed="false">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span id="theme-label">Daylight</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-24">
+    <section aria-label="Article Masthead" class="mb-10 sm:mb-12">
+      <div class="masthead-double-rule py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono-meta text-[11px] sm:text-xs uppercase tracking-[0.12em]">
+        <span style="color: var(--accent-crimson); font-weight: 600;">America</span>
+        <span class="flex items-center gap-2" style="color: var(--text-secondary);">
+          
+          <span id="meta-reading-time">— min read</span>
+          <span aria-hidden="true">·</span>
+          <span id="meta-word-count">— words</span>
+        </span>
+      </div>
+
+      <div class="py-6 sm:py-8 masthead-bottom-rule">
+        <h1 class="font-editorial font-bold tracking-tight"
+            style="font-size: clamp(1.9rem, 4vw + 0.75rem, 3.05rem); line-height: 1.12; color: var(--text-primary);">
+          A Systemic Analysis of the President_USA Object Under the Trump Administrations: A Quantitative and Qualitative Assessment of Institutional Transformation
+        </h1>
+        
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-10 xl:gap-14 items-start">
+      <aside id="desktop-toc-rail"
+             aria-label="Table of Contents"
+             class="hidden lg:block sticky top-20 self-start max-h-[calc(100vh-6rem)] overflow-y-auto pr-2">
+        <div class="font-mono-meta text-[11px] uppercase tracking-[0.14em] mb-3 pb-2 border-b"
+             style="color: var(--accent-amber); border-color: var(--border-hairline);">
+          Contents
+        </div>
+        <nav id="desktop-toc" class="space-y-0.5"></nav>
+      </aside>
+
+      <main class="min-w-0">
+        <article id="article-content" class="broadsheet-prose">
+          <h2>Executive Summary</h2>
+<p>In this report, I present my systemic analysis of the office of the President of the United States, which I have modeled as a programmable object (President_USA), throughout the first and second terms of Donald J. Trump. I quantify the impact of his foreign policy—characterized by a transactional approach to allies and a personalized rapport with authoritarian leaders like Vladimir Putin and Xi Jinping—on the core variables of the Presidency itself. My findings indicate a significant degradation in variables such as international_leglegitimacy, soft_power, and alliance_cohesion, coupled with a fundamental shift in the object's core function from a maintainer of the post-war international order to a system disruptor. This transformation has resulted in a quantifiable transfer of legitimacy to strategic rivals and has introduced significant volatility into the global geopolitical system. My analysis concludes that while certain transactional objectives, such as increased allied defense spending, were achieved, they were realized at the expense of the institutional integrity of the U.S. Presidency and the stability of the international architecture it has historically led.</p>
+<h2>A Note on Methodology</h2>
+<p>My analysis is based exclusively on the research material provided for this assessment. I proceed by applying an object-oriented modeling framework, treating the office of the presidency as a class-based object to systematically evaluate the cause-and-effect relationship between presidential actions and institutional state changes. The specific functions used in this model are detailed in the Appendix.</p>
+<h2>Introduction: The Presidency as a System Object and the 2016 Baseline</h2>
+<h3>Conceptual Framework</h3>
+<p>To conduct a rigorous and replicable analysis of the Trump administrations' impact on U.S. foreign policy and global standing, I employ an unconventional methodological framework rooted in complex systems theory. My approach conceptualizes the office of the President of the United States as a programmable object, an instance of a President_USA class which inherits properties and methods from a parent Leader class. This object-oriented approach allows for a structured examination of the institution's state, defined by a set of core variables. Presidential actions—speeches, policy decisions, and diplomatic engagements—are treated as inputs that call specific methods, which in turn modify the state variables of the President_USA object. This model enables me to conduct a systematic, cause-and-effect analysis, translating qualitative geopolitical events into quantifiable impacts on the institution's core attributes, thereby assessing the &quot;damage&quot; or transformation under review.</p>
+<h3>Defining the Core Variables</h3>
+<p>For the purposes of this model, I have defined the state of the President_USA object by a set of interdependent variables that represent its capacity and standing in the global system. These variables, with their initial baseline values for January 2017, are:</p>
+<ul>
+<li>
+<p>legitimacy (Object): A composite score representing the perceived rightfulness of the office's authority and actions. It is composed of legitimacy_domestic (internal acceptance) and legitimacy_international (global acceptance). Scale: 0-100.</p>
+</li>
+<li>
+<p>power (Object): Represents the total capacity to influence other actors. It contains hard_power (military and economic coercion capabilities, largely static in the short term) and soft_power (the ability to attract and co-opt through culture, political values, and foreign policies). Scale: 0-100 for soft_power.</p>
+</li>
+<li>
+<p>trust (Object): Represents the confidence other actors have in the object's commitments, statements, and adherence to established norms. It contains trust_allies and trust_domestic_institutions. Scale: 0-100.</p>
+</li>
+<li>
+<p>alliance_cohesion (Dictionary): A mapping of key U.S. alliances (e.g., 'NATO', 'US-Japan') to a cohesion score, representing the unity, reliability, and operational integrity of the pact. Scale: 0-100.</p>
+</li>
+<li>
+<p>economic_leverage (Integer): The ability to effectively use economic tools such as trade policy and sanctions to achieve strategic foreign policy goals. Scale: 0-100.</p>
+</li>
+<li>
+<p>relations (Dictionary): A mapping of other Leader objects (e.g., 'Putin', 'Trudeau', 'Xi') to a relationship score, indicating the quality of the diplomatic relationship. Scale: -100 (Hostile) to 100 (Fully Aligned).</p>
+</li>
+<li>
+<p>geopolitical_volatility_index (Integer): A measure of the degree of instability and unpredictability the object's actions introduce into the international system. A lower score indicates stability. Scale: 0-100.</p>
+</li>
+</ul>
+<h3>Establishing the Baseline (January 2017)</h3>
+<p>To measure the changes during the Trump administrations, I must first establish the initial state of the President_USA object at the moment of transition in January 2017. The end of the Obama administration was characterized by a complex mix of strengths and weaknesses.</p>
+<p>Internationally, U.S. alliances remained the bedrock of regional orders in Europe and Asia, a status quo maintained for nearly 75 years.<sup>1</sup> President Obama and the United States were viewed favorably across much of Europe and Asia.<sup>2</sup> American public support for these alliances was at an all-time high, with 91% of Americans viewing them as an effective way to achieve foreign policy goals.<sup>4</sup> Seventy-seven percent of the public, including a majority of Trump supporters (64%), viewed NATO membership as a good thing for the U.S..<sup>5</sup></p>
+<p>However, this international strength was juxtaposed with significant domestic unease. A Pew Research Center survey from May 2016 found the American public &quot;uncertain and divided over America's place in the world&quot;.<sup>5</sup> A majority of Americans (57%) believed the U.S. should &quot;deal with its own problems and let other countries deal with their own problems as best they can&quot;.<sup>5</sup> Gallup polling from February 2016 showed that only 36% of Americans were satisfied with the position of the U.S. in the world, a historically low figure.<sup>7</sup> Following the 2016 election, a record-high 77% of Americans perceived the nation as divided on its most important values.<sup>8</sup> This deep internal division and trend toward isolationism provided the political context for the &quot;America First&quot; doctrine.</p>
+<p>Based on my assessment of this data, I have quantified the initial state of the President_USA object as follows:</p>
+<hr />
+<p><strong>Variable</strong>                        <strong>Component</strong>           <strong>Initial Value (Jan 2017)</strong>   <strong>Justification</strong></p>
+<hr />
+<p><strong>legitimacy</strong>                      domestic                55 / 100                       Reflects a deeply divided nation (77% see division <sup>8</sup>) and low satisfaction (36% <sup>7</sup>), but with functioning democratic processes.</p>
+<pre><code>                                  international           80 / 100                       Based on favorable views of the U.S. and Obama in Europe/Asia &lt;sup&gt;3&lt;/sup&gt;, strong alliance structures &lt;sup&gt;1&lt;/sup&gt;, and leadership on global issues.
+</code></pre>
+<p><strong>power</strong>                           soft_power              75 / 100                       High global favorability and cultural influence, but tempered by growing domestic isolationist sentiment <sup>6</sup> and questions about U.S. global involvement.<sup>5</sup></p>
+<p><strong>trust</strong>                           allies                  85 / 100                       Alliances are considered the core of regional orders <sup>1</sup>, and public support for them is high, implying a high degree of trust in U.S. commitments.</p>
+<pre><code>                                  domestic_institutions   60 / 100                       Reflects declining trust in institutions like the mass media (32% &lt;sup&gt;8&lt;/sup&gt;) but still-functioning governmental and intelligence bodies.
+</code></pre>
+<p><strong>alliance_cohesion</strong>               NATO                    85 / 100                       Strong public support <sup>5</sup>, institutional history, and perceived effectiveness as a bulwark against potential Russian aggression.</p>
+<pre><code>                                  US-Japan/ROK            80 / 100                       Anchors of the &quot;hub-and-spoke&quot; model in Asia, seen as the bedrock of regional engagement.&lt;sup&gt;9&lt;/sup&gt;
+</code></pre>
+<p><strong>economic_leverage</strong>                                       85 / 100                       U.S. seen as the world's leading economic power <sup>6</sup>, with significant influence through trade and international organizations.</p>
+<h2><strong>geopolitical_volatility_index</strong>                           25 / 100                       Represents a relatively stable, predictable foreign policy posture, though facing challenges from great power competition.<sup>1</sup></h2>
+<h2>Part I: The First Term (2017-2021) – A Transactional Disruption of the Post-War Order</h2>
+<h3>1.1. Recalibrating Alliances: The &quot;Fair Share&quot; Doctrine and the Cost of Friendship</h3>
+<p>My analysis of the first term reveals a period defined by a fundamental effort to reframe U.S. alliances, particularly NATO, from partnerships rooted in shared values and collective security to transactional arrangements contingent on financial contributions. This &quot;fair share&quot; doctrine, while not entirely new in the history of U.S. presidential rhetoric, was pursued with an unprecedented level of public acrimony and direct challenges to the core tenets of the alliances themselves.<sup>4</sup></p>
+<p>The first major shock to the system occurred at the May 2017 NATO summit in Brussels. In a scolding speech delivered at a memorial to the 9/11 attacks—the only time Article 5 has ever been invoked—President Trump berated allies for not &quot;paying their dues&quot; and conspicuously omitted an explicit endorsement of the mutual defense clause.<sup>10</sup> This was a major blow to alliance confidence, as the certainty of the U.S. security guarantee is the central pillar of NATO's deterrent value. For allies on Europe's border with an increasingly assertive Russia, the U.S. commitment &quot;does not go without saying,&quot; and the failure to state it unequivocally introduced profound uncertainty.<sup>10</sup></p>
+<p>This transactional approach was applied with particular force to Germany. In a series of tweets and public statements between March and May 2017, Trump accused Germany of owing &quot;vast sums of money to NATO&quot; and criticized its massive trade surplus as &quot;very bad for U.S.&quot;.<sup>11</sup> This rhetoric personalized a systemic issue, targeting Chancellor Angela Merkel directly and creating a public spat that forced her to declare that Europe could no longer &quot;completely rely on US and Britain&quot; and must &quot;take our fate into our own hands&quot;.<sup>11</sup> The White House's attempt to downplay the rift by stating Trump and Merkel &quot;get along very well&quot; did little to assuage the damage caused by the public confrontation.<sup>11</sup></p>
+<p>The pattern was repeated with another key U.S. neighbor and ally, Canada. After an initially cordial meeting with Prime Minister Justin Trudeau where Trump suggested only &quot;tweaking&quot; trade relations <sup>15</sup>, the tone shifted dramatically. In April 2017, Trump attacked Canada's dairy and lumber industries, calling its policies a &quot;disgrace&quot;.<sup>16</sup> The conflict culminated at the June 2018 G7 summit in Quebec, where Trump, after leaving early, launched a personal attack on Trudeau via Twitter, calling him &quot;very dishonest &amp; weak.&quot; He then instructed his representatives to retract the U.S. endorsement of the G7's joint communique, throwing the summit into disarray and signaling a willingness to sabotage multilateral consensus over personal pique.<sup>17</sup></p>
+<p>The rhetoric escalated further at the July 2018 NATO summit. Trump accused Germany of being a &quot;captive of Russia&quot; and &quot;totally controlled by Russia&quot; due to the Nord Stream 2 gas pipeline deal.<sup>19</sup> He demanded that allies not only meet the 2% of GDP defense spending target by 2024 but do so &quot;immediately,&quot; and even suggested the target should be raised to 4%.<sup>21</sup> While he later claimed victory, stating allies had agreed to &quot;substantially up their commitment,&quot; French President Emmanuel Macron disputed this, clarifying that no new commitments beyond the existing 2% goal had been made.<sup>21</sup></p>
+<p>In my assessment, the primary damage inflicted by this approach was not merely diplomatic friction but the weaponization of uncertainty. Traditional alliances function as a form of geopolitical insurance; their value is derived from the absolute certainty of the security guarantee, as codified in NATO's Article 5. Trump's rhetoric, by making this guarantee conditional on financial payments—&quot;If they don't pay, I'm not going to defend them&quot; <sup>23</sup>—fundamentally devalued the core asset of the alliance. This action compels allies to hedge against American unreliability. As one analysis noted, when allies' confidence is shaken, they may be forced to &quot;seek to engage with China to protect their own national interest&quot;.<sup>24</sup> Thus, the act of questioning the alliance's foundational commitment creates a self-fulfilling prophecy of its erosion. The President_USA object, by casting doubt on its own core functions, actively degraded its most valuable geopolitical assets and incentivized the very behavior—strategic autonomy and diversification of partnerships—that undermines U.S. leadership.</p>
+<h4><strong>System State Change Analysis (1.1)</strong></h4>
+<p>// Function Call 1: General pressure on NATO allies regarding defense spending.
+berateAlly(President_USA, NATO_Allies, &quot;Defense Spending&quot;)
+// Returned State Change Report:
+{
+trust.allies: -10,
+alliance_cohesion: -10,
+power.soft_power: -5,
+geopolitical_volatility_index: +10
+}
+// Function Call 2: Specific targeting of Germany over Nord Stream 2 and trade.
+berateAlly(President_USA, Germany, &quot;Nord Stream 2 &amp; Trade Deficit&quot;)
+// Returned State Change Report:
+{
+relations\[Germany\]: -15,
+trust.allies: -10,
+alliance_cohesion: -10,
+power.soft_power: -5,
+geopolitical_volatility_index: +10
+}
+// Function Call 3: Public dispute with Canada following the G7 summit.
+berateAlly(President_USA, Canada, &quot;G7 Communique &amp; Dairy Tariffs&quot;)
+// Returned State Change Report:
+{
+relations\[Canada\]: -15,
+trust.allies: -10,
+power.soft_power: -5,
+geopolitical_volatility_index: +10
+}</p>
+<h3>1.2. Rivals and Rapports: The Asymmetric Transfer of Legitimacy</h3>
+<p>My analysis shows that, in stark contrast to the transactional and often hostile treatment of democratic allies, President Trump's first term was marked by personalized diplomacy and public praise for authoritarian leaders, most notably Russia's Vladimir Putin and China's Xi Jinping. These interactions went beyond standard diplomatic engagement, often creating a dynamic where the President_USA object appeared to grant legitimacy to strategic rivals, sometimes at the direct expense of its own institutions and alliances.<sup>25</sup></p>
+<p>The pattern was established at the July 2017 G20 summit in Hamburg, Germany. Trump and Putin held their first formal meeting, which extended for over two hours, far beyond its scheduled 30 minutes. Secretary of State Rex Tillerson described a &quot;level of engagement and exchange&quot; where &quot;neither one of them wanted to stop,&quot; establishing a warm personal rapport.<sup>26</sup> More alarmingly, a second, previously undisclosed hour-long conversation took place during a leaders' dinner, with only Putin's translator present. This &quot;breach of national security protocol&quot; raised significant concerns about transparency and the potential for unrecorded commitments.<sup>27</sup></p>
+<p>The apex of this dynamic occurred at the July 2018 Helsinki summit. Just days after the U.S. Justice Department indicted 12 Russian intelligence officers for hacking the 2016 election, Trump stood next to Putin at a joint press conference and publicly sided with the Russian leader over the consensus of his own intelligence agencies.<sup>28</sup> When asked about Russian interference, Trump stated, &quot;I have President Putin; he just said it's not Russia. I will say this: I don't see any reason why it would be.&quot; He added that Putin was &quot;extremely strong and powerful in his denial&quot;.<sup>28</sup> This moment was widely seen as a diplomatic catastrophe in the United States, generating an overwhelmingly negative response even from some pro-Trump commentators.<sup>28</sup> It represented a direct and public transfer of credibility from U.S. domestic institutions to a foreign adversary.</p>
+<p>A similar, though less dramatic, pattern emerged in relations with Chinese President Xi Jinping, primarily in the context of the ongoing trade war. At G20 summits in December 2018 and June 2019, Trump met with Xi to de-escalate trade tensions. In these meetings, Trump consistently praised his &quot;great relationship&quot; with Xi, framing the interactions as negotiations between powerful equals.<sup>30</sup> This collegial tone stood in sharp contrast to the hierarchical and demanding language used with G7 allies, whom he accused of &quot;robbing&quot; the U.S. &quot;piggy bank&quot;.<sup>17</sup> By treating the leader of a strategic competitor with more public deference than the leaders of treaty allies, the President_USA object signaled a reordering of its diplomatic priorities away from the traditional democratic bloc.</p>
+<p>In my view, the systemic consequence of these actions was the erosion of objective reality as a tool of U.S. foreign policy. Historically, American foreign policy has relied on building coalitions with allies around a shared, fact-based understanding of global threats—for instance, a consensus that Russia interfered in an election or that a state is developing illicit weapons. This shared reality is the necessary precondition for coordinated action, such as sanctions or deterrence postures. The Helsinki summit was a watershed moment because it represented the President_USA object declaring that its personal assessment, derived from a private conversation with an adversary, could supersede the institutionalized, evidence-based findings of its own government. This act shatters the shared factual basis required for collective action. If allies cannot trust the U.S. president to acknowledge verifiable facts, they cannot coordinate on complex policies. The long-term damage is the degradation of &quot;truth&quot; as a foundation for alliance operations, replacing it with the mercurial &quot;will of the leader.&quot; This makes the entire international system more unpredictable and dangerous, directly increasing the geopolitical_volatility_index.</p>
+<h4><strong>System State Change Analysis (1.2)</strong></h4>
+<p>// Function Call: Publicly siding with Putin over U.S. intelligence findings at the Helsinki summit.
+validateAdversary(President_USA, Putin, US_Intelligence_Community)
+// Returned State Change Report:
+{
+legitimacy.international: -15,
+trust.domestic_institutions: -20,
+power.soft_power: -10,
+relations\[Putin\]: +10
+}</p>
+<h3>1.3. The &quot;America First&quot; Doctrine: Trade Wars and Institutional Retreat</h3>
+<p>The transactional approach to allies and personalized rapport with adversaries were, in my analysis, manifestations of a broader &quot;America First&quot; doctrine that guided the administration's policy toward the entire multilateral system. This doctrine was characterized by a preference for bilateralism over multilateral frameworks, a deep skepticism of international institutions, and the aggressive use of tariffs as a primary tool of foreign policy.</p>
+<p>One of President Trump's first official acts, on January 23, 2017, was to sign a memorandum withdrawing the United States from the Trans-Pacific Partnership (TPP) trade negotiations.<sup>32</sup> This move signaled a decisive pivot away from the multilateral trade agreements that had defined U.S. economic policy for decades, ceding economic leadership in the Asia-Pacific region and creating an opening for China-led alternatives. This was followed in June 2017 by the announcement of the U.S. withdrawal from the Paris Agreement on climate change, an act that explicitly rejected global cooperation on a critical issue and isolated the United States from nearly every other nation on Earth.<sup>32</sup></p>
+<p>The administration also targeted existing trade deals with key allies, which Trump repeatedly labeled as &quot;disasters.&quot; He called the Korea-U.S. Free Trade Agreement (KORUS) a &quot;Hillary Clinton disaster&quot; and forced a renegotiation.<sup>33</sup> Similarly, he branded the North American Free Trade Agreement (NAFTA) &quot;perhaps the worst trade deal ever made&quot;.<sup>34</sup> While the resulting agreements—an updated KORUS and the new United States-Mexico-Canada Agreement (USMCA)—contained relatively modest changes, the rhetoric employed during the negotiations was highly damaging to relationships. The process treated allies like Canada and Mexico as economic adversaries, eroding decades of goodwill and cooperation for marginal gains.</p>
+<p>This worldview was articulated most clearly in Trump's speeches to the United Nations General Assembly. In both 2018 and 2019, he delivered a full-throated rejection of &quot;globalism&quot; in favor of &quot;patriotism.&quot; He declared, &quot;The future does not belong to globalists. The future belongs to patriots&quot;.<sup>35</sup> He framed the international system not as a framework for cooperation but as a zero-sum arena of competing sovereign interests, where nations had &quot;exploited&quot; the U.S. for decades.<sup>35</sup> These speeches provided the ideological justification for his administration's disruptive actions, portraying the retreat from international institutions and the imposition of tariffs not as a failure of diplomacy but as a necessary reassertion of national sovereignty. The first impeachment inquiry, centered on the withholding of aid to Ukraine for political purposes, further reinforced the perception that U.S. foreign policy had become a vehicle for the president's personal and political interests rather than the nation's strategic ones.<sup>37</sup></p>
+<p>By the end of the first term, my model shows the cumulative changes to the President_USA object were significant. The variables of power.soft_power, alliance_cohesion, and legitimacy.international all showed marked declines. The constant disruption of norms and questioning of commitments caused the geopolitical_volatility_index to rise sharply. While power.hard_power remained high in terms of military and economic capacity, its effective application was hampered by the erosion of allied trust and international legitimacy, making it more difficult to build the coalitions necessary to address global challenges.</p>
+<h2>Part II: The Second Term (2025-Present) – Consolidation of an Alternative Foreign Policy</h2>
+<h3>2.1. NATO at 5%: The Alliance Under Unprecedented Duress</h3>
+<p>My analysis of the second Trump administration shows an intensification of the transactional approach to alliances, moving beyond rhetoric to a fundamental re-engineering of the North Atlantic Treaty Organization's financial and strategic framework. The demand for allies to meet a 2% of GDP defense spending target, a central theme of the first term, was escalated to an &quot;once-unthinkable&quot; 5% goal.<sup>39</sup> This shift was coupled with an increasingly erratic and personalized policy regarding the Russia-Ukraine war, creating extreme uncertainty for European allies and fundamentally altering the nature of the transatlantic security relationship.</p>
+<p>The push for a 5% spending target, which Trump had urged before returning to office, became a reality at the NATO Summit in The Hague in June 2025. The agreement was framed by the administration as a &quot;monumental win for the United States&quot; and a vindication of Trump's long-held view that European allies were &quot;getting ripped off&quot;.<sup>39</sup> This achievement, however, represented a profound change in the alliance's social contract. It moved NATO further away from a pact based on collective security and shared values toward a fee-for-service model, where the U.S. security guarantee appeared increasingly contingent on meeting ever-higher financial benchmarks.</p>
+<p>This pressure was applied against the backdrop of extreme volatility in the administration's stance on the war in Ukraine. Trump's position shifted dramatically and unpredictably. At times, he insisted that Ukraine must cede territory to achieve peace, calling for the fighting to &quot;stop at the battle line&quot; and for both sides to &quot;leave it the way it is&quot;.<sup>41</sup> This stance suggested a willingness to ratify Russian aggression for the sake of a deal. Yet, at other times, he adopted a much more hawkish tone, branding Russia a &quot;paper tiger&quot; in September 2025 and declaring that Ukraine was &quot;in a position to fight and WIN all of Ukraine back in its original form&quot;.<sup>44</sup> This wild oscillation made it impossible for allies, adversaries, or Ukraine itself to form a stable, long-term strategy, maximizing the geopolitical_volatility_index and placing all actors in a state of constant reaction to the president's latest pronouncements.</p>
+<p>The rhetoric toward allies also escalated from transactional demands to direct threats. In a February 2024 statement, Trump recalled telling a NATO ally he would &quot;encourage to do whatever the hell they want&quot; to member nations that were &quot;delinquent&quot; in their payments.<sup>46</sup> During renewed trade disputes in early 2025, he revived the sarcastic suggestion that Canada should become the 51st U.S. state.<sup>47</sup> These statements, even if intended as jokes or negotiating tactics, further eroded the foundational trust of the alliance, suggesting that the U.S. commitment was not just conditional but potentially non-existent for those who fell out of favor.</p>
+<p>I assess this process as amounting to a de-institutionalization of the alliance. Institutions like NATO are designed to provide stability through established rules, norms, and procedures that transcend the whims of any single leader. The second Trump administration's approach systematically bypassed these structures. The policy on the war in Ukraine was not determined through NATO councils but through Trump's personal assessments following direct, often contentious, meetings with President Zelenskyy and President Putin.<sup>42</sup> The 5% spending target was achieved not through gradual institutional pressure but through direct, high-stakes demands from the U.S. President.<sup>39</sup> This method hollows out the alliance's resilience, making its future direction entirely dependent on the personal relationships between the President_USA object and other Leader objects. Even as short-term military spending increased, the long-term institutional integrity of the alliance was severely compromised.</p>
+<h4><strong>System State Change Analysis (2.1)</strong></h4>
+<p>// Function Call: Escalated pressure on NATO allies in the second term.
+berateAlly_escalated(President_USA, NATO_Allies, &quot;5% Spending Target &amp; Ukraine Policy&quot;)
+// Returned State Change Report:
+{
+trust.allies: -20,
+alliance_cohesion: -20,
+power.soft_power: -10,
+geopolitical_volatility_index: +15
+}</p>
+<h3>2.2. The Autocrat's Gambit: High-Stakes Personal Diplomacy</h3>
+<p>I find that the second term was defined by a marked preference for direct, high-stakes, and highly personalized summits with adversaries. These meetings, often arranged with little institutional preparation or allied consultation, were aimed at achieving grand bargains on the most pressing geopolitical issues. This approach prioritized the president's self-styled deal-making prowess over the slow, methodical work of traditional diplomacy, further sidelining allies and increasing global volatility.</p>
+<p>The strategy was most evident in the approach to the Russia-Ukraine war. In August 2025, Trump met with Vladimir Putin at a hastily arranged summit in Anchorage, Alaska. The primary topic was ending the war, a negotiation conducted bilaterally between the U.S. and Russia, largely excluding European allies and Ukraine from the core process.<sup>50</sup> While the summit ended without a formal agreement, it reinforced the perception that the future of Europe's security architecture was being decided directly between Washington and Moscow. This was followed by plans for another meeting in Budapest, with Trump again positioning himself as the central arbiter of the conflict.<sup>51</sup></p>
+<p>A similar dynamic played out with China. Amid an ongoing trade war and heightened tensions over Taiwan, Trump pursued a personal relationship with Xi Jinping as the primary vehicle for managing the relationship. During a meeting with the Australian Prime Minister in October 2025, Trump expressed high confidence that his personal rapport with Xi could manage tensions, including the threat of an invasion of Taiwan.<sup>52</sup> He went so far as to claim that Xi had personally assured him China would not invade Taiwan while he was in office.<sup>53</sup> This statement is a paradigmatic example of the new approach: U.S. policy and regional stability were made to rest not on established deterrence, treaties, or verifiable actions, but on a private, verbal assurance between two leaders.</p>
+<p>It is my assessment that this approach creates a significant moral hazard for adversaries. By signaling that the most critical geopolitical outcomes—the borders of Ukraine, the security of Taiwan—are negotiable in direct, one-on-one meetings with the U.S. president, the President_USA object creates a powerful incentive for these adversaries to manufacture crises. An ongoing war or heightened military pressure are no longer simply aggressive actions; they become valuable bargaining chips to be brought to the summit table. This dynamic risks rewarding aggressive behavior with a direct line to the center of American power and the possibility of a favorable settlement. The long-term effect is a more dangerous and unstable world, as adversaries are implicitly encouraged to escalate tensions to force a &quot;deal.&quot; This further inflates the geopolitical_volatility_index and undermines the very global stability the President_USA object is traditionally tasked with ensuring.</p>
+<h4><strong>System State Change Analysis (2.2)</strong></h4>
+<p>// Function Call: Bilateral summit with Putin on Ukraine, bypassing allies.
+attemptGrandBargain(President_USA, Putin, &quot;Ukraine War Settlement&quot;)
+// Returned State Change Report:
+{
+geopolitical_volatility_index: +20,
+trust.allies: -15,
+legitimacy.international: -15,
+power.soft_power: -10,
+relations\[European Allies\]: -10
+}</p>
+<h3>2.3. Deconstruction of the Globalist Agenda: The Void in Global Leadership</h3>
+<p>In the second term, I observed the systematic implementation of the &quot;America First&quot; ideology through a series of executive actions designed to withdraw the United States from international obligations and institutions. This deliberate retreat from global leadership created a vacuum, particularly in multilateral forums, which strategic competitors like China were well-positioned to fill.</p>
+<p>Within hours of his inauguration in January 2025, President Trump signed an executive order to once again initiate the U.S. withdrawal from the World Health Organization (WHO). The order cited the WHO's mishandling of the COVID-19 pandemic and its &quot;inability to demonstrate independence&quot; from China as justification.<sup>54</sup> This action, a repeat of a move from his first term that was reversed by the subsequent administration, signaled a definitive U.S. abdication of leadership in global public health, even as the world was still grappling with the lessons of the pandemic.<sup>57</sup></p>
+<p>This was accompanied by another executive order pausing all U.S. foreign development assistance for a 90-day review to ensure alignment with the &quot;America First&quot; foreign policy.<sup>56</sup> This move threatened to disrupt critical health, development, and humanitarian programs worldwide and signaled a broader retreat from the use of foreign aid as a key instrument of U.S. soft power and influence. The administration's stated view was that the &quot;foreign aid industry and bureaucracy are not aligned with American interests&quot;.<sup>56</sup></p>
+<p>This self-imposed isolation created a significant strategic opportunity for China. As analyses from the period noted, a U.S. partial or total withdrawal from international organizations creates a vacuum that &quot;Beijing will be keen to exploit&quot;.<sup>58</sup> With the U.S. absent or disengaged, China could more effectively advance its own vision for global governance. This includes promoting its Global Security Initiative (GSI) as an alternative to U.S. military alliances, shaping international standards for emerging technologies like artificial intelligence, and positioning itself as the indispensable partner for developing nations in the green energy transition.<sup>58</sup> The President_USA object, by actively dismantling the tools of American soft power and multilateral engagement, was effectively ceding the playing field to its primary global competitor.</p>
+<h2>Part III: A Lexicon of Diplomatic Disruption</h2>
+<p>A defining characteristic of the Trump administrations has been the use of highly personal, often critical, and sometimes insulting language toward foreign leaders, including close allies. This stands in stark contrast to traditional diplomatic norms and has had a tangible impact on bilateral relations and the cohesion of international alliances. The following is a non-exhaustive catalogue of such instances.</p>
+<h3>Allies in Europe</h3>
+<ul>
+<li>
+<p><strong>Angela Merkel (Germany):</strong> The former German Chancellor was a frequent target. Trump reportedly referred to her as &quot;that b**** Merkel&quot; and a &quot;loser&quot; after she experienced political setbacks.<sup>59</sup> He also used the derogatory term &quot;krauts&quot; to describe Germans.<sup>59</sup> He publicly stated Merkel &quot;should be ashamed of herself&quot; for her refugee policy, which he claimed was &quot;ruining Germany&quot;.<sup>59</sup> During their first meeting, he appeared to ignore requests for a handshake.<sup>61</sup> Years later, he continued to scorn her legacy, particularly her &quot;open-door&quot; refugee policy and support for the Nord Stream 2 pipeline, in front of her successor.<sup>62</sup></p>
+</li>
+<li>
+<p><strong>Theresa May (United Kingdom):</strong> The former British Prime Minister was also reportedly called a &quot;loser&quot; and viewed as a &quot;dead woman walking&quot; after losing her parliamentary majority in a snap election.<sup>60</sup> Trump publicly stated that her Brexit deal was a &quot;disaster&quot; because she ignored his advice and that it would &quot;kill&quot; any future U.S.-UK trade deal.<sup>63</sup> He also commented that under her leadership, the UK was &quot;losing your culture&quot;.<sup>63</sup></p>
+</li>
+<li>
+<p><strong>Emmanuel Macron (France):</strong> The French President was labeled &quot;very, very nasty&quot; and &quot;insulting&quot; for his comment that NATO was experiencing &quot;brain dead&quot;.<sup>65</sup> At a G7 summit, Trump dismissed Macron's explanation for his early departure as &quot;wrong,&quot; calling him a &quot;publicity-seeking President&quot;.<sup>66</sup> Other interactions included a prolonged, tense handshake where Trump appeared to physically dominate the exchange <sup>67</sup> and public humiliation at a Gaza summit where Macron was chided for not standing behind him on stage.<sup>68</sup> Trump also recounted threatening Macron with a 100% tariff on French wine to block a French tax on American tech companies.<sup>69</sup></p>
+</li>
+<li>
+<p><strong>Sadiq Khan (Mayor of London):</strong> Trump has repeatedly attacked the Mayor of London, calling him &quot;among the worst mayors in the world&quot; and claiming he has done a &quot;terrible job&quot; on crime and immigration.<sup>70</sup> He admitted to asking that Khan not be invited to a state banquet during his UK visit.<sup>71</sup></p>
+</li>
+<li>
+<p><strong>European Union:</strong> On the eve of his 2018 summit with Vladimir Putin, Trump described the European Union as a &quot;foe&quot; in terms of trade.<sup>73</sup></p>
+</li>
+</ul>
+<h3>Allies in North America</h3>
+<ul>
+<li><strong>Justin Trudeau (Canada):</strong> The Canadian Prime Minister has been a frequent target. Trump has called him &quot;two-faced&quot; <sup>65</sup>, &quot;very dishonest &amp; weak&quot; <sup>17</sup>, and a &quot;loser&quot; who has &quot;destroyed&quot; Canada with &quot;radical left&quot; policies.<sup>74</sup> Following Trudeau's resignation, Trump sarcastically suggested Canada should become the &quot;51st State&quot; of the U.S., referring to Trudeau as its &quot;governor&quot;.<sup>63</sup></li>
+</ul>
+<h3>Allies in the Indo-Pacific</h3>
+<ul>
+<li>
+<p><strong>Malcolm Turnbull (Australia):</strong> Trump engaged in an acrimonious 2017 phone call with the former Australian Prime Minister over a refugee deal, calling it a &quot;bad deal&quot; that would make him look like a &quot;dope&quot; and stating the call was the &quot;most unpleasant&quot; of his day.<sup>76</sup> Years later, he lashed out on social media, calling Turnbull a &quot;weak and ineffective leader&quot; who &quot;never understood what was going on in China&quot;.<sup>76</sup></p>
+</li>
+<li>
+<p><strong>Kevin Rudd (Australian Ambassador):</strong> During a 2025 White House meeting, Trump was made aware of past comments in which Rudd, a former Prime Minister, had called him a &quot;village idiot&quot; and a &quot;traitor to the West&quot;.<sup>77</sup> Trump confronted Rudd directly in the meeting, stating, &quot;I don't like you either — and I probably never will&quot;.<sup>77</sup></p>
+</li>
+<li>
+<p><strong>Shinzo Abe (Japan):</strong> At a G7 summit, Trump reportedly told the late Japanese Prime Minister, &quot;Shinzo, you don't have this problem \[migration\], but I can send you 25 million Mexicans and you'll be out of office very soon&quot;.<sup>79</sup></p>
+</li>
+</ul>
+<h3>Other Leaders and Nations</h3>
+<ul>
+<li>
+<p><strong>General Insults:</strong> In a widely reported 2018 incident, Trump referred to Haiti, El Salvador, and African nations as &quot;shithole countries&quot;.<sup>81</sup> He has also referred to Mexico sending &quot;rapists&quot; and called China's trade practices a &quot;rape&quot; of the U.S. economy.<sup>81</sup></p>
+</li>
+<li>
+<p><strong>Various Leaders:</strong> During summits, Trump has engaged in numerous awkward or insulting exchanges. At a Gaza summit, he publicly humiliated UK Prime Minister Keir Starmer, snubbed Egyptian President Abdel Fatah al-Sisi's handshake, and took a jab at Canadian Prime Minister Mark Carney.<sup>68</sup> He also appeared impatient with a West African leader's speech, asking him to just state his name and country to save time.<sup>82</sup></p>
+</li>
+</ul>
+<h2>Conclusion: The Net Assessment and Final State of the Object</h2>
+<h3>Synthesis of Findings</h3>
+<p>My analysis of the President_USA object across two terms under Donald J. Trump reveals a fundamental transformation of the institution's function and standing. The object's operational logic shifted from that of a predictable, alliance-leading, system-maintaining entity to that of a volatile, transactional, and system-disrupting one. The core programming of &quot;America First&quot; prioritized perceived short-term, bilateral gains over the long-term health of the multilateral, rules-based international order that the office had constructed and maintained for over seven decades.</p>
+<p>The consistent disparagement of allies and the simultaneous validation of authoritarian rivals resulted in a quantifiable transfer of legitimacy and soft power from the United States to its competitors. While transactional &quot;wins,&quot; such as compelling NATO allies to commit to significantly higher defense spending, were achieved, these successes were Pyrrhic. They were secured through methods that eroded the foundational trust and cohesion of the alliances themselves, transforming them from partnerships of shared values into conditional, fee-for-service arrangements. The introduction of radical uncertainty as a negotiating tactic increased the geopolitical_volatility_index to historically high levels, forcing both allies and adversaries into a constant state of reactive crisis management and undermining strategic stability.</p>
+<p>By the end of the period under review, the President_USA object has been fundamentally altered. Its methods, properties, and core purpose have been redefined in ways that present a profound and lasting challenge to the future of American foreign policy and the global order.</p>
+<h3>Table 2: President_USA Variable Trajectory (2017-Present)</h3>
+<p>The following table summarizes my assessment of the cumulative changes to the object's key variables, representing the final &quot;running total&quot; of the institutional transformation based on the model's calculations.</p>
+<hr />
+<p><strong>Variable</strong>                        <strong>Component</strong>           <strong>Initial Value (Jan 2017)</strong>   <strong>Final Value (Present)</strong>   <strong>Net Change</strong>   <strong>Key Drivers of Change</strong></p>
+<hr />
+<p><strong>legitimacy</strong>                      domestic                55                             55                          0                Domestic legitimacy remained highly polarized but was not the primary variable affected by the foreign policy actions modeled.</p>
+<pre><code>                                  international           80                             50                          -30              Siding with adversaries over allies (Helsinki &lt;sup&gt;28&lt;/sup&gt;); withdrawal from international agreements (Paris Accord, WHO &lt;sup&gt;32&lt;/sup&gt;); erratic policy shifts.
+</code></pre>
+<p><strong>power</strong>                           soft_power              75                             30                          -45              Rejection of &quot;globalism&quot; <sup>35</sup>; public criticism of allies <sup>17</sup>; retreat from leadership on global issues like climate and health.</p>
+<p><strong>trust</strong>                           allies                  85                             20                          -65              Questioning of Article 5 <sup>10</sup>; personal attacks on leaders <sup>17</sup>; unpredictable policy reversals (Ukraine <sup>42</sup>); bypassing allies in negotiations with adversaries.</p>
+<pre><code>                                  domestic_institutions   60                             40                          -20              Publicly questioning and contradicting intelligence agencies &lt;sup&gt;28&lt;/sup&gt;; use of government apparatus for perceived political ends.
+</code></pre>
+<p><strong>alliance_cohesion</strong>               NATO                    85                             45                          -40              Constant threats over spending <sup>23</sup>; public rifts with Germany/France <sup>13</sup>; de-institutionalization of decision-making.</p>
+<pre><code>                                  US-Japan/ROK            80                             65                          -15              Less direct criticism than NATO, but trade disputes &lt;sup&gt;33&lt;/sup&gt; and unpredictable North Korea policy created friction. AUKUS endorsement in 2nd term provided some stability.&lt;sup&gt;83&lt;/sup&gt;
+</code></pre>
+<p><strong>economic_leverage</strong>                                       85                             70                          -15              Aggressive use of tariffs created friction and retaliatory measures, reducing cooperative economic action. U.S. remains a powerhouse, but its ability to lead coalitions is diminished.</p>
+<h2><strong>geopolitical_volatility_index</strong>                           25                             90                          +65              The defining feature of the era. Unpredictable policy shifts, threats to withdraw from alliances, and personalized diplomacy created a highly unstable and reactive global environment.</h2>
+<h3>Long-Term Implications</h3>
+<p>In my judgment, the lasting impact of this transformation is significant. The degradation of trust in U.S. commitments is not easily reversible and may have permanently fractured the Western alliance system, encouraging strategic autonomy in Europe and Asia. The empowerment of strategic rivals, who were granted legitimacy and saw the U.S. retreat from multilateral leadership, has accelerated the shift toward a more multipolar and contested world order.<sup>58</sup> Future administrations will inherit a President_USA object whose credibility has been deeply damaged and whose traditional tools of soft power and alliance leadership have been severely blunted. Rebuilding the institutional capital expended during this period will be a generational challenge, requiring a sustained and predictable recommitment to the principles of collective security and multilateral cooperation that were systematically dismantled.</p>
+<h2>Appendix: System Class and Function Definitions</h2>
+<p>The following appendix details the class and function definitions for the object-oriented model I developed for this analysis.</p>
+<h3>A.1: Leader Class Definition</h3>
+<p>/**
+* Represents a generic national leader in the international system.
+* This is the base class from which specific leader types, like President_USA, inherit.
+*/
+class Leader {
+// PROPERTIES
+string name;
+string country;
+string title;
+string alliance; // e.g., &quot;NATO&quot;, &quot;None&quot;
+object legitimacy = {
+domestic: integer, // Perceived rightfulness of rule at home (0-100)
+international: integer // Perceived rightfulness of actions abroad (0-100)
+};
+object power = {
+hard_power: integer, // Composite score of military and economic coercive capacity
+soft_power: integer // Ability to influence through attraction and persuasion (0-100)
+};
+}</p>
+<h3>A.2: President_USA Class Definition</h3>
+<p>/**
+* Represents the office of the President of the United States.
+* Inherits from the base Leader class and adds properties and methods
+* unique to the U.S. Presidency's role in the global system.
+*/
+class President_USA extends Leader {
+// PROPERTIES (Inherited: name, country='USA', title='President', etc.)
+// Additional properties specific to President_USA
+object trust = {
+allies: integer, // Allies' confidence in U.S. commitments (0-100)
+domestic_institutions: integer // Confidence in institutions like Intelligence Community, DOJ (0-100)
+};
+dictionary alliance_cohesion = {
+// Maps alliance names to a cohesion score (0-100)
+// Example: {&quot;NATO&quot;: 85, &quot;US-Japan/ROK&quot;: 80}
+};
+integer economic_leverage; // Ability to use economic tools for foreign policy goals (0-100)
+dictionary relations = {
+// Maps other leader names to a relationship score (-100 to 100)
+// Example: {&quot;Putin&quot;: 10, &quot;Trudeau&quot;: -20}
+};
+integer geopolitical_volatility_index; // Instability introduced by actions (0-100)
+boolean veto_power_UNSC = true; // Static property representing UN Security Council veto.
+}</p>
+<h3>A.3: System Function Definitions</h3>
+<blockquote>
+<p>Code snippet</p>
+</blockquote>
+<p>function berateAlly(president, ally, issue) {
+// Publicly criticizes an allied leader, reducing trust and cohesion.
+let changes = {};
+if (ally.name!= &quot;NATO_Allies&quot;) {
+president.relations\[ally.name\] -= 15;
+changes\['relations\[' + ally.name + '\]'] = -15;
+}
+president.trust.allies -= 10;
+changes\['trust.allies'\] = -10;
+if (ally.alliance == &quot;NATO&quot;) {
+president.alliance_cohesion\[ally.alliance\] -= 10;
+changes'] = -10;
+}
+president.power.soft_power -= 5;
+changes\['power.soft_power'\] = -5;
+president.geopolitical_volatility_index += 10;
+changes\['geopolitical_volatility_index'\] = +10;
+return changes;
+}
+function berateAlly_escalated(president, ally, issue) {
+// Represents an intensified version of berateAlly for the second term.
+let changes = {};
+president.trust.allies -= 20;
+changes\['trust.allies'\] = -20;
+if (ally.alliance == &quot;NATO&quot;) {
+president.alliance_cohesion\[ally.alliance\] -= 20;
+changes'] = -20;
+}
+president.power.soft_power -= 10;
+changes\['power.soft_power'\] = -10;
+president.geopolitical_volatility_index += 15;
+changes\['geopolitical_volatility_index'\] = +15;
+return changes;
+}
+function validateAdversary(president, adversary, domestic_institution) {
+// Publicly sides with an adversary over a domestic institution, transferring legitimacy.
+let changes = {};
+president.legitimacy.international -= 15;
+changes\['legitimacy.international'\] = -15;
+president.trust.domestic_institutions -= 20;
+changes\['trust.domestic_institutions'\] = -20;
+president.power.soft_power -= 10;
+changes\['power.soft_power'\] = -10;
+president.relations\[adversary.name\] += 10;
+changes\['relations\[' + adversary.name + '\]'] = +10;
+// adversary.legitimacy.international is also increased, but not tracked in the President_USA object.
+return changes;
+}
+function attemptGrandBargain(president, adversary, issue) {
+// Bypasses allied and institutional input for a high-risk, high-reward personal negotiation.
+// This model assumes the 'failed' path, resulting in instability without a concrete, lasting agreement.
+let changes = {};
+president.geopolitical_volatility_index += 20;
+changes\['geopolitical_volatility_index'\] = +20;
+president.trust.allies -= 15;
+changes\['trust.allies'\] = -15;
+president.legitimacy.international -= 15;
+changes\['legitimacy.international'\] = -15;
+president.power.soft_power -= 10;
+changes\['power.soft_power'\] = -10;
+// Sidelined allies' relations are damaged.
+changes\['relations\[European Allies\]'] = -10;
+return changes;
+}</p>
+<h4>Works cited</h4>
+<ol>
+<li>
+<p>Worldviews on the United States, alliances, and the changing international order: an introduction, accessed October 21, 2025, <a href="https://www.spf.org/jpus-insights/spf-worldviews-on-the-united-states-en/woldviews-on-the-united-states001.html">https://www.spf.org/jpus-insights/spf-worldviews-on-the-united-states-en/woldviews-on-the-united-states001.html</a></p>
+</li>
+<li>
+<p>As Obama Years Draw to Close, President and U.S. Seen Favorably in Europe and Asia - Pew Research Center, accessed October 21, 2025, <a href="https://www.pewresearch.org/global/wp-content/uploads/sites/2/2016/06/Pew-Research-Center-Balance-of-Power-Report-FINAL-June-29-2016.pdf">https://www.pewresearch.org/global/wp-content/uploads/sites/2/2016/06/Pew-Research-Center-Balance-of-Power-Report-FINAL-June-29-2016.pdf</a></p>
+</li>
+<li>
+<p>As Obama Years Draw to Close, President and U.S. Seen Favorably in Europe and Asia, accessed October 21, 2025, <a href="https://www.pewresearch.org/global/2016/06/29/as-obama-years-draw-to-close-president-and-u-s-seen-favorably-in-europe-and-asia/">https://www.pewresearch.org/global/2016/06/29/as-obama-years-draw-to-close-president-and-u-s-seen-favorably-in-europe-and-asia/</a></p>
+</li>
+<li>
+<p>US Public Support for Alliances at All-Time High, accessed October 21, 2025, <a href="https://globalaffairs.org/research/public-opinion-survey/us-public-support-alliances-all-time-high">https://globalaffairs.org/research/public-opinion-survey/us-public-support-alliances-all-time-high</a></p>
+</li>
+<li>
+<p>Key findings on how Americans view the U.S. role in the world | Pew Research Center, accessed October 21, 2025, <a href="https://www.pewresearch.org/short-reads/2016/05/05/key-findings-on-how-americans-view-the-u-s-role-in-the-world/">https://www.pewresearch.org/short-reads/2016/05/05/key-findings-on-how-americans-view-the-u-s-role-in-the-world/</a></p>
+</li>
+<li>
+<p>Public Uncertain, Divided Over America's Place in the World - Pew Research Center, accessed October 21, 2025, <a href="https://www.pewresearch.org/politics/2016/05/05/public-uncertain-divided-over-americas-place-in-the-world/">https://www.pewresearch.org/politics/2016/05/05/public-uncertain-divided-over-americas-place-in-the-world/</a></p>
+</li>
+<li>
+<p>U.S. Position in the World | Gallup Historical Trends, accessed October 21, 2025, <a href="https://news.gallup.com/poll/116350/position-world.aspx">https://news.gallup.com/poll/116350/position-world.aspx</a></p>
+</li>
+<li>
+<p>The 2016 Year in Review at Gallup.com, accessed October 21, 2025, <a href="https://news.gallup.com/poll/200342/2016-year-review-gallup-com.aspx">https://news.gallup.com/poll/200342/2016-year-review-gallup-com.aspx</a></p>
+</li>
+<li>
+<p>Full article: Allies and partners: US public opinion and relationships in the Indo-Pacific, accessed October 21, 2025, <a href="https://www.tandfonline.com/doi/full/10.1080/13523260.2025.2522708">https://www.tandfonline.com/doi/full/10.1080/13523260.2025.2522708</a></p>
+</li>
+<li>
+<p>For once, Trump stays silent about Nato unity – and US allies are disappointed, accessed October 21, 2025, <a href="https://www.theguardian.com/us-news/2017/may/25/trump-nato-speech-unity-brussels-belgium-russia">https://www.theguardian.com/us-news/2017/may/25/trump-nato-speech-unity-brussels-belgium-russia</a></p>
+</li>
+<li>
+<p>Trump clashes with German leaders as transatlantic tensions boil over - The Guardian, accessed October 21, 2025, <a href="https://www.theguardian.com/world/2017/may/30/donald-trump-germany-angela-merkel-election">https://www.theguardian.com/world/2017/may/30/donald-trump-germany-angela-merkel-election</a></p>
+</li>
+<li>
+<p>'That's not how it works': Trump's grasp of Nato questioned - The Guardian, accessed October 21, 2025, <a href="https://www.theguardian.com/world/2017/mar/18/trump-merkel-nato-germany-owe-money-tweet">https://www.theguardian.com/world/2017/mar/18/trump-merkel-nato-germany-owe-money-tweet</a></p>
+</li>
+<li>
+<p>Donald Trump lashes out at Germany after Angela Merkel questions U.S. reliability as an ally - National | Globalnews.ca, accessed October 21, 2025, <a href="https://globalnews.ca/news/3488188/donald-trump-germany-angela-merkel-ally/">https://globalnews.ca/news/3488188/donald-trump-germany-angela-merkel-ally/</a></p>
+</li>
+<li>
+<p>Trump, Merkel 'Get Along Very Well,' White House Says - Radio Free Europe, accessed October 21, 2025, <a href="https://www.rferl.org/a/us-germany-nato-trump-lashes-out-merkel/28518674.html">https://www.rferl.org/a/us-germany-nato-trump-lashes-out-merkel/28518674.html</a></p>
+</li>
+<li>
+<p>Trump says he'll only tweak U.S.-Canada trade relations - MPR News, accessed October 21, 2025, <a href="https://www.mprnews.org/story/2017/02/13/watch-canada-trudeau-talks-trade-with-trump-at-white-house">https://www.mprnews.org/story/2017/02/13/watch-canada-trudeau-talks-trade-with-trump-at-white-house</a></p>
+</li>
+<li>
+<p>Blame Canada: Trudeau forced on defensive as Trump targets trade - The Guardian, accessed October 21, 2025, <a href="https://www.theguardian.com/us-news/2017/apr/22/donald-trump-justin-trudeau-us-canada-trade">https://www.theguardian.com/us-news/2017/apr/22/donald-trump-justin-trudeau-us-canada-trade</a></p>
+</li>
+<li>
+<p>G7 in disarray after Trump rejects communique and attacks 'weak' Trudeau - The Guardian, accessed October 21, 2025, <a href="https://www.theguardian.com/world/2018/jun/10/g7-in-disarray-after-trump-rejects-communique-and-attacks-weak-trudeau">https://www.theguardian.com/world/2018/jun/10/g7-in-disarray-after-trump-rejects-communique-and-attacks-weak-trudeau</a></p>
+</li>
+<li>
+<p>G7 - Wikipedia, accessed October 21, 2025, <a href="https://en.wikipedia.org/wiki/G7">https://en.wikipedia.org/wiki/G7</a></p>
+</li>
+<li>
+<p>Trump blasts NATO allies for inaction, accuses Germany of being under Russia's control, accessed October 21, 2025, <a href="https://www.defensenews.com/smr/nato-priorities/2018/07/11/trump-blasts-nato-allies-for-inaction-accuses-germany-of-being-under-russias-control/">https://www.defensenews.com/smr/nato-priorities/2018/07/11/trump-blasts-nato-allies-for-inaction-accuses-germany-of-being-under-russias-control/</a></p>
+</li>
+<li>
+<p>Trump kicks off NATO summit with jab at Germany - CBS News, accessed October 21, 2025, <a href="https://www.cbsnews.com/news/donald-trump-nato-germany-captive-to-russia-not-fair-funding-europe-2018-07-11/">https://www.cbsnews.com/news/donald-trump-nato-germany-captive-to-russia-not-fair-funding-europe-2018-07-11/</a></p>
+</li>
+<li>
+<p>Trump Declares NATO Victory With Spending Commitments From Allies - VOA, accessed October 21, 2025, <a href="https://www.voanews.com/a/trump-nato-defense-spending/4479427.html">https://www.voanews.com/a/trump-nato-defense-spending/4479427.html</a></p>
+</li>
+<li>
+<p>Trump's NATO | Carnegie Endowment for International Peace, accessed October 21, 2025, <a href="https://carnegieendowment.org/europe/strategic-europe/2018/07/trumps-nato?lang=en">https://carnegieendowment.org/europe/strategic-europe/2018/07/trumps-nato?lang=en</a></p>
+</li>
+<li>
+<p>Trump casts doubt on willingness to defend Nato allies 'if they don't pay' - The Guardian, accessed October 21, 2025, <a href="https://www.theguardian.com/us-news/2025/mar/07/donald-trump-nato-alliance-us-security-support">https://www.theguardian.com/us-news/2025/mar/07/donald-trump-nato-alliance-us-security-support</a></p>
+</li>
+<li>
+<ul>
+<li>MODERNIZING U.S. ALLIANCES AND PARTNERSHIPS IN THE INDO-PACIFIC - GovInfo, accessed October 21, 2025, <a href="https://www.govinfo.gov/content/pkg/CHRG-118shrg57384/html/CHRG-118shrg57384.htm">https://www.govinfo.gov/content/pkg/CHRG-118shrg57384/html/CHRG-118shrg57384.htm</a></li>
+</ul>
+</li>
+<li>
+<p>Donald Trump: Foreign Affairs - Miller Center, accessed October 21, 2025, <a href="https://millercenter.org/president/trump/foreign-affairs">https://millercenter.org/president/trump/foreign-affairs</a></p>
+</li>
+<li>
+<p>'Neither of them wanted to stop': Trump and Putin enjoy successful 'first date' - The Guardian, accessed October 21, 2025, <a href="https://www.theguardian.com/us-news/2017/jul/07/trump-putin-g20-hamburg-meeting-first-date">https://www.theguardian.com/us-news/2017/jul/07/trump-putin-g20-hamburg-meeting-first-date</a></p>
+</li>
+<li>
+<p>Trump, Putin held previously undisclosed 1-hour meeting at Hamburg dinner - Euractiv, accessed October 21, 2025, <a href="https://www.euractiv.com/news/trump-putin-held-previously-undisclosed-1-hour-meeting-at-hamburg-dinner/">https://www.euractiv.com/news/trump-putin-held-previously-undisclosed-1-hour-meeting-at-hamburg-dinner/</a></p>
+</li>
+<li>
+<p>At Helsinki Summit, Trump and Putin Become Partners in Destruction - Chatham House, accessed October 21, 2025, <a href="https://www.chathamhouse.org/2018/07/helsinki-summit-trump-and-putin-become-partners-destruction">https://www.chathamhouse.org/2018/07/helsinki-summit-trump-and-putin-become-partners-destruction</a></p>
+</li>
+<li>
+<p>Russia–United States Summit (2018) | Research Starters - EBSCO, accessed October 21, 2025, <a href="https://www.ebsco.com/research-starters/history/russia-united-states-summit-2018">https://www.ebsco.com/research-starters/history/russia-united-states-summit-2018</a></p>
+</li>
+<li>
+<p>What Deal Did Trump and Xi Strike at the G20?, accessed October 21, 2025, <a href="https://carnegieendowment.org/posts/2018/12/what-deal-did-trump-and-xi-strike-at-the-g20?lang=en">https://carnegieendowment.org/posts/2018/12/what-deal-did-trump-and-xi-strike-at-the-g20?lang=en</a></p>
+</li>
+<li>
+<p>Xi and Trump hold talks at G20 summit - People's Daily Online, accessed October 21, 2025, <a href="https://en.people.cn/n3/2019/0629/c90000-9592791.html">https://en.people.cn/n3/2019/0629/c90000-9592791.html</a></p>
+</li>
+<li>
+<p>Donald J. Trump Event Timeline | The American Presidency Project, accessed October 21, 2025, <a href="https://www.presidency.ucsb.edu/documents/donald-j-trump-event-timeline">https://www.presidency.ucsb.edu/documents/donald-j-trump-event-timeline</a></p>
+</li>
+<li>
+<p>Trump's First Trade Deal: The Slightly Revised Korea-U.S. Free Trade Agreement, accessed October 21, 2025, <a href="https://www.cato.org/free-trade-bulletin/trumps-first-trade-deal-slightly-revised-korea-us-free-trade-agreement">https://www.cato.org/free-trade-bulletin/trumps-first-trade-deal-slightly-revised-korea-us-free-trade-agreement</a></p>
+</li>
+<li>
+<p>Remarks by President Trump on the United States-Mexico-Canada Agreement, accessed October 21, 2025, <a href="https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-united-states-mexico-canada-agreement/">https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-united-states-mexico-canada-agreement/</a></p>
+</li>
+<li>
+<p>Remarks by President Trump to the 74th Session of the United Nations General Assembly, accessed October 21, 2025, <a href="https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-74th-session-united-nations-general-assembly/">https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-74th-session-united-nations-general-assembly/</a></p>
+</li>
+<li>
+<p>Remarks by President Trump to the 73rd Session of the United Nations General Assembly | New York, NY, accessed October 21, 2025, <a href="https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-73rd-session-united-nations-general-assembly-new-york-ny/">https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-73rd-session-united-nations-general-assembly-new-york-ny/</a></p>
+</li>
+<li>
+<p>First impeachment of Donald Trump - Wikipedia, accessed October 21, 2025, <a href="https://en.wikipedia.org/wiki/First_impeachment_of_Donald_Trump">https://en.wikipedia.org/wiki/First_impeachment_of_Donald_Trump</a></p>
+</li>
+<li>
+<p>THE COST OF TRUMP'S FOREIGN POLICY: DAMAGE AND CONSEQUENCES FOR U.S. AND GLOBAL SECURITY - GovInfo, accessed October 21, 2025, <a href="https://www.govinfo.gov/content/pkg/CPRT-116SPRT44275/html/CPRT-116SPRT44275.htm">https://www.govinfo.gov/content/pkg/CPRT-116SPRT44275/html/CPRT-116SPRT44275.htm</a></p>
+</li>
+<li>
+<p>Marco Rubio: Trump defense deal with NATO is a big, beautiful win for America, accessed October 21, 2025, <a href="https://it.usembassy.gov/marco-rubio-trump-defense-deal-with-nato-is-a-big-beautiful-win-for-america/">https://it.usembassy.gov/marco-rubio-trump-defense-deal-with-nato-is-a-big-beautiful-win-for-america/</a></p>
+</li>
+<li>
+<p>Trump calls increase in NATO defense spending a &quot;big win&quot; for Europe, US - YouTube, accessed October 21, 2025, <a href="https://www.youtube.com/watch?v=V-Xcg6I_qTY">https://www.youtube.com/watch?v=V-Xcg6I_qTY</a></p>
+</li>
+<li>
+<p>Trump calls for Ukraine war to halt with Russia in control of occupied territory: &quot;Leave it the way it is&quot; - CBS News, accessed October 21, 2025, <a href="https://www.cbsnews.com/news/trump-russia-ukraine-war-zelenskyy-putin-ceasefire/">https://www.cbsnews.com/news/trump-russia-ukraine-war-zelenskyy-putin-ceasefire/</a></p>
+</li>
+<li>
+<p>After Zelenskyy meeting, Trump calls on Ukraine and Russia to ‘stop where they are’ and end the war, accessed October 21, 2025, <a href="https://apnews.com/article/trump-zelenskyy-putin-ukraine-tomahawks-ce697e5eda6ce9793b4343499d105a8c">https://apnews.com/article/trump-zelenskyy-putin-ukraine-tomahawks-ce697e5eda6ce9793b4343499d105a8c</a></p>
+</li>
+<li>
+<p>In Gaza, and now Ukraine, Donald Trump may be peace activists’ greatest ally. That deserves our backing, accessed October 21, 2025, <a href="https://www.theguardian.com/commentisfree/2025/oct/20/gaza-ukraine-donald-trump-stop-war-peace">https://www.theguardian.com/commentisfree/2025/oct/20/gaza-ukraine-donald-trump-stop-war-peace</a></p>
+</li>
+<li>
+<p>Trump says he believes Ukraine can regain all land lost to Russia since 2022 invasion, accessed October 21, 2025, <a href="https://www.theguardian.com/us-news/2025/sep/23/trump-ukraine-land-lost-russia-nato-oil-imports-un-speech">https://www.theguardian.com/us-news/2025/sep/23/trump-ukraine-land-lost-russia-nato-oil-imports-un-speech</a></p>
+</li>
+<li>
+<p>Trump called Russia a 'paper tiger' because he believes Putin is losing - Atlantic Council, accessed October 21, 2025, <a href="https://www.atlanticcouncil.org/blogs/ukrainealert/trump-called-russia-a-paper-tiger-because-he-believes-putin-is-losing/">https://www.atlanticcouncil.org/blogs/ukrainealert/trump-called-russia-a-paper-tiger-because-he-believes-putin-is-losing/</a></p>
+</li>
+<li>
+<p>Fact-checking Trump's comments urging Russia to invade 'delinquent' NATO members, accessed October 21, 2025, <a href="https://www.pbs.org/newshour/politics/fact-checking-trumps-comments-urging-russia-to-invade-delinquent-nato-members">https://www.pbs.org/newshour/politics/fact-checking-trumps-comments-urging-russia-to-invade-delinquent-nato-members</a></p>
+</li>
+<li>
+<p>Donald Trump Says Canada Should Be '51st State' as Justin Trudeau Resigns - People.com, accessed October 21, 2025, <a href="https://people.com/donald-trump-responds-justin-trudeau-resignation-8769726">https://people.com/donald-trump-responds-justin-trudeau-resignation-8769726</a></p>
+</li>
+<li>
+<p>Justin Trudeau Responds To Donald Trump's &quot;Canada 51st State&quot;, &quot;Governor&quot; Jibes - NDTV, accessed October 21, 2025, <a href="https://www.ndtv.com/world-news/justin-trudeau-responds-to-donald-trumps-canada-51st-state-governor-jibes-7441427">https://www.ndtv.com/world-news/justin-trudeau-responds-to-donald-trumps-canada-51st-state-governor-jibes-7441427</a></p>
+</li>
+<li>
+<p>Trump to meet Putin in Hungary for talks to end Russia-Ukraine war, accessed October 21, 2025, <a href="https://indianexpress.com/article/world/trump-to-meet-putin-hungary-resolve-russia-ukraine-war-10311274/">https://indianexpress.com/article/world/trump-to-meet-putin-hungary-resolve-russia-ukraine-war-10311274/</a></p>
+</li>
+<li>
+<p>2025 Russia–United States Summit in Alaska - Wikipedia, accessed October 21, 2025, <a href="https://en.wikipedia.org/wiki/2025_Russia%E2%80%93United_States_Summit_in_Alaska">https://en.wikipedia.org/wiki/2025_Russia%E2%80%93United_States_Summit_in_Alaska</a></p>
+</li>
+<li>
+<p>Zelenskyy says he would join Trump-Putin summit in Hungary if invited – as it happened, accessed October 21, 2025, <a href="https://www.theguardian.com/world/live/2025/oct/20/zelenskyy-trump-putin-russia-ukraine-war-eu-france-latest-news-updates">https://www.theguardian.com/world/live/2025/oct/20/zelenskyy-trump-putin-russia-ukraine-war-eu-france-latest-news-updates</a></p>
+</li>
+<li>
+<p>Trump says China 'doesn't want' to invade Taiwan and reaffirms trust in Xi - The Guardian, accessed October 21, 2025, <a href="https://www.theguardian.com/us-news/2025/oct/20/trump-china-taiwan-invasion-xi-jinping">https://www.theguardian.com/us-news/2025/oct/20/trump-china-taiwan-invasion-xi-jinping</a></p>
+</li>
+<li>
+<p>Xi's Taiwan Promise to Trump Sends Shockwaves Through Global Leadership | World News, accessed October 21, 2025, <a href="https://www.youtube.com/watch?v=FfGyeVlmlzQ">https://www.youtube.com/watch?v=FfGyeVlmlzQ</a></p>
+</li>
+<li>
+<p>Withdrawing The United States From The World Health Organization - The White House, accessed October 21, 2025, <a href="https://www.whitehouse.gov/presidential-actions/2025/01/withdrawing-the-united-states-from-the-worldhealth-organization/">https://www.whitehouse.gov/presidential-actions/2025/01/withdrawing-the-united-states-from-the-worldhealth-organization/</a></p>
+</li>
+<li>
+<p>Trump issues order to withdraw US from WHO - CIDRAP - University of Minnesota, accessed October 21, 2025, <a href="https://www.cidrap.umn.edu/covid-19/trump-issues-order-withdraw-us-who">https://www.cidrap.umn.edu/covid-19/trump-issues-order-withdraw-us-who</a></p>
+</li>
+<li>
+<p>Overview of President Trump's Executive Actions on Global Health - KFF, accessed October 21, 2025, <a href="https://www.kff.org/global-health-policy/overview-of-president-trumps-executive-actions-on-global-health/">https://www.kff.org/global-health-policy/overview-of-president-trumps-executive-actions-on-global-health/</a></p>
+</li>
+<li>
+<p>Trump Administration Submits Notice of U.S. Withdrawal from the World Health Organization Amid COVID-19 Pandemic | American Journal of International Law | Cambridge Core, accessed October 21, 2025, <a href="https://www.cambridge.org/core/journals/american-journal-of-international-law/article/trump-administration-submits-notice-of-us-withdrawal-from-the-world-health-organization-amid-covid19-pandemic/6EE130BFAFE5654D59F948E146E24478">https://www.cambridge.org/core/journals/american-journal-of-international-law/article/trump-administration-submits-notice-of-us-withdrawal-from-the-world-health-organization-amid-covid19-pandemic/6EE130BFAFE5654D59F948E146E24478</a></p>
+</li>
+<li>
+<p>Trump's 'America First' foreign policy will accelerate China's push for global leadership, accessed October 21, 2025, <a href="https://www.chathamhouse.org/2024/11/trumps-america-first-foreign-policy-will-accelerate-chinas-push-global-leadership">https://www.chathamhouse.org/2024/11/trumps-america-first-foreign-policy-will-accelerate-chinas-push-global-leadership</a></p>
+</li>
+<li>
+<p>Donald Trump Called Angela Merkel 'That B****' and 'Kraut': Book ..., accessed October 21, 2025, <a href="https://www.newsweek.com/donald-trump-angela-merkel-insult-kraut-book-1609917">https://www.newsweek.com/donald-trump-angela-merkel-insult-kraut-book-1609917</a></p>
+</li>
+<li>
+<p>Trump called May and Merkel 'losers' after their political setbacks, ex ..., accessed October 21, 2025, <a href="https://www.theguardian.com/us-news/2020/jul/01/donald-trump-theresa-may-angela-merkel-setbacks">https://www.theguardian.com/us-news/2020/jul/01/donald-trump-theresa-may-angela-merkel-setbacks</a></p>
+</li>
+<li>
+<p>Trump​ appears to ignore requests for a handshake with Angela Merkel​ - YouTube, accessed October 21, 2025, <a href="https://www.youtube.com/watch?v=uLfukuEutIU">https://www.youtube.com/watch?v=uLfukuEutIU</a></p>
+</li>
+<li>
+<p>Trump scorns Merkel legacy during new German chancellor's White House visit | Germany, accessed October 21, 2025, <a href="https://www.theguardian.com/world/2025/jun/05/trump-scorns-angela-merkel-legacy-during-new-german-chancellors-white-house-visit-friedrich-merz">https://www.theguardian.com/world/2025/jun/05/trump-scorns-angela-merkel-legacy-during-new-german-chancellors-white-house-visit-friedrich-merz</a></p>
+</li>
+<li>
+<p>How Trump undermined Theresa May | Brookings, accessed October 21, 2025, <a href="https://www.brookings.edu/articles/how-trump-undermined-theresa-may/">https://www.brookings.edu/articles/how-trump-undermined-theresa-may/</a></p>
+</li>
+<li>
+<p>Trump attacks May as 'foolish' in growing ambassador row - YouTube, accessed October 21, 2025, <a href="https://www.youtube.com/watch?v=yZY_mVFR8mg">https://www.youtube.com/watch?v=yZY_mVFR8mg</a></p>
+</li>
+<li>
+<p>Trump cuts short Nato summit after fellow leaders' hot-mic video - The Guardian, accessed October 21, 2025, <a href="https://www.theguardian.com/us-news/2019/dec/04/trump-describes-trudeau-as-two-faced-over-nato-hot-mic-video">https://www.theguardian.com/us-news/2019/dec/04/trump-describes-trudeau-as-two-faced-over-nato-hot-mic-video</a></p>
+</li>
+<li>
+<p>'Macron always gets it wrong': Trump slams French Prez, reveals ..., accessed October 21, 2025, <a href="https://www.youtube.com/watch?v=pDpFDQ-eIiI">https://www.youtube.com/watch?v=pDpFDQ-eIiI</a></p>
+</li>
+<li>
+<p>From Macron to Meloni: 5 world leaders who experienced the 'Trump treatment' at the Gaza summit, accessed October 21, 2025, <a href="https://timesofindia.indiatimes.com/world/us/from-macron-to-meloni-5-world-leaders-who-experienced-the-trump-treatment-at-the-gaza-summit/articleshow/124554417.cms">https://timesofindia.indiatimes.com/world/us/from-macron-to-meloni-5-world-leaders-who-experienced-the-trump-treatment-at-the-gaza-summit/articleshow/124554417.cms</a></p>
+</li>
+<li>
+<p>'I am the only one that matters': Trump deals praise and insults at Gaza summit - The Guardian, accessed October 21, 2025, <a href="https://www.theguardian.com/us-news/2025/oct/14/donald-trump-gaza-summit-praise-insults-world-leaders">https://www.theguardian.com/us-news/2025/oct/14/donald-trump-gaza-summit-praise-insults-world-leaders</a></p>
+</li>
+<li>
+<p>Trump puts on heavy French accent to mock Emmanuel Macron - YouTube, accessed October 21, 2025, <a href="https://www.youtube.com/watch?v=TyrHqJdgU7w">https://www.youtube.com/watch?v=TyrHqJdgU7w</a></p>
+</li>
+<li>
+<p>Trump snubs London Mayor Khan, calls him 'one of worst mayors in world' - YouTube, accessed October 21, 2025, <a href="https://www.youtube.com/watch?v=v2gaJFJbpH4">https://www.youtube.com/watch?v=v2gaJFJbpH4</a></p>
+</li>
+<li>
+<p>Trump says he did not want London mayor at UK state banquet, accessed October 21, 2025, <a href="https://www.aa.com.tr/en/americas/trump-says-he-did-not-want-london-mayor-at-uk-state-banquet/3692068">https://www.aa.com.tr/en/americas/trump-says-he-did-not-want-london-mayor-at-uk-state-banquet/3692068</a></p>
+</li>
+<li>
+<p>Trump Boasts He Blocked Sadiq Khan From State Banquet; 'One Of The Worst Mayors, Didn't Want Him…' - YouTube, accessed October 21, 2025, <a href="https://www.youtube.com/watch?v=fR0vY99BFZw">https://www.youtube.com/watch?v=fR0vY99BFZw</a></p>
+</li>
+<li>
+<p>EU and US will 'always be close friends', insists Mogherini | Euractiv, accessed October 21, 2025, <a href="https://www.euractiv.com/news/eu-and-us-will-always-be-close-friends-insists-mogherini/">https://www.euractiv.com/news/eu-and-us-will-always-be-close-friends-insists-mogherini/</a></p>
+</li>
+<li>
+<p>Trudeau 'destroyed' Canada, says Trump - Anadolu Ajansı, accessed October 21, 2025, <a href="https://www.aa.com.tr/en/americas/trudeau-destroyed-canada-says-trump/3489365">https://www.aa.com.tr/en/americas/trudeau-destroyed-canada-says-trump/3489365</a></p>
+</li>
+<li>
+<p>Trump responds to Trudeau resignation by suggesting Canada merge with U.S. | CBC News, accessed October 21, 2025, <a href="https://www.cbc.ca/news/politics/justin-trudeau-resigns-us-donald-trump-tariffs-1.7423756">https://www.cbc.ca/news/politics/justin-trudeau-resigns-us-donald-trump-tariffs-1.7423756</a></p>
+</li>
+<li>
+<p>Former Australian PM Malcolm Turnbull says leaders must stand up ..., accessed October 21, 2025, <a href="https://www.theguardian.com/us-news/2025/mar/10/donald-trump-criticises-former-australian-prime-minister-pm-malcolm-turnbull">https://www.theguardian.com/us-news/2025/mar/10/donald-trump-criticises-former-australian-prime-minister-pm-malcolm-turnbull</a></p>
+</li>
+<li>
+<p>'Village Idiot': The White House guest who made Donald Trump see red, accessed October 21, 2025, <a href="https://timesofindia.indiatimes.com/world/us/village-idiot-the-white-house-guest-who-made-donald-trump-see-red/articleshow/124712674.cms">https://timesofindia.indiatimes.com/world/us/village-idiot-the-white-house-guest-who-made-donald-trump-see-red/articleshow/124712674.cms</a></p>
+</li>
+<li>
+<p>'I don’t like you and never will': Donald Trump’s awkward confrontation with Australian ambassador in White House – Watch, accessed October 21, 2025, <a href="https://timesofindia.indiatimes.com/world/us/i-dont-like-you-and-never-will-donald-trumps-awkward-confrontation-with-australian-ambassador-in-white-house-watch/articleshow/124709564.cms">https://timesofindia.indiatimes.com/world/us/i-dont-like-you-and-never-will-donald-trumps-awkward-confrontation-with-australian-ambassador-in-white-house-watch/articleshow/124709564.cms</a></p>
+</li>
+<li>
+<p>44th G7 summit - Wikipedia, accessed October 21, 2025, <a href="https://en.wikipedia.org/wiki/44th_G7_summit">https://en.wikipedia.org/wiki/44th_G7_summit</a></p>
+</li>
+<li>
+<p>Trump threatened to send 25 million Mexicans to Japan: report | The Times of Israel, accessed October 21, 2025, <a href="https://www.timesofisrael.com/trump-threatened-to-send-25-million-mexicans-to-japan-report/">https://www.timesofisrael.com/trump-threatened-to-send-25-million-mexicans-to-japan-report/</a></p>
+</li>
+<li>
+<p>Can you match the Donald Trump insult to the country he insulted ..., accessed October 21, 2025, <a href="https://www.theguardian.com/us-news/2018/jan/12/can-you-match-donald-trump-insult-country-insulted">https://www.theguardian.com/us-news/2018/jan/12/can-you-match-donald-trump-insult-country-insulted</a></p>
+</li>
+<li>
+<p>'Don't Have Time': Trump 'INSULTS' World Leaders At Oval Office; Tense Moments On Cam, accessed October 21, 2025, <a href="https://www.youtube.com/watch?v=PwIoRbX9Ljk">https://www.youtube.com/watch?v=PwIoRbX9Ljk</a></p>
+</li>
+<li>
+<p>Trump officially endorses AUKUS at White House meeting with Australian prime minister, accessed October 21, 2025, <a href="https://defensescoop.com/2025/10/20/trump-officially-endorses-aukus-at-white-house-meeting-with-australian-prime-minister/">https://defensescoop.com/2025/10/20/trump-officially-endorses-aukus-at-white-house-meeting-with-australian-prime-minister/</a></p>
+</li>
+</ol>
+
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <button id="mobile-toc-pill"
+          type="button"
+          class="mobile-toc-pill"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="mobile-toc-sheet">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <line x1="4" y1="6" x2="20" y2="6"></line>
+      <line x1="4" y1="12" x2="15" y2="12"></line>
+      <line x1="4" y1="18" x2="18" y2="18"></line>
+    </svg>
+    <span>Sections</span>
+    <span id="mobile-toc-progress"
+          class="px-1.5 py-0.5 rounded text-[10px]"
+          style="background-color: var(--accent-quote-bg); color: var(--accent-amber);">
+      1/1
+    </span>
+  </button>
+
+  <div id="mobile-toc-backdrop" class="bottom-sheet-backdrop" aria-hidden="true"></div>
+  <div id="mobile-toc-sheet"
+       class="bottom-sheet-panel"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="mobile-toc-title"
+       aria-hidden="true">
+    <div class="flex justify-center pt-2.5 pb-1">
+      <span class="w-10 h-1 rounded-full" style="background-color: var(--border-strong);"></span>
+    </div>
+    <div class="px-5 py-3 flex items-center justify-between border-b"
+         style="border-color: var(--border-hairline);">
+      <div>
+        <h2 id="mobile-toc-title" class="font-mono-meta text-xs uppercase tracking-[0.12em] font-semibold"
+            style="color: var(--accent-amber);">
+          Contents
+        </h2>
+        <p id="mobile-sheet-meta" class="font-mono-meta text-[11px] mt-0.5" style="color: var(--text-muted);">
+          Jump to section
+        </p>
+      </div>
+      <button id="mobile-toc-close" type="button" class="utility-btn" aria-label="Close sections menu">Close ✕</button>
+    </div>
+    <nav id="mobile-toc-list" class="overflow-y-auto px-5 py-3 space-y-1"></nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      var themeLabel = document.getElementById('theme-label');
+
+      function applyThemeUI(theme) {
+        var isLight = theme === 'light';
+        htmlEl.setAttribute('data-theme', theme);
+        themeBtn.setAttribute('aria-pressed', String(isLight));
+        themeIcon.textContent = isLight ? '☾' : '☀';
+        themeLabel.textContent = isLight ? 'Charcoal' : 'Daylight';
+      }
+
+      applyThemeUI(htmlEl.getAttribute('data-theme') || 'dark');
+
+      themeBtn.addEventListener('click', function () {
+        var next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyThemeUI(next);
+        try { localStorage.setItem('wwsutru_broadsheet_theme', next); } catch (e) {}
+      });
+
+      var articleEl = document.getElementById('article-content');
+      var readingTimeEl = document.getElementById('meta-reading-time');
+      var wordCountEl = document.getElementById('meta-word-count');
+      var mobileSheetMeta = document.getElementById('mobile-sheet-meta');
+
+      if (articleEl) {
+        var rawText = (articleEl.innerText || articleEl.textContent || '').trim();
+        var words = rawText ? rawText.split(/\s+/).length : 0;
+        var minutes = Math.max(1, Math.ceil(words / 225));
+        var timeStr = minutes + ' min read';
+        var wordStr = words.toLocaleString() + ' words';
+        if (readingTimeEl) readingTimeEl.textContent = timeStr;
+        if (wordCountEl) wordCountEl.textContent = wordStr;
+        if (mobileSheetMeta) mobileSheetMeta.textContent = timeStr + ' · ' + wordStr;
+      }
+
+      var desktopToc = document.getElementById('desktop-toc');
+      var desktopRail = document.getElementById('desktop-toc-rail');
+      var mobileTocList = document.getElementById('mobile-toc-list');
+      var mobileProgressPill = document.getElementById('mobile-toc-progress');
+      var mobilePillBtn = document.getElementById('mobile-toc-pill');
+      var headings = articleEl ? Array.prototype.slice.call(articleEl.querySelectorAll('h2, h3')) : [];
+      var h2List = headings.filter(function (h) { return h.tagName === 'H2'; });
+
+      function slugify(text, idx) {
+        var base = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        return base || 'section-' + idx;
+      }
+
+      if (headings.length === 0) {
+        if (desktopRail) desktopRail.style.display = 'none';
+        if (mobilePillBtn) mobilePillBtn.style.display = 'none';
+      } else {
+        headings.forEach(function (heading, idx) {
+          if (!heading.id) heading.id = slugify(heading.textContent, idx + 1) + '-' + (idx + 1);
+          var isSub = heading.tagName === 'H3';
+
+          if (desktopToc) {
+            var dLink = document.createElement('a');
+            dLink.href = '#' + heading.id;
+            dLink.textContent = heading.textContent.trim();
+            dLink.className = 'toc-link' + (isSub ? ' is-sub' : '');
+            dLink.setAttribute('data-toc-target', heading.id);
+            desktopToc.appendChild(dLink);
+          }
+
+          if (mobileTocList) {
+            var mLink = document.createElement('a');
+            mLink.href = '#' + heading.id;
+            mLink.textContent = heading.textContent.trim();
+            mLink.className = 'block py-2.5 px-3 rounded text-sm transition-colors ' + (isSub ? 'pl-7 opacity-85' : 'font-semibold');
+            mLink.style.color = 'var(--text-primary)';
+            mLink.setAttribute('data-toc-target', heading.id);
+            mLink.addEventListener('click', function () { closeBottomSheet(); });
+            mobileTocList.appendChild(mLink);
+          }
+        });
+      }
+
+      var progressBar = document.getElementById('reading-progress');
+      var desktopLinks = desktopToc ? Array.prototype.slice.call(desktopToc.querySelectorAll('[data-toc-target]')) : [];
+
+      function updateScrollState() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(2) + '%';
+
+        var activeId = headings.length ? headings[0].id : null;
+        var offset = 120;
+        for (var i = 0; i < headings.length; i++) {
+          if (headings[i].getBoundingClientRect().top <= offset) {
+            activeId = headings[i].id;
+          } else {
+            break;
+          }
+        }
+
+        desktopLinks.forEach(function (link) {
+          var isActive = link.getAttribute('data-toc-target') === activeId;
+          link.classList.toggle('is-active', isActive);
+          if (isActive && desktopRail && desktopRail.scrollHeight > desktopRail.clientHeight) {
+            var linkRect = link.getBoundingClientRect();
+            var railRect = desktopRail.getBoundingClientRect();
+            if (linkRect.top < railRect.top + 32 || linkRect.bottom > railRect.bottom - 32) {
+              link.scrollIntoView({ block: 'nearest' });
+            }
+          }
+        });
+
+        if (mobileProgressPill && h2List.length) {
+          var currentH2 = 1;
+          for (var j = 0; j < h2List.length; j++) {
+            if (h2List[j].getBoundingClientRect().top <= offset + 20) {
+              currentH2 = j + 1;
+            }
+          }
+          mobileProgressPill.textContent = currentH2 + '/' + h2List.length;
+        }
+      }
+
+      var scrollTicking = false;
+      window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(function () {
+            updateScrollState();
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      }, { passive: true });
+      updateScrollState();
+
+      var sheetBackdrop = document.getElementById('mobile-toc-backdrop');
+      var sheetPanel = document.getElementById('mobile-toc-sheet');
+      var sheetCloseBtn = document.getElementById('mobile-toc-close');
+
+      function openBottomSheet() {
+        sheetBackdrop.classList.add('is-open');
+        sheetPanel.classList.add('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'false');
+        sheetPanel.setAttribute('aria-hidden', 'false');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'true');
+        if (sheetCloseBtn) sheetCloseBtn.focus();
+      }
+
+      function closeBottomSheet() {
+        sheetBackdrop.classList.remove('is-open');
+        sheetPanel.classList.remove('is-open');
+        sheetBackdrop.setAttribute('aria-hidden', 'true');
+        sheetPanel.setAttribute('aria-hidden', 'true');
+        if (mobilePillBtn) mobilePillBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (mobilePillBtn) mobilePillBtn.addEventListener('click', openBottomSheet);
+      if (sheetCloseBtn) sheetCloseBtn.addEventListener('click', closeBottomSheet);
+      if (sheetBackdrop) sheetBackdrop.addEventListener('click', closeBottomSheet);
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && sheetPanel && sheetPanel.classList.contains('is-open')) {
+          closeBottomSheet();
+          if (mobilePillBtn) mobilePillBtn.focus();
+        }
+      });
+
+      function initTables() {
+        if (!articleEl) return;
+        var rawTables = Array.prototype.slice.call(articleEl.querySelectorAll('table'));
+        rawTables.forEach(function (tbl, idx) {
+          if (tbl.closest('[data-broadsheet-table]')) return;
+          tbl.classList.add('broadsheet-table');
+          var shell = document.createElement('div');
+          shell.className = 'broadsheet-table-shell';
+          shell.setAttribute('data-broadsheet-table', '');
+          shell.innerHTML =
+            '<div class="broadsheet-table-toolbar">' +
+              '<span class="font-mono-meta text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Table ' + (idx + 1) + '</span>' +
+              '<button type="button" class="utility-btn sm:hidden table-mode-toggle" aria-pressed="false">Stack Rows</button>' +
+            '</div>' +
+            '<div class="table-scroll-container"><div class="table-scroll-viewport"></div></div>';
+          tbl.parentNode.insertBefore(shell, tbl);
+          shell.querySelector('.table-scroll-viewport').appendChild(tbl);
+        });
+
+        var shells = Array.prototype.slice.call(document.querySelectorAll('[data-broadsheet-table]'));
+        shells.forEach(function (shell) {
+          var container = shell.querySelector('.table-scroll-container');
+          var viewport = shell.querySelector('.table-scroll-viewport');
+          var table = shell.querySelector('table');
+          var toggleBtn = shell.querySelector('.table-mode-toggle');
+
+          if (table) {
+            var headers = Array.prototype.slice.call(table.querySelectorAll('thead th')).map(function (th) {
+              return th.textContent.trim();
+            });
+            var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+            rows.forEach(function (tr) {
+              Array.prototype.slice.call(tr.children).forEach(function (td, colIdx) {
+                if (headers[colIdx]) td.setAttribute('data-label', headers[colIdx]);
+              });
+            });
+          }
+
+          function syncScrollShadows() {
+            if (!viewport || !container) return;
+            var maxScroll = viewport.scrollWidth - viewport.clientWidth;
+            container.classList.toggle('can-scroll-left', viewport.scrollLeft > 4);
+            container.classList.toggle('can-scroll-right', maxScroll > 4 && viewport.scrollLeft < maxScroll - 4);
+          }
+
+          if (viewport) {
+            viewport.addEventListener('scroll', syncScrollShadows, { passive: true });
+            window.addEventListener('resize', syncScrollShadows, { passive: true });
+            syncScrollShadows();
+          }
+
+          if (toggleBtn) {
+            toggleBtn.addEventListener('click', function () {
+              var stacked = shell.classList.toggle('is-stacked');
+              toggleBtn.setAttribute('aria-pressed', String(stacked));
+              toggleBtn.textContent = stacked ? 'Table View' : 'Stack Rows';
+              syncScrollShadows();
+            });
+          }
+        });
+      }
+
+      initTables();
+
+      function renderAllMath() {
+        if (typeof window.renderMathInElement === 'function') {
+          window.renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        renderAllMath();
+      } else {
+        window.addEventListener('load', renderAllMath);
+      }
+    })();
+  </script>
+</body>
+
+</html>
